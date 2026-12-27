@@ -47,14 +47,22 @@ const LIQUID = new Set('water juice brine oil sunflower olive spring vegetable e
 const PRETEND = /\b(vegan|plant|plants|veggie|meatless|meat free|vegetarian|freefrom|quorn|linda mccartneys?|vivera|violife|sheese|beyond meat|this isnt|tofoo|cauldron|squeaky bean|naturli|heura|alpro|oatly|koko|no (?:beef|chicken|lamb|prawn|fish|cheese|pork))\b/
 
 const words = (s: string) => plain(s).replace(/free from/g, 'freefrom').replace(/[!?.()]/g, ' ').split(/\s+/).filter(Boolean).map(stem)
-const looks = new Map<string, { terms: string[]; not: Set<string> }>()
+interface Look {
+  terms: string[]
+  /** Each term as single words, ready to compare. */
+  wants: string[][]
+  not: Set<string>
+  /** Whether an imitation is what's wanted, as with oat milk. */
+  pretend: boolean
+}
+const looks = new Map<string, Look>()
 /** What to search a shop's products for. */
-export function lookFor(i: Pick<Ingredient, 'id' | 'one' | 'many'>): { terms: string[]; not: Set<string> } {
+export function lookFor(i: Pick<Ingredient, 'id' | 'one' | 'many'>): Look {
   let l = looks.get(i.id)
   if (!l) {
     const [yes, no = ''] = (LOOK[i.id] ?? '').split('!')
     const terms = yes.trim() ? yes.split(',').map((t) => t.trim()) : [...new Set([i.many, i.one].map((n) => n.replace(/^(halal|fresh|raw|dried|frozen) /, '').replace(/,.*$/, '')))]
-    looks.set(i.id, (l = { terms, not: new Set(words(no)) }))
+    looks.set(i.id, (l = { terms, wants: terms.map(words), not: new Set(words(no)), pretend: terms.some((t) => PRETEND.test(` ${t}`) || /soya|oat/.test(t)) }))
   }
   return l
 }
@@ -86,15 +94,14 @@ const ANIMAL = new Set<Ingredient['aisle']>(['meat', 'fish', 'dairy'])
  * thing, under 2 has something extra about it, and more is something made with it.
  */
 export function offBy(name: string, i: Wanted): number {
-  const { terms, not } = lookFor(i)
+  const { wants, not, pretend } = lookFor(i)
   const n = read(name)
   for (const w of not) if (n.all.has(w)) return Infinity
-  if (n.pretend && ANIMAL.has(i.aisle) && !terms.some((t) => PRETEND.test(` ${t}`) || /soya|oat/.test(t))) return Infinity
+  if (n.pretend && !pretend && ANIMAL.has(i.aisle)) return Infinity
   const raw = i.aisle === 'meat' || i.aisle === 'fish' || i.aisle === 'veg'
   const odd = (w: string) => !SAME.has(w) && !/^\d/.test(w) && (raw || !COOKED.has(w))
   let best = Infinity
-  terms.forEach((t, k) => {
-    const want = words(t)
+  wants.forEach((want, k) => {
     for (const w of want) if (!n.head.includes(w)) return
     // "Fish sauce" isn't "fish in butter sauce", so the words have to run together.
     const at = n.head.findIndex((_, j) => want.every((w, m) => n.head[j + m] === w))
