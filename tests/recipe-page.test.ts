@@ -16,6 +16,9 @@ describe('reading a recipe from a web page', () => {
     expect(readPage(page({ '@type': 'Recipe', name: 'Soup', recipeIngredient: ['1 leek'], recipeInstructions: 'Chop the leek.\nFry it.\nAdd water.' }))!.steps).toEqual(['Chop the leek.', 'Fry it.', 'Add water.'])
     expect(readPage(page('{"@type":"Recipe","name":"Broken\nname","recipeIngredient":["1 egg"],"recipeInstructions":"Boil it."}'))).toMatchObject({ title: 'Broken name', steps: ['Boil it.'] })
   })
+  it('tidies brackets a popular plugin leaves in a mess', () => {
+    expect(readPage(page({ '@type': 'Recipe', name: 'Curry', recipeIngredient: ['1/2 cup plain yoghurt (, full fat)', '500g chicken ((boneless, or thighs))', '2 onions ()'], recipeInstructions: 'Cook.' }))!.ingredients).toEqual(['1/2 cup plain yoghurt (full fat)', '500g chicken (boneless, or thighs)', '2 onions'])
+  })
   it('never passes on tags or scripts', () => {
     const r = readPage(page({ '@type': 'Recipe', name: '<img src=x onerror=alert(1)>Stew', recipeIngredient: ['<b>1</b> carrot', '&lt;script&gt;bad()&lt;/script&gt; 2 leeks'], recipeInstructions: ['Cook &lt;b&gt;slowly&lt;/b&gt;.'] }))!
     expect(JSON.stringify(r)).not.toMatch(/<[a-z/]/i)

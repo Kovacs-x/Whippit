@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { codeId, dealOf, lookAgain, mix, PER_KG, readFound, trim, type Deal, type Found } from '../src/lib/live.ts'
-import { itemSize, queryFor } from '../src/lib/match.ts'
+import { answer, askedFor, askFor, codeId, dealOf, inFull, lookAgain, mix, PER_KG, readFound, trim, worthwhile, type Deal, type Found, type Row } from '../src/lib/live.ts'
+import { itemSize, plainEnough, queriesFor } from '../src/lib/match.ts'
 import { cardSaves, choosePacks, needsCard, packsAt, priceKey, unsureAt, withCard, type PriceBook, type Product } from '../src/lib/prices.ts'
 import { sizeOf } from '../src/lib/size.ts'
 import type { ShopId } from '../src/lib/shops.ts'
@@ -41,13 +41,95 @@ describe('reading prices', () => {
     expect(itemSize(find('rice')!, '', 'Basmati Rice')).toBeNull()
     expect(itemSize(find('lemon')!, '2l', 'Lemon')).toBeNull()
   })
-  it('has something to search for, for everything we sell', () => { for (const id of ['rice', 'onion', 'harissa', 'halloumi']) expect(queryFor(find(id)!).length).toBeGreaterThan(2) })
+  it('has something to search for, for everything we sell', () => { for (const id of ['rice', 'onion', 'harissa', 'halloumi']) expect(queriesFor(find(id)!)[0].length).toBeGreaterThan(2) })
+  it('has other words to try when a shop calls it something else, but not many', () => { expect(queriesFor(find('yoghurt')!)).toEqual(['greek style yogurt', 'greek yogurt', 'natural yogurt']); expect(queriesFor(find('white-fish')!)).toHaveLength(3) })
   it('keeps only the thing itself, and not too much of it', () => {
     const lots = Array.from({ length: 14 }, (_, n) => seen('tesco', `Basmati Rice ${n + 1}kg`, n + 1))
     const kept = trim(find('rice')!, [seen('tesco', 'Rice Pudding 400g', 1), ...lots, seen('aldi', 'Basmati Rice 1kg', 1.2)])
     expect([kept.length, kept.filter((f) => f.shop === 'tesco').length, kept.some((f) => /pudding/i.test(f.name))]).toEqual([11, 10, false])
   })
+  it('doesn’t price fresh veg by what’s frozen or cut up', () => {
+    expect(packs('pepper', [
+      seen('aldi', 'Mixed Peppers', 1.7, '3 pack'), seen('tesco', 'Tesco Sliced Mixed Frozen Peppers', 0.95, '500g'), seen('asda', 'Sliced Mixed Peppers', 1.65, '600g'), seen('morrisons', 'Diced Peppers 500g', 1.3),
+    ])).toEqual({ aldi: [[3, 1.7]] })
+    expect(packs('mushroom', [seen('tesco', 'Tesco Sliced Mushrooms 250g', 1.05)]).tesco).toEqual([[250, 1.05]])
+    // Fish and peas are often bought frozen, and that's fine.
+    expect(packs('white-fish', [seen('tesco', 'Frozen White Fish Fillets 520g', 2.4), seen('asda', 'Breaded White Fish Fillets 500g', 2.4), seen('asda', 'Smoked White Fish Fillets', 4, '400g')])).toEqual({ tesco: [[520, 2.4]] })
+  })
+  it('counts wonky veg, which is only a funny shape', () => { expect(packs('pepper', [seen('aldi', 'Wonky Mixed Peppers', 1.55, '600g')]).aldi).toEqual([[4, 1.55]]) })
+  it('goes by the price when a pack doesn’t say how many are in it', () => {
+    expect(packs('pepper', [seen('waitrose', 'Essential Mixed Peppers', 1.85)])).toEqual({ waitrose: [[3, 1.85]] })
+    expect(packs('pepper', [seen('waitrose', 'Essential Red Pepper', 0.75), seen('ocado', 'Red Peppers Loose', 0.7)])).toEqual({ waitrose: [[1, 0.75]], ocado: [[1, 0.7]] })
+    expect([packs('lime', [seen('tesco', 'Tesco Limes', 0.3)]), packs('onion', [seen('tesco', 'Brown Onions', 0.99)]), packs('garlic', [seen('tesco', 'Tesco Garlic', 0.25, 'each')])]).toEqual([{ tesco: [[1, 0.3]] }, { tesco: [[8, 0.99]] }, { tesco: [[10, 0.25]] }])
+    // Nothing like any of the usual prices, so there's no telling.
+    expect(packs('pepper', [seen('tesco', 'Mixed Peppers', 3.6), seen('aldi', 'Mixed Peppers', 0.95)])).toEqual({})
+  })
+  it('never prices fresh veg by the nearest thing', () => {
+    expect(packs('orange', [seen('waitrose', 'Lindt Lindor Orange', 5, '200g'), seen('tesco', 'Chocolate Orange', 1.2, '157g')])).toEqual({})
+    expect(packs('leek', [seen('sainsburys', 'Taste the Difference Cheese & Leek Rolls', 2.5, '2 pack')])).toEqual({})
+    expect([packs('carrot', [seen('tesco', 'Baby Carrots in Water', 0.4, '300g')]), packs('mango', [seen('ocado', 'Dried Mango', 1.6, '100g')]), packs('beetroot', [seen('tesco', 'Tesco Cooked Beetroot 250g', 0.8)])]).toEqual([{}, {}, { tesco: [[250, 0.8]] }])
+    expect(packs('apple', [seen('tesco', 'Rosedene Farms Gala Apples', 1.5, '6 pack'), seen('asda', 'Pink Lady Apples', 2.2, '6 pack'), seen('aldi', 'Toffee Apple', 0.5)])).toEqual({ tesco: [[6, 1.5]], asda: [[6, 2.2]] })
+  })
+  it('keeps meat and fish plain too', () => {
+    const is = (id: string, name: string) => Object.keys(packs(id, [seen('tesco', name, 4.2, id === 'salmon' ? '240g' : '600g')], { on: false, shops: [] })).length
+    expect([is('salmon', 'Sweet Chilli Salmon Fillets'), is('salmon', 'Asian Style Salmon Fillets'), is('salmon', 'Boneless Salmon Fillets'), is('chicken-breast', 'Breaded Chicken Breast Fillets'), is('chicken-breast', 'Chicken Breast Fillets')]).toEqual([0, 0, 1, 0, 1])
+  })
+  it('leaves flavoured yoghurt out of the curry', () => {
+    expect(packs('yoghurt', [seen('aldi', 'Lemon Greek Style Yogurt', 0.99, '460g'), seen('aldi', 'Greek Style Honey Yogurt', 1.2, '450g'), seen('tesco', 'Greek Style Yogurt with Strawberry 450g', 1.2), seen('tesco', 'Tesco Greek Style Yogurt', 1.2, '500g')])).toEqual({ tesco: [[500, 1.2]] })
+  })
   it('looks less often as the free lookups run down', () => { expect([lookAgain(90, 100), lookAgain(40, 100), lookAgain(5, 100)]).toEqual([10, 21, 45]) })
+})
+
+describe('who makes it', () => {
+  const milk = (brand?: string): Found => ({ ...seen('asda', 'Coconut Milk', 1, '400ml'), ...(brand ? { brand } : {}) })
+  it('is shown, so the same name isn’t five different things', () => {
+    expect([inFull(milk('KTC')), inFull(milk()), dealOf(milk('KTC'), []).name]).toEqual(['KTC Coconut Milk', 'Coconut Milk', 'KTC Coconut Milk'])
+    expect(mix([milk('KTC')], [milk('Dunn’s River')])).toHaveLength(2)
+  })
+  it('doesn’t stop it being the plain thing, however unusual', () => { expect(readFound(find('coconut-milk')!, [milk('Somebody New Ltd')], halal).get('asda')!.packs).toHaveLength(1) })
+  it('gives away an imitation', () => { expect([plainEnough('Grated Mature Cheddar', find('cheddar')!), plainEnough('Grated Mature Cheddar', find('cheddar')!, 'Violife')]).toEqual([expect.any(Number), null]) })
+  it('can be what says it’s halal, or that it isn’t', () => {
+    const chicken = (brand: string) => readFound(find('chicken-breast')!, [{ ...seen('tesco', 'Chicken Breast Fillets', 6, '600g'), brand }], { on: true, shops: ['tesco'] }).size
+    expect([chicken('Tariq Halal'), chicken('Willow Farm')]).toEqual([1, 0])
+  })
+})
+
+describe('making the free lookups last', () => {
+  const costs = (left: number, all = [0.3, 6, 0.8, 1.2, 2.5, 0.6]) => worthwhile(all.map((cost) => ({ cost })), left, 50).map((x) => x.cost)
+  it('asks about the dearest first, and leaves the cheapest', () => { expect(costs(45)).toEqual([6, 2.5, 1.2, 0.8, 0.6]) })
+  it('gets choosier as they run down', () => { expect([costs(20), costs(8), costs(1), costs(0)]).toEqual([[6, 2.5, 1.2], [6, 2.5], [6], []]) })
+  it('counts the ones it’s about to use', () => { expect(costs(27)).toEqual([6, 2.5, 1.2]) })
+})
+
+describe('adding an answer to what’s known', () => {
+  const at = (n: number) => Date.parse('2026-12-01T00:00:00Z') + n * 864e5
+  const none: Row = { at: 0, found: [] }, all = ['tesco', 'aldi', 'asda'] as const
+  const rice1 = (shop: Found['shop'], price: number, day = 0): Found => ({ ...seen(shop, 'Basmati Rice', price, '1kg'), at: new Date(at(day)).toISOString() })
+  const prices = (r: Row | null) => r && Object.fromEntries(r.found.map((f) => [f.shop + (f.day ? ' daily' : ''), f.price]))
+  it('changes one shop and leaves the others be', () => {
+    const a = answer(none, [...all], at(1), [rice1('tesco', 2), rice1('aldi', 1.5)])!, b = answer(a, ['tesco'], at(5), [rice1('tesco', 2.2, 5)])!
+    expect([prices(a), prices(b), b.at, b.asked]).toEqual([{ tesco: 2, aldi: 1.5 }, { tesco: 2.2, aldi: 1.5 }, at(5), { tesco: at(5), aldi: at(1), asda: at(1) }])
+  })
+  it('takes the rest of an answer when one shop has been asked since', () => {
+    const a = answer(none, ['tesco'], at(5), [rice1('tesco', 2.2, 5)])!
+    expect(prices(answer(a, [...all], at(3), [rice1('tesco', 2, 3), rice1('aldi', 1.5, 3)]))).toEqual({ tesco: 2.2, aldi: 1.5 })
+    expect(answer(a, ['tesco'], at(5), [rice1('tesco', 9)])).toBeNull()
+  })
+  it('forgets what a shop no longer sells, but only when that shop was asked', () => {
+    const a = answer(none, [...all], at(1), [rice1('tesco', 2), rice1('aldi', 1.5)])!
+    expect([prices(answer(a, ['tesco'], at(9), [])), prices(answer(a, [...all], at(9), [rice1('aldi', 1.6, 9)]))]).toEqual([{ aldi: 1.5 }, { tesco: 2, aldi: 1.6 }])
+  })
+  it('never loses the daily list', () => {
+    const day: Row = { at: 0, found: [{ ...rice1('tesco', 1.9), day: true, name: 'Tesco Basmati Rice 1Kg' }] }
+    expect(prices(answer(day, ['tesco'], at(2), []))).toEqual({ 'tesco daily': 1.9 })
+  })
+})
+
+describe('what to ask the server for', () => {
+  it('is a thing at a shop, or at all of them', () => {
+    expect([askFor('halal.chicken-breast', 'tesco'), askFor('rice')]).toEqual(['halal.chicken-breast@tesco', 'rice'])
+    expect([askedFor('halal.chicken-breast@tesco'), askedFor('rice')]).toEqual([{ id: 'halal.chicken-breast', shop: 'tesco' }, { id: 'rice', shop: undefined }])
+  })
 })
 
 describe('using them', () => {
@@ -189,6 +271,12 @@ describe('Grocery Stats’ answers', () => {
   it('reads the shop, size, price, date and page, and keeps nothing else', () => {
     expect(one({})).toEqual({ shop: 'tesco', name: 'Lurpak Slightly Salted Spreadable', price: 6.25, offer: 5, size: '750g', url: row.source_url, at: '2026-12-04T00:00:00.000Z' })
   })
+  it('says who makes it when the name doesn’t', () => {
+    const made = (name: string, brand: string | null) => { const f = one({ name, brand }); return [f.brand, f.name] }
+    expect([made('Coconut Milk', 'KTC'), made('Mixed Peppers', 'Nature\'s Pick'), made('Coconut Milk', null), made('Coconut Milk', 'Unbranded')]).toEqual([['KTC', 'Coconut Milk'], ['Nature\'s Pick', 'Mixed Peppers'], [undefined, 'Coconut Milk'], [undefined, 'Coconut Milk']])
+    expect([made('Tesco Greek Style Yogurt', 'TESCO'), made('Essential Coconut Milk', 'Waitrose Essential'), made('KTC Coconut Milk', 'KTC')].map(([b]) => b)).toEqual([undefined, undefined, undefined])
+  })
+  it('tidies names that have lost a word', () => { expect([one({ name: 'Just Essentials by White Fish Fillets', brand: null }).name, one({ name: 'Smoked White Fish Fillets by', brand: null }).name, one({ name: 'Just Essentials by Asda Peas', brand: null }).name]).toEqual(['Just Essentials White Fish Fillets', 'Smoked White Fish Fillets', 'Just Essentials by Asda Peas']) })
   it('takes an offer as the price where it doesn’t need a card', () => {
     expect(one({ retailer: 'asda' })).toMatchObject({ price: 5 })
     expect(one({ retailer: 'asda' })).not.toHaveProperty('offer')

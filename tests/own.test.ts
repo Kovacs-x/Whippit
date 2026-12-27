@@ -6,6 +6,14 @@ import { find } from './helpers.ts'
 const words = wordList(INGREDIENTS)
 const read = (t: string) => { const l = readLine(t, find, words); return l && [l.id, Math.round(l.qty * 100) / 100, l.as] }
 
+describe('things with no amount', () => {
+  const four = (t: string, serves = 4) => { const l = readLine(t, find, words, serves)!; return [l.id, l.qty, l.as] }
+  it('come as a plateful each when they fill the meal up', () => {
+    expect([four('cooked basmati rice, to serve'), four('basmati rice', 2), four('naan breads, to serve'), four('couscous, to serve', 6)]).toEqual([['rice', 300, 'g'], ['rice', 150, 'g'], ['naan', 4, 'ea'], ['couscous', 390, 'g']])
+  })
+  it('stay small when they don’t', () => { expect([four('puff pastry')[1], four('plain flour, for dusting')[1] as number < 40, four('fresh coriander, to serve')[1] as number < 40]).toEqual([1, true, true]) })
+})
+
 describe('reading ingredients people write', () => {
   const cases: [string, [string, number, string] | null][] = [
     ['2 large onions, finely chopped', ['onion', 2, 'ea']],

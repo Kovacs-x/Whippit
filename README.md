@@ -33,7 +33,7 @@ To look up most of the rest, at Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Wai
 1. Make a free account with [Grocery Stats](https://grocerystats.com/signin) and create an API key. It doesn’t ask for a bank card.
 2. In Cloudflare, open the `whippit` Worker, then **Settings → Variables and Secrets → Add**. Choose **Secret**, name it `PRICE_KEY`, paste the key and deploy.
 
-Opening a shopping list then looks up its prices, dearest first. Every answer is kept, so nothing is looked up twice in a hurry. The free allowance is about 50 lookups a month, and lookups stop when it’s used up, so there’s never a charge. To stop sooner, add a variable called `PRICE_LIMIT`.
+Opening a shopping list then looks up what it’s still guessing at, dearest first, at the shop you’d buy it from. Cheap things stay as estimates unless you tap one and check it, and the fewer lookups are left, the dearer something has to be. Every answer is kept, so nothing is looked up twice in a hurry. The free allowance is about 50 lookups a month, and lookups stop when it’s used up, so there’s never a charge. To stop sooner, add a variable called `PRICE_LIMIT`.
 
 The key stays on the server. Never put it in this repository. The free account is for private use, so take out a paid one before opening the app to other people.
 

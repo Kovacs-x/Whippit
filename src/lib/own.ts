@@ -1,5 +1,5 @@
 import { titleCase } from './format.ts'
-import type { Form, Ingredient, Line, Main, Recipe, RecipeTag } from './types.ts'
+import type { Carb, Form, Ingredient, Line, Main, Recipe, RecipeTag } from './types.ts'
 import type { Part } from './parse.ts'
 
 /** A dinner the household added, as it is saved. */
@@ -115,8 +115,11 @@ function readAmount(raw: string): Read {
 
 const ASSUMED = /^(?:(?:sea |table |flaky |fine |kosher )?salt|(?:freshly )?(?:ground )?(?:black |white )?pepper|water|boiling water|cold water|warm water|ice|seasoning)(?:$|,| to | and | for )/i
 
+/** A plateful each of what fills a meal up, for "rice, to serve". */
+const PLATE: Partial<Record<Carb, number>> = { rice: 75, pasta: 90, noodle: 65, grain: 65, potato: 200 }
+
 /** Reads one ingredient the way a person would write it. Returns null for salt, pepper and water. */
-export function readLine(text: string, find: Find, words: [string, string][]): OwnLine | null {
+export function readLine(text: string, find: Find, words: [string, string][], serves = 4): OwnLine | null {
   const raw = text.replace(/^[\s•*\-–—▢□·]+/, '').replace(/\s+/g, ' ').trim()
   if (!raw) return null
   const { n, unit, rest } = readAmount(raw)
@@ -159,6 +162,8 @@ export function readLine(text: string, find: Find, words: [string, string][]): O
     const p = i.packs[0]
     return { ...base, id: i.id, qty: count * (p?.size ?? 1), as: i.unit === 'ea' ? 'ea' : i.unit }
   }
+  const plate = n === null && i.carb ? (i.unit === 'ea' ? Number(/\bserv/i.test(raw)) : PLATE[i.carb]) : 0
+  if (plate) return { ...base, id: i.id, qty: serves * plate, as: i.unit }
   if (i.unit === 'ea') return { ...base, id: i.id, qty: count, as: 'ea' }
   if (i.each) return { ...base, id: i.id, qty: count * i.each, as: 'ea' }
   if (n === null) return { ...base, id: i.id, qty: i.tsp ? i.tsp : i.unit === 'ml' ? 15 : 20, as: i.tsp ? 'tsp' : i.unit }
@@ -280,9 +285,10 @@ export interface Found { title: string; ingredients: string[]; steps: string[]; 
 
 /** Puts a recipe together from a page, pasted text or a form. */
 export function build(f: Found, find: Find, words: [string, string][]): OwnRecipe {
-  const lines = f.ingredients.map((t) => readLine(t, find, words)).filter((l): l is OwnLine => !!l)
+  const serves = Math.min(24, Math.max(1, f.serves ?? 4))
+  const lines = f.ingredients.map((t) => readLine(t, find, words, serves)).filter((l): l is OwnLine => !!l)
   return {
-    title: titleCase(f.title.slice(0, 120)), serves: Math.min(24, Math.max(1, f.serves ?? 4)), mins: Math.min(1440, f.mins || 45), cuisine: f.cuisine || 'Our Own', main: guessMain(lines, find), form: guessForm(f.title), spice: 0, tags: [],
+    title: titleCase(f.title.replace(/\s+recipe$/i, '').slice(0, 120)), serves, mins: Math.min(1440, f.mins || 45), cuisine: f.cuisine || 'Our Own', main: guessMain(lines, find), form: guessForm(f.title), spice: 0, tags: [],
     lines, steps: f.steps, image: f.image, source: f.source, blurb: f.blurb,
   }
 }

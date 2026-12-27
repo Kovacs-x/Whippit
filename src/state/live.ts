@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { AT_ONCE, codeId, dealOf, lookAgain, mix, readFound, TOO_OLD, trim, type DayList, type Deal, type Found, type LivePacks, type PriceNews } from '../lib/live.ts'
+import { AGAIN, answer, askedFor, askFor, AT_ONCE, codeId, dealOf, lookAgain, mix, readFound, TOO_OLD, trim, type DayList, type Deal, type Found, type LivePacks, type PriceNews, type Row } from '../lib/live.ts'
 import { nearFor } from '../lib/match.ts'
 import type { Sighting } from '../lib/deals.ts'
 import { ingredientBy } from '../lib/data.ts'
@@ -10,8 +10,6 @@ import { memo, memoBy, store } from './store.ts'
 import { prefs } from './prefs.ts'
 
 const DAY = 864e5
-/** What's been seen for one thing, and when it was last looked up. It's shared with the household, so every phone works out the same list. */
-interface Row { at: number; found: Found[] }
 /** How this device last found the price service. */
 interface Service extends Omit<PriceNews, 'prices'> { at: number }
 
@@ -50,19 +48,23 @@ export const deals = memo(() => [sightings(), prefs().cards, isoDay(new Date())]
 const askable = (i: Ingredient): ShopId[] => { const p = prefs(); const known = service()?.from?.shops ?? []; return (isMeat(i) && p.halal.on ? p.halal.shops : p.shops).filter((s) => known.includes(s)) }
 /** Things looking up would help with. */
 export const canLook = (i: Ingredient) => i.packs.length > 0 && ingredientBy.has(i.id) && askable(i).length > 0
-/** Whether one of our shops has no price for it, or an old one, and it hasn't been looked up lately. */
-function due(i: Ingredient, days: number): boolean {
-  const since = Date.now() - days * DAY
-  return (rowOf(i)?.at ?? 0) < since && askable(i).some((s) => { const l = livePacks().get(`${s}:${i.id}`); return !l?.packs.length || Date.parse(l.at) < since })
+/** Whether a shop hasn't been asked about it lately. */
+const quiet = (i: Ingredient, shop: ShopId, days: number) => (rowOf(i)?.asked?.[shop] ?? 0) < Date.now() - days * DAY
+/** Whether we're still guessing what it costs at this shop, or going by an old price, and asking might help. */
+export function guessing(i: Ingredient, shop: ShopId): boolean {
+  const days = lookAgain(service()?.left ?? 0, service()?.of ?? 1), l = livePacks().get(`${shop}:${i.id}`)
+  return askable(i).includes(shop) && quiet(i, shop, days) && (!l?.packs.length || Date.parse(l.at) < Date.now() - days * DAY)
 }
+/** Which of our shops it's worth somebody tapping to ask. */
+export const toAsk = (i: Ingredient) => askable(i).filter((s) => quiet(i, s, AGAIN))
 
 let busy: { done: number; of: number } | null = null
 const subs = new Set<() => void>()
 const say = (b: typeof busy) => { busy = b; subs.forEach((f) => f()) }
 export const useLooking = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, () => busy)
 
-async function ask(look?: string[]): Promise<PriceNews | null> {
-  const res = await fetch(`${import.meta.env.BASE_URL}api/prices`, look ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ look }) } : {})
+async function ask(look?: string[], now = false): Promise<PriceNews | null> {
+  const res = await fetch(`${import.meta.env.BASE_URL}api/prices`, look ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ look, ...(now ? { now } : {}) }) } : {})
   // A copy of the app with no server behind it answers with a page, or nothing.
   if (!res.headers.get('content-type')?.includes('json')) return { on: false, prices: [] }
   return res.ok ? ((await res.json()) as PriceNews) : null
@@ -71,7 +73,13 @@ async function ask(look?: string[]): Promise<PriceNews | null> {
 function take(news: PriceNews) {
   const { prices, ...rest } = news
   store.set('~:live', { ...rest, at: Date.now() } satisfies Service)
-  store.write(Object.fromEntries(prices.flatMap(([id, at, found]) => { const i = ingredientBy.get(plainId(id)), old = store.get<Row>(`live:${id}`); return i && at > (old?.at ?? 0) ? [[`live:${id}`, { at, found: mix((old?.found ?? []).filter((f) => f.day), trim(i, found)) } satisfies Row]] : [] })))
+  const rows = new Map<string, Row>()
+  for (const [key, at, all] of prices) {
+    const { id, shop } = askedFor(key), i = ingredientBy.get(plainId(id))
+    const row = i && answer(rows.get(id) ?? store.get<Row>(`live:${id}`) ?? { at: 0, found: [] }, shop ? [shop] : rest.from?.shops ?? [], at, trim(i, all))
+    if (row) rows.set(id, row)
+  }
+  store.write(Object.fromEntries([...rows].map(([id, r]) => [`live:${id}`, r])))
 }
 
 const facts = (found: Found[]) => found.filter((f) => f.day).map((f) => `${f.shop} ${f.name} ${f.price} ${f.offer ?? ''} ${f.multi ? `${f.multi.n} ${f.multi.price}` : ''} ${f.until ?? ''}`).sort().join()
@@ -85,7 +93,7 @@ function takeDay(list: DayList) {
     if (!seen.length) return []
     const row = store.get<Row>(`live:${i.id}`) ?? { at: 0, found: [] }
     const found = mix(row.found.filter((f) => !f.day || f.at > old), seen)
-    return facts(found) === facts(row.found) && row.found.some((f) => f.day && f.at > stale) ? [] : [[`live:${i.id}`, { at: row.at, found } satisfies Row]]
+    return facts(found) === facts(row.found) && row.found.some((f) => f.day && f.at > stale) ? [] : [[`live:${i.id}`, { ...row, found } satisfies Row]]
   })))
 }
 
@@ -109,21 +117,27 @@ export async function checkService() {
   try { const news = await ask(); if (news) take(news) } catch { /* No signal. We'll ask another time. */ }
 }
 
-/** Looks up prices, in the order given, until everything's up to date or the free lookups run out. */
-export async function lookUp(things: Ingredient[], now = false): Promise<void> {
+/** One look round every shop costs the same as asking one, so past this many it's the better buy. */
+const TOGETHER = 3
+/** What's been asked since the app was opened. A list never asks for the same thing twice. */
+const tried = new Set<string>()
+
+/** Looks up things at the shops given, in that order, until it's done or the free lookups run out. */
+export async function lookUp(asks: [Ingredient, ShopId[]][], tapped = false): Promise<void> {
   const s = service()
   if (busy || !s?.on || navigator.onLine === false) return
-  const days = lookAgain(s.left ?? 0, s.of ?? 1)
-  const ids = things.filter((i) => canLook(i) && (now || due(i, days))).map(idOf)
-  if (!ids.length) return
-  say({ done: 0, of: ids.length })
+  const keys = asks.flatMap(([i, shops]) => (shops.length > TOGETHER ? [askFor(idOf(i))] : shops.map((x) => askFor(idOf(i), x)))).filter((k) => tapped || !tried.has(k))
+  if (!keys.length) return
+  say({ done: 0, of: keys.length })
   try {
-    for (let n = 0; n < ids.length; n += AT_ONCE) {
-      const news = await ask(ids.slice(n, n + AT_ONCE))
+    for (let n = 0; n < keys.length; n += AT_ONCE) {
+      const some = keys.slice(n, n + AT_ONCE)
+      some.forEach((k) => tried.add(k))
+      const news = await ask(some, tapped)
       if (!news) break
       take(news)
       if (!news.on || news.why || !news.left) break
-      say({ done: Math.min(ids.length, n + AT_ONCE), of: ids.length })
+      say({ done: Math.min(keys.length, n + AT_ONCE), of: keys.length })
     }
   } catch { /* Lost signal part way. What came back is kept. */ }
   say(null)

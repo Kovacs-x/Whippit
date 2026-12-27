@@ -1,5 +1,5 @@
 import type { ShopItem } from './items.ts'
-import { NOT_HALAL, type Deal, type Found } from './live.ts'
+import { inFull, NOT_HALAL, type Deal, type Found } from './live.ts'
 import { titleCase } from './format.ts'
 import { shopBy, type ShopId } from './shops.ts'
 import { sizeOf } from './size.ts'
@@ -28,15 +28,15 @@ const END = /[\s,(]+\d+(?:\.\d+)? ?(?:kg|g|ml|cl|l|ltr|litres?|pints?|pack|pk)\)
 
 /** A product somebody's seen on sale, written like the ones on our own lists. */
 export function asItem(f: Found, deal: Deal, aisle = aisleOf(f.name)): ShopItem {
-  const full = called(f.name, f.shop).trim(), said = sizeOf(f.size ?? ''), tail = full.match(END)?.[0], end = tail ? sizeOf(tail) : ''
+  const whole = inFull(f), full = called(whole, f.shop).trim(), said = sizeOf(f.size ?? ''), tail = full.match(END)?.[0], end = tail ? sizeOf(tail) : ''
   // The size gets its own line, so it needn't be in the name as well.
   const cut = !!end && (!said || (said.replace(/\d+/, '') === end.replace(/\d+/, '') && Math.abs(parseInt(said) / parseInt(end) - 1) < 0.02))
   const counted = said.endsWith('ea') && full.startsWith(`${parseInt(said)} `)
   const [, n, unit] = (cut ? end : sizeOf(full) || counted ? '' : said).match(/^(\d+)(g|ml|ea)$/) ?? []
-  const bad = NOT_HALAL.exec(f.name)?.[0]
+  const bad = NOT_HALAL.exec(whole)?.[0]
   return {
     code: f.code ?? deal.id, name: cut ? full.slice(0, -tail!.length) : full, brand: '', ...(n ? { size: Number(n), unit: unit as ShopItem['unit'] } : {}), aisle, deal, brandwide: false,
-    halal: /\bhalal\b/i.test(f.name), avoid: !bad ? null : /beer|ale|brandy|rum|sherry|wine|cider/i.test(bad) ? 'alcohol' : 'pork', meat: aisle === 'm' && !/\bhalal\b/i.test(f.name),
+    halal: /\bhalal\b/i.test(whole), avoid: !bad ? null : /beer|ale|brandy|rum|sherry|wine|cider/i.test(bad) ? 'alcohol' : 'pork', meat: aisle === 'm' && !/\bhalal\b/i.test(whole),
   }
 }
 

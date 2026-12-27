@@ -1,6 +1,7 @@
 import { plain } from './items.ts'
-import { itemSize, plainEnough } from './match.ts'
-import { estimate, isMeat, shopBy, type HalalRules, type ShopId } from './shops.ts'
+import { asSold, itemSize, plainEnough } from './match.ts'
+import { estimate, isMeat, shopBy, type HalalRules, type Shop, type ShopId } from './shops.ts'
+import { sizeOf } from './size.ts'
 import type { Ingredient } from './types.ts'
 import { isoDay } from './weeks.ts'
 
@@ -8,6 +9,8 @@ import { isoDay } from './weeks.ts'
 export interface Found {
   shop: ShopId
   name: string
+  /** Who makes it, where the shop's name for it doesn't say. */
+  brand?: string
   price: number
   /** What it costs with the shop's loyalty card, when that's less. */
   offer?: number
@@ -52,8 +55,15 @@ export interface LivePack extends Deal { size: number; label: string; day?: true
 /** What one shop sells an ingredient in, with real prices. Empty when it was looked for and not found. */
 export interface LivePacks { at: string; packs: LivePack[] }
 
-/** One lookup's results: what was looked for, when, and everything it turned up. */
-export type Looked = [id: string, at: number, found: Found[]]
+/** Its name with the maker's on the front. One shop can sell five different things called "Coconut Milk". */
+export const inFull = (f: Pick<Found, 'name' | 'brand'>) => (f.brand ? `${f.brand} ${f.name}` : f.name)
+
+/** What to ask the server for: one thing at one shop, "halal.chicken-breast@tesco", or without a shop, at all of them at once. */
+export const askFor = (id: string, shop?: ShopId) => (shop ? `${id}@${shop}` : id)
+export const askedFor = (key: string) => { const [id, shop] = key.split('@'); return { id, shop: shop as ShopId | undefined } }
+
+/** One lookup's results: what was asked for, when, and everything it turned up. */
+export type Looked = [key: string, at: number, found: Found[]]
 
 /** What the server says about prices. */
 export interface PriceNews {
@@ -79,16 +89,18 @@ export const TOO_OLD = 60
 
 /** How many days before it's worth looking again. Longer as the free lookups run down. */
 export const lookAgain = (left: number, of: number) => (left > of / 2 ? 10 : left > of / 5 ? 21 : 45)
+/** And how many when somebody taps to ask. */
+export const AGAIN = 2
 
 /** Drops everything that isn't the thing itself, so there's less to keep and share. */
 export function trim(i: Ingredient, found: Found[]): Found[] {
   const shops = new Map<ShopId, number>()
-  return found.map((f) => ({ f, off: plainEnough(f.name, i) })).filter((x) => x.off !== null && shopBy[x.f.shop]).sort((a, b) => a.off! - b.off!).map((x) => x.f)
+  return found.map((f) => ({ f, off: plainEnough(f.name, i, f.brand) })).filter((x) => x.off !== null && shopBy[x.f.shop]).sort((a, b) => a.off! - b.off!).map((x) => x.f)
     .filter((f) => { const n = (shops.get(f.shop) ?? 0) + 1; shops.set(f.shop, n); return n <= 10 })
 }
 
 /** A product's page says which one it is, however the name's written. */
-export const seenId = (f: Found) => `${f.shop} ${f.url?.split(/[?#]/)[0].split('/').filter(Boolean).at(-1) ?? plain(f.name).trim()}`
+export const seenId = (f: Found) => `${f.shop} ${f.url?.split(/[?#]/)[0].split('/').filter(Boolean).at(-1) ?? plain(inFull(f)).trim()}`
 /** Barcodes are written with and without the noughts on the front. */
 export const codeId = (shop: ShopId, code: string) => `${shop} #${code.replace(/^0+/, '')}`
 /** Puts newer sightings with older ones. Where the same product's in both, the latest price wins. */
@@ -98,6 +110,22 @@ export function mix<T extends Found>(old: T[], fresh: T[]): T[] {
   return [...by.values()]
 }
 
+/** What's been seen for one thing, when it was last looked up, and when each shop was asked. It's shared with the household, so every phone works out the same list. */
+export interface Row { at: number; found: Found[]; asked?: Partial<Record<ShopId, number>> }
+
+/** Adds an answer to what's known, except about shops that have been asked since. Nothing at all from one shop means it's gone, but a look round every shop doesn't show everything. */
+export function answer(old: Row, shops: ShopId[], at: number, found: Found[]): Row | null {
+  const newer = shops.filter((s) => at > (old.asked?.[s] ?? 0))
+  if (!newer.length) return null
+  const fresh = found.filter((f) => newer.includes(f.shop)), gone = shops.length === 1 ? newer : fresh.map((f) => f.shop)
+  return { at: Math.max(at, old.at), found: mix(old.found.filter((f) => f.day || !gone.includes(f.shop)), fresh), asked: { ...old.asked, ...Object.fromEntries(newer.map((s) => [s, at])) } }
+}
+
+/** What something has to cost to be worth one of the free lookups. The fewer are left, the dearer. */
+const worth = (left: number, of: number) => (left > of / 2 ? 0.5 : left > of / 5 ? 1 : 2)
+/** The ones to look up, dearest first, because that's where a wrong guess matters most. */
+export const worthwhile = <T extends { cost: number }>(things: T[], left: number, of: number): T[] => [...things].sort((a, b) => b.cost - a.cost).filter((x, n) => n < left && x.cost >= worth(left - n, of))
+
 /** Offers come and go. One with no last day counts for two weeks after it was seen. */
 const stillOn = (f: Found, now: number) => (f.until ? f.until >= isoDay(new Date(now)) : Date.parse(f.at) > now - 14 * 864e5)
 
@@ -106,13 +134,20 @@ export function dealOf(f: Found, cards: ShopId[], now = Date.now()): Deal {
   const mine = cards.includes(f.shop), on = stillOn(f, now)
   const less = on && !!f.offer && f.offer < f.price, multi = on && f.multi && f.size !== PER_KG && f.multi.price < f.multi.n * f.price ? f.multi : undefined
   return {
-    id: seenId(f), name: f.name, price: less && mine ? f.offer! : f.price, at: f.at,
+    id: seenId(f), name: inFull(f), price: less && mine ? f.offer! : f.price, at: f.at,
     ...(less ? (mine ? { full: f.price } : { offer: f.offer }) : {}), ...(multi ? { multi } : {}), ...((less || multi) && f.until ? { until: f.until } : {}),
     ...(f.size ? { said: f.size } : {}), ...(f.url ? { url: f.url } : {}),
   }
 }
 
 export const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosciutto|salami|pepperoni|gelatine|beer|ale|brandy|rum|sherry|wine(?! vinegar)|cider(?! vinegar))\b/i
+
+/** "Mixed Peppers" with no size is one of the usual packs, and the price says which. */
+function usualPack(i: Ingredient, f: Found, shop: Shop): { size: number; label: string } | null {
+  if (i.unit !== 'ea' || sizeOf(f.size ?? '') || sizeOf(f.name)) return null
+  const [best] = i.packs.map((p) => ({ p, off: Math.abs(Math.log(f.price / estimate(i, p, shop))) })).sort((a, b) => a.off - b.off)
+  return best?.off < 0.4 ? { size: best.p.size, label: best.p.size === 1 ? 'each' : best.p.label } : null
+}
 
 /**
  * Turns search results into packs we can shop with. It would rather miss a
@@ -123,14 +158,14 @@ export const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosc
 export function readFound(i: Ingredient, found: Found[], halal: HalalRules, cards: ShopId[] = [], now = Date.now()): Map<ShopId, LivePacks> {
   const by = new Map<ShopId, { off: number; pack: LivePack }[]>()
   for (const f of found) {
-    const shop = shopBy[f.shop]
+    const shop = shopBy[f.shop], name = inFull(f)
     if (!shop || !(f.price > 0) || !f.name) continue
-    if (halal.on && (NOT_HALAL.test(f.name) || (isMeat(i) && !(halal.shops.includes(f.shop) && /\bhalal\b/i.test(f.name))))) continue
-    const off = plainEnough(f.name, i)
-    if (off === null) continue
+    if (halal.on && (NOT_HALAL.test(name) || (isMeat(i) && !(halal.shops.includes(f.shop) && /\bhalal\b/i.test(name))))) continue
+    const off = plainEnough(f.name, i, f.brand)
+    if (off === null || !asSold(f.name, i, off)) continue
     // Where we count things, a price by weight becomes a price for one.
     const share = f.size === PER_KG && i.unit === 'ea' && i.each ? i.each / 1000 : 1
-    const s = itemSize(i, f.size !== PER_KG ? f.size ?? '' : share < 1 ? '1 each' : '1kg', f.name)
+    const s = itemSize(i, f.size !== PER_KG ? f.size ?? '' : share < 1 ? '1 each' : '1kg', f.name) ?? usualPack(i, f, shop)
     if (!s) continue
     // Ten times the usual price for the size means we've matched the wrong thing.
     const near = i.packs.length ? i.packs.reduce((a, b) => (Math.abs(Math.log(b.size / s.size)) < Math.abs(Math.log(a.size / s.size)) ? b : a)) : null

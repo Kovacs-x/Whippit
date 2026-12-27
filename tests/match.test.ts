@@ -26,6 +26,10 @@ describe('telling a product from something made with it', () => {
     const none = INGREDIENTS.filter((i) => !i.rare && !i.id.startsWith('gf-') && !itemsFor(tesco, i, { halal: true, most: 1 }).length).map((i) => i.id)
     expect(none.length, none.join(', ')).toBeLessThan(28)
     expect(itemsFor(tesco, ing('garlic'), { most: 1 })[0].name).toMatch(/garlic$/i)
+    // Frozen and ready-cut ones can still be chosen, but they aren't what most people mean.
+    const peppers = itemsFor(tesco, ing('pepper')).map((x) => x.name)
+    expect(peppers[0]).toBe('Mixed peppers')
+    expect(peppers.findIndex((n) => /sliced/i.test(n))).toBeGreaterThan(5)
     expect(itemsFor(tesco, ing('milk'), { most: 1 })[0].name).toMatch(/semi.skimmed milk/i)
   })
   it('never offers pork or alcohol in a halal kitchen', () => {

@@ -22,7 +22,8 @@ A dinner planner for one household. The README covers running, hosting and the r
 - `src/state` keeps everything as `key: value` pairs where the newest change wins. That’s how phones agree after being offline. Keys starting `~` stay on one device.
 - `src/ui` is the screens, `src/styles.css` the design. Colours are variables at the top, for light and dark.
 - `worker` is the server: `household.ts` passes scrambled changes between phones, `prices.ts` looks prices up and keeps them, `sources.ts` reads what the price services send, `recipe.ts` reads a recipe from a link. Free servers get very little processing time, so phones do the heavy work.
-- `src/lib/match.ts` decides whether a product is the ingredient itself. Product search, live prices and “may not have it” all use it. If a shop calls something by another name, add it to `LOOK`.
+- `src/lib/match.ts` decides whether a product is the ingredient itself. Product search, live prices and “may not have it” all use it. If a shop calls something by another name, add it to `LOOK`. `asSold` keeps prices for the plain, fresh thing: no frozen or sliced peppers, and no breaded or sweet chilli chicken.
+- **Lookups are scarce**: about 50 a month for the whole household. A phone asks for one thing at one shop (`rice@aldi`), or at all of them when it needs more than three (`rice`). Finding nothing is free, so the server then tries other words. Never let a test or a script use up real ones.
 - `src/lib/live.ts` turns what the price sources saw into prices. `src/lib/deals.ts` puts those prices on the shops’ product lists. A `Deal` is what one product costs this household, with the cards it has.
 - `src/data/brands.json` and `ranges.json` are generated from `public/items`. Don’t edit them by hand.
 

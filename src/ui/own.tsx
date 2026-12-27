@@ -44,7 +44,7 @@ export function OwnPage({ id }: { id: string }) {
   const [bad, setBad] = useState('')
   const p = prefs()
 
-  const lines = useMemo(() => rows.split('\n').map((t) => readLine(t, findIng, wordsList())).filter((l) => !!l), [rows])
+  const lines = useMemo(() => rows.split('\n').map((t) => readLine(t, findIng, wordsList(), r.serves)).filter((l) => !!l), [rows, r.serves])
   const draft: OwnRecipe = { ...r, lines, main: saved && lines.length === saved.lines.length ? r.main : guessMain(lines, findIng) }
   const haram = p.halal.on && notHalal([r.title, rows, ...r.steps].join('\n'))
   const each = lines.length ? costPerHead(toRecipe('x', draft), findIng, shopsOf(p), book()) : 0

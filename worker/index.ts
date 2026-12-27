@@ -46,8 +46,8 @@ export default {
       if (req.method === 'GET') return json(await prices.news())
       if (req.method !== 'POST') return json({ error: 'not allowed' }, 405)
       const said = (await req.text()).slice(0, 2000)
-      const look = safely(() => (JSON.parse(said) as { look?: unknown }).look)
-      return Array.isArray(look) ? json(await prices.look(look.filter((x): x is string => typeof x === 'string' && x.length < 60))) : json({ error: 'not understood' }, 400)
+      const { look, now } = safely(() => JSON.parse(said) as { look?: unknown; now?: unknown } | null) ?? {}
+      return Array.isArray(look) ? json(await prices.look(look.filter((x): x is string => typeof x === 'string' && x.length < 60), now === true)) : json({ error: 'not understood' }, 400)
     }
     if (req.method !== 'GET') return json({ error: 'not allowed' }, 405)
 

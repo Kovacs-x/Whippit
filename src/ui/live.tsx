@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { RefreshCw } from 'lucide-react'
-import { DAY_LIST } from '../lib/live.ts'
+import { askFor, DAY_LIST, worthwhile } from '../lib/live.ts'
+import type { ShopId } from '../lib/shops.ts'
 import type { Ingredient } from '../lib/types.ts'
 import { isoDay, nearDate } from '../lib/weeks.ts'
 import { shopsOf, type List } from '../state/house.ts'
-import { canLook, dayRead, livePacks, lookUp, rowOf, service, useLooking } from '../state/live.ts'
+import { canLook, dayRead, guessing, livePacks, lookUp, rowOf, service, toAsk, useLooking } from '../state/live.ts'
 import { prefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
 import { Card, Meter } from './kit.tsx'
@@ -13,13 +14,16 @@ import { Card, Meter } from './kit.tsx'
 const on = (at: number | string) => nearDate(isoDay(new Date(at))).replace(/^(?=\d)/, 'on ')
 const WHY = { key: 'It turned our key down, so check the key on the server.', trouble: 'It’s having trouble just now. We’ll try again later.' }
 
-/** The dearest things first, because that's where a wrong guess matters most. */
-const buying = (list: List): Ingredient[] => list.items.filter((x) => x.status === 'buy' && !x.tick && x.shop && x.choice?.packs[0].pack.source !== 'you').sort((a, b) => b.cost - a.cost).map((x) => x.ing)
+/** What a list is still guessing at, and the shop we'd buy it from. */
+const guesses = (list: List) => list.items.filter((x) => x.status === 'buy' && !x.tick && x.shop && x.choice?.packs[0].pack.source !== 'you' && guessing(x.ing, x.shop))
 
 /** Looks up a new list's prices by itself. Once shopping has started it leaves them be, so nothing moves to another shop halfway round. */
 export function usePrices(list: List) {
-  const ready = !!service()?.on && !list.done && list.count > 0
-  useEffect(() => { if (ready) void lookUp(buying(list)) }, [ready, list.items.length])
+  const busy = useLooking(), s = service()
+  const asks = s?.on && s.left && !busy && !list.done ? worthwhile(guesses(list), s.left, s.of ?? 1).map((x): [Ingredient, ShopId[]] => [x.ing, [x.shop!]]) : []
+  // A real price can move something to another shop, and then we ask that one. Nothing's asked twice, so it always comes to an end.
+  const key = asks.map(([i, [shop]]) => askFor(i.id, shop)).join()
+  useEffect(() => { if (key) void lookUp(asks) }, [key])
 }
 
 /** Where the list's prices came from. */
@@ -44,10 +48,11 @@ export function LivePrices({ ing }: { ing: Ingredient }) {
   if (!day && !asks) return null
   const row = rowOf(ing)
   const got = ours.some((p) => !p.day)
+  const shops = asks && !s.why ? toAsk(ing) : []
   return (
-    <p className="row small-text">
-      <span className="grow soft">{day && <>{got ? 'Some' : 'Checked'} prices are from <Source />’s free daily list. </>}{asks && (row?.at ? got ? `Looked up with ${s.from?.name} ${on(row.at)}.` : `Looked up ${on(row.at)}, with no ${day ? 'more prices' : 'price'} we could be sure of.` : !day && 'Not checked online yet.')}</span>
-      {asks && !s.why && (row?.at ?? 0) < Date.now() - 2 * 864e5 && <button type="button" className="text-link" disabled={!!busy} onClick={() => void lookUp([ing], true)}>{busy ? 'Checking…' : row?.at ? 'Check Again' : 'Check Now'}</button>}
+    <p className="small-text">
+      <span className="soft">{day && <>{got ? 'Some' : 'Checked'} prices are from <Source />’s free daily list. </>}{asks && (row?.at ? got ? `Looked up with ${s.from?.name} ${on(row.at)}.` : `Looked up ${on(row.at)}, with no ${day ? 'more prices' : 'price'} we could be sure of.` : !day && 'Not checked online yet.')} </span>
+      {shops.length > 0 && <button type="button" className="text-link" disabled={!!busy} onClick={() => void lookUp([[ing, shops]], true)}>{busy ? 'Checking…' : !row?.at ? 'Check Now' : shops.some((x) => row.asked?.[x]) ? 'Check Again' : 'Check Our Other Shops'}</button>}
     </p>
   )
 }
@@ -65,7 +70,7 @@ export function ServiceCard() {
       <p className="soft small-text">Source: <Source />, {DAY_LIST.title}, <a href={DAY_LIST.licence} target="_blank" rel="noreferrer">CC BY 4.0</a>. We match it to the things in our dinners.</p>
       {s?.on ? (
         <>
-          <p><b>Everything else.</b> Opening a shopping list looks up what’s missing with <a href={s.from!.url} target="_blank" rel="noreferrer">{s.from!.name}</a>, dearest first. Each price is kept, so nothing’s looked up twice in a hurry{known > 0 && <>. {known} {known === 1 ? 'thing has' : 'things have'} been looked up so far</>}.</p>
+          <p><b>Everything else.</b> Opening a shopping list looks up what we’re guessing at with <a href={s.from!.url} target="_blank" rel="noreferrer">{s.from!.name}</a>, dearest first, at the shop we’d buy it from. Cheap things stay as estimates unless you tap one and check it. Each price is kept, so nothing’s looked up twice in a hurry{known > 0 && <>. {known} {known === 1 ? 'thing has' : 'things have'} been looked up so far</>}.</p>
           <Meter value={used} max={s.of ?? 1} label={`${used} of about ${s.of} free checks used`} />
           <p className="soft small-text">{used} of about {s.of} free checks used this month. {s.why === 'spent' ? 'They start again on the 1st.' : 'It stops there, so it never costs anything.'}{s.why && s.why !== 'spent' ? ` ${WHY[s.why]}` : ''}</p>
         </>

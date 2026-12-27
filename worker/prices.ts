@@ -1,8 +1,9 @@
 import { DurableObject } from 'cloudflare:workers'
 import list from '../src/data/ingredients.txt'
-import { AT_ONCE, lookAgain, type DayList, type Found, type Looked, type PriceNews } from '../src/lib/live.ts'
-import { queryFor } from '../src/lib/match.ts'
+import { AGAIN, askedFor, askFor, AT_ONCE, lookAgain, type DayList, type Found, type Looked, type PriceNews } from '../src/lib/live.ts'
+import { asSold, plainEnough, queriesFor } from '../src/lib/match.ts'
 import { parseIngredients } from '../src/lib/parse.ts'
+import type { ShopId } from '../src/lib/shops.ts'
 import type { Ingredient } from '../src/lib/types.ts'
 import type { Env } from './index.ts'
 import { daily, Refused, sourceFor, type Source } from './sources.ts'
@@ -14,12 +15,13 @@ const monthStart = () => { const d = new Date(); return Date.UTC(d.getUTCFullYea
 const MOST_KEPT = 120
 
 let known: Map<string, Ingredient> | null = null
-/** Only things the dinners use can be looked up, so nobody can waste the free lookups on anything else. */
-function wanted(id: string): string | null {
+interface Wanted { i: Ingredient; words: string[]; shop?: ShopId }
+/** What to search for. Only things the dinners use can be looked up, so nobody can waste the free lookups on anything else. */
+function wanted(key: string, source: Source): Wanted | null {
   known ??= new Map(parseIngredients(list).map((i) => [i.id, i]))
-  const halal = id.startsWith('halal.')
-  const i = known.get(halal ? id.slice(6) : id)
-  return i && i.packs.length && (!halal || i.aisle === 'meat') ? `${halal ? 'halal ' : ''}${queryFor(i)}` : null
+  const { id, shop } = askedFor(key), halal = id.startsWith('halal.'), i = known.get(halal ? id.slice(6) : id)
+  if (!i?.packs.length || (halal && i.aisle !== 'meat') || key !== askFor(id, shop) || (shop && !source.shops.includes(shop))) return null
+  return { i, words: queriesFor(i).map((w) => (halal ? `halal ${w}` : w)), shop }
 }
 
 /** Remembers every price that's been looked up, and stops when the free lookups run out. */
@@ -61,51 +63,61 @@ export class Prices extends DurableObject<Env> {
     try { this.note(await source.check(this.env)) } catch (e) { this.stop(e) }
   }
 
+  /** What's known about one thing at one shop. A look round all of them counts too, if it found the plain thing there. */
+  private kept(key: string, { i, shop }: Wanted): { at: number; found: Found[] } | null {
+    const read = (id: string) => { const r = this.sql.exec<{ at: number; body: string }>('SELECT at, body FROM looked WHERE id = ?', id).toArray()[0]; return r ? { at: r.at, found: JSON.parse(r.body) as Found[] } : null }
+    const own = read(key), all = !own && shop ? read(askedFor(key).id) : null
+    const found = all?.found.filter((f) => { const off = plainEnough(f.name, i, f.brand) ?? 1; return f.shop === shop && off < 1 && asSold(f.name, i, off) }) ?? []
+    return own ?? (found.length ? { at: all!.at, found } : null)
+  }
+
   /** How things stand. */
-  async news(ids: string[] = []): Promise<PriceNews> {
+  async news(keys: string[] = []): Promise<PriceNews> {
     const source = sourceFor(this.env)
     if (!source) return { on: false, prices: [] }
     await this.check(source)
-    const prices = ids.flatMap((id): Looked[] => this.sql.exec<{ at: number; body: string }>('SELECT at, body FROM looked WHERE id = ?', id).toArray().map((r) => [id, r.at, JSON.parse(r.body) as Found[]]))
+    const prices = keys.flatMap((key): Looked[] => { const want = wanted(key, source), k = want && this.kept(key, want); return k ? [[key, k.at, k.found]] : [] })
     const left = this.left(source)
     const why = this.resting() ?? (left ? undefined : 'spent')
     return { on: true, from: { name: source.name, url: source.url, shops: source.shops }, left, of: this.limit(source), ...(why ? { why } : {}), prices }
   }
 
-  /** Looks up whatever hasn't been looked up lately, then says what's known about all of it. */
-  async look(ids: string[]): Promise<PriceNews> {
+  /** Looks up whatever hasn't been looked up lately, then says what's known about all of it. Somebody who taps to ask waits less long for a new price. */
+  async look(keys: string[], now = false): Promise<PriceNews> {
     const source = sourceFor(this.env)
     if (!source) return { on: false, prices: [] }
-    const ask = [...new Set(ids)].filter(wanted).slice(0, AT_ONCE)
+    const ask = [...new Set(keys)].filter((k) => wanted(k, source)).slice(0, AT_ONCE)
     await this.check(source)
     const queue = [...ask]
-    const next = async (): Promise<void> => { const id = queue.shift(); if (!id) return; await this.one(id, source); return next() }
+    const next = async (): Promise<void> => { const key = queue.shift(); if (!key) return; await this.one(key, source, now); return next() }
     await Promise.all([next(), next(), next(), next()])
     return this.news(ask)
   }
 
-  private async one(id: string, source: Source) {
+  private async one(key: string, source: Source, tapped: boolean) {
     // Two phones asking at once share one lookup.
-    let p = this.going.get(id)
-    if (!p) { p = this.fetchOne(id, source).finally(() => this.going.delete(id)); this.going.set(id, p) }
+    let p = this.going.get(key)
+    if (!p) { p = this.fetchOne(key, source, tapped).finally(() => this.going.delete(key)); this.going.set(key, p) }
     return p
   }
 
-  private async fetchOne(id: string, source: Source) {
-    const q = wanted(id)!
+  private async fetchOne(key: string, source: Source, tapped: boolean) {
+    const want = wanted(key, source)!
     const now = Date.now()
     const left = this.left(source)
-    const last = this.sql.exec<{ at: number }>('SELECT at FROM looked WHERE id = ?', id).toArray()[0]?.at ?? 0
-    if (last > now - lookAgain(left, this.limit(source)) * DAY || !left || this.resting()) return
+    const last = this.kept(key, want)?.at ?? 0
+    if (last > now - (tapped ? AGAIN : lookAgain(left, this.limit(source))) * DAY || !left || this.resting()) return
     // Counted before asking, so a failure can never lead to more than the limit.
     this.sql.exec('INSERT INTO used (at) VALUES (?)', now)
     this.sql.exec('DELETE FROM used WHERE at < ?', monthStart())
     try {
-      const { found, left: after } = await source.find(q, this.env)
+      let { found, nothing, left: after } = await source.find(want.words[0], this.env, want.shop)
+      // Shops have their own words for things. Finding nothing at all is free, so it's worth trying another.
+      for (const q of want.words.slice(1)) if (nothing) ({ found, nothing, left: after } = await source.find(q, this.env, want.shop))
       // Four go at once, so answers can come back out of turn. The lowest is the latest.
       this.note(Math.min(after ?? Infinity, (this.said()?.left ?? left) - (after === undefined ? 1 : 0)))
       // Kept as it came. The phone works out which are the thing itself, because free servers get very little time to think.
-      this.sql.exec('INSERT OR REPLACE INTO looked (id, at, body) VALUES (?, ?, ?)', id, Date.now(), JSON.stringify(found.slice(0, MOST_KEPT)))
+      this.sql.exec('INSERT OR REPLACE INTO looked (id, at, body) VALUES (?, ?, ?)', key, Date.now(), JSON.stringify(found.slice(0, MOST_KEPT)))
     } catch (e) { this.stop(e) }
   }
 

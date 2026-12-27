@@ -17,7 +17,9 @@ const decode = (s: string) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16))))
   .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Math.min(0x10ffff, Number(d))))
   .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&(apos|rsquo|lsquo);/g, '’').replace(/&(ndash|mdash);/g, '–').replace(/&frac12;/g, '½').replace(/&frac14;/g, '¼').replace(/&frac34;/g, '¾').replace(/&deg;/g, '°').replace(/&eacute;/g, 'é').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
-const plain = (v: unknown): string => (typeof v === 'string' ? decode(decode(v).replace(/<\/?(p|br|li|div)\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : '')
+const plain = (v: unknown): string => (typeof v === 'string' ? decode(decode(v).replace(/<\/?(p|br|li|div)\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ')
+  // One popular recipe plugin writes "yoghurt (, full fat)" and "chicken ((boneless))".
+  .replace(/\(\s*,\s*/g, '(').replace(/\(\(([^()]*)\)\)/g, '($1)').replace(/\s*\(\s*\)/g, '').trim() : '')
 
 type Json = Record<string, unknown>
 const isRecipe = (o: Json) => { const t = o['@type']; return t === 'Recipe' || (Array.isArray(t) && t.includes('Recipe')) }

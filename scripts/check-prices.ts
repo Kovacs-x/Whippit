@@ -12,7 +12,7 @@ const ok = (what: string, yes: boolean, more: unknown = '') => { console.log(`${
 interface Found { shop: string; name: string; price: number; size?: string; offer?: number; multi?: { n: number; price: number; card?: true }; until?: string; day?: true }
 interface News { on: boolean; left: number; of: number; why?: string; prices: [string, number, Found[]][] }
 /** What the pretend service has left, and anything it should do wrong. */
-interface Pretend { credits: number; listings: number; wrong?: (q: string) => [number, unknown] | null; daily?: () => [number, unknown] }
+interface Pretend { credits: number; listings: number; wrong?: (q: string) => [number, unknown] | null; none?: (q: string, shop: string) => boolean; daily?: () => [number, unknown] }
 
 const today = new Date().toISOString()
 const listing = (retailer: string, name: string, price_gbp: number, pack_size: string, more = {}) => ({ id: 1, retailer, name, brand: null, price_gbp, offer_price_gbp: null, pack_size, pack_unit: 'g', pack_count: null, observed_on: today.slice(0, 10), listing_status: 'recently_seen', ...more })
@@ -29,14 +29,15 @@ async function start(port: number, p: Pretend, vars: Record<string, string> = {}
     if (url.pathname === '/daily') { dailies++; const [status, body] = p.daily?.() ?? [404, {}]; return answer(status, body) }
     if (req.headers.authorization !== `Bearer ${KEY}`) return answer(401, { error: { code: 'invalid_api_key' } })
     if (url.pathname === '/api/v1/credits') { checks++; return p.wrong?.('') ? answer(...p.wrong('')!) : answer(200, { remaining: p.credits, listings: { used: 500 - p.listings, limit: 500, remaining: p.listings, resets_at: today } }) }
-    const q = url.searchParams.get('q') ?? ''
-    asked.push(q)
+    const q = url.searchParams.get('q') ?? '', shop = url.searchParams.get('retailer')
+    asked.push(shop ? `${q} at ${shop}` : q)
     const wrong = p.wrong?.(q)
     if (wrong) return answer(...wrong)
     if (!p.credits) return answer(402, { error: { code: 'credits_exhausted' } })
-    p.credits--
-    p.listings -= 4
-    answer(200, { data: results(q), next_offset: null }, { 'x-credits-used': '1', 'x-credits-remaining': String(p.credits), 'x-listings-remaining': String(p.listings) })
+    const data = p.none?.(q, shop ?? '') ? [] : results(q).filter((r) => !shop || r.retailer === shop)
+    // A page with nothing on it is free.
+    if (data.length) { p.credits--; p.listings -= shop ? 1 : 4 }
+    answer(200, { data, next_offset: null }, { 'x-credits-used': data.length ? '1' : '0', 'x-credits-remaining': String(p.credits), 'x-listings-remaining': String(p.listings) })
   }).listen(port + 1, '127.0.0.1')
   const state = mkdtempSync(`${tmpdir()}/whippit-prices-`)
   mkdirSync(`${root}.wrangler`, { recursive: true })
@@ -52,7 +53,7 @@ async function start(port: number, p: Pretend, vars: Record<string, string> = {}
   return {
     base, asked, checks: () => checks, dailies: () => dailies,
     news: async () => (await (await fetch(`${base}api/prices`)).json()) as News,
-    look: async (look: unknown, headers: Record<string, string> = {}) => { const r = await fetch(`${base}api/prices`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ look }) }); return { status: r.status, news: (await r.json()) as News } },
+    look: async (look: unknown, headers: Record<string, string> = {}, now = false) => { const r = await fetch(`${base}api/prices`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ look, now }) }); return { status: r.status, news: (await r.json()) as News } },
     daily: async () => { const r = await fetch(`${base}api/daily.json`); return { status: r.status, list: (await r.json()) as { found?: Found[] } } },
     stop: () => { try { process.kill(-worker.pid!) } catch { /* Already gone. */ } fake.close(); fake.closeAllConnections(); rmSync(state, { recursive: true, force: true }); rmSync(config, { force: true }) },
   }
@@ -82,6 +83,26 @@ async function everyday() {
     ok('and asks for nothing more', s.asked.length === asked && s.checks() === 1, [s.asked, s.checks()])
     ok('refuses other websites', (await s.look(['rice'], { origin: 'https://elsewhere.example' })).status === 403)
     ok('refuses nonsense', (await fetch(`${s.base}api/prices`, { method: 'POST', body: 'hello' })).status === 400 && (await fetch(`${s.base}api/prices`, { method: 'DELETE' })).status === 405)
+  } finally { s.stop() }
+}
+
+async function oneShop() {
+  const s = await start(8810, { credits: 20, listings: 500, none: (q, shop) => (shop === 'morrisons' && q !== 'natural yogurt') || shop === 'ocado' })
+  try {
+    const a = await s.look(['rice@aldi'])
+    ok('asks one shop', s.asked.join() === 'basmati rice at aldi' && a.news.prices[0][0] === 'rice@aldi' && a.news.prices[0][2].map((f) => f.shop).join() === 'aldi', [s.asked, a.news.prices])
+    await s.look(['chickpeas'])
+    const b = await s.look(['chickpeas@tesco', 'chickpeas@asda'])
+    ok('a look round every shop counts for the ones it found it at', s.asked.length === 3 && s.asked[2].endsWith('at asda') && b.news.prices.map(([k, , f]) => `${k} ${f.length}`).join() === 'chickpeas@tesco 1,chickpeas@asda 0', [s.asked, b.news.prices])
+    await s.look(['rice@aldi', 'chickpeas@asda'])
+    await s.look(['rice@aldi', 'chickpeas@tesco'], {}, true)
+    ok('and nobody’s asked twice, even by tapping', s.asked.length === 3, s.asked)
+    const c = await s.look(['yoghurt@morrisons', 'yoghurt@ocado'])
+    ok('tries other words when there’s nothing, which is free', s.asked.length === 9 && c.news.left === 17 && c.news.prices.length === 2, [s.asked, c.news.left])
+    await s.look(['rice@boots', 'rice@lidl', 'rice@tesco@1', 'rice@', '@tesco', 'halal.rice@tesco'])
+    ok('ignores shops it doesn’t cover, and nonsense', s.asked.length === 9, s.asked)
+    await s.look(['halal.chicken-breast@tesco'])
+    ok('asks one shop for halal meat by name', s.asked.at(-1) === 'halal chicken breast fillets at tesco', s.asked)
   } finally { s.stop() }
 }
 
@@ -129,6 +150,6 @@ async function daily() {
   } finally { s.stop() }
 }
 
-await Promise.all([everyday(), limits(), trouble(), daily()])
+await Promise.all([everyday(), oneShop(), limits(), trouble(), daily()])
 console.log(bad ? `${bad} failed` : 'All fine')
 process.exit(bad ? 1 : 0)

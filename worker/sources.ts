@@ -1,4 +1,5 @@
 import { PER_KG, type Found, type Multi } from '../src/lib/live.ts'
+import { plain } from '../src/lib/items.ts'
 import { shopBy, type ShopId } from '../src/lib/shops.ts'
 import { sizeOf } from '../src/lib/size.ts'
 
@@ -18,10 +19,10 @@ export interface Source {
   name: string
   url: string
   shops: ShopId[]
-  /** About how many free lookups there are in a calendar month. */
+  /** About how many free lookups there are in a calendar month, at the least. */
   free: number
-  /** One lookup, for every shop it covers, and how many are left after it. */
-  find(q: string, env: PriceKeys): Promise<{ found: Found[]; left?: number }>
+  /** One lookup, at one shop or at every shop it covers, and how many are left after it. Finding nothing at all is free. */
+  find(q: string, env: PriceKeys, shop?: ShopId): Promise<{ found: Found[]; nothing: boolean; left?: number }>
   /** How many are left, without using one. */
   check(env: PriceKeys): Promise<number>
 }
@@ -63,14 +64,23 @@ const GONE = new Set<unknown>(['not_seen_recently', 'out_of_stock', 'unavailable
 /** Shops where a lower price nearly always means the loyalty one. Elsewhere it's an offer for everybody. */
 const CARD_OFFERS = new Set<ShopId>(['tesco', 'sainsburys', 'morrisons'])
 
+const NOBODY = /^(?:n\/?a|none|no brand|unbranded|generic|own (?:brand|label)|unknown|other)$/i
+/** Who makes it, unless the name already gives some of that away. */
+function maker(r: Row, name: string): { brand?: string } {
+  const brand = text(r.brand, 40), said = ` ${plain(name).trim()} `, words = plain(brand).trim().split(/\s+/)
+  return !brand || NOBODY.test(brand) || said.includes(` ${words.join(' ')} `) || words.some((w) => w.length > 3 && said.includes(` ${w} `)) ? {} : { brand }
+}
+/** Asda's names arrive without the word Asda, which leaves a "by" with nobody after it. */
+const whole = (name: string) => name.replace(/\b(Just Essentials) by\b(?! asda)/i, '$1').replace(/\s+by$/i, '')
+
 /** Reads Grocery Stats' answer, as described at grocerystats.com/docs. */
 export function readListings(body: unknown): Found[] {
   return rowsOf((body as Row | null)?.data).flatMap((r): Found[] => {
     const shop = shopBy[text(r.retailer, 20) as ShopId]
-    const name = text(r.name, 120), price = money(r.price_gbp), offer = money(r.offer_price_gbp), at = when(r.observed_on), size = sizeText(r, name)
+    const name = whole(text(r.name, 120)), price = money(r.price_gbp), offer = money(r.offer_price_gbp), at = when(r.observed_on), size = sizeText(r, name)
     if (!shop || !name || !price || !at || GONE.has(r.listing_status) || GONE.has(r.listing_availability)) return []
     const less = offer > 0 && offer < price, card = CARD_OFFERS.has(shop.id)
-    return [{ shop: shop.id, name, price: less && !card ? offer : price, ...(less && card ? { offer } : {}), ...(size ? { size } : {}), ...link(r.source_url), at }]
+    return [{ shop: shop.id, name, ...maker(r, name), price: less && !card ? offer : price, ...(less && card ? { offer } : {}), ...(size ? { size } : {}), ...link(r.source_url), at }]
   })
 }
 
@@ -86,9 +96,9 @@ const groceryStats: Source = {
   url: 'https://grocerystats.com/',
   shops: ['tesco', 'sainsburys', 'asda', 'morrisons', 'aldi', 'waitrose', 'ocado'],
   free: 50,
-  async find(q, env) {
-    const { body, headers } = await ask(`${base(env)}/products?q=${encodeURIComponent(q)}`, keyed(env))
-    return { found: readListings(body), left: least(headers.get('x-credits-remaining'), headers.get('x-listings-remaining')) }
+  async find(q, env, shop) {
+    const { body, headers } = await ask(`${base(env)}/products?q=${encodeURIComponent(q)}${shop ? `&retailer=${shop}` : ''}`, keyed(env))
+    return { found: readListings(body), nothing: !rowsOf((body as Row).data).length, left: least(headers.get('x-credits-remaining'), headers.get('x-listings-remaining')) }
   },
   async check(env) {
     const { remaining, listings } = (await ask(`${base(env)}/credits`, keyed(env))).body as { remaining?: unknown; listings?: { remaining?: unknown } }
