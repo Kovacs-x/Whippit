@@ -50,10 +50,13 @@ function guessFor(i: Ingredient, size: number): number {
 
 export interface PackChoice { packs: { pack: ShopPack; count: number }[]; cost: number; size: number }
 
-/** The cheapest way to get at least this much. Half a cube short of a pack is close enough. */
-export function choosePacks(packs: ShopPack[], qty: number, countable: boolean): PackChoice | null {
+/** How little short you can be without buying another pack: six tomatoes will do where seven were wanted, but six burger buns won't. */
+export const canMiss = (i: Pick<Ingredient, 'unit' | 'aisle'>, qty: number) => (i.unit !== 'ea' ? qty * 0.07 : i.aisle === 'veg' && qty > 5 ? qty * 0.15 : 0.05)
+
+/** The cheapest way to get this much, give or take what you can do without. */
+export function choosePacks(packs: ShopPack[], qty: number, miss: number): PackChoice | null {
   if (!packs.length) return null
-  const want = countable ? qty - 0.05 : qty * 0.93
+  const want = qty - miss
   const sorted = [...packs].sort((a, b) => b.size - a.size)
   let best: { counts: number[]; cost: number; size: number } | null = null
   const counts = sorted.map(() => 0)

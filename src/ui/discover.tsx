@@ -51,7 +51,21 @@ function shelves(): Shelf[] {
 }
 
 /** A different order each day, so the same dinners aren't always first. */
-const daily = (id: string) => { let h = new Date().getDate() * 7919; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h }
+const daily = (id: string) => { let h = new Date().getDate() * 7919; for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; return h }
+const EACH = 10
+/** Fills each shelf with dinners no shelf above it has shown, so the page isn't the same few over and over. */
+function stock(list: Shelf[], all: Candidate[]) {
+  const shown = new Set<string>()
+  return list.flatMap((s) => {
+    const rows = all.filter(s.test)
+    if (rows.length < 3) return []
+    const order = [...rows].sort(s.sort ?? ((a, b) => daily(s.id + a.recipe.id) - daily(s.id + b.recipe.id)))
+    const fresh = order.filter((c) => !shown.has(c.recipe.id)).slice(0, EACH)
+    const top = fresh.length >= 4 ? fresh : [...fresh, ...order.filter((c) => !fresh.includes(c))].slice(0, EACH)
+    top.forEach((c) => shown.add(c.recipe.id))
+    return [{ s, top, n: rows.length }]
+  })
+}
 
 interface Filters { group: string; cuisine: string; form: string; mins: number; price: number; heat: number }
 const NONE: Filters = { group: '', cuisine: '', form: '', mins: 0, price: 0, heat: -1 }
@@ -84,7 +98,9 @@ export function DiscoverPage({ shelf, using }: { shelf?: string; using?: string 
   }, [all, on, using, words, f])
   const cuisines = useMemo(() => [...new Set(all.map((c) => c.recipe.cuisine))].sort(), [all])
   const had = new Set(varietyTo(thisWeek()).cuisines.map(([c]) => c))
-  const fresh = cuisines.filter((c) => !had.has(c))
+  // The kitchens with most to choose from first, halal ones ahead of the rest when that matters.
+  const sizeOf = (c: string) => all.filter((x) => x.recipe.cuisine === c).length + (p.halal.on && HALAL_KITCHENS.has(c) ? 100 : 0)
+  const fresh = cuisines.filter((c) => !had.has(c)).sort((a, b) => sizeOf(b) - sizeOf(a))
   return (
     <div className="discover">
       <PageHead title={on ? on.name : using ? `Dinners with ${findIng(using)?.many ?? 'that'}` : 'Discover'} sub={browsing ? `${all.length} dinners that suit you` : `${hits.length} ${hits.length === 1 ? 'dinner' : 'dinners'}`} up={on || using ? '/discover' : undefined}>
@@ -93,13 +109,13 @@ export function DiscoverPage({ shelf, using }: { shelf?: string; using?: string 
       <main id="main" className="stack">
         {browsing ? (
           <>
-            {fresh.length > 0 && store.all('meal').length > 0 && <div className="chips scroll" role="group" aria-label="Kitchens you haven’t tried lately"><span className="soft strong">Not had lately:</span>{fresh.slice(0, 12).map((c) => <Chip key={c} onClick={() => setF({ ...NONE, cuisine: c })}>{c}</Chip>)}</div>}
-            {list.map((s) => { const rows = all.filter(s.test); if (rows.length < 3) return null; const show = s.sort ? [...rows].sort(s.sort) : rows; return (
+            {fresh.length > 0 && store.all('meal').length > 0 && <div className="chips scroll" role="group" aria-label="Kitchens you haven’t had lately"><span className="soft strong">For a change:</span>{fresh.slice(0, 12).map((c) => <Chip key={c} onClick={() => setF({ ...NONE, cuisine: c })}>{c}</Chip>)}</div>}
+            {stock(list, all).map(({ s, top, n }) => (
               <section key={s.id} className="shelf" aria-labelledby={`s-${s.id}`}>
-                <div className="row"><h2 id={`s-${s.id}`} className="grow">{s.name}</h2><To to={`/discover/${s.id}`} className="text-link" label={`All ${rows.length}: ${s.name}`}>All {rows.length}<ChevronRight size={17} aria-hidden /></To></div>
-                <div className="shelf-row scroll">{show.slice(0, 10).map((c) => <DinnerCard key={c.recipe.id} c={c} />)}</div>
+                <div className="row"><h2 id={`s-${s.id}`} className="grow">{s.name}</h2><To to={`/discover/${s.id}`} className="text-link" label={`All ${n}: ${s.name}`}>All {n}<ChevronRight size={17} aria-hidden /></To></div>
+                <div className="shelf-row scroll">{top.map((c) => <DinnerCard key={c.recipe.id} c={c} />)}</div>
               </section>
-            ) })}
+            ))}
           </>
         ) : (
           <>
@@ -114,7 +130,7 @@ export function DiscoverPage({ shelf, using }: { shelf?: string; using?: string 
         <Sheet title="Filters" onClose={() => setOpen(false)} foot={<><Button look="quiet" onClick={() => setF(NONE)}>Clear</Button><Button wide onClick={() => setOpen(false)}>Show {hits.length}</Button></>}>
           <h3>Main thing</h3><div className="chips">{GROUPS.map((g) => <Chip key={g} on={f.group === g} onClick={() => setF({ ...f, group: f.group === g ? '' : g })}>{GROUP_NAMES[g]}</Chip>)}</div>
           <h3>Ready in</h3><div className="chips">{[20, 30, 45, 60].map((m) => <Chip key={m} on={f.mins === m} onClick={() => setF({ ...f, mins: f.mins === m ? 0 : m })}>{m} min</Chip>)}</div>
-          <h3>Price a portion</h3><div className="chips">{[1, 1.5, 2, 3].map((m) => <Chip key={m} on={f.price === m} onClick={() => setF({ ...f, price: f.price === m ? 0 : m })}>Under {money(m)}</Chip>)}</div>
+          <h3>Price a portion</h3><div className="chips">{[1, 1.5, 2, 3].map((m) => <Chip key={m} on={f.price === m} onClick={() => setF({ ...f, price: f.price === m ? 0 : m })}>Under £{m % 1 ? m.toFixed(2) : m}</Chip>)}</div>
           <h3>Heat</h3><div className="chips">{['None', 'Mild', 'Medium', 'Hot'].map((m, k) => <Chip key={m} on={f.heat === k} onClick={() => setF({ ...f, heat: f.heat === k ? -1 : k })}>{m}</Chip>)}</div>
           <h3>Kind of dinner</h3><div className="chips">{FORMS.map(([id, name]) => <Chip key={id} on={f.form === id} onClick={() => setF({ ...f, form: f.form === id ? '' : id })}>{name}</Chip>)}</div>
           <h3>Cuisine</h3><div className="chips">{cuisines.map((c) => <Chip key={c} on={f.cuisine === c} onClick={() => setF({ ...f, cuisine: f.cuisine === c ? '' : c })}>{c}</Chip>)}</div>

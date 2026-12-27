@@ -101,7 +101,8 @@ export function BudgetPanel() {
   )
 }
 
-const TIMES = [20, 30, 45, 60, NO_LIMIT]
+/** Nothing under 30: only a handful of dinners are quicker, so they'd come round too often. */
+const TIMES = [30, 45, 60, 90, NO_LIMIT]
 export function NightsPanel() {
   const p = prefs()
   const set = (d: number, n: Partial<Prefs['nights'][number]>) => setPrefs({ nights: p.nights.map((x, k) => (k === d ? { ...x, ...n } : x)) })

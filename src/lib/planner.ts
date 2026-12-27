@@ -1,6 +1,6 @@
 import type { Ingredient, Kit, MainGroup, Nutrition, Recipe } from './types.ts'
 import { groupOf, GROUPS } from './diet.ts'
-import { choosePacks, packsAt } from './prices.ts'
+import { canMiss, choosePacks, packsAt } from './prices.ts'
 import { pickShops, type BasketRules } from './basket.ts'
 import type { ShopId } from './shops.ts'
 import { HALAL_KITCHENS, inSeason, suits, weatherFit, type Taste } from './tastes.ts'
@@ -119,7 +119,7 @@ export class Coster {
     if (!m) {
       m = new Map()
       const i = this.r.find(this.ids[k])
-      if (i) for (const s of this.r.shops) { const c = choosePacks(packsAt(i, s, this.r.book), q, i.unit === 'ea'); if (c) m.set(s, c.cost) }
+      if (i) for (const s of this.r.shops) { const c = choosePacks(packsAt(i, s, this.r.book), q, canMiss(i, q)); if (c) m.set(s, c.cost) }
       this.known[k].set(q, m)
     }
     return m

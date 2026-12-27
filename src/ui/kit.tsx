@@ -109,7 +109,7 @@ export const ShopName = ({ shop }: { shop: ShopId }) => <span className="shop-na
 /** A price the way a shelf label shows it, with small raised pence. */
 export function Price({ n, className }: { n: number; className?: string }) {
   const [l, p] = Math.abs(n).toFixed(2).split('.')
-  return <span className={cx('price', className)} aria-label={money(n)} role="img"><span aria-hidden>{n < 0 ? '−' : ''}<small>£</small>{l}<sup>{p}</sup></span></span>
+  return <span className={cx('price', className)} aria-label={money(n)} role="img"><span aria-hidden>{n < 0 ? '−' : ''}{l === '0' ? <>{Number(p)}<small className="p">p</small></> : <><small>£</small>{l}<sup>{p}</sup></>}</span></span>
 }
 
 export function Meter({ value, max, label }: { value: number; max: number; label: string }) {

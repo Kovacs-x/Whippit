@@ -24,7 +24,7 @@ Stir {double-cream} and the chicken with its juices into the sauce and bubble fo
 
 == butter-chicken
 Butter chicken | Indian | chicken | curry | 40 | hob | family batch | 1
-Silky, gently spiced and rich with butter. The one to make for anyone who says they don't like curry.
+Silky, gently spiced and rich with butter. The one to make for anyone who says they don’t like curry.
 600g chicken-thigh, in chunks
 150g yoghurt
 2 tsp garam-masala
@@ -62,7 +62,7 @@ Smoky red skewers straight from the grill, with warm flatbreads and a cooling cu
 1 tbsp oil
 --
 Mix {chicken-breast} with {yoghurt 150g}, {tikka-paste}, {paprika}, {oil} and the juice of {lemon /2}. Leave for at least [10 min], or overnight in the fridge.
-Heat the grill to high. Thread the chicken onto 8 skewers and lay them on a foil-lined tray. Soak wooden skewers first so they don't burn.
+Heat the grill to high. Thread the chicken onto 8 skewers and lay them on a foil-lined tray. Soak wooden skewers first so they don’t burn.
 Grill for [14 min], turning twice, until blackened in places and white all the way through.
 air: Air fry the skewers at 200°C for [12 min], turning once, until blackened in places and white all the way through.
 Squeeze out {cucumber} and stir into the remaining {yoghurt 150g} with {mint} and a pinch of salt. Toss {red-onion} with the juice of the other {lemon /2}.
@@ -142,7 +142,7 @@ Scatter with {sesame-seeds} and {spring-onion} and serve with the rice and pickl
 
 == chicken-fajitas
 Chicken fajitas with guacamole | Mexican | chicken | wrap | 30 | hob | family | 1
-Smoky chicken and peppers, warm wraps, and guacamole and salsa you make while the pan's going.
+Smoky chicken and peppers, warm wraps, and guacamole and salsa you make while the pan’s going.
 600g chicken-breast, in strips
 2 pepper, sliced
 2 red-onion, sliced
@@ -475,7 +475,7 @@ Mild, creamy and nutty, with golden rice and a tomato and cucumber salad.
 Simmer {onion}, {garlic}, {ginger} and {cashews} in {water 300ml} for [10 min]. Blend until completely smooth.
 Rinse {rice}, add {turmeric 0.5tsp} and simmer in {water 600ml} with the lid on for [10 min], then stand for [5 min].
 Fry {garam-masala}, {ground-coriander} and the other {turmeric 0.5tsp} in {oil} for [30 sec]. Pour in the onion paste and cook for [5 min].
-Add {chicken-breast} and simmer for [12 min], until cooked through. Turn the heat right down, then stir in {yoghurt}, {double-cream} and {sugar}. Don't let it boil.
+Add {chicken-breast} and simmer for [12 min], until cooked through. Turn the heat right down, then stir in {yoghurt}, {double-cream} and {sugar}. Don’t let it boil.
 Serve with the yellow rice and {tomato} tossed with {cucumber}.
 
 == chicken-tagine
@@ -519,7 +519,7 @@ Craggy, golden chicken in a soft bun with a quick burger sauce, lettuce and chip
 --
 Heat the oven to @220 and cook {oven-chips} for [22 min], turning once.
 air: Air fry {oven-chips} at 200°C for [18 min], shaking twice.
-Mix {chicken-thigh} with {yoghurt} and plenty of salt. Stir {flour}, {paprika} and {garlic-granules} on a plate, then press the chicken into it so it's thickly coated.
+Mix {chicken-thigh} with {yoghurt} and plenty of salt. Stir {flour}, {paprika} and {garlic-granules} on a plate, then press the chicken into it so it’s thickly coated.
 Heat {oil} in a deep frying pan and fry the chicken for [6 min] a side, until deep gold and cooked through. Drain on kitchen paper.
 air: Spray the chicken well with oil and air fry at 200°C for [18 min], turning once, until deep gold and cooked through.
 Mix {mayonnaise}, {ketchup} and half the {gherkins .}. Toast {burger-bun} and build the burgers with {lettuce}, {tomato}, chicken, sauce and the rest of the {gherkins}.
@@ -744,7 +744,7 @@ Slide onto the hot trays and bake for [13 min], until puffed and golden. Finish 
 
 == chicken-congee
 Ginger chicken congee | Chinese | chicken | soup | 10/50 | hob | cosy batch onepan | 0
-Silky rice porridge with ginger and spring onion. What you want when it's cold, or you are.
+Silky rice porridge with ginger and spring onion. What you want when it’s cold, or you are.
 500g chicken-thigh
 200g rice
 40g ginger, in matchsticks
@@ -758,7 +758,7 @@ Silky rice porridge with ginger and spring onion. What you want when it's cold, 
 40g peanuts, chopped
 --
 Put rinsed {rice}, {ginger 30g}, {garlic}, {chicken-stock} and {water 2000ml} in a big pan. Bring to the boil, add {chicken-thigh} and simmer gently for [25 min].
-Lift out the chicken, check it's cooked through and shred. Keep simmering the rice for [15 min], stirring often, until thick and creamy.
+Lift out the chicken, check it’s cooked through and shred. Keep simmering the rice for [15 min], stirring often, until thick and creamy.
 Boil {egg} for [7 min], cool, peel and halve.
 Stir the chicken back in with {soy-sauce}. Top with the eggs, {spring-onion}, the last {ginger 10g}, {sesame-oil}, {peanuts} and {chilli-flakes}.
 
@@ -1023,7 +1023,7 @@ Stir in {peas} and {wholegrain-mustard} for [3 min]. Finish with {parsley} and a
 
 == roast-chicken
 Roast chicken with all the trimmings | British | chicken | roast | 25/110 | oven hob | family treat | 0
-Crisp skin, proper gravy, roast potatoes and greens. Leftovers make tomorrow's lunch.
+Crisp skin, proper gravy, roast potatoes and greens. Leftovers make tomorrow’s lunch.
 1 whole-chicken
 1 lemon
 40g butter, soft
@@ -1065,7 +1065,7 @@ Stir in {mushroom-sauce}, {soy-sauce}, {fish-sauce} and {sugar} for [1 min]. Tak
 
 == chicken-cacciatore
 Chicken cacciatore | Italian | chicken | stew | 20/60 | hob | onepan batch cosy | 0
-Hunter's chicken: slow-simmered in tomatoes with peppers, olives and rosemary, and soft polenta.
+Hunter’s chicken: slow-simmered in tomatoes with peppers, olives and rosemary, and soft polenta.
 1000g chicken-thigh-bone
 2 tbsp olive-oil
 1 onion, sliced

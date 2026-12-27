@@ -664,7 +664,7 @@ Fry in {oil} for [5 min] a side, until crisp. Top with {cheddar} for the last mi
 Toast {burger-bun}, spread with {mayonnaise} and fill with {lettuce}, burgers and {jalapenos}. Serve with the wedges.
 
 == beetroot-pizza
-Beetroot & goat's cheese pizza | Italian | cheese | pizza | 25/95 | oven | - | 0
+Beetroot & goat’s cheese pizza | Italian | cheese | pizza | 25/95 | oven | - | 0
 Sweet, earthy beetroot with tangy cheese on a crisp base.
 400g bread-flour
 1 yeast
@@ -1076,7 +1076,7 @@ Toss in the pasta, {olives}, the juice of {lemon} and a splash of the water.
 Fold in {rocket} and {feta}.
 
 == cauliflower-couscous
-Spiced cauliflower 'couscous' with feta | Middle Eastern | cheese | bowl | 30 | hob | fresh | 1
+Spiced cauliflower ‘couscous’ with feta | Middle Eastern | cheese | bowl | 30 | hob | fresh | 1
 Cauliflower blitzed into fluffy grains, with chickpeas, almonds and herbs.
 2 cauliflower
 3 tbsp olive-oil
@@ -1123,7 +1123,7 @@ Pile into bowls with shards of pastry. Top with {yoghurt}, {mango-chutney}, {red
 
 == turkish-eggs-peppers
 Turkish eggs with peppers | Turkish | eggs | pan | 25 | hob | onepan family | 1
-Menemen's chunky cousin: eggs set among sweet peppers and courgettes.
+Menemen’s chunky cousin: eggs set among sweet peppers and courgettes.
 3 tbsp olive-oil
 3 pepper, sliced
 1 courgette, in strips

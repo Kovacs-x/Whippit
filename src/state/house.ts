@@ -4,12 +4,12 @@ import { fitRecipe, groupOf, isFit, type Fit } from '../lib/diet.ts'
 import { costPerHead, nutritionOf } from '../lib/nutrition.ts'
 import { buildBasket, compareTrips, needsOf, type Basket, type BasketItem, type BasketRules, type Dish, type Trip } from '../lib/basket.ts'
 import { alternatives, canCook, cheapest, plan, timeOn, type Alternative, type Candidate, type NightAsk, type Plan, type PlanRules } from '../lib/planner.ts'
-import type { KnownPrice, PriceBook, Product } from '../lib/prices.ts'
+import { canMiss, type KnownPrice, type PriceBook, type Product } from '../lib/prices.ts'
 import { shopBy, type ShopId } from '../lib/shops.ts'
 import { stockAt, type StockEntry, type Use } from '../lib/stock.ts'
 import { toRecipe, unknownIngredient, wordList, type OwnRecipe } from '../lib/own.ts'
 import { HALAL_KITCHENS, inSeason } from '../lib/tastes.ts'
-import { addDays, addWeeks, isoDay, mondayOf, toDate, weekday, weeksBetween, type WeekId } from '../lib/weeks.ts'
+import { daysBetween, addDays, addWeeks, isoDay, mondayOf, toDate, weekday, weeksBetween, type WeekId } from '../lib/weeks.ts'
 import { memo, memoBy, store } from './store.ts'
 import { dietRules, portionsFor, prefs, type Prefs } from './prefs.ts'
 
@@ -233,7 +233,7 @@ export const listOf = memoBy(basketDeps, (week): List => {
     const item: ListItem = { ...x, ing: findIng(x.id)! }
     const t = ticks.get(x.id)
     if (!t) return item
-    if (x.status !== 'buy' || t.q >= x.buy * 0.92) { item.tick = t; if (x.status === 'buy') { item.cost = t.c; item.shop = t.s } } else item.short = x.buy - t.q
+    if (x.status !== 'buy' || t.q >= x.buy - Math.max(canMiss(item.ing, x.buy), x.buy * 0.08)) { item.tick = t; if (x.status === 'buy') { item.cost = t.c; item.shop = t.s } } else item.short = x.buy - t.q
     return item
   })
   const spare = [...ticks].filter(([id]) => !id.startsWith('+') && !needs.has(id)).flatMap(([id, tick]) => { const ing = findIng(id); return ing ? [{ ing, tick }] : [] })
@@ -307,6 +307,24 @@ export function planWeek(week: WeekId, shape: Shape): { plan: Plan; before: Reco
   for (const x of made.picks) changes[mealKey(week, x.slot)] = { ...(store.get<Meal>(mealKey(week, x.slot)) ?? {}), r: x.recipe }
   changes[`planned:${week}`] = { at: new Date().toISOString(), notes: made.notes }
   return { plan: made, before: store.write(changes) }
+}
+
+/** Meat and fish that was bought too early to stay fresh until the night it's for. */
+export function toFreeze(week: WeekId): { ing: Ingredient; night: Night; bought: string }[] {
+  const ticks = ticksOf(week)
+  return nightsOf(week).flatMap((night) => (night.past ? [] : night.recipe?.lines ?? []).flatMap((l) => {
+    const t = ticks.get(l.id)
+    const ing = findIng(l.id)
+    return t && ing?.freezes && (ing.aisle === 'meat' || ing.aisle === 'fish') && daysBetween(t.at, night.date) > ing.keeps ? [{ ing, night, bought: t.at }] : []
+  }))
+}
+/** What to take out of the freezer tonight. */
+export function toThaw(): { what: string; night: Night }[] {
+  const tomorrow = addDays(todayIso(), 1)
+  const week = mondayOf(tomorrow)
+  const fresh = toFreeze(week).filter((x) => x.night.date === tomorrow).map((x) => ({ what: x.ing.many, night: x.night }))
+  const again = nightsOf(week).filter((n) => n.date === tomorrow && n.from?.recipe && n.day - n.from.day > 2).map((night) => ({ what: 'leftovers', night }))
+  return [...fresh, ...again]
 }
 
 export const planNotes = (week: WeekId) => store.get<{ notes: string[] }>(`planned:${week}`)?.notes ?? []

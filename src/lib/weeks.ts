@@ -9,6 +9,7 @@ export const weekday = (d: Date) => (d.getDay() + 6) % 7
 export function addDays(iso: string, n: number): string { const d = toDate(iso); d.setDate(d.getDate() + n); return isoDay(d) }
 export const mondayOf = (d: Date | string): WeekId => { const x = typeof d === 'string' ? toDate(d) : d; return addDays(isoDay(x), -weekday(x)) }
 export const addWeeks = (w: WeekId, n: number): WeekId => addDays(w, n * 7)
+export const daysBetween = (a: string, b: string) => Math.round((toDate(b).getTime() - toDate(a).getTime()) / 864e5)
 export const weeksBetween = (a: WeekId, b: WeekId) => Math.round((toDate(b).getTime() - toDate(a).getTime()) / 6048e5)
 
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']

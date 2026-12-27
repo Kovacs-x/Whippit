@@ -1,5 +1,5 @@
 import type { Ingredient, Recipe } from './types.ts'
-import { ANY_SIZE, choosePacks, packsAt, unitCost, type PackChoice, type PriceBook } from './prices.ts'
+import { ANY_SIZE, canMiss, choosePacks, packsAt, unitCost, type PackChoice, type PriceBook } from './prices.ts'
 import { shopBy, type ShopId } from './shops.ts'
 
 export interface Dish {
@@ -122,7 +122,7 @@ export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
     if (buy <= n.qty * 0.05 + 0.01) { items.push({ ...base, have: n.qty, buy: 0, status: 'have', left: Math.max(0, (r.have.get(n.id) ?? 0) - n.qty) }); continue }
     const options: Option[] = []
     for (const shop of r.shops) {
-      const choice = choosePacks(packsAt(i, shop, r.book), buy, i.unit === 'ea')
+      const choice = choosePacks(packsAt(i, shop, r.book), buy, canMiss(i, buy))
       if (choice) options.push({ shop, choice })
     }
     options.sort((a, b) => a.choice.cost - b.choice.cost)

@@ -419,7 +419,7 @@ Clear, bright and restoring, full of vegetables and shredded chicken.
 --
 Soften {onion}, {carrot} and {celery} in {olive-oil} for [8 min]. Add {garlic} for [1 min].
 Add {chicken-thigh}, {chicken-stock} and {water 1500ml} and simmer for [15 min]. Stir in {rice} and cook for [12 min].
-Lift out the chicken, check it's cooked through and shred. Return it to the pan with {spinach}, {dill} and the juice of {lemon}.
+Lift out the chicken, check it’s cooked through and shred. Return it to the pan with {spinach}, {dill} and the juice of {lemon}.
 Season well and serve with {bread}.
 
 == chicken-bulgogi

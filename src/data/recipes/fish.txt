@@ -470,7 +470,7 @@ Toss the noodles, {spinach}, {dill} and {spring-onion} in the dressing. Top with
 
 == smoked-salmon-chickpeas
 Smoked salmon, chickpea & spinach bowls | European | fish | salad | 15 | - | fresh | 0
-A no-cook dinner for the evenings when it's too hot, or you've had enough.
+A no-cook dinner for the evenings when it’s too hot, or you’ve had enough.
 200g smoked-salmon
 2 tin chickpeas, drained
 200g spinach
@@ -711,7 +711,7 @@ Serve with {yoghurt} and the other {lemon 1}.
 
 == piri-piri-prawns
 Piri-piri prawns with crushed potatoes | Portuguese | seafood | pan | 35 | hob | treat | 3
-Hot, garlicky, buttery prawns. You'll want something to mop up with.
+Hot, garlicky, buttery prawns. You’ll want something to mop up with.
 400g prawn
 800g new-potato
 3 tbsp olive-oil

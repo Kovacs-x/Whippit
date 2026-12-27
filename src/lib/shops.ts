@@ -28,7 +28,7 @@ const q = encodeURIComponent
  */
 export const SHOPS: Shop[] = [
   { id: 'tesco', name: 'Tesco', colour: '#0A4EA2', ink: '#fff', level: 1, matched: 1, search: (s) => `https://www.tesco.com/groceries/en-GB/search?query=${q(s)}` },
-  { id: 'sainsburys', name: "Sainsbury's", colour: '#E96A0C', ink: '#1d0d00', level: 1.02, matched: 1, search: (s) => `https://www.sainsburys.co.uk/gol-ui/SearchResults/${q(s)}` },
+  { id: 'sainsburys', name: 'Sainsbury’s', colour: '#E96A0C', ink: '#1d0d00', level: 1.02, matched: 1, search: (s) => `https://www.sainsburys.co.uk/gol-ui/SearchResults/${q(s)}` },
   { id: 'asda', name: 'Asda', colour: '#4E8F2B', ink: '#fff', level: 0.97, matched: 1, search: (s) => `https://www.asda.com/groceries/search/${q(s)}` },
   { id: 'morrisons', name: 'Morrisons', colour: '#F4C400', ink: '#1c1a00', level: 1.02, matched: 1, search: (s) => `https://groceries.morrisons.com/search?q=${q(s)}` },
   { id: 'aldi', name: 'Aldi', colour: '#1C2C6B', ink: '#fff', level: 0.8, matched: 1, small: true, search: (s) => `https://www.aldi.co.uk/results?q=${q(s)}` },

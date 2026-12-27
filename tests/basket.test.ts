@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { RECIPES } from '../src/lib/data.ts'
 import { buildBasket, needsOf, type Dish } from '../src/lib/basket.ts'
-import { choosePacks, packsAt, priceKey, type ShopPack } from '../src/lib/prices.ts'
+import { canMiss, choosePacks, packsAt, priceKey, type ShopPack } from '../src/lib/prices.ts'
 import { isMeat } from '../src/lib/shops.ts'
 import { rng } from '../src/lib/planner.ts'
 import { basketRules, book, find } from './helpers.ts'
@@ -11,13 +11,19 @@ const pack = (size: number, price: number): ShopPack => ({ size, price, label: `
 
 describe('choosing packs', () => {
   it('buys the cheapest combination that covers it', () => {
-    expect(choosePacks([pack(500, 2), pack(1000, 3.5)], 1400, false)!.cost).toBe(5.5)
-    expect(choosePacks([pack(1, 0.17), pack(3, 0.8), pack(8, 0.99)], 7, true)!.cost).toBe(0.99)
-    expect(choosePacks([pack(2, 1.2)], 3, true)!.packs[0].count).toBe(2)
+    expect(choosePacks([pack(500, 2), pack(1000, 3.5)], 1400, 98)!.cost).toBe(5.5)
+    expect(choosePacks([pack(1, 0.17), pack(3, 0.8), pack(8, 0.99)], 7, 0.05)!.cost).toBe(0.99)
+    expect(choosePacks([pack(2, 1.2)], 3, 0.05)!.packs[0].count).toBe(2)
   })
   it('does not buy another pack for the last few grams', () => {
-    expect(choosePacks([pack(500, 2)], 520, false)!.packs[0].count).toBe(1)
-    expect(choosePacks([pack(500, 2)], 600, false)!.packs[0].count).toBe(2)
+    expect(choosePacks([pack(500, 2)], 520, 36)!.packs[0].count).toBe(1)
+    expect(choosePacks([pack(500, 2)], 600, 42)!.packs[0].count).toBe(2)
+  })
+  it('makes do with six tomatoes for seven, but never runs short of burger buns', () => {
+    const tomatoes = find('tomato')!, buns = find('burger-bun')!
+    expect(choosePacks([pack(6, 0.95)], 7, canMiss(tomatoes, 7))!.packs[0].count).toBe(1)
+    expect(choosePacks([pack(6, 0.95)], 8, canMiss(tomatoes, 8))!.packs[0].count).toBe(2)
+    expect(choosePacks([pack(6, 0.95)], 7, canMiss(buns, 7))!.packs[0].count).toBe(2)
   })
   it('agrees with trying every combination', () => {
     const r = rng(9)
@@ -26,7 +32,7 @@ describe('choosing packs', () => {
       const want = 1 + Math.floor(r() * 30)
       let best = Infinity
       for (let a = 0; a <= 30; a++) for (let b = 0; b <= 6; b++) for (let c = 0; c <= 3; c++) if (a * packs[0].size + b * packs[1].size + c * 12 >= want) best = Math.min(best, a * packs[0].price + b * packs[1].price + c * packs[2].price)
-      expect(choosePacks(packs, want, true)!.cost).toBeCloseTo(best, 2)
+      expect(choosePacks(packs, want, 0)!.cost).toBeCloseTo(best, 2)
     }
   })
 })
@@ -40,7 +46,7 @@ describe('the shopping list', () => {
       expect(b.total).toBeCloseTo(buying.reduce((t, x) => t + x.cost, 0), 1)
       expect(b.shops.reduce((t, x) => t + x.total, 0)).toBeCloseTo(b.total, 1)
       expect(b.used).toBeLessThanOrEqual(b.total + 0.05)
-      for (const x of buying) if (x.choice) expect(x.choice.size, x.id).toBeGreaterThanOrEqual(x.buy * 0.92)
+      for (const x of buying) if (x.choice) expect(x.choice.size, x.id).toBeGreaterThanOrEqual(x.buy - canMiss(find(x.id)!, x.buy) - 1e-9)
     }
   })
 

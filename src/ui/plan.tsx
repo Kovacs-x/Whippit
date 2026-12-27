@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeftRight, CalendarX2, ChevronLeft, ChevronRight, Clock, CookingPot, Ellipsis, Flame, Heart, Lock, LockOpen, Moon, Plus, RefreshCw, Save, Search, ShoppingBasket, Shuffle, Sparkles, Trash2, Utensils, Copy } from 'lucide-react'
+import { ArrowLeftRight, CalendarX2, ChefHat, ChevronLeft, ChevronRight, Clock, CookingPot, Ellipsis, Flame, Heart, Lock, LockOpen, Moon, Plus, RefreshCw, Save, Search, ShoppingBasket, Shuffle, Snowflake, Sparkles, ThumbsDown, Trash2, Utensils, Copy } from 'lucide-react'
 import { GROUP_NAMES, GROUPS, groupOf } from '../lib/diet.ts'
 import { money, timeText } from '../lib/format.ts'
 import { addWeeks, DAYS, DAYS_SHORT, dayDate, weekName, weekRange, type WeekId } from '../lib/weeks.ts'
 import type { MainGroup } from '../lib/types.ts'
-import { candidateOf, detailsOf, firstWeek, hasPlan, listOf, loved, nightsOf, planNotes, planWeek, reasons, swapsFor, thisWeek, varietyTo, weekBudget, type Night } from '../state/house.ts'
-import { choose, clearWeek, cookDouble, cookOnce, keep, move, nightOff, portions, remove, saveWeek, undoTo } from '../state/actions.ts'
+import type { Candidate } from '../lib/planner.ts'
+import { candidateOf, detailsOf, firstWeek, hasPlan, listOf, loved, nightsOf, planNotes, planWeek, reasons, swapsFor, thisWeek, toThaw, varietyTo, weekBudget, type Night } from '../state/house.ts'
+import { choose, clearWeek, cookDouble, cookOnce, hide, keep, love, move, nightOff, portions, remove, saveWeek, undoTo } from '../state/actions.ts'
 import { prefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
 import { Button, Card, Chip, cx, Dot, IconButton, Logo, Meter, Photo, Sheet, Stepper, To, toast } from './kit.tsx'
@@ -35,7 +36,7 @@ function Plates({ nights, spin }: { nights: Night[]; spin: number }) {
         const r = n.recipe ?? n.from?.recipe
         return (
           <li key={n.slot} style={{ '--i': n.day } as React.CSSProperties} className={cx(n.today && 'today', n.past && 'past')}>
-            <a href={`#night-${n.slot}`} onClick={(e) => { e.preventDefault(); document.getElementById(`night-${n.slot}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }} aria-label={`${DAYS[n.day]}: ${r ? `${n.from ? 'leftover ' : ''}${r.title}` : n.meal?.off ?? 'nothing planned'}`}>
+            <a href={`#night-${n.slot}`} onClick={(e) => { e.preventDefault(); (document.getElementById(`night-${n.slot}`) ?? document.getElementById('gone-h'))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }) }} aria-label={`${DAYS[n.day]}: ${r ? `${n.from ? 'leftover ' : ''}${r.title}` : n.meal?.off ?? 'nothing planned'}`}>
               <span className={cx('plate', !r && 'bare')}>{r && <Photo recipe={r} eager />}</span>
               <span className="day">{DAYS_SHORT[n.day]}</span>
             </a>
@@ -68,11 +69,27 @@ function NightCard({ n, onSwap, onMore }: { n: Night; onSwap: () => void; onMore
       <div className="night-in">
         <div className="row"><span className={cx('when', n.today && 'now')}>{when}</span>{n.meal?.lock && <Lock size={15} strokeWidth={2.4} aria-label="Stays when you shuffle" className="soft" />}</div>
         <h3><To to={recipePath(n)}>{r.title}</To></h3>
+        {n.today && !n.second && r.blurb && <p className="soft blurb">{r.blurb}</p>}
         <p className="meta"><span><Clock size={14} strokeWidth={2.4} aria-hidden />{timeText(r.mins)}</span>{c && <span>{money(c.perHead)} each</span>}<Heat n={r.spice} /></p>
         {n.clash && <p className="warn small-text">Has {n.clash} in it. Swap it?</p>}
         {n.gives && <p className="meta"><CookingPot size={14} strokeWidth={2.4} aria-hidden />Enough for {DAYS[Number(n.gives[0])]} too</p>}
-        {!n.past && <div className="row actions"><Button look="quiet" small icon={RefreshCw} onClick={onSwap} aria-label={`Swap ${r.title}`}>Swap</Button><IconButton icon={Ellipsis} label={`More for ${r.title}`} onClick={onMore} /></div>}
+        {!n.past && <div className="row actions">{n.today && !n.second && <Button small icon={ChefHat} onClick={() => go(recipePath(n).replace('/recipe/', '/cook/'))}>Start cooking</Button>}<Button look="quiet" small icon={RefreshCw} onClick={onSwap} aria-label={`Swap ${r.title}`}>Swap</Button><IconButton icon={Ellipsis} label={`More for ${r.title}`} onClick={onMore} /></div>}
       </div>
+    </li>
+  )
+}
+
+/** A night that's been and gone: say whether to have it again. */
+function GoneRow({ n }: { n: Night }) {
+  const r = n.recipe ?? n.from?.recipe
+  if (!r) return <li className="row gone-row"><span className="plate bare small-plate"><Moon size={20} aria-hidden /></span><span className="grow"><b>{n.meal?.off}</b><span className="soft small-text block">{DAYS[n.day]}</span></span></li>
+  const liked = loved().has(r.id)
+  return (
+    <li className="row gone-row">
+      <span className="plate small-plate"><Photo recipe={r} /></span>
+      <To to={recipePath(n)} className="grow"><b>{r.title}</b><span className="soft small-text block">{DAYS[n.day]}{n.from ? ', leftovers' : ''}</span></To>
+      <IconButton icon={Heart} on={liked} label={`${liked ? 'Remove' : 'Add'} ${r.title} ${liked ? 'from' : 'to'} favourites`} className="heart" onClick={() => toast(liked ? 'Taken off your favourites' : 'It’ll come up more often', love(r.id, !liked))} />
+      <IconButton icon={ThumbsDown} label={`Never have ${r.title} again`} onClick={() => toast('We won’t suggest it again', hide(r.id, true))} />
     </li>
   )
 }
@@ -168,8 +185,9 @@ function VarietyCard({ week }: { week: WeekId }) {
 function WeekFood({ week }: { week: WeekId }) {
   const days = nightsOf(week).filter((n) => n.recipe)
   if (days.length < 2) return null
-  const t = days.reduce((a, n) => { const c = detailsOf(n.recipe!.id); return c ? { kcal: a.kcal + c.n.kcal, protein: a.protein + c.n.protein, fibre: a.fibre + c.n.fibre } : a }, { kcal: 0, protein: 0, fibre: 0 })
-  return <Card className="facts"><h2>An average dinner this week</h2><dl><div><dd>{Math.round(t.kcal / days.length)}</dd><dt>calories</dt></div><div><dd>{Math.round(t.protein / days.length)}g</dd><dt>protein</dt></div><div><dd>{Math.round(t.fibre / days.length)}g</dd><dt>fibre</dt></div></dl></Card>
+  const mean = (f: (c: Candidate) => number) => days.reduce((t, n) => { const c = detailsOf(n.recipe!.id); return c ? t + f(c) : t }, 0) / days.length
+  const rows = [['calories', String(Math.round(mean((c) => c.n.kcal)))], ['protein', `${Math.round(mean((c) => c.n.protein))}g`], ['fibre', `${Math.round(mean((c) => c.n.fibre))}g`], ['minutes', String(Math.round(mean((c) => c.recipe.mins)))], ['a portion', money(mean((c) => c.perHead))]]
+  return <Card className="facts"><h2>An average dinner</h2><dl>{rows.map(([name, v]) => <div key={name}><dd>{v}</dd><dt>{name}</dt></div>)}</dl></Card>
 }
 
 export function PlanPage({ week }: { week: WeekId }) {
@@ -184,6 +202,12 @@ export function PlanPage({ week }: { week: WeekId }) {
   const [spin, setSpin] = useState(() => (Date.now() - reveal < 3000 ? reveal : 0))
   const planned = nights.filter((n) => n.recipe).length
   const past = week < thisWeek()
+  // Once the week is under way, tonight comes first and what's been eaten goes to the end.
+  const gone = past ? [] : nights.filter((n) => n.past && (n.recipe || n.from || n.meal?.off))
+  const ahead = past ? nights : nights.filter((n) => !n.past)
+  const thaw = week === thisWeek() || week === addWeeks(thisWeek(), 1) ? toThaw() : []
+  // How many places the cards take up, so the charts can fill the end of the last row.
+  const cells = ahead.filter((n) => !(n.today && !n.second && n.recipe)).length
   const gaps = nights.filter((n) => !n.meal && !n.past && p.nights[n.day]?.on).length
   const bought = list.done
   const over = list.total - budget
@@ -225,11 +249,12 @@ export function PlanPage({ week }: { week: WeekId }) {
 
       <main id="main" className="stack">
         {planNotes(week).map((t) => planned > 0 && <p key={t} className="note">{t}</p>)}
+        {thaw.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Take the {[...new Set(thaw.map((x) => x.what))].join(' and ')} out of the freezer tonight, ready for tomorrow’s {(thaw[0].night.recipe ?? thaw[0].night.from!.recipe)!.title.toLowerCase()}.</p>}
         {planned > 0 && over > budget * 0.02 && !past && <div className="note row"><span className="grow">{money(over)} over budget.</span>{dear && <Button look="quiet" small onClick={() => setSwap({ slot: dear.slot, first: 'cheap' })}>Find something cheaper</Button>}</div>}
         {gaps > 0 && planned > 0 && <div className="note row"><span className="grow">{gaps} {gaps === 1 ? 'night has' : 'nights have'} nothing planned.</span><Button look="quiet" small icon={Sparkles} onClick={() => run('fill')}>Fill {gaps === 1 ? 'it' : 'them'}</Button></div>}
-        {planned === 0 && past ? <p className="soft center pad">Nothing was planned that week.</p> : (planned > 0 || nights.some((n) => n.meal)) && <ul className="week">{nights.map((n) => <NightCard key={n.slot} n={n} onSwap={() => setSwap({ slot: n.slot })} onMore={() => setMore(n.slot)} />)}</ul>}
+        {planned === 0 && past ? <p className="soft center pad">Nothing was planned that week.</p> : (planned > 0 || nights.some((n) => n.meal)) && <div className="week-wrap" data-two={cells % 2 ? 'half' : 'full'} data-three={cells % 3 === 1 ? 'half' : 'full'}><ul className="week" role="list">{ahead.map((n) => <NightCard key={n.slot} n={n} onSwap={() => setSwap({ slot: n.slot })} onMore={() => setMore(n.slot)} />)}</ul><div className="pair"><VarietyCard week={week} /><WeekFood week={week} /></div></div>}
+        {gone.length > 0 && <section className="gone" aria-labelledby="gone-h"><h2 id="gone-h">Earlier this week</h2><ul className="card" role="list">{gone.map((n) => <GoneRow key={n.slot} n={n} />)}</ul></section>}
         {planned === 0 && !past && <p className="soft center pad">Press the button and we’ll pick {p.nights.filter((n) => n.on).length} dinners you haven’t had lately, for around £{Math.round(budget)} or less.</p>}
-        <div className="pair"><VarietyCard week={week} /><WeekFood week={week} /></div>
       </main>
 
       {swap && <SwapSheet week={week} slot={swap.slot} first={swap.first} onClose={() => setSwap(null)} />}

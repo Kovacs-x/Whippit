@@ -59,7 +59,7 @@ export function App() {
       {!full && (
         <nav className="tabs" aria-label="Main">
           <span className="tabs-brand"><Logo size={34} /><b>Whippit</b></span>
-          {TABS.map((t) => <To key={t.id} to={`/${t.id}`} className={cx('tab', tab === t.id && 'on')} label={t.id === 'shopping' && left ? `${t.name}, ${left} to buy` : t.name}><span className="tab-icon"><t.icon size={23} strokeWidth={tab === t.id ? 2.5 : 2} aria-hidden />{t.id === 'shopping' && left > 0 && <i aria-hidden>{left}</i>}</span><span>{t.name}</span></To>)}
+          {TABS.map((t) => <To key={t.id} to={`/${t.id}`} className={cx('tab', tab === t.id && 'on')} label={t.id === 'shopping' && left ? `${t.name}, ${left} to buy` : t.name}><span className="tab-icon"><t.icon size={23} strokeWidth={tab === t.id ? 2.5 : 2} aria-hidden /></span><span>{t.name}</span>{t.id === 'shopping' && left > 0 && <i aria-hidden>{left}</i>}</To>)}
         </nav>
       )}
       <div className="page"><Page path={path} /></div>
