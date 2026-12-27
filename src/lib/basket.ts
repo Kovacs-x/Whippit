@@ -1,5 +1,5 @@
 import type { Ingredient, Recipe } from './types.ts'
-import { choosePacks, packsAt, unitCost, type PackChoice, type PriceBook } from './prices.ts'
+import { ANY_SIZE, choosePacks, packsAt, unitCost, type PackChoice, type PriceBook } from './prices.ts'
 import { shopBy, type ShopId } from './shops.ts'
 
 export interface Dish {
@@ -147,12 +147,12 @@ export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
     x.shop = from.shop
     x.choice = from.choice
     x.cost = from.choice.cost
-    x.left = Math.max(0, from.choice.size + x.have - x.need)
+    x.left = from.choice.size >= ANY_SIZE ? 0 : Math.max(0, from.choice.size + x.have - x.need)
   }
   for (const x of items) {
     const i = r.find(x.id)!
     if (x.status === 'cupboard') continue
-    used += x.choice ? Math.min(1, x.buy / x.choice.size) * x.cost + x.have * (unitCost(i, x.need, r.shops, r.book) ?? 0) : x.need * (unitCost(i, x.need, r.shops, r.book) ?? 0)
+    used += x.choice && x.choice.size >= ANY_SIZE ? x.cost : x.choice ? Math.min(1, x.buy / x.choice.size) * x.cost + x.have * (unitCost(i, x.need, r.shops, r.book) ?? 0) : x.need * (unitCost(i, x.need, r.shops, r.book) ?? 0)
   }
 
   const byShop = new Map<ShopId, { total: number; count: number }>()
@@ -183,4 +183,29 @@ export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
     shops: r.shops.filter((s) => byShop.has(s)).map((shop) => ({ shop, total: pence(byShop.get(shop)!.total), count: byShop.get(shop)!.count })),
     saving: markets.length > 1 && full ? Math.max(0, pence(full.total - total)) : 0,
   }
+}
+
+export interface Trip { shops: ShopId[]; total: number; missing: number }
+
+/** What the same list would come to on different trips, best first. Pass a basket worked out with every shop allowed. */
+export function compareTrips(items: BasketItem[], shops: ShopId[], most: number, minSaving: number): Trip[] {
+  const buying = items.filter((x) => x.status === 'buy')
+  const markets = shops.filter((s) => !shopBy[s].meatOnly)
+  const butchers = shops.filter((s) => shopBy[s].meatOnly)
+  const price = (set: ShopId[]): Trip => {
+    let total = 0
+    let missing = 0
+    for (const x of buying) { const o = x.options.find((y) => set.includes(y.shop)); if (o) total += o.choice.cost; else missing++ }
+    return { shops: set, total: pence(total), missing }
+  }
+  const out: Trip[] = []
+  for (const set of subsets(markets, most)) {
+    let best = price(set)
+    for (const b of butchers) { const t = price([...set, b]); if (t.missing < best.missing || (t.missing === best.missing && t.total <= best.total - minSaving)) best = t }
+    out.push(best)
+  }
+  // Leave out trips where one of the shops makes no difference.
+  return out
+    .filter((t) => !out.some((o) => o !== t && o.shops.length < t.shops.length && o.shops.every((s) => t.shops.includes(s)) && o.missing <= t.missing && o.total <= t.total + 0.005))
+    .sort((a, b) => a.missing - b.missing || a.total - b.total)
 }

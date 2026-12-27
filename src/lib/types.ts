@@ -65,6 +65,8 @@ export interface Line {
   /** How the recipe wrote it, so "2 tbsp" stays "2 tbsp". */
   as: 'g' | 'ml' | 'tbsp' | 'tsp' | 'ea' | 'tin'
   note?: string
+  /** Own recipes keep the words they were written with, such as "large onions". */
+  label?: string
   optional?: boolean
   /** Oil to fry in: most of it stays in the pan, so it counts for less in the nutrition. */
   frying?: boolean
@@ -92,4 +94,6 @@ export interface Recipe {
   own?: boolean
   /** Own recipes can carry their own picture as a data URL. */
   image?: string
+  /** Where an own recipe came from. */
+  source?: string
 }

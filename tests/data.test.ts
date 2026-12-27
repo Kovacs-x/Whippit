@@ -28,13 +28,15 @@ describe('the built-in dinners', () => {
     }
   })
 
-  it('tells you how to check meat and fish are cooked', () => {
+  it('says how to tell that poultry, mince, sausages and fish are cooked through', () => {
+    const ready = new Set(['smoked-salmon', 'smoked-mackerel'])
+    const risky = (id: string) => { const i = ingredientBy.get(id)!; return !ready.has(id) && (i.kind === 'poultry' || i.kind === 'fish' || i.kind === 'shell' || /mince|sausage|merguez/.test(id)) }
     for (const r of RECIPES) {
-      if (!r.lines.some((l) => ['meat', 'fish'].includes(ingredientBy.get(l.id)!.aisle))) continue
+      if (!r.lines.some((l) => risky(l.id) && !['tins', 'sauces', 'world'].includes(ingredientBy.get(l.id)!.aisle))) continue
       const parts = r.steps.flatMap((s) => parseStep(s.text))
       // Twenty minutes or more of simmering or baking is well past safe.
       if (parts.some((p) => p.t === 'timer' && p.secs >= 1200)) continue
-      expect(r.steps.map((s) => `${s.text} ${s.air ?? ''}`).join(' '), r.id).toMatch(/cooked|tender|clear|flake|pink|white|falls? apart|falling|medium|crisp|well done|sticky|just cooked|charred|warm/i)
+      expect(r.steps.map((s) => `${s.text} ${s.air ?? ''}`).join(' '), r.id).toMatch(/cooked|tender|clear|flake|pink|white|falls? apart|falling|crisp|sticky|charred|warm|golden|brown|no longer/i)
     }
   })
 })

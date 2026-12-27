@@ -1,7 +1,7 @@
 import type { Ingredient, Kit, MainGroup, Nutrition, Recipe } from './types.ts'
 import { groupOf, GROUPS } from './diet.ts'
 import { choosePacks, packsAt } from './prices.ts'
-import { needsOf, pickShops, type BasketRules } from './basket.ts'
+import { pickShops, type BasketRules } from './basket.ts'
 import type { ShopId } from './shops.ts'
 import { HALAL_KITCHENS, inSeason, suits, weatherFit, type Taste } from './tastes.ts'
 
@@ -85,62 +85,100 @@ export const mainCarb = (r: Recipe, find: (id: string) => Ingredient | undefined
 
 /** Works out what a set of dinners costs, quickly enough to try thousands. */
 export class Coster {
-  private cache = new Map<string, Map<ShopId, number>>()
-  private shops: ShopId[]
   private r: BasketRules
+  private shops: ShopId[]
+  private slot = new Map<string, number>()
+  private ids: string[] = []
+  /** Cost of an amount at each shop, by ingredient then rounded amount. */
+  private known: Map<number, Map<ShopId, number>>[] = []
+  /** The same, but only the lowest among the shops being visited. */
+  private low: Map<number, number>[] = []
+  private lines = new Map<Recipe, { at: number[]; per: number[] }>()
+  private sum: number[] = []
+  private touched: number[] = []
+
   constructor(r: BasketRules) { this.r = r; this.shops = r.shops }
 
-  private costs(id: string, buy: number): Map<ShopId, number> {
-    const i = this.r.find(id)
-    const step = i?.unit === 'ea' ? 0.25 : 10
-    const q = Math.ceil(buy / step - 1e-6) * step
-    const key = `${id}|${q}`
-    let m = this.cache.get(key)
+  private prep(recipe: Recipe) {
+    let p = this.lines.get(recipe)
+    if (p) return p
+    p = { at: [], per: [] }
+    for (const l of recipe.lines) {
+      if (this.r.always.has(l.id) || this.r.got.has(l.id)) continue
+      let k = this.slot.get(l.id)
+      if (k === undefined) { k = this.ids.length; this.slot.set(l.id, k); this.ids.push(l.id); this.known.push(new Map()); this.low.push(new Map()); this.sum.push(0) }
+      p.at.push(k)
+      p.per.push(l.qty / recipe.serves)
+    }
+    this.lines.set(recipe, p)
+    return p
+  }
+
+  private costs(k: number, q: number): Map<ShopId, number> {
+    let m = this.known[k].get(q)
     if (!m) {
       m = new Map()
-      if (i) for (const s of this.r.shops) {
-        const c = choosePacks(packsAt(i, s, this.r.book), q, i.unit === 'ea')
-        if (c) m.set(s, c.cost)
-      }
-      this.cache.set(key, m)
+      const i = this.r.find(this.ids[k])
+      if (i) for (const s of this.r.shops) { const c = choosePacks(packsAt(i, s, this.r.book), q, i.unit === 'ea'); if (c) m.set(s, c.cost) }
+      this.known[k].set(q, m)
     }
     return m
   }
 
-  private list(dishes: { recipe: Recipe; portions: number }[]): Map<ShopId, number>[] {
-    const out: Map<ShopId, number>[] = []
-    for (const n of needsOf(dishes.map((d, k) => ({ ...d, slot: String(k) }))).values()) {
-      if (this.r.always.has(n.id) || this.r.got.has(n.id)) continue
-      const buy = n.qty - (this.r.have.get(n.id) ?? 0)
-      if (buy <= n.qty * 0.05 + 0.01) continue
-      out.push(this.costs(n.id, buy))
+  /** Runs through what has to be bought, with amounts rounded up a little so the sums can be reused. */
+  private each(dishes: { recipe: Recipe; portions: number }[], go: (k: number, q: number) => void) {
+    for (const d of dishes) {
+      const p = this.prep(d.recipe)
+      for (let n = 0; n < p.at.length; n++) {
+        const k = p.at[n]
+        if (this.sum[k] === 0) this.touched.push(k)
+        this.sum[k] += p.per[n] * d.portions
+      }
     }
-    return out
+    for (const k of this.touched) {
+      const need = this.sum[k]
+      this.sum[k] = 0
+      const buy = need - (this.r.have.get(this.ids[k]) ?? 0)
+      if (buy <= need * 0.05 + 0.01) continue
+      const step = this.r.find(this.ids[k])?.unit === 'ea' ? 0.25 : 10
+      go(k, Math.ceil(buy / step - 1e-6) * step)
+    }
+    this.touched.length = 0
   }
 
   /** Settle which shops these dinners would send you to. */
   settle(dishes: { recipe: Recipe; portions: number }[]) {
-    this.shops = pickShops(this.list(dishes), this.r.shops, new Set(), this.r.maxShops, this.r.minSaving)
+    const list: Map<ShopId, number>[] = []
+    this.each(dishes, (k, q) => list.push(this.costs(k, q)))
+    this.shops = pickShops(list, this.r.shops, new Set(), this.r.maxShops, this.r.minSaving)
+    for (const m of this.low) m.clear()
   }
 
   total(dishes: { recipe: Recipe; portions: number }[]): number {
     let sum = 0
-    for (const c of this.list(dishes)) {
-      let low = Infinity
-      for (const s of this.shops) { const v = c.get(s); if (v !== undefined && v < low) low = v }
-      // Something your shops don't sell means another trip, so treat it as costing a bit.
-      sum += low < Infinity ? low : 4
-    }
+    this.each(dishes, (k, q) => {
+      let v = this.low[k].get(q)
+      if (v === undefined) {
+        v = Infinity
+        const c = this.costs(k, q)
+        for (const s of this.shops) { const x = c.get(s); if (x !== undefined && x < v) v = x }
+        // Something your shops don't sell means another trip, so treat it as costing a bit.
+        if (v === Infinity) v = 4
+        this.low[k].set(q, v)
+      }
+      sum += v
+    })
     return sum
   }
 }
 
-interface Rated extends Candidate { solo: number; group: MainGroup; carb: string; time: number }
+interface Rated extends Candidate { solo: number; group: MainGroup; carb: string; cut: string; time: number }
 
 export function plan(all: Candidate[], p: PlanRules): Plan {
   const rand = rng(p.seed)
   const notes: string[] = []
   const byId = new Map(all.map((c) => [c.recipe.id, c]))
+  const mainCut = (r: Recipe) => r.lines.find((l) => { const a = p.basket.find(l.id)?.aisle; return a === 'meat' || a === 'fish' })?.id ?? r.main
   const fixed = new Set(p.nights.map((n) => n.fixed).filter(Boolean) as string[])
   const open = p.nights.filter((n) => !n.fixed)
   const portionsAll = p.nights.reduce((t, n) => t + n.portions, 0) || 1
@@ -175,14 +213,14 @@ export function plan(all: Candidate[], p: PlanRules): Plan {
     // Well over budget a head is a poor fit however tasty it is.
     s -= Math.max(0, c.perHead - target) * 0.35
     s += rand() * 1.1
-    return { ...c, solo: s, group: groupOf(r), carb: mainCarb(r, p.basket.find), time: timeOn(r, p.kit) }
+    return { ...c, solo: s, group: groupOf(r), carb: mainCarb(r, p.basket.find), cut: mainCut(r), time: timeOn(r, p.kit) }
   })
   const ratedBy = new Map(rated.map((c) => [c.recipe.id, c]))
   const rate = (id: string): Rated | undefined => {
     const c = ratedBy.get(id)
     if (c) return c
     const f = byId.get(id)
-    return f && { ...f, solo: 0, group: groupOf(f.recipe), carb: mainCarb(f.recipe, p.basket.find), time: f.recipe.mins }
+    return f && { ...f, solo: 0, group: groupOf(f.recipe), carb: mainCarb(f.recipe, p.basket.find), cut: mainCut(f.recipe), time: f.recipe.mins }
   }
 
   const nights = [...p.nights].sort((a, b) => a.day - b.day)
@@ -210,8 +248,7 @@ export function plan(all: Candidate[], p: PlanRules): Plan {
       cuisine[c.recipe.cuisine] = (cuisine[c.recipe.cuisine] ?? 0) + 1
       form[c.recipe.form] = (form[c.recipe.form] ?? 0) + 1
       if (c.carb) carb[c.carb] = (carb[c.carb] ?? 0) + 1
-      const cut = c.recipe.lines.find((l) => p.basket.find(l.id)?.aisle === 'meat' || p.basket.find(l.id)?.aisle === 'fish')?.id ?? c.recipe.main
-      main[cut] = (main[cut] ?? 0) + 1
+      main[c.cut] = (main[c.cut] ?? 0) + 1
       if (c.recipe.spice >= 2) hot.n++
       if (prev && nights[k].day - nights[k - 1].day <= 1) {
         if (prev.group === c.group) v -= 0.7
@@ -255,10 +292,10 @@ export function plan(all: Candidate[], p: PlanRules): Plan {
   coster.settle(dishes(state))
 
   let now = value(state, 0.5)
-  let best = { s: [...state], ...now }
+  let best = { s: [...state], v: value(state, 1.5).v }
   const rounds = 1500 + free.length * 300
   for (let t = 0; t < rounds; t++) {
-    if (t === Math.floor(rounds / 3) || t === Math.floor((rounds * 2) / 3)) { coster.settle(dishes(best.s)); now = value(state, 0.5); best = { s: [...best.s], ...value(best.s, 0.5) } }
+    if (t === Math.floor(rounds / 3) || t === Math.floor((rounds * 2) / 3)) { coster.settle(dishes(best.s)); now = value(state, 0.5); best = { s: best.s, v: value(best.s, 1.5).v } }
     const strict = 0.5 + t / rounds
     const heat = 0.5 * (1 - t / rounds) ** 2
     const k = free[Math.floor(rand() * free.length)]
@@ -283,8 +320,8 @@ export function plan(all: Candidate[], p: PlanRules): Plan {
     const next = value(state, strict)
     if (next.v >= now.v || rand() < Math.exp((next.v - now.v) / Math.max(heat, 1e-3))) {
       now = next
-      const fair = value(state, 1.5)
-      if (fair.v > value(best.s, 1.5).v) best = { s: [...state], ...fair }
+      const fair = value(state, 1.5).v
+      if (fair > best.v) best = { s: [...state], v: fair }
     } else for (let q = 0; q < state.length; q++) state[q] = before[q]
   }
   best.s.forEach((c, q) => { state[q] = c })

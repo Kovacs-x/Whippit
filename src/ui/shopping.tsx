@@ -1,0 +1,323 @@
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Info, ListChecks, Pencil, Plus, Printer, Repeat, Search, Share2, ShoppingBasket, Store, Trash2 } from 'lucide-react'
+import type { Aisle, Ingredient } from '../lib/types.ts'
+import { amountOf, money, title, weight } from '../lib/format.ts'
+import { CHECK } from '../lib/method.ts'
+import { hasItems, ITEM_AISLES, loadItems, searchItems, sizeText, type ShopItem } from '../lib/items.ts'
+import { ANY_SIZE, packsAt, type PackChoice, type ShopPack } from '../lib/prices.ts'
+import { isMeat, sells, shopBy, SHOPS, type ShopId } from '../lib/shops.ts'
+import { addWeeks, DAYS_SHORT, longDate, weekName, weekRange, type WeekId } from '../lib/weeks.ts'
+import { book, dishesOf, findIng, listOf, shopsOf, thisWeek, tripOf, tripsOf, weekBudget, type Extra, type List, type ListItem, type Tick } from '../state/house.ts'
+import { addExtra, alreadyGot, buyFrom, cupboard, editExtra, setPrice, setProduct, setStock, setTrip, tick, tickExtra } from '../state/actions.ts'
+import { prefs } from '../state/prefs.ts'
+import { Button, Card, Chip, cx, Dot, Empty, IconButton, Meter, PageHead, Price, Sheet, ShopName, To, toast, Toggle, useKept } from './kit.tsx'
+import { go } from './nav.ts'
+import { LivePrices } from './live.tsx'
+
+export const AISLES: [Aisle, string][] = [
+  ['veg', 'Fruit and veg'], ['meat', 'Meat'], ['fish', 'Fish'], ['dairy', 'Milk, cheese and eggs'], ['chilled', 'Chilled'], ['bakery', 'Bread'], ['tins', 'Tins and jars'], ['dry', 'Rice, pasta and pulses'], ['world', 'World food'], ['sauces', 'Oils, sauces and stock'], ['spices', 'Herbs and spices'], ['baking', 'Baking and nuts'], ['frozen', 'Frozen'], ['other', 'Everything else'],
+]
+
+/** "2 × 400g tins", "1kg bag", "3 loose". */
+export function packText(c: PackChoice): string {
+  return c.packs.map(({ pack, count }) => {
+    if (pack.size >= ANY_SIZE) return ''
+    if (pack.label === 'loose' || pack.label === 'each') return String(count * pack.size)
+    return count > 1 ? `${count} × ${pack.label}` : pack.label
+  }).filter(Boolean).join(' and ')
+}
+export const itemName = (i: Ingredient, halal: boolean) => title(halal && isMeat(i) ? `halal ${i.many}` : i.many)
+const sourceText = (p: Pick<ShopPack, 'source' | 'at'>) => (p.source === 'you' ? `Your price${p.at ? `, ${longDate(p.at)}` : ''}` : p.source === 'live' ? `Checked ${p.at ? longDate(p.at) : 'online'}` : 'Our estimate')
+const needText = (i: Ingredient, qty: number) => { const a = amountOf(i, qty, i.unit === 'ea' ? 'ea' : i.unit, prefs().units); return i.unit === 'ea' && !i.packs.length ? '' : a.amount }
+
+function Row({ x, onOpen, onTick }: { x: ListItem; onOpen: () => void; onTick: () => void }) {
+  const p = prefs()
+  const days = [...new Set(x.uses.map((u) => Number(u.slot[0])))].sort()
+  return (
+    <li className={cx('buy', x.tick && 'done')}>
+      <button type="button" className="tick-btn" role="checkbox" aria-checked={!!x.tick} aria-label={`${x.ing.many}: ${x.tick ? 'bought' : 'not bought yet'}`} onClick={onTick}><span className="tick" aria-hidden>{x.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
+      <button type="button" className="buy-body" onClick={onOpen}>
+        <span className="grow"><b>{x.choice?.packs[0].pack.product ? title(x.choice.packs[0].pack.product) : itemName(x.ing, p.halal.on)}</b><span className="soft small-text block">{[x.short ? `${needText(x.ing, x.short)} more` : x.choice && packText(x.choice), days.length < 5 ? days.map((d) => DAYS_SHORT[d]).join(', ') : 'most nights'].filter(Boolean).join(' · ')}</span></span>
+        {x.cost > 0 ? <Price n={x.cost} className={x.choice?.packs[0].pack.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft small-text">No price</span>}
+      </button>
+    </li>
+  )
+}
+
+function ExtraRow({ e, week, shop, onEdit }: { e: Extra & { id: string; tick?: Tick }; week: WeekId; shop: ShopId; onEdit: () => void }) {
+  return (
+    <li className={cx('buy', e.tick && 'done')}>
+      <button type="button" className="tick-btn" role="checkbox" aria-checked={!!e.tick} aria-label={`${e.name}: ${e.tick ? 'bought' : 'not bought yet'}`} onClick={() => tickExtra(week, e, shop)}><span className="tick" aria-hidden>{e.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
+      <button type="button" className="buy-body" onClick={onEdit}><span className="grow"><b>{e.name}</b><span className="soft small-text block">{[e.note, e.every ? 'every week' : 'you added this'].filter(Boolean).join(' · ')}</span></span>{e.price ? <Price n={e.price} /> : <span className="soft small-text">No price</span>}</button>
+    </li>
+  )
+}
+
+/** Loads a shop's products when they're needed. */
+export function useItems(shop: ShopId | null) {
+  const [state, set] = useState<{ shop: ShopId | null; items: ShopItem[]; bad?: boolean }>({ shop: null, items: [] })
+  useEffect(() => {
+    if (!shop || !hasItems(shop)) return
+    let on = true
+    loadItems(shop).then((items) => { if (on) set({ shop, items }) }, () => { if (on) set({ shop, items: [], bad: true }) })
+    return () => { on = false }
+  }, [shop])
+  return { items: state.shop === shop ? state.items : [], loading: !!shop && hasItems(shop) && state.shop !== shop, bad: state.shop === shop && !!state.bad }
+}
+
+function AddSheet({ week, shop, edit, onClose }: { week: WeekId; shop: ShopId; edit?: Extra & { id: string }; onClose: () => void }) {
+  const [name, setName] = useState(edit?.name ?? '')
+  const [price, setP] = useState(edit?.price ? edit.price.toFixed(2) : '')
+  const [every, setEvery] = useState(!!edit?.every)
+  const [at, setAt] = useState<ShopId>(edit?.shop ?? shop)
+  const [picked, setPicked] = useState<ShopItem | null>(null)
+  const { items } = useItems(hasItems(at) ? at : null)
+  const q = useDeferredValue(name)
+  const p = prefs()
+  const hits = useMemo(() => (q.trim().length > 1 && !picked && q !== edit?.name ? searchItems(items, q, { halal: p.halal.on, most: 12 }) : []), [items, q, picked, p.halal.on, edit?.name])
+  const save = (i?: ShopItem) => {
+    const n = (i ? fullName(i) : name).trim()
+    if (!n) return
+    const code = (i ?? picked)?.code ?? edit?.code
+    const e: Extra = { name: n, shop: at, week: edit?.week ?? week, ...(Number(price) > 0 ? { price: Number(price) } : {}), ...(every ? { every } : {}), ...(code ? { code } : {}) }
+    const undo = edit ? editExtra(edit.id, e) : addExtra(e)
+    onClose()
+    toast(edit ? 'Saved' : `${n} added`, undo)
+  }
+  return (
+    <Sheet tall={!edit} title={edit ? 'Change it' : 'Add to the list'} onClose={onClose} foot={<>{edit && <Button look="danger" icon={Trash2} onClick={() => { const undo = editExtra(edit.id, null); onClose(); toast(`${edit.name} removed`, undo) }}>Remove</Button>}<Button wide icon={edit ? Check : Plus} disabled={!name.trim()} onClick={() => save()}>{edit ? 'Save' : 'Add'}</Button></>}>
+      <div className="chips scroll" role="group" aria-label="Shop">{shopsOf(p).filter((s) => !shopBy[s].meatOnly).map((s) => <Chip key={s} on={at === s} onClick={() => setAt(s)}>{shopBy[s].name}</Chip>)}</div>
+      <div className="field"><label htmlFor="x-name">What do you need?</label><input id="x-name" value={name} autoComplete="off" placeholder="Washing-up liquid, milk, bananas…" maxLength={90} onChange={(e) => { setName(e.target.value); setPicked(null) }} onKeyDown={(e) => { if (e.key === 'Enter') save() }} /></div>
+      {hits.length > 0 && <ul className="products" aria-label={`Sold at ${shopBy[at].name}`}>{hits.map((i) => <li key={i.code}><button type="button" onClick={() => { setName(fullName(i)); setPicked(i) }}><span className="grow"><b>{i.name}</b><span className="soft small-text block">{[i.brand, sizeText(i)].filter(Boolean).join(' · ')}</span></span><ItemFlags i={i} /></button></li>)}</ul>}
+      <div className="row"><div className="field grow"><label htmlFor="x-price">Price, if you know it</label><div className="pound"><span aria-hidden>£</span><input id="x-price" inputMode="decimal" value={price} placeholder="0.00" onChange={(e) => setP(e.target.value.replace(/[^\d.]/g, ''))} /></div></div></div>
+      <Toggle label="We buy this every week" on={every} onChange={setEvery} />
+    </Sheet>
+  )
+}
+const fullName = (i: ShopItem) => `${i.name}${sizeText(i) ? ` ${sizeText(i)}` : ''}`
+export const ItemFlags = ({ i }: { i: ShopItem }) => i.halal ? <span className="tag good">Halal</span> : i.avoid ? <span className="tag bad">{i.avoid === 'pork' ? 'Pork or gelatine' : 'Has alcohol'}</span> : i.meat && prefs().halal.on ? <span className="tag">Check it’s halal</span> : null
+
+/** Picks the exact product a household buys for an ingredient. */
+function ProductSheet({ ing, shop, onClose }: { ing: Ingredient; shop: ShopId; onClose: () => void }) {
+  const { items, loading, bad } = useItems(shop)
+  const [q, setQ] = useState(ing.one.replace(/^(halal|fresh|raw|dried|ground|plain|firm) /, '').replace(/,.*$/, ''))
+  const [pick, setPick] = useState<ShopItem | null>(null)
+  const [price, setP] = useState('')
+  const [size, setSize] = useState('')
+  const p = prefs()
+  const found = useDeferredValue(q)
+  const hits = useMemo(() => (found.trim() ? searchItems(items, found, { halal: p.halal.on, most: 60 }) : []), [items, found, p.halal.on])
+  const unit = ing.unit === 'ea' ? 'ea' : ing.unit
+  const choose = (i: ShopItem) => { setPick(i); setSize(i.size && (i.unit === unit || (unit === 'g' && i.unit === 'ml') || (unit === 'ml' && i.unit === 'g')) ? String(i.size) : unit === 'ea' && i.size && i.unit === 'g' && ing.each ? String(Math.max(1, Math.round(i.size / ing.each))) : '') }
+  const save = () => {
+    const undo = setProduct(shop, ing.id, { code: pick!.code, name: fullName(pick!), brand: pick!.brand, size: Number(size), ...(Number(price) > 0 ? { price: Number(price) } : {}), at: new Date().toISOString() })
+    onClose()
+    toast('We’ll use that one from now on', undo)
+  }
+  return (
+    <Sheet tall title={pick ? 'Is this right?' : `${title(ing.many)} at ${shopBy[shop].name}`} onClose={onClose}
+      head={!pick && <div className="sheet-tools"><div className="search"><Search size={19} aria-hidden /><input type="search" aria-label="Search products" value={q} onChange={(e) => setQ(e.target.value)} /></div></div>}
+      foot={pick && <><Button look="quiet" onClick={() => setPick(null)}>Back</Button><Button wide icon={Check} disabled={!(Number(size) > 0)} onClick={save}>Use this one</Button></>}>
+      {pick ? (
+        <>
+          <p><b>{pick.name}</b><span className="soft block">{pick.brand}</span></p>
+          <ItemFlags i={pick} />
+          <div className="field"><label htmlFor="p-size">{unit === 'ea' ? 'How many in the pack?' : `Pack size in ${unit === 'g' ? 'grams' : 'ml'}`}</label><input id="p-size" inputMode="decimal" value={size} onChange={(e) => setSize(e.target.value.replace(/[^\d.]/g, ''))} /></div>
+          <div className="field"><label htmlFor="p-price">Price, if you know it</label><div className="pound"><span aria-hidden>£</span><input id="p-price" inputMode="decimal" value={price} placeholder="0.00" onChange={(e) => setP(e.target.value.replace(/[^\d.]/g, ''))} /></div></div>
+        </>
+      ) : loading ? <p className="soft center" role="status">Fetching {shopBy[shop].name}’s products…</p> : bad ? <p className="warn">We couldn’t fetch the products. Check you’re online and try again.</p> : (
+        <>
+          <ul className="products">{hits.map((i) => <li key={i.code}><button type="button" onClick={() => choose(i)}><span className="grow"><b>{i.name}</b><span className="soft small-text block">{[i.brand, sizeText(i)].filter(Boolean).join(' · ')}</span></span><ItemFlags i={i} /></button></li>)}</ul>
+          {!hits.length && <p className="soft center">Nothing matches. Try fewer words.</p>}
+        </>
+      )}
+    </Sheet>
+  )
+}
+
+function ItemSheet({ x, week, onClose }: { x: ListItem; week: WeekId; onClose: () => void }) {
+  const p = prefs()
+  const i = x.ing
+  const [fix, setFix] = useState<ShopId | null>(null)
+  const [product, setProductFor] = useState<ShopId | null>(null)
+  const names = new Map(dishesOf(week).map((d) => [d.recipe.id, d.recipe.title]))
+  const at = x.shop ?? x.options[0]?.shop
+  const pinned = x.options.length > 1
+  const chosen = at ? book().products.get(`${at}:${i.id}`) : undefined
+  const left = x.left > 0 && x.status === 'buy' && !i.staple ? x.left : 0
+  return (
+    <Sheet title={itemName(i, p.halal.on)} onClose={onClose}>
+      <ul className="uses">{x.uses.map((u, k) => <li key={k}><b>{DAYS_SHORT[Number(u.slot[0])]}</b><To to={`/recipe/${u.recipe}/${week}/${u.slot}`} className="grow">{names.get(u.recipe)}</To><span className="soft">{needText(i, u.qty)}</span></li>)}</ul>
+      {x.have > 0 && <p className="note small-text">You should have {needText(i, x.have)} already.</p>}
+      {left > 0 && needText(i, left) && <p className="soft small-text">About {needText(i, left)} will be left over{i.keeps >= 7 ? ', and it keeps, so next week’s dinners can use it' : i.freezes ? '. It freezes well' : ''}.</p>}
+      {p.halal.on && CHECK[i.id] && <p className="note small-text"><Info size={16} aria-hidden /> {CHECK[i.id]}</p>}
+
+      <h3>Where to buy it</h3>
+      {x.options.length ? (
+        <ul className="offers">
+          {x.options.map((o) => { const s = o.choice.packs[0].pack; const here = o.shop === x.shop; return (
+            <li key={o.shop} className={cx(here && 'here')}>
+              <button type="button" className="offer" disabled={!pinned} aria-pressed={here} onClick={() => { const undo = buyFrom(week, i.id, o.shop); toast(`Moved to ${shopBy[o.shop].name}`, undo) }}><span className="radio" aria-hidden /><span className="grow"><ShopName shop={o.shop} /><span className="soft small-text block">{[s.product ?? packText(o.choice), sourceText(s)].filter(Boolean).join(' · ')}</span></span>{o.choice.cost > 0 ? <Price n={o.choice.cost} className={s.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft">No price</span>}</button>
+              <IconButton icon={Pencil} size={18} label={`Correct the price at ${shopBy[o.shop].name}`} onClick={() => setFix(fix === o.shop ? null : o.shop)} />
+              {fix === o.shop && <FixPrice ing={i} shop={o.shop} onDone={() => setFix(null)} />}
+            </li>
+          ) })}
+        </ul>
+      ) : <p className="warn">{isMeat(i) && p.halal.on && !p.halal.shops.length ? <>You haven’t said where you buy halal meat. <To to="/you/shops">Choose now</To>.</> : <>None of your shops usually sell this. {SHOPS.filter((s) => sells(s, i, { on: false, shops: [] }) && !s.meatOnly).slice(0, 4).map((s) => s.name).join(', ')} do.</>}</p>}
+
+      <LivePrices ing={i} shops={x.options.map((o) => o.shop)} />
+
+      <ul className="menu">
+        <li><button type="button" onClick={() => { const undo = i.staple ? cupboard(i.id, true) : alreadyGot(week, i.id, true); onClose(); toast('Off the list', undo) }}><Check aria-hidden />We’ve already got it</button></li>
+        {at && hasItems(at) && <li><button type="button" onClick={() => setProductFor(at)}><Store aria-hidden />{chosen ? 'Change' : 'Choose'} the exact product at {shopBy[at].name}</button></li>}
+        {at && chosen && <li><button type="button" onClick={() => { const undo = setProduct(at, i.id, null); toast('Back to any brand', undo) }}><Repeat aria-hidden />Any brand will do</button></li>}
+        {at && shopBy[at].search && <li><a href={shopBy[at].search!(i.one.replace(/^halal /, ''))} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />See it on {shopBy[at].name}’s website</a></li>}
+      </ul>
+      {product && <ProductSheet ing={i} shop={product} onClose={() => setProductFor(null)} />}
+    </Sheet>
+  )
+}
+
+function FixPrice({ ing, shop, onDone }: { ing: Ingredient; shop: ShopId; onDone: () => void }) {
+  const packs = packsAt(ing, shop, book())
+  const [v, setV] = useState<Record<number, string>>({})
+  const save = () => {
+    const undos = Object.entries(v).filter(([, t]) => Number(t) > 0).map(([size, t]) => setPrice(shop, ing.id, Number(size), Math.round(Number(t) * 100) / 100))
+    onDone()
+    if (undos.length) toast('Thanks, we’ll remember that', () => undos.forEach((u) => u()))
+  }
+  return (
+    <form className="fix" onSubmit={(e) => { e.preventDefault(); save() }}>
+      {packs.map((k) => <div key={k.size} className="row"><label className="grow" htmlFor={`fix-${k.size}`}>{title(k.product ?? k.label)}{k.source === 'you' && <button type="button" className="text-link small-text" onClick={() => { const undo = setPrice(shop, ing.id, k.size, null); toast('Back to our estimate', undo) }}>use our estimate</button>}</label><div className="pound"><span aria-hidden>£</span><input id={`fix-${k.size}`} inputMode="decimal" placeholder={k.price ? k.price.toFixed(2) : '0.00'} value={v[k.size] ?? ''} onChange={(e) => setV({ ...v, [k.size]: e.target.value.replace(/[^\d.]/g, '') })} /></div></div>)}
+      <Button small look="deep">Save {packs.length > 1 ? 'prices' : 'price'}</Button>
+    </form>
+  )
+}
+
+function TripSheet({ week, onClose }: { week: WeekId; onClose: () => void }) {
+  const p = prefs()
+  const trips = tripsOf(week)
+  const best = [1, 2, 3].flatMap((n) => trips.filter((t) => t.shops.filter((s) => !shopBy[s].meatOnly).length === n).slice(0, n === 1 ? 6 : 3))
+  const now = listOf(week)
+  const used = now.shops.filter((s) => !shopBy[s.shop].meatOnly).map((s) => s.shop).sort().join()
+  const least = Math.min(...best.filter((t) => t.missing === Math.min(...best.map((b) => b.missing))).map((t) => t.total))
+  const pick = (shops: ShopId[] | null) => { const undo = setTrip(week, shops); onClose(); toast(shops ? `Shopping at ${shops.map((s) => shopBy[s].name).join(' and ')}` : 'Back to our pick', undo) }
+  return (
+    <Sheet title="Where shall we shop?" onClose={onClose} foot={tripOf(week) && <Button look="quiet" wide onClick={() => pick(null)}>Let the app choose</Button>}>
+      <p className="soft">The same list, priced on different trips. More stops can cost less.</p>
+      <ul className="trips">
+        {best.sort((a, b) => a.missing - b.missing || a.total - b.total).map((t) => { const markets = t.shops.filter((s) => !shopBy[s].meatOnly); const on = [...markets].sort().join() === used; return (
+          <li key={t.shops.join()}><button type="button" className={cx('trip', on && 'on')} aria-pressed={on} onClick={() => pick(markets)}><span className="radio" aria-hidden /><span className="grow"><span className="trip-shops">{t.shops.map((s) => <ShopName key={s} shop={s} />)}</span>{t.missing > 0 && <span className="soft small-text block">Won’t have {t.missing} {t.missing === 1 ? 'thing' : 'things'}</span>}{t.total <= least + 0.005 && !t.missing && <span className="tag good">Cheapest</span>}</span><Price n={t.total} /></button></li>
+        ) })}
+      </ul>
+      <p className="soft small-text">We only suggest an extra supermarket when it saves £{p.minSaving} or more. <To to="/you/shops" className="text-link">Change that</To></p>
+    </Sheet>
+  )
+}
+
+export function listText(list: List, week: WeekId): string {
+  const p = prefs()
+  const out: string[] = [`Shopping for ${weekRange(week)}`]
+  for (const s of list.shops) {
+    out.push('', shopBy[s.shop].name.toUpperCase())
+    for (const x of list.items) if (x.shop === s.shop && x.status === 'buy' && !x.tick) out.push(`- ${itemName(x.ing, p.halal.on)}${x.choice && packText(x.choice) ? `, ${packText(x.choice)}` : ''}`)
+    for (const e of list.extras) if (e.shop === s.shop && !e.tick) out.push(`- ${e.name}`)
+  }
+  return out.join('\n')
+}
+
+export function ShoppingPage({ week }: { week: WeekId }) {
+  const list = listOf(week)
+  const p = prefs()
+  const [tab, setTab] = useKept<ShopId | 'all'>(`tab:${week}`, 'all')
+  const [open, setOpen] = useState<string | null>(null)
+  const [add, setAdd] = useState<boolean | string>(false)
+  const [trip, setTrips] = useState(false)
+  const [sharing, setSharing] = useState(false)
+  const shown = tab !== 'all' && list.shops.some((s) => s.shop === tab) ? tab : 'all'
+  const total = list.total + list.extrasTotal
+  const inTab = (s: ShopId | null | undefined) => shown === 'all' || s === shown
+  const todo = list.items.filter((x) => x.status === 'buy' && !x.tick && x.shop && inTab(x.shop))
+  const done = list.items.filter((x) => x.status === 'buy' && x.tick && inTab(x.shop))
+  const extras = list.extras.filter((e) => inTab(e.shop))
+  const home = list.items.filter((x) => x.status !== 'buy')
+  const missing = list.items.filter((x) => list.missing.includes(x.id) && !x.tick)
+  const x = open ? list.items.find((y) => y.id === open) : undefined
+  const edit = typeof add === 'string' ? list.extras.find((e) => e.id === add) : undefined
+  const trips = tripsOf(week)
+  const more = list.shops.filter((s) => !shopBy[s.shop].meatOnly).length > 1
+  const cheaper = trips.find((t) => !t.missing && t.total < list.total - 2)
+  const empty = !list.items.length && !list.extras.length
+  const ended = useRef(false)
+  useEffect(() => { if (list.count > 0 && list.done === list.count && !ended.current) { ended.current = true; toast('That’s everything. Well shopped.') } else if (list.done < list.count) ended.current = false }, [list.count, list.done])
+  const share = async (how: 'share' | 'copy' | 'print') => {
+    setSharing(false)
+    if (how === 'print') return setTimeout(() => print(), 50)
+    const t = listText(list, week)
+    try { if (how === 'share' && navigator.share) await navigator.share({ title: 'Shopping list', text: t }); else { await navigator.clipboard.writeText(t); toast('List copied') } } catch { /* They changed their mind. */ }
+  }
+  return (
+    <div className="shopping">
+      <PageHead title="Shopping" sub={`${weekName(week)}${weekName(week).includes('–') ? '' : `, ${weekRange(week)}`}`} tools={<><IconButton icon={ChevronLeft} label="Week before" className="on-deep" size={26} onClick={() => go(`/shopping/${addWeeks(week, -1)}`, true)} /><IconButton icon={ChevronRight} label="Week after" className="on-deep" size={26} onClick={() => go(`/shopping/${addWeeks(week, 1)}`, true)} /></>}>
+        {!empty && <>
+          <div className="money"><div className="row"><span className="grow"><b className="total">{money(total)}</b>{list.extrasTotal > 0 ? ` with ${money(list.extrasTotal)} of extras` : ` of £${Math.round(weekBudget(week))}`}</span><span>{list.done} of {list.count} in the trolley</span></div><Meter value={list.done} max={list.count * 1.1} label={`${list.done} of ${list.count} bought`} /></div>
+          {list.shops.length > 1 && <div className="shop-tabs scroll" role="tablist" aria-label="Shops">
+            {[{ id: 'all' as const, name: 'All', n: list.count - list.done, t: total }, ...list.shops.map((s) => ({ id: s.shop, name: shopBy[s.shop].name, n: list.items.filter((y) => y.shop === s.shop && y.status === 'buy' && !y.tick).length + list.extras.filter((e) => e.shop === s.shop && !e.tick).length, t: s.total }))].map((t) => <button key={t.id} type="button" role="tab" aria-selected={shown === t.id} onClick={() => setTab(t.id)}>{t.id !== 'all' && <Dot shop={t.id} />}<span><b>{t.name}</b><small>{t.n ? `${t.n} left, ` : 'Done, '}{money(t.t)}</small></span></button>)}
+          </div>}
+        </>}
+      </PageHead>
+      <main id="main" className="stack">
+        {empty ? <Empty icon={ShoppingBasket} title="Nothing to buy yet"><p className="soft">Plan some dinners and the list writes itself.</p><Button onClick={() => go(`/plan/${week}`)}>Plan the week</Button><Button look="quiet" icon={Plus} onClick={() => setAdd(true)}>Add something</Button></Empty> : <>
+          <div className="row tools"><Button look="deep" small icon={Plus} onClick={() => setAdd(true)}>Add</Button><Button look="quiet" small icon={ArrowLeftRight} onClick={() => setTrips(true)}>Compare shops</Button><span className="grow" /><IconButton icon={Share2} label="Share or print the list" onClick={() => setSharing(true)} /></div>
+          {more && list.saving >= 1 && !tripOf(week) && <p className="note">Splitting the shop saves you {money(list.saving)} this week.</p>}
+          {!more && cheaper && !list.done && <p className="note row"><span className="grow">{cheaper.shops.filter((s) => !shopBy[s].meatOnly).map((s) => shopBy[s].name).join(' and ')} would be {money(list.total - cheaper.total)} cheaper.</span><Button look="quiet" small onClick={() => setTrips(true)}>Compare</Button></p>}
+          {missing.length > 0 && <Card className="aisle"><h2>Not usually at your shops</h2><ul>{missing.map((y) => <li key={y.id} className="buy"><button type="button" className="buy-body" onClick={() => setOpen(y.id)}><span className="grow"><b>{itemName(y.ing, p.halal.on)}</b><span className="soft small-text block">{isMeat(y.ing) ? 'Say where you buy halal meat' : `Try ${SHOPS.filter((s) => sells(s, y.ing, { on: false, shops: [] }) && !s.meatOnly && !p.shops.includes(s.id)).slice(0, 3).map((s) => s.name).join(', ')}`}</span></span><ChevronRight size={20} aria-hidden /></button></li>)}</ul></Card>}
+          <div className="aisles">
+            {AISLES.map(([a, name]) => { const rows = todo.filter((y) => y.ing.aisle === a); return rows.length > 0 && <Card key={a} className="aisle"><h2>{name}<span>{rows.length}</span></h2><ul>{rows.map((y) => <Row key={y.id} x={y} onOpen={() => setOpen(y.id)} onTick={() => tick(week, y)} />)}</ul></Card> })}
+            {extras.some((e) => !e.tick) && <Card className="aisle"><h2>Added by you<span>{extras.filter((e) => !e.tick).length}</span></h2><ul>{extras.filter((e) => !e.tick).map((e) => <ExtraRow key={e.id} e={e} week={week} shop={e.shop ?? p.shops[0]} onEdit={() => setAdd(e.id)} />)}</ul></Card>}
+          </div>
+          {done.length + extras.filter((e) => e.tick).length > 0 && <details className="card aisle folded" open={list.done === list.count}><summary><h2>In the trolley<span>{done.length + extras.filter((e) => e.tick).length}</span></h2><ChevronDown aria-hidden /></summary><ul>{done.map((y) => <Row key={y.id} x={y} onOpen={() => setOpen(y.id)} onTick={() => tick(week, y)} />)}{extras.filter((e) => e.tick).map((e) => <ExtraRow key={e.id} e={e} week={week} shop={e.shop ?? p.shops[0]} onEdit={() => setAdd(e.id)} />)}</ul></details>}
+          {home.length > 0 && <details className="card aisle folded"><summary><h2>Already at home<span>{home.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{home.map((y) => <li key={y.id} className="buy"><span className="buy-body"><span className="grow"><b>{title(y.ing.many)}</b><span className="soft small-text block">{y.status === 'cupboard' ? 'In the cupboard' : needText(y.ing, y.need) ? `You need ${needText(y.ing, y.need)}` : ''}</span></span><Button look="quiet" small onClick={() => { const undo = y.status === 'cupboard' ? cupboard(y.id, false) : both(alreadyGot(week, y.id, false), setStock(y.id, null, `${week < thisWeek() ? thisWeek() : week}`)); toast(`${title(y.ing.many)} is on the list`, undo) }}>We’re out</Button></span></li>)}</ul></details>}
+          {list.spare.length > 0 && <details className="card aisle folded"><summary><h2>Bought but not on the menu<span>{list.spare.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{list.spare.map((y) => <li key={y.ing.id} className="buy"><span className="buy-body"><span className="grow"><b>{title(y.ing.many)}</b><span className="soft small-text block">{weightOrCount(y.ing, y.tick.q)}</span></span><To to={`/discover?with=${y.ing.id}`} className="btn quiet small">Use it up</To></span></li>)}</ul></details>}
+          <p className="soft small-text center">{list.used > 0 && <>About {money(list.used)} of this gets eaten this week. </>}Prices in grey are estimates. <To to="/you/prices" className="text-link">How prices work</To></p>
+        </>}
+      </main>
+      {x && <ItemSheet x={x} week={week} onClose={() => setOpen(null)} />}
+      {add && <AddSheet week={week} shop={shown !== 'all' && !shopBy[shown].meatOnly ? shown : list.shops.find((s) => !shopBy[s.shop].meatOnly)?.shop ?? p.shops[0] ?? 'tesco'} edit={edit} onClose={() => setAdd(false)} />}
+      {trip && <TripSheet week={week} onClose={() => setTrips(false)} />}
+      {sharing && <Sheet title="Share the list" onClose={() => setSharing(false)}><ul className="menu">{'share' in navigator && <li><button type="button" onClick={() => void share('share')}><Share2 aria-hidden />Send it to someone</button></li>}<li><button type="button" onClick={() => void share('copy')}><ListChecks aria-hidden />Copy as text</button></li><li><button type="button" onClick={() => void share('print')}><Printer aria-hidden />Print it</button></li></ul></Sheet>}
+    </div>
+  )
+}
+const both = (a: () => void, b: () => void) => () => { b(); a() }
+const weightOrCount = (i: Ingredient, q: number) => (i.unit === 'ea' ? `${Math.round(q)} ${q > 1 ? i.many : i.one}` : weight(q, i.unit, prefs().units))
+
+/** Everything a shop sells, to search or browse. */
+export function ShopPage({ shop }: { shop: ShopId }) {
+  const s = shopBy[shop] ?? shopBy.tesco
+  const { items, loading, bad } = useItems(s.id)
+  const [q, setQ] = useKept(`shop-q:${s.id}`, '')
+  const [aisle, setAisle] = useKept<string>(`shop-a:${s.id}`, '')
+  const [only, setOnly] = useKept('halal-only', false)
+  const [most, setMost] = useState(60)
+  const p = prefs()
+  const found = useDeferredValue(q)
+  const hits = useMemo(() => searchItems(items, found, { aisle: aisle || undefined, halal: p.halal.on, halalOnly: only, most: 4000 }), [items, found, aisle, only, p.halal.on])
+  const week = thisWeek()
+  return (
+    <div>
+      <PageHead title={s.name} sub={items.length ? `${hits.length.toLocaleString('en-GB')} products` : 'What they sell'} up="/shopping" />
+      <main id="main" className="stack">
+        <div className="search big"><Search size={20} aria-hidden /><input type="search" aria-label={`Search ${s.name}`} placeholder={`Search ${s.name}`} value={q} onChange={(e) => { setQ(e.target.value); setMost(60) }} /></div>
+        <div className="chips scroll" role="group" aria-label="Aisle">{p.halal.on && <Chip on={only} onClick={() => setOnly(!only)}>Labelled halal</Chip>}{Object.entries(ITEM_AISLES).map(([id, name]) => <Chip key={id} on={aisle === id} onClick={() => { setAisle(aisle === id ? '' : id); setMost(60) }}>{name}</Chip>)}</div>
+        {loading && <p className="soft center" role="status">Fetching the list…</p>}
+        {bad && <p className="warn">We couldn’t fetch the list. Check you’re online and try again.</p>}
+        <ul className="products card">{hits.slice(0, most).map((i) => <li key={i.code}><div className="product"><span className="grow"><b>{i.name}</b><span className="soft small-text block">{[i.brand, sizeText(i)].filter(Boolean).join(' · ')}</span><ItemFlags i={i} /></span><IconButton icon={Plus} label={`Add ${i.name} to the list`} onClick={() => { const undo = addExtra({ name: fullName(i), shop: s.id, week, code: i.code }); toast(`${i.name} added`, undo) }} /></div></li>)}</ul>
+        {hits.length > most && <Button look="quiet" wide onClick={() => setMost(most + 100)}>Show more</Button>}
+        {!loading && !bad && !hits.length && <p className="soft center">Nothing matches that.</p>}
+        <p className="soft small-text">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, where shoppers scan what’s on the shelves, so some things will be missing or out of date.{p.halal.on && ' Anything listing pork, gelatine or alcohol is hidden. Always check the label.'}</p>
+      </main>
+    </div>
+  )
+}
+export { findIng }

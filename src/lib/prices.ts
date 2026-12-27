@@ -18,10 +18,17 @@ export interface PriceBook {
   halal: HalalRules
 }
 
+/** Stands for "however much you need" of something we have no pack sizes for. */
+export const ANY_SIZE = 1e6
+
 /** Everything this shop sells the ingredient in, each with the best price we know. */
 export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPack[] {
   const shop = shopBy[shopId]
   if (!shop || !sells(shop, i, book.halal)) return []
+  if (!i.packs.length && !book.products.has(`${shopId}:${i.id}`)) {
+    const known = book.known.get(priceKey(shopId, i.id, ANY_SIZE))
+    return [{ size: ANY_SIZE, label: 'as much as you need', price: known?.price ?? 0, source: known?.source ?? 'estimate', at: known?.at }]
+  }
   const pick = book.products.get(`${shopId}:${i.id}`)
   const packs: Pack[] = pick
     ? [{ size: pick.size, label: pick.name, price: guessFor(i, pick.size) }]
