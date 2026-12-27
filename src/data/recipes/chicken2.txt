@@ -1,5 +1,5 @@
 == chicken-karahi
-Chicken karahi | Pakistani | chicken | curry | 40 | hob | family batch | 2
+Chicken Karahi | Pakistani | chicken | curry | 40 | hob | family batch | 2
 Fast-cooked in a hot pan with tomatoes, ginger and green chilli until the oil rises. Scoop it up with hot naan.
 800g chicken-thigh, in chunks
 4 tbsp oil
@@ -24,7 +24,7 @@ Turn the heat low and stir in {yoghurt} a spoonful at a time, then {garam-masala
 Scatter with the {ginger 15g} matchsticks and {coriander} and serve with warm {naan}.
 
 == tandoori-chicken-pilau
-Tandoori chicken & pea pilau | Indian | chicken | roast | 15/55 | oven hob | family | 1
+Tandoori Chicken & Pea Pilau | Indian | chicken | roast | 15/55 | oven hob | family | 1
 Charred, spice-crusted chicken legs on a bed of fragrant rice and peas.
 1000g chicken-drumstick, slashed
 200g yoghurt
@@ -48,7 +48,7 @@ Tip {peas} over the rice, put the lid back on and leave off the heat for [8 min]
 Stir {cucumber} into the last {yoghurt 100g} with a pinch of salt and serve alongside.
 
 == street-chicken-rice
-Street-cart chicken & rice | American | chicken | bowl | 40 | hob | family treat | 1
+Street-Cart Chicken & Rice | American | chicken | bowl | 40 | hob | family treat | 1
 The New York halal-cart classic: spiced chicken over yellow rice with salad, white sauce and as much hot sauce as you dare.
 700g chicken-thigh
 1 lemon
@@ -76,7 +76,7 @@ Whisk {yoghurt}, {mayonnaise}, the last {garlic 1}, the juice of {lemon 0.5} and
 Pile up rice, chicken, {lettuce}, {tomato} and {red-onion}. Drizzle with white sauce and {sriracha} and serve with warm {flatbread}, cut into triangles.
 
 == chicken-shish
-Chicken shish kebabs | Turkish | chicken | grill | 40 | grill hob | family fresh | 1
+Chicken Shish Kebabs | Turkish | chicken | grill | 40 | grill hob | family fresh | 1
 Juicy, smoky skewers with charred peppers and onion, buttery bulgur and garlic yoghurt.
 700g chicken-breast, in large chunks
 150g yoghurt
@@ -102,7 +102,7 @@ air: Air fry the skewers at 200°C for [14 min], turning once, until charred and
 Stir the last {garlic 1} into the {yoghurt 100g}. Serve with the bulgur, {parsley} and {lemon}.
 
 == persian-chicken-rice
-Persian saffron-style chicken & jewelled rice | Persian | chicken | grill | 45 | grill hob | treat | 0
+Persian Saffron-Style Chicken & Jewelled Rice | Persian | chicken | grill | 45 | grill hob | treat | 0
 Golden, lemony chicken with grilled tomatoes and rice studded with pomegranate and almonds.
 700g chicken-breast, in large chunks
 150g yoghurt
@@ -126,7 +126,7 @@ Sizzle {almonds}, {sultanas} and the other {turmeric 1tsp} in {butter 20g} for [
 Scatter with {pomegranate} and {parsley} and serve with the chicken and tomatoes.
 
 == pomegranate-chicken
-Sticky pomegranate chicken with lentils | Middle Eastern | chicken | stew | 15/50 | hob | onepan cosy | 0
+Sticky Pomegranate Chicken with Lentils | Middle Eastern | chicken | stew | 15/50 | hob | onepan cosy | 0
 Chicken simmered in pomegranate molasses until the sauce turns dark and glossy, on garlicky lentils.
 1000g chicken-thigh-bone
 1 tbsp olive-oil
@@ -147,7 +147,7 @@ Cover and simmer for [20 min], then take off the lid, turn up the heat and bubbl
 Warm {lentils-tin} with {spinach} and a splash of water for [3 min]. Serve the chicken on top with the sauce and {walnuts}, and warm {flatbread}.
 
 == baked-chicken-rice
-Baked chicken & rice | British | chicken | bake | 15/65 | oven hob | family onepan cosy | 0
+Baked Chicken & Rice | British | chicken | bake | 15/65 | oven hob | family onepan cosy | 0
 Everything goes in one dish and the oven does the work. The rice drinks up all the juices.
 1000g chicken-drumstick
 1 tbsp oil
@@ -168,7 +168,7 @@ Bake for [30 min], then uncover for [15 min], until the rice is tender and the j
 Boil {green-beans} for [4 min] and serve.
 
 == chicken-meatballs-rice
-Lemony chicken meatballs & rice | Greek | chicken | rice | 45 | hob | family onepan | 0
+Lemony Chicken Meatballs & Rice | Greek | chicken | rice | 45 | hob | family onepan | 0
 Light, herby meatballs cooked in one pan with rice, spinach and lots of lemon.
 500g chicken-mince
 40g breadcrumbs
@@ -191,7 +191,7 @@ Sit the meatballs on top, cover and simmer on low for [15 min], until the rice i
 Fold in {spinach} and {parsley}, cover for [3 min], then scatter with {feta}. Serve with the other {lemon 1} in wedges.
 
 == chicken-chilli
-Smoky chicken chilli with cornbread | American | chicken | stew | 25/55 | hob oven | family batch cosy | 1
+Smoky Chicken Chilli with Cornbread | American | chicken | stew | 25/55 | hob oven | family batch cosy | 1
 A lighter chilli with a deep, smoky sauce, plus squares of warm cornbread to dunk.
 500g chicken-mince
 1 tbsp oil
@@ -217,7 +217,7 @@ Meanwhile, mix {polenta}, {self-raising-flour} and a pinch of salt. Beat {egg}, 
 Bake the cornbread for [22 min], until golden and springy. Cut into squares and serve with the chilli, topped with {cheddar}.
 
 == sweet-sour-chicken
-Sweet & sour chicken | Chinese | chicken | stir-fry | 35 | hob | family | 0
+Sweet & Sour Chicken | Chinese | chicken | stir-fry | 35 | hob | family | 0
 Crisp chicken, peppers and pineapple in a glossy, tangy sauce. Better than the takeaway, and no waiting.
 600g chicken-breast, in chunks
 60g cornflour
@@ -239,7 +239,7 @@ air: Dip {chicken-breast} in {egg}, toss in the remaining {cornflour 50g}, spray
 Stir-fry {pepper} and {onion} for [4 min]. Add the pineapple and sauce and bubble for [2 min], until glossy. Toss the chicken through and serve with the rice.
 
 == nasi-lemak
-Nasi lemak with chicken | Malaysian | chicken | rice | 45 | hob | treat | 2
+Nasi Lemak with Chicken | Malaysian | chicken | rice | 45 | hob | treat | 2
 Coconut rice with spicy tomato sambal, turmeric chicken, a boiled egg, cucumber and peanuts.
 500g chicken-thigh, in strips
 1 tsp turmeric
@@ -266,7 +266,7 @@ Toss {chicken-thigh} in {turmeric} and {curry-powder} and fry in {oil 2tbsp} for
 Serve the rice with the chicken, sambal, halved eggs, beans, {cucumber} and {peanuts}.
 
 == mie-goreng
-Mie goreng with chicken & greens | Indonesian | chicken | noodles | 25 | hob | family | 1
+Mie Goreng with Chicken & Greens | Indonesian | chicken | noodles | 25 | hob | family | 1
 Sweet, dark, smoky fried noodles with chicken, pak choi and tomato.
 400g chicken-breast, sliced
 250g egg-noodles
@@ -289,7 +289,7 @@ Fry {garlic}, {chilli} and {spring-onion} in {oil 1tbsp} for [30 sec]. Add {pak-
 Add the noodles and sauce and toss over a high heat for [3 min]. Return the chicken and egg and serve with {lime}.
 
 == chicken-kebab-salad
-Chicken kebab salad bowls | Lebanese | chicken | salad | 30 | grill | fresh | 1
+Chicken Kebab Salad Bowls | Lebanese | chicken | salad | 30 | grill | fresh | 1
 Everything good about a kebab, with a big crunchy salad, hummus and toasted pitta.
 700g chicken-breast, in chunks
 2 tsp cumin
@@ -312,7 +312,7 @@ Toast {pitta} and tear into pieces. Toss {lettuce}, {cucumber}, {cherry-tomato} 
 Divide between bowls with the chicken, pitta and a big spoonful of {hummus}.
 
 == hummus-chicken-plate
-Chicken kebab & hummus plate | Middle Eastern | chicken | grill | 40 | grill hob | family | 1
+Chicken Kebab & Hummus Plate | Middle Eastern | chicken | grill | 40 | grill hob | family | 1
 Red-spiced chicken, soft rice, hummus and a chopped salad, all on one plate for swiping and dipping.
 600g chicken-thigh, in chunks
 2 tbsp harissa
@@ -336,7 +336,7 @@ air: Thread the chicken onto skewers and air fry at 200°C for [14 min], turning
 Toss {tomato}, {cucumber}, {red-onion} and {parsley} with {olive-oil 1tbsp} and the juice of the last {lemon 0.5}. Serve with the rice, {hummus} and warm {flatbread}.
 
 == chicken-couscous-pot
-One-pot chicken couscous | Moroccan | chicken | stew | 15/50 | hob | onepan family | 1
+One-Pot Chicken Couscous | Moroccan | chicken | stew | 15/50 | hob | onepan family | 1
 Tender spiced chicken cooked in one pan with sweet apricots and couscous that steams in the sauce.
 1000g chicken-thigh-bone
 1 tbsp olive-oil
@@ -359,7 +359,7 @@ Stir in {chicken-stock}, {water 750ml}, {dried-apricots} and {chickpeas}. Return
 Take off the heat, lift out the chicken and stir in {couscous} and the juice of {lemon}. Sit the chicken back on top, cover and leave for [6 min]. Finish with {coriander}.
 
 == chilli-chicken-bean-rice
-One-pan chilli chicken & bean rice | Mexican | chicken | rice | 40 | hob | family onepan batch | 1
+One-Pan Chilli Chicken & Bean Rice | Mexican | chicken | rice | 40 | hob | family onepan batch | 1
 Tomatoey rice, black beans and tender chicken, all cooked in the same pan.
 600g chicken-breast, in chunks
 2 tbsp oil
@@ -383,7 +383,7 @@ Return the chicken, cover and simmer on low for [16 min], until the rice is tend
 Squeeze over {lime} and serve with {coriander} and {soured-cream}.
 
 == chicken-turmeric-rice
-Paprika chicken, turmeric rice & broccoli | British | chicken | roast | 10/50 | oven hob | family | 0
+Paprika Chicken, Turmeric Rice & Broccoli | British | chicken | roast | 10/50 | oven hob | family | 0
 A no-fuss family plate: crisp roast chicken, golden rice and green veg.
 1000g chicken-thigh-bone
 1 tbsp paprika
@@ -402,7 +402,7 @@ Fry {turmeric} in {oil 1tbsp} for [20 sec]. Stir in rinsed {rice}, {chicken-stoc
 Boil or steam {broccoli} for [4 min]. Serve everything with {lemon} wedges and the pan juices.
 
 == chicken-rice-soup
-Lemon chicken & rice soup | Greek | chicken | soup | 40 | hob | family batch cosy onepan | 0
+Lemon Chicken & Rice Soup | Greek | chicken | soup | 40 | hob | family batch cosy onepan | 0
 Clear, bright and restoring, full of vegetables and shredded chicken.
 500g chicken-thigh
 1 tbsp olive-oil
@@ -423,7 +423,7 @@ Lift out the chicken, check it’s cooked through and shred. Return it to the pa
 Season well and serve with {bread}.
 
 == chicken-bulgogi
-Spicy chicken bulgogi | Korean | chicken | stir-fry | 30 | hob | - | 2
+Spicy Chicken Bulgogi | Korean | chicken | stir-fry | 30 | hob | - | 2
 Sweet, hot and caramelised at the edges, with rice, lettuce for wrapping and quick pickled carrots.
 700g chicken-thigh, thinly sliced
 3 tbsp gochujang
@@ -447,7 +447,7 @@ Fry {onion} in {oil} over a high heat for [3 min]. Add the chicken and its marin
 Scatter with {spring-onion} and {sesame-seeds}. Serve with the rice, pickled carrots and {lettuce} to wrap everything in.
 
 == chicken-pho
-Chicken pho | Vietnamese | chicken | soup | 45 | hob | fresh | 1
+Chicken Pho | Vietnamese | chicken | soup | 45 | hob | fresh | 1
 A quick, fragrant take on the noodle soup, with star anise, lime and a pile of herbs.
 600g chicken-breast
 2 onion, halved

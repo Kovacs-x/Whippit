@@ -1,3 +1,4 @@
+import { titleCase } from './format.ts'
 import type { Allergen, Ingredient, Kind, Line, MainGroup, Recipe } from './types.ts'
 
 export type Diet = 'everything' | 'pescatarian' | 'vegetarian' | 'vegan'
@@ -152,7 +153,7 @@ export function fitRecipe(r: Recipe, rules: DietRules, find: Find): Fit | { bloc
   // Without its anchovies a puttanesca counts as a vegetarian night.
   const fishy = groupOf(r) === 'fish' && !lines.some((l) => { const k = find(l.id)?.kind; return k === 'fish' || k === 'shell' })
   const main = fishy ? 'veg' : r.main === 'cheese' && swapped.some((s) => s.to === 'tofu') ? 'tofu' : r.main
-  return { recipe: { ...r, title: rename(r.title, swapped), blurb: rename(r.blurb, swapped), main, lines }, swapped, dropped }
+  return { recipe: { ...r, title: titleCase(rename(r.title, swapped)), blurb: rename(r.blurb, swapped), main, lines }, swapped, dropped }
 }
 
 export const isFit = (f: Fit | { blocked: string }): f is Fit => 'recipe' in f
@@ -164,6 +165,6 @@ export function groupOf(r: Pick<Recipe, 'main'>): MainGroup {
 }
 
 export const GROUP_NAMES: Record<MainGroup, string> = {
-  chicken: 'Chicken', beef: 'Beef', lamb: 'Lamb', fish: 'Fish & prawns', veggie: 'Vegetarian',
+  chicken: 'Chicken', beef: 'Beef', lamb: 'Lamb', fish: 'Fish & Prawns', veggie: 'Vegetarian',
 }
 export const GROUPS = Object.keys(GROUP_NAMES) as MainGroup[]

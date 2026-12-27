@@ -47,7 +47,7 @@ export function LivePrices({ ing }: { ing: Ingredient }) {
   return (
     <p className="row small-text">
       <span className="grow soft">{day && <>{got ? 'Some' : 'Checked'} prices are from <Source />’s free daily list. </>}{asks && (row?.at ? got ? `Looked up with ${s.from?.name} ${on(row.at)}.` : `Looked up ${on(row.at)}, with no ${day ? 'more prices' : 'price'} we could be sure of.` : !day && 'Not checked online yet.')}</span>
-      {asks && !s.why && (row?.at ?? 0) < Date.now() - 2 * 864e5 && <button type="button" className="text-link" disabled={!!busy} onClick={() => void lookUp([ing], true)}>{busy ? 'Checking…' : row?.at ? 'Check again' : 'Check now'}</button>}
+      {asks && !s.why && (row?.at ?? 0) < Date.now() - 2 * 864e5 && <button type="button" className="text-link" disabled={!!busy} onClick={() => void lookUp([ing], true)}>{busy ? 'Checking…' : row?.at ? 'Check Again' : 'Check Now'}</button>}
     </p>
   )
 }
@@ -60,7 +60,7 @@ export function ServiceCard() {
   const used = (s?.of ?? 0) - (s?.left ?? 0)
   return (
     <Card>
-      <h2><RefreshCw size={20} aria-hidden /> Checking prices online</h2>
+      <h2><RefreshCw size={20} aria-hidden /> Checking Prices Online</h2>
       <p><b>Everyday things.</b> Each morning, 20 kinds of staple such as milk, eggs, onions and rice are read at Tesco, Sainsbury’s, Asda and Aldi. {day ? `We last got them ${on(day)}.` : 'We’ll fetch them when you’re online.'}</p>
       <p className="soft small-text">Source: <Source />, {DAY_LIST.title}, <a href={DAY_LIST.licence} target="_blank" rel="noreferrer">CC BY 4.0</a>. We match it to the things in our dinners.</p>
       {s?.on ? (

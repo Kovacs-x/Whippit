@@ -1,5 +1,5 @@
 == tarka-dhal
-Tarka dhal with spinach & flatbread | Indian | beans | curry | 45 | hob | family batch cosy | 1
+Tarka Dhal with Spinach & Flatbread | Indian | beans | curry | 45 | hob | family batch cosy | 1
 Soft, golden lentils finished with sizzling garlic, cumin and chilli.
 300g red-lentils
 2 tsp turmeric
@@ -23,7 +23,7 @@ Heat {oil 2tbsp} in a small pan. Sizzle {cumin-seeds}, {mustard-seeds}, {garlic}
 Pour the hot spiced oil over the dhal, squeeze in {lemon} and serve with warm {flatbread}.
 
 == chana-masala
-Chana masala | Indian | beans | curry | 35 | hob | family batch onepan | 2
+Chana Masala | Indian | beans | curry | 35 | hob | family batch onepan | 2
 Tangy, tomatoey chickpeas made almost entirely from the cupboard.
 3 tbsp oil
 2 onion, finely chopped
@@ -47,7 +47,7 @@ Rinse {rice} and simmer in {water 520ml} with the lid on for [10 min], then stan
 Finish the curry with {garam-masala} and the juice of {lemon} and serve with the rice and {spinach}.
 
 == cauliflower-tikka
-Cauliflower & chickpea tikka masala | Indian | veg | curry | 40 | hob | family batch | 1
+Cauliflower & Chickpea Tikka Masala | Indian | veg | curry | 40 | hob | family batch | 1
 A creamy, dairy-free take on the nation’s favourite.
 2 cauliflower, in florets
 3 tbsp oil
@@ -69,7 +69,7 @@ Stir in {passata}, {chickpeas}, {coconut-milk} and the cauliflower. Simmer for [
 Rinse {rice} and simmer in {water 520ml} with the lid on for [10 min], then stand for [5 min]. Finish the curry with {garam-masala} and {coriander}.
 
 == red-curry-peppers
-Thai red curry with peppers & tofu | Thai | tofu | curry | 30 | hob | - | 2
+Thai Red Curry with Peppers & Tofu | Thai | tofu | curry | 30 | hob | - | 2
 Bright, creamy and quick. Use whatever veg needs eating.
 400g tofu, cubed
 3 tbsp oil
@@ -90,7 +90,7 @@ Stir in {coconut-milk}, {soy-sauce}, {brown-sugar} and {water 100ml}. Simmer for
 Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min], then stand for [5 min]. Serve with {coriander} and {lime}.
 
 == green-curry-tofu
-Thai green curry with tofu & beans | Thai | tofu | curry | 30 | hob | fresh | 2
+Thai Green Curry with Tofu & Beans | Thai | tofu | curry | 30 | hob | fresh | 2
 Fragrant and soupy, with crisp green vegetables.
 400g tofu, cubed
 2 tbsp oil
@@ -113,7 +113,7 @@ Add {carrot} for [5 min], then {green-beans}, {courgette} and {tofu} for [6 min]
 Squeeze in {lime}, stir through {basil} and serve with the rice.
 
 == mapo-tofu
-Mushroom mapo tofu | Chinese | tofu | pan | 25 | hob | - | 3
+Mushroom Mapo Tofu | Chinese | tofu | pan | 25 | hob | - | 3
 Silky tofu in a fiery, numbing, deeply savoury sauce.
 600g tofu, cubed
 250g mushroom, finely chopped
@@ -137,7 +137,7 @@ Stir in {soy-sauce}, {sugar}, {veg-stock} and {water 350ml}. Slide in {tofu} and
 Mix {cornflour} with a splash of cold water and stir in until glossy. Top with {spring-onion} and serve over the rice.
 
 == moroccan-aubergine
-Moroccan aubergine & chickpeas | Moroccan | veg | stew | 45 | hob | batch cosy | 1
+Moroccan Aubergine & Chickpeas | Moroccan | veg | stew | 45 | hob | batch cosy | 1
 Melting aubergine in a sweet and smoky tomato sauce.
 3 aubergine, in chunks
 5 tbsp olive-oil
@@ -161,7 +161,7 @@ Add {chopped-tomatoes}, {chickpeas}, {dried-apricots} and the aubergine. Simmer 
 Pour {water 300ml}, just boiled, over {couscous} with the juice of {lemon} and some salt. Cover for [6 min] and fluff up. Serve with {coriander} and {almonds}.
 
 == seven-veg-couscous
-Seven-vegetable couscous | Moroccan | veg | stew | 50 | hob | family batch | 1
+Seven-Vegetable Couscous | Moroccan | veg | stew | 50 | hob | family batch | 1
 A Moroccan Friday tradition with big, tender pieces of veg and a golden broth.
 3 tbsp olive-oil
 2 onion, in wedges
@@ -187,7 +187,7 @@ Pour {water 340ml}, just boiled, over {couscous} and {sultanas} with {olive-oil 
 Mound up the couscous, arrange the vegetables on top, ladle over the broth and finish with {coriander}.
 
 == green-lentil-soup
-Hearty green lentil soup | French | beans | soup | 50 | hob | batch cosy onepan ahead | 0
+Hearty Green Lentil Soup | French | beans | soup | 50 | hob | batch cosy onepan ahead | 0
 Thick, nourishing and pennies a bowl.
 3 tbsp olive-oil
 2 onion, chopped
@@ -210,7 +210,7 @@ slow: Tip it all into a slow cooker and cook on low for [8 hr] or high for [4 hr
 Stir in {kale} for [4 min], squeeze in {lemon} and serve with {bread}.
 
 == red-lentil-soup
-Turkish red lentil soup | Turkish | beans | soup | 35 | hob blender | family batch cosy | 1
+Turkish Red Lentil Soup | Turkish | beans | soup | 35 | hob blender | family batch cosy | 1
 Smooth, sunny and lifted with lemon and a drizzle of chilli oil.
 4 tbsp olive-oil
 1 onion, chopped
@@ -232,7 +232,7 @@ Warm {olive-oil 2tbsp} with {chilli-flakes}, {oregano} and {paprika 1tsp} for [3
 Serve with {flatbread} and the other {lemon 1}.
 
 == quinoa-black-beans
-Black bean, corn & quinoa bowls | Mexican | beans | bowl | 30 | hob | fresh ahead | 1
+Black Bean, Corn & Quinoa Bowls | Mexican | beans | bowl | 30 | hob | fresh ahead | 1
 A protein-packed bowl that keeps well for lunch.
 260g quinoa
 1 veg-stock
@@ -253,7 +253,7 @@ Fry {sweetcorn} and {pepper} in {olive-oil 1tbsp} over a high heat for [6 min], 
 Toss everything with {red-onion} and the dressing. Top with {avocado} and {coriander}.
 
 == soba-tofu
-Miso tofu & soba noodles | Japanese | tofu | noodles | 25 | hob | fresh | 0
+Miso Tofu & Soba Noodles | Japanese | tofu | noodles | 25 | hob | fresh | 0
 Nutty noodles, crisp tofu and a light sesame dressing.
 400g tofu, cubed
 20g cornflour
@@ -275,7 +275,7 @@ Cook {soba} for [5 min], adding {edamame} and {pak-choi} for the last [2 min]. D
 Toss in the dressing and top with the tofu, {spring-onion} and {sesame-seeds}.
 
 == japchae
-Japchae glass noodles | Korean | tofu | noodles | 35 | hob | - | 0
+Japchae Glass Noodles | Korean | tofu | noodles | 35 | hob | - | 0
 Springy sweet potato noodles with a rainbow of vegetables.
 280g glass-noodles
 280g tofu, in strips
@@ -297,7 +297,7 @@ Stir-fry {onion}, {carrot}, {courgette} and {mushroom} in {oil 2tbsp} for [7 min
 Add the noodles, tofu and sauce and toss for [3 min]. Scatter with {sesame-seeds}.
 
 == pasta-fagioli
-Pasta & bean soup | Italian | beans | soup | 40 | hob | family batch cosy onepan | 0
+Pasta & Bean Soup | Italian | beans | soup | 40 | hob | family batch cosy onepan | 0
 Italian home cooking at its thriftiest.
 3 tbsp olive-oil
 1 onion, chopped
@@ -320,7 +320,7 @@ Stir in {macaroni} and cook for [9 min], until tender, adding water if it gets t
 Finish with {parsley} and serve with {bread}.
 
 == chickpea-spinach-stew
-Smoky chickpea & spinach stew | Spanish | beans | stew | 30 | hob | batch onepan | 1
+Smoky Chickpea & Spinach Stew | Spanish | beans | stew | 30 | hob | batch onepan | 1
 A tapas-bar classic made into dinner.
 4 tbsp olive-oil
 1 onion, chopped
@@ -341,7 +341,7 @@ Stir in {chopped-tomatoes}, {chickpeas}, {veg-stock} and {water 200ml}. Simmer f
 Fold in {spinach} until it wilts and sharpen with {cider-vinegar}. Serve with the bulgur.
 
 == black-bean-soup
-Cuban black bean soup | Cuban | beans | soup | 40 | hob | batch cosy onepan | 1
+Cuban Black Bean Soup | Cuban | beans | soup | 40 | hob | batch cosy onepan | 1
 Inky, smoky and thick, with a sharp onion topping and garlic bread.
 4 tbsp olive-oil
 2 onion, chopped
@@ -364,7 +364,7 @@ Mix {olive-oil 2tbsp} with {garlic 1} and some salt, brush over split {baguette}
 Toss {red-onion} with the juice of {lime} and spoon over the soup.
 
 == veggie-paella
-Vegetable paella | Spanish | veg | rice | 50 | hob | family onepan treat | 0
+Vegetable Paella | Spanish | veg | rice | 50 | hob | family onepan treat | 0
 Artichokes, peppers and peas in golden, smoky rice.
 4 tbsp olive-oil
 1 onion, finely chopped
@@ -388,7 +388,7 @@ Shake flat and simmer for [18 min] without stirring. Scatter over {artichokes} a
 Cover off the heat for [5 min]. Finish with {parsley} and {lemon}.
 
 == coconut-lentils
-Creamy coconut lentils | Indian | beans | curry | 35 | hob | family batch onepan | 1
+Creamy Coconut Lentils | Indian | beans | curry | 35 | hob | family batch onepan | 1
 Red lentils cooked in coconut milk until they turn silky.
 2 tbsp oil
 1 onion, finely chopped
@@ -410,7 +410,7 @@ Fold in {spinach} until wilted and squeeze in {lime}.
 Serve with warm {flatbread}.
 
 == aubergine-chickpea-curry
-Coconut aubergine & chickpea curry | Indian | veg | curry | 40 | hob | batch cosy onepan | 2
+Coconut Aubergine & Chickpea Curry | Indian | veg | curry | 40 | hob | batch cosy onepan | 2
 Aubergine that soaks up every bit of spice.
 2 aubergine, in chunks
 5 tbsp oil
@@ -435,7 +435,7 @@ Add {chickpeas}, {coconut-milk}, {tomato} and the aubergine. Simmer for [15 min]
 Rinse {rice} and simmer in {water 480ml} with the lid on for [10 min], then stand for [5 min]. Finish the curry with {lime} and {coriander}.
 
 == smoky-beans
-Smoky homemade beans on jacket potatoes | British | beans | bake | 15/70 | oven hob | family batch cosy | 0
+Smoky Homemade Beans on Jacket Potatoes | British | beans | bake | 15/70 | oven hob | family batch cosy | 0
 Better than the tin, over crisp-skinned potatoes.
 1000g potato, 4 large
 3 tbsp olive-oil
@@ -457,7 +457,7 @@ Stir in {passata}, {cannellini}, {butter-beans}, {brown-sugar}, {cider-vinegar},
 Split the potatoes, pile on the beans and serve with {salad-leaves}.
 
 == squash-tahini
-Roast squash, chickpeas & tahini | Middle Eastern | beans | traybake | 10/45 | oven | fresh | 1
+Roast Squash, Chickpeas & Tahini | Middle Eastern | beans | traybake | 10/45 | oven | fresh | 1
 Caramelised squash with crisp chickpeas and a lemony drizzle.
 1 squash, in wedges
 2 tin chickpeas, drained
@@ -478,7 +478,7 @@ Whisk {tahini}, {garlic} and the juice of {lemon} with enough cold water to make
 Pile up the bulgur, squash and chickpeas and finish with the tahini and {pomegranate}.
 
 == chickpea-potato-curry
-Chickpea & potato curry | Indian | beans | curry | 40 | hob | family batch cosy onepan | 1
+Chickpea & Potato Curry | Indian | beans | curry | 40 | hob | family batch cosy onepan | 1
 Comforting, golden and very easy on the budget.
 3 tbsp oil
 2 tsp cumin-seeds
@@ -501,7 +501,7 @@ Add {green-beans} for [5 min], until everything is tender. Squeeze in {lemon} an
 Serve with warm {flatbread}.
 
 == bulgur-chickpeas
-Turkish bulgur pilaf with chickpeas | Turkish | beans | rice | 30 | hob | family batch onepan | 1
+Turkish Bulgur Pilaf with Chickpeas | Turkish | beans | rice | 30 | hob | family batch onepan | 1
 A one-pan wonder with courgette, tomato and warm spices.
 4 tbsp olive-oil
 1 onion, chopped
@@ -524,7 +524,7 @@ Scatter over {cherry-tomato}, cover and leave off the heat for [6 min].
 Fork through the juice of {lemon} and {parsley}.
 
 == chilli-tofu-noodles
-Chilli tofu noodles | Malaysian | tofu | noodles | 25 | hob | - | 2
+Chilli Tofu Noodles | Malaysian | tofu | noodles | 25 | hob | - | 2
 Spicy, sweet and a little bit smoky, with crisp tofu and greens.
 400g tofu, cubed
 4 tbsp oil
@@ -546,7 +546,7 @@ Fry {garlic}, {chilli} and {spring-onion} in {oil 1tbsp} for [1 min]. Add {pak-c
 Add the noodles, {soy-sauce}, {sweet-chilli}, {sriracha} and tofu and toss for [2 min]. Serve with {peanuts} and {lime}.
 
 == veggie-chilli
-Three-bean chilli | Mexican | beans | stew | 45 | hob | family batch cosy onepan ahead | 2
+Three-Bean Chilli | Mexican | beans | stew | 45 | hob | family batch cosy onepan ahead | 2
 Rich, dark and smoky. It tastes even better the next day.
 3 tbsp oil
 2 onion, chopped
@@ -572,7 +572,7 @@ slow: Tip it all into a slow cooker and cook on low for [7 hr] or high for [4 hr
 Rinse {rice} and simmer in {water 520ml} with the lid on for [10 min], then stand for [5 min]. Serve with {lime} and {coriander}.
 
 == red-beans-rice
-Creole red beans & rice | Cajun | beans | stew | 45 | hob | batch cosy | 1
+Creole Red Beans & Rice | Cajun | beans | stew | 45 | hob | batch cosy | 1
 Monday-night food from New Orleans, thick and full of flavour.
 3 tbsp oil
 1 onion, chopped
@@ -595,7 +595,7 @@ Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min], then stan
 Stir {cider-vinegar} into the beans and serve over the rice with {spring-onion} and {parsley}.
 
 == lentil-tabbouleh
-Lentil tabbouleh with almonds | Lebanese | beans | salad | 25 | hob | fresh ahead | 0
+Lentil Tabbouleh with Almonds | Lebanese | beans | salad | 25 | hob | fresh ahead | 0
 More herbs than grain, as it should be.
 180g bulgur
 2 cooked-lentils
@@ -615,7 +615,7 @@ Toss with {cooked-lentils}, {parsley}, {mint}, {tomato}, {cucumber}, {spring-oni
 Scatter with {almonds} and serve with {hummus} and warm {pitta}.
 
 == chickpea-sweet-potato
-Curried chickpeas & sweet potato | Indian | beans | bowl | 40 | oven hob | family | 1
+Curried Chickpeas & Sweet Potato | Indian | beans | bowl | 40 | oven hob | family | 1
 Two easy elements, one very good bowl.
 3 sweet-potato, in wedges
 4 tbsp oil
@@ -637,7 +637,7 @@ Soften {onion} in {oil 2tbsp} for [9 min]. Add {garlic}, {ginger} and {curry-pow
 Rinse {rice} and simmer in {water 480ml} with the lid on for [10 min], then stand for [5 min]. Serve with {lime} and {coriander}.
 
 == falafel-hummus
-Falafel plates | Lebanese | beans | pan | 45 | hob blender | family fresh | 1
+Falafel Plates | Lebanese | beans | pan | 45 | hob blender | family fresh | 1
 Crisp, herby falafel with hummus, salad and pickles.
 2 tin chickpeas, drained and dried
 1 onion, roughly chopped
@@ -663,7 +663,7 @@ Toss {tomato} and {cucumber} with the juice of {lemon}.
 Serve the falafel with {hummus}, {lettuce}, the salad, {gherkins} and warm {pitta}.
 
 == tomato-spaghetti
-Fresh tomato & basil spaghetti | Italian | veg | pasta | 20 | hob | family | 0
+Fresh Tomato & Basil Spaghetti | Italian | veg | pasta | 20 | hob | family | 0
 Simple food for when tomatoes are at their best.
 380g spaghetti
 5 tbsp olive-oil
@@ -680,7 +680,7 @@ Cook {spaghetti} for [10 min]. Save a mugful of the water and drain.
 Toss with the tomatoes, {basil} and enough water to make a glossy sauce.
 
 == kung-pao-tofu
-Kung pao tofu | Chinese | tofu | stir-fry | 30 | hob | - | 3
+Kung Pao Tofu | Chinese | tofu | stir-fry | 30 | hob | - | 3
 Crisp tofu with peanuts and dried-chilli heat in a sweet-sour glaze.
 560g tofu, cubed
 30g cornflour
@@ -704,7 +704,7 @@ Fry {chilli-flakes}, {sichuan-pepper}, {garlic} and {ginger} in {oil 1tbsp} for 
 Pour in the sauce, return the tofu with {peanuts} and toss until sticky. Serve with the rice.
 
 == tofu-larb
-Tofu larb lettuce cups | Thai | tofu | salad | 25 | hob | fresh | 2
+Tofu Larb Lettuce Cups | Thai | tofu | salad | 25 | hob | fresh | 2
 Sharp, spicy and full of herbs, with rice to round it out.
 560g tofu, crumbled
 3 tbsp oil
@@ -726,7 +726,7 @@ Mix the juice of {lime}, {soy-sauce} and {brown-sugar}. Pour over the tofu with 
 Stir in {mint} and {coriander}. Spoon into {lettuce} with {peanuts} and serve with {cucumber} and the rice.
 
 == veg-curry
-Mixed vegetable curry | Indian | veg | curry | 40 | hob | family batch | 1
+Mixed Vegetable Curry | Indian | veg | curry | 40 | hob | family batch | 1
 A mild, golden curry that welcomes whatever is in the drawer.
 3 tbsp oil
 2 onion, chopped
@@ -749,7 +749,7 @@ Add {cauliflower} and {chickpeas} for [8 min], then {broccoli} for [4 min], unti
 Rinse {rice} and simmer in {water 520ml} with the lid on for [10 min], then stand for [5 min].
 
 == tofu-scramble-hash
-Spicy tofu & potato hash | American | tofu | pan | 35 | hob | onepan | 1
+Spicy Tofu & Potato Hash | American | tofu | pan | 35 | hob | onepan | 1
 Breakfast for dinner, without the eggs.
 700g potato, diced
 4 tbsp oil
@@ -770,7 +770,7 @@ Add {tofu}, {turmeric}, {cumin}, {smoked-paprika} and {soy-sauce} for [5 min]. F
 Top with {avocado} and {sriracha}.
 
 == pineapple-cashew-rice
-Pineapple & cashew fried rice | Thai | veg | rice | 30 | hob | family | 1
+Pineapple & Cashew Fried Rice | Thai | veg | rice | 30 | hob | family | 1
 Sweet, nutty and golden, straight from a Bangkok street stall.
 280g rice
 3 tbsp oil
@@ -793,7 +793,7 @@ Add {garlic}, {curry-powder} and {turmeric} for [1 min], then {pineapple}, {peas
 Add the rice and {soy-sauce} and toss for [3 min]. Finish with the cashews, {spring-onion} and {lime}.
 
 == ratatouille
-Chunky ratatouille & crusty bread | French | veg | stew | 50 | hob | batch fresh onepan ahead | 0
+Chunky Ratatouille & Crusty Bread | French | veg | stew | 50 | hob | batch fresh onepan ahead | 0
 Late-summer vegetables cooked until sweet and soft.
 6 tbsp olive-oil
 2 aubergine, in chunks
@@ -814,7 +814,7 @@ Return all the vegetables with {butter-beans} and simmer gently for [14 min].
 Stir in {cider-vinegar} and {basil} and serve with {baguette}.
 
 == squash-soup
-Spiced squash soup | British | veg | soup | 45 | hob blender | family batch cosy | 1
+Spiced Squash Soup | British | veg | soup | 45 | hob blender | family batch cosy | 1
 Velvety, golden and gently warming.
 3 tbsp olive-oil
 1 onion, chopped
@@ -836,7 +836,7 @@ Blend with {coconut-milk} until smooth. Squeeze in {lime}.
 Top with {pumpkin-seeds} and serve with {bread}.
 
 == minestrone
-Minestrone with herb oil | Italian | beans | soup | 45 | hob | family batch onepan | 0
+Minestrone with Herb Oil | Italian | beans | soup | 45 | hob | family batch onepan | 0
 Packed with vegetables and beans, finished with a bright green drizzle.
 6 tbsp olive-oil
 1 onion, chopped
@@ -859,7 +859,7 @@ Blitz or finely chop {basil} and {parsley} with {garlic 1}, {olive-oil 4tbsp}, t
 Spoon the herb oil over the soup and serve with {bread}.
 
 == veg-fried-rice
-Rainbow vegetable fried rice | Chinese | veg | rice | 25 | hob | family | 0
+Rainbow Vegetable Fried Rice | Chinese | veg | rice | 25 | hob | family | 0
 Cheap, cheerful and packed with colour.
 300g rice
 4 tbsp oil
@@ -881,7 +881,7 @@ Add {oil 2tbsp} and the rice and leave to catch for a minute, then toss with {so
 Top with {spring-onion} and {cashews}.
 
 == artichoke-spaghetti
-Artichoke, olive & spinach spaghetti | Italian | veg | pasta | 20 | hob | - | 1
+Artichoke, Olive & Spinach Spaghetti | Italian | veg | pasta | 20 | hob | - | 1
 A clever jar-and-packet supper with big flavours.
 380g spaghetti
 5 tbsp olive-oil
@@ -900,7 +900,7 @@ Fry {artichokes} in {olive-oil 4tbsp} for [5 min]. Add {garlic}, {chilli-flakes}
 Toss in the pasta, the juice of {lemon} and some of the water. Top with the crumbs and {parsley}.
 
 == veg-noodle-soup
-Lemongrass noodle soup with tofu | Vietnamese | tofu | soup | 25 | hob | fresh | 1
+Lemongrass Noodle Soup with Tofu | Vietnamese | tofu | soup | 25 | hob | fresh | 1
 Light and fragrant, with crisp green vegetables.
 200g rice-noodles
 300g tofu, cubed
@@ -924,7 +924,7 @@ Add {mushroom}, {tofu} and {tomato} to the broth for [4 min], then {mangetout} f
 Squeeze in {lime}, ladle over the noodles and top with {coriander} and {chilli}.
 
 == lebanese-lentil-soup
-Lebanese lentil & greens soup | Lebanese | beans | soup | 50 | hob | batch cosy onepan | 0
+Lebanese Lentil & Greens Soup | Lebanese | beans | soup | 50 | hob | batch cosy onepan | 0
 Earthy lentils with lemon, garlic and handfuls of greens.
 4 tbsp olive-oil
 2 onion, chopped
@@ -945,7 +945,7 @@ Add {potato} and cook for [16 min], until everything is soft.
 Stir in {spinach}, {coriander} and the juice of {lemon} and serve with {bread}.
 
 == roast-veg-couscous
-Roast vegetable & chickpea couscous | North African | beans | traybake | 15/45 | oven | family fresh ahead | 1
+Roast Vegetable & Chickpea Couscous | North African | beans | traybake | 15/45 | oven | family fresh ahead | 1
 Sweet roast vegetables, warm spices and fluffy couscous. Great in tomorrow’s lunchbox too.
 2 pepper, in chunks
 2 courgette, in chunks
@@ -966,7 +966,7 @@ Dissolve {veg-stock} in {water 320ml}, just boiled. Pour over {couscous}, cover 
 Fold the vegetables through the couscous with {olive-oil 2tbsp}, the juice of {lemon} and {mint}. Serve with {salad-leaves}.
 
 == chickpea-hummus-bowl
-Warm hummus bowls with spiced chickpeas | Lebanese | beans | bowl | 20 | hob | fresh | 1
+Warm Hummus Bowls with Spiced Chickpeas | Lebanese | beans | bowl | 20 | hob | fresh | 1
 Swirl, top, scoop. A dinner made for dipping.
 400g hummus
 2 tin chickpeas, drained
@@ -986,7 +986,7 @@ Toss {cucumber}, {cherry-tomato}, {red-onion} and {parsley} with {olive-oil 1tbs
 Swirl {hummus} into bowls and spoon the hot chickpeas into the middle. Serve with the salad and warm {pitta}.
 
 == turkish-aubergine
-Turkish braised aubergine & beans | Turkish | veg | stew | 50 | hob | batch ahead onepan | 1
+Turkish Braised Aubergine & Beans | Turkish | veg | stew | 50 | hob | batch ahead onepan | 1
 Aubergine cooked low and slow in olive oil, tomato and garlic until it collapses.
 3 aubergine, in chunks
 6 tbsp olive-oil
@@ -1008,7 +1008,7 @@ Add {chopped-tomatoes}, {butter-beans}, {sugar}, the aubergine and {water 100ml}
 Rinse {rice} and simmer in {water 480ml} with the lid on for [10 min], then stand for [5 min]. Finish the stew with {parsley} and {lemon}.
 
 == coconut-veg-curry
-Caribbean coconut vegetable curry | Jamaican | veg | curry | 40 | hob | batch onepan | 2
+Caribbean Coconut Vegetable Curry | Jamaican | veg | curry | 40 | hob | batch onepan | 2
 Creamy, thyme-scented and spicy, with sweet potato and black beans.
 3 tbsp oil
 1 onion, chopped
@@ -1033,7 +1033,7 @@ Stir in {black-beans} and {kale} for [4 min]. Squeeze in {lime}.
 Rinse {rice} and simmer in {water 440ml} with the lid on for [10 min], then stand for [5 min].
 
 == veggie-tacos
-Smoky lentil tacos | Mexican | beans | wrap | 25 | hob | family fresh | 1
+Smoky Lentil Tacos | Mexican | beans | wrap | 25 | hob | family fresh | 1
 Quick, cheap and stuffed with crunch.
 2 tbsp oil
 1 onion, finely chopped
@@ -1057,7 +1057,7 @@ Mash {avocado} with the juice of {lime 1} and some salt. Mix {tomato}, {sweetcor
 Warm {tortilla} and fill with the lentils, {lettuce}, salsa and guacamole.
 
 == tofu-pho
-Quick tofu pho | Vietnamese | tofu | soup | 35 | hob | fresh cosy | 1
+Quick Tofu Pho | Vietnamese | tofu | soup | 35 | hob | fresh cosy | 1
 Star anise, ginger and lime in a clear, comforting broth.
 2 onion, halved
 40g ginger, sliced
@@ -1081,7 +1081,7 @@ Add {tofu}, {mushroom} and {pak-choi} to the broth for [4 min].
 Ladle over the noodles and top with {bean-sprouts}, {mint}, {lime} and {sriracha}.
 
 == soft-tofu-stew
-Korean soft tofu stew | Korean | tofu | stew | 30 | hob | onepan cosy | 3
+Korean Soft Tofu Stew | Korean | tofu | stew | 30 | hob | onepan cosy | 3
 Red, bubbling and silky, served with a bowl of rice.
 2 tbsp sesame-oil
 1 onion, sliced

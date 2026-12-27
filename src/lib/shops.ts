@@ -42,9 +42,9 @@ export const SHOPS: Shop[] = [
   { id: 'waitrose', name: 'Waitrose', colour: '#53703B', ink: '#fff', level: 1.2, matched: 1.25, card: { name: 'myWaitrose', need: 'myWaitrose' }, search: (s) => `https://www.waitrose.com/ecom/shop/search?searchTerm=${q(s)}` },
   { id: 'mands', name: 'M&S', colour: '#232323', ink: '#fff', level: 1.18, matched: 1.15, small: true, search: (s) => `https://www.ocado.com/search?q=${q(`M&S ${s}`)}` },
   { id: 'ocado', name: 'Ocado', colour: '#5B2A86', ink: '#fff', level: 1.1, matched: 1.08, search: (s) => `https://www.ocado.com/search?q=${q(s)}` },
-  { id: 'coop', name: 'Co-op', colour: '#0E9DC2', ink: '#00222c', level: 1.28, matched: 1.3, small: true, card: { name: 'Co-op member', need: 'Co-op membership' }, search: (s) => `https://www.coop.co.uk/products/search?query=${q(s)}` },
+  { id: 'coop', name: 'Co-op', colour: '#0E9DC2', ink: '#00222c', level: 1.28, matched: 1.3, small: true, card: { name: 'Co-op Member', need: 'Co-op membership' }, search: (s) => `https://www.coop.co.uk/products/search?query=${q(s)}` },
   { id: 'iceland', name: 'Iceland', colour: '#B81F24', ink: '#fff', level: 1.03, matched: 1.1, small: true, card: { name: 'Bonus Card', need: 'a Bonus Card' }, search: (s) => `https://www.iceland.co.uk/search?q=${q(s)}` },
-  { id: 'butcher', name: 'Halal butcher', colour: '#8A3B2E', ink: '#fff', level: 0.93, matched: 0.93, meatOnly: true },
+  { id: 'butcher', name: 'Halal Butcher', colour: '#8A3B2E', ink: '#fff', level: 0.93, matched: 0.93, meatOnly: true },
 ]
 
 export const shopBy = Object.fromEntries(SHOPS.map((s) => [s.id, s])) as Record<ShopId, Shop>

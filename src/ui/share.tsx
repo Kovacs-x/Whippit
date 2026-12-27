@@ -29,7 +29,7 @@ export function SharePage() {
   const [leaving, setLeaving] = useState(false)
   return (
     <div>
-      <PageHead title="Your household" sub={code ? 'Everyone sees the same plan and list' : 'One plan and one list, on everyone’s phone'} up="/you" />
+      <PageHead title="Your Household" sub={code ? 'Everyone sees the same plan and list' : 'One plan and one list, on everyone’s phone'} up="/you" />
       <main id="main" className="stack">
         {code ? (
           <>
@@ -37,20 +37,20 @@ export function SharePage() {
               <Qr text={joinLink(code)} />
               <p>Scan this with another phone’s camera, or type the code in:</p>
               <p className="code" aria-label={`Household code ${[...code].join(' ')}`}>{showCode(code)}</p>
-              <div className="row"><Button icon={Share2} onClick={() => void send({ title: 'Join our Whippit household', url: joinLink(code) }, 'Link copied')}>Send the link</Button><Button look="quiet" icon={Copy} onClick={() => void copy(showCode(code), 'Code copied')}>Copy code</Button></div>
+              <div className="row"><Button icon={Share2} onClick={() => void send({ title: 'Join Our Whippit Household', url: joinLink(code) }, 'Link copied')}>Send the Link</Button><Button look="quiet" icon={Copy} onClick={() => void copy(showCode(code), 'Code copied')}>Copy Code</Button></div>
             </Card>
             <p className="note" role="status">{status === 'live' ? (people > 1 ? `${people} phones are connected right now.` : 'Up to date. Nobody else is connected right now.') : status === 'joining' ? 'Connecting…' : status === 'full' ? 'There’s no room left for shared changes. Taking the photos off some of your own dinners will help.' : status === 'missing' ? 'This copy of the app can’t reach a sharing server, so changes are staying on this phone for now.' : 'You’re offline. Changes are saved here and will catch up later.'}</p>
             <p className="soft small-text">Anyone with this code can see and change your plan, so only give it to your household. Everything is scrambled before it leaves your phone, so the server can’t read it.</p>
-            <Button look="danger" icon={LogOut} onClick={() => setLeaving(true)}>Leave the household</Button>
+            <Button look="danger" icon={LogOut} onClick={() => setLeaving(true)}>Leave the Household</Button>
           </>
         ) : (
           <>
-            <Card><h2>Share this plan</h2><p className="soft">You’ll get a code for the other phones. Ticking something off, swapping a dinner or fixing a price shows up on all of them, and it catches up later if someone has no signal.</p><Button icon={Users} wide disabled={busy} onClick={() => { setBusy(true); void startHousehold().catch(() => toast('Sharing only works at a secure address, one starting https')).finally(() => setBusy(false)) }}>{busy ? 'Setting it up…' : 'Start sharing'}</Button></Card>
-            <Card><h2>Join someone else’s</h2><p className="soft">If they’ve already set Whippit up, use their code.</p><Button look="quiet" wide onClick={() => go('/join')}>I have a code</Button></Card>
+            <Card><h2>Share This Plan</h2><p className="soft">You’ll get a code for the other phones. Ticking something off, swapping a dinner or fixing a price shows up on all of them, and it catches up later if someone has no signal.</p><Button icon={Users} wide disabled={busy} onClick={() => { setBusy(true); void startHousehold().catch(() => toast('Sharing only works at a secure address, one starting https')).finally(() => setBusy(false)) }}>{busy ? 'Setting It Up…' : 'Start Sharing'}</Button></Card>
+            <Card><h2>Join Someone Else’s</h2><p className="soft">If they’ve already set Whippit up, use their code.</p><Button look="quiet" wide onClick={() => go('/join')}>I Have a Code</Button></Card>
           </>
         )}
       </main>
-      {leaving && <Sheet title="Leave the household?" onClose={() => setLeaving(false)} foot={<><Button look="quiet" onClick={() => setLeaving(false)}>Stay</Button><Button look="danger" onClick={() => { setLeaving(false); leaveHousehold(); toast('This phone has its own plan now') }}>Leave</Button></>}><p>You’ll keep a copy of everything on this phone, but changes won’t be shared any more.</p></Sheet>}
+      {leaving && <Sheet title="Leave the Household?" onClose={() => setLeaving(false)} foot={<><Button look="quiet" onClick={() => setLeaving(false)}>Stay</Button><Button look="danger" onClick={() => { setLeaving(false); leaveHousehold(); toast('This phone has its own plan now') }}>Leave</Button></>}><p>You’ll keep a copy of everything on this phone, but changes won’t be shared any more.</p></Sheet>}
     </div>
   )
 }
@@ -66,11 +66,11 @@ export function JoinPage({ code }: { code?: string }) {
   const join = async () => { setBusy(true); await joinHousehold(good!) }
   return (
     <div>
-      <PageHead title="Join a household" sub="Ask them to open You, then Household" up={has ? '/you/share' : '/'} />
+      <PageHead title="Join a Household" sub="Ask them to open You, then Household" up={has ? '/you/share' : '/'} />
       <main id="main" className="stack">
         {inOne && good === inOne && !busy ? <p className="note">You’re already in this household.</p> : (
           <form className="stack" onSubmit={(e) => { e.preventDefault(); if (good && !busy) void join() }}>
-            <Card className="field"><label htmlFor="code">Their code</label><input id="code" className="code-in" value={text} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ABCD-EFGH-JKLM" maxLength={16} onChange={(e) => setText(e.target.value.toUpperCase())} /></Card>
+            <Card className="field"><label htmlFor="code">Their Code</label><input id="code" className="code-in" value={text} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="ABCD-EFGH-JKLM" maxLength={16} onChange={(e) => setText(e.target.value.toUpperCase())} /></Card>
             {has && <p className="note">Their plan, list and settings will replace the ones on this phone. Dinners you added and your favourites come with you.</p>}
             <Button wide type="submit" disabled={!good || busy}>{busy ? 'Joining…' : 'Join'}</Button>
             {busy && (status === 'waiting' || status === 'missing') && <p className="warn" role="status">We can’t reach the household yet. Check you’re online. We’ll keep trying.</p>}

@@ -1,5 +1,5 @@
 == beef-chilli
-Beef chilli with all the toppings | Mexican | beef | stew | 20/60 | hob | family batch cosy | 1
+Beef Chilli with All the Toppings | Mexican | beef | stew | 20/60 | hob | family batch cosy | 1
 A proper slow-bubbled chilli with crunchy tortilla chips, cheese and spring onion.
 500g beef-mince
 1 tbsp oil
@@ -26,7 +26,7 @@ Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min], then stan
 Serve with {cheddar}, {tortilla-chips}, {spring-onion} and the other sliced {pepper 1}.
 
 == spaghetti-bolognese
-Spaghetti bolognese | Italian | beef | pasta | 20/60 | hob | family batch cosy | 0
+Spaghetti Bolognese | Italian | beef | pasta | 20/60 | hob | family batch cosy | 0
 The one everybody asks for. Plenty of veg cooks right down into the sauce.
 500g beef-mince
 2 tbsp olive-oil
@@ -48,7 +48,7 @@ slow: Tip everything into a slow cooker and cook on low for [8 hr] or high for [
 Cook {spaghetti} for [10 min] in salted water, drain and toss with the sauce. Finish with {parmesan}.
 
 == beef-broccoli
-Beef & broccoli stir-fry | Chinese | beef | stir-fry | 25 | hob | - | 0
+Beef & Broccoli Stir-Fry | Chinese | beef | stir-fry | 25 | hob | - | 0
 Tender strips of beef and crunchy broccoli in a glossy garlic and ginger sauce.
 400g beef-strips
 1 tbsp cornflour
@@ -70,7 +70,7 @@ Stir-fry {broccoli}, {carrot} and {red-onion} in {oil 1tbsp} for [5 min], with a
 Return the beef with the sauce, bubble for [2 min] and serve over the rice.
 
 == cottage-pie
-Cheesy cottage pie | British | beef | pie | 30/75 | hob oven | family batch cosy ahead | 0
+Cheesy Cottage Pie | British | beef | pie | 30/75 | hob oven | family batch cosy ahead | 0
 Rich beef and veg under a blanket of cheesy mash, blistered on top.
 500g beef-mince
 1 tbsp oil
@@ -94,7 +94,7 @@ Heat the oven to @200. Tip the mince into a dish, spread over the mash and scatt
 Bake for [25 min], until golden and bubbling. Serve with boiled {peas}.
 
 == beef-tacos
-Beef tacos with chunky salsa | Mexican | beef | wrap | 30 | hob | family | 1
+Beef Tacos with Chunky Salsa | Mexican | beef | wrap | 30 | hob | family | 1
 Spiced beef in soft, toasted tortillas with a fresh tomato salsa and guacamole.
 450g beef-mince
 2 tbsp oil
@@ -118,7 +118,7 @@ Mash {avocado} with the juice of the other {lime 1} and some salt.
 Toast {tortilla} in a dry pan for [30 sec] a side. Fill with the beef, {cheddar}, salsa and guacamole.
 
 == cheeseburgers
-Proper cheeseburgers & chips | American | beef | burger | 35 | oven hob | family treat | 0
+Proper Cheeseburgers & Chips | American | beef | burger | 35 | oven hob | family treat | 0
 Smashed at home with nothing but good beef, melted cheese and a quick burger sauce.
 500g beef-mince
 4 burger-bun
@@ -139,7 +139,7 @@ Fry in {oil} over a high heat for [4 min] a side, until browned and cooked throu
 Stir {mayonnaise}, {ketchup} and {wholegrain-mustard} together. Toast {burger-bun} and build with the sauce, {lettuce}, {tomato}, patties and {gherkins}.
 
 == beef-stroganoff
-Beef stroganoff | European | beef | pasta | 30 | hob | cosy | 0
+Beef Stroganoff | European | beef | pasta | 30 | hob | cosy | 0
 Seared beef and mushrooms in a peppery soured cream sauce over ribbons of pasta.
 400g beef-strips
 2 tbsp oil
@@ -162,7 +162,7 @@ Cook {tagliatelle} for [8 min] and drain.
 Take the sauce off the heat, stir in {soured-cream} and the beef and warm gently. Serve over the pasta with {parsley}.
 
 == beef-lasagne
-Beef lasagne | Italian | beef | bake | 40/95 | hob oven | family batch ahead cosy | 0
+Beef Lasagne | Italian | beef | bake | 40/95 | hob oven | family batch ahead cosy | 0
 Layers of slow-cooked ragu, white sauce and bubbling cheese. Worth the wait.
 500g beef-mince
 1 tbsp olive-oil
@@ -187,7 +187,7 @@ Heat the oven to @190. Layer a third of the ragu, half of {lasagne 120g} and a t
 Tear over {mozzarella}, scatter with {parmesan} and bake for [40 min], until golden. Rest for [10 min] and serve with {lettuce}.
 
 == beef-stew
-Beef stew with crusty bread | British | beef | stew | 25/140 | hob | batch cosy onepan ahead | 0
+Beef Stew with Crusty Bread | British | beef | stew | 25/140 | hob | batch cosy onepan ahead | 0
 Meltingly tender beef, carrots and potatoes in deep brown gravy.
 700g stewing-beef
 2 tbsp flour
@@ -211,7 +211,7 @@ slow: Put it all in a slow cooker with {potato} and cook on low for [8 hr] or hi
 Serve with {baguette} and {butter} for mopping.
 
 == massaman-beef
-Massaman beef curry | Thai | beef | curry | 20/110 | hob | batch cosy | 1
+Massaman Beef Curry | Thai | beef | curry | 20/110 | hob | batch cosy | 1
 A gentle, nutty Thai curry with soft potatoes and peas.
 600g stewing-beef
 2 tbsp oil
@@ -236,7 +236,7 @@ Stir in {fish-sauce}, {tamarind}, {brown-sugar} and {peas} for [4 min].
 Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min], then stand for [5 min]. Serve with the curry and {peanuts}.
 
 == steak-chips
-Steak, chips & garlic butter | French | beef | pan | 35 | oven hob | treat | 0
+Steak, Chips & Garlic Butter | French | beef | pan | 35 | oven hob | treat | 0
 Steakhouse supper at a fraction of the price. The garlic butter does the talking.
 900g beef-steak
 700g oven-chips
@@ -256,7 +256,7 @@ Rub the steaks with {oil} and plenty of salt and pepper. Fry in a very hot pan f
 Toss {rocket} and {cherry-tomato} with {olive-oil} and the juice of {lemon} and serve alongside.
 
 == swedish-meatballs
-Swedish meatballs & mash | Swedish | beef | pan | 45 | hob | family cosy | 0
+Swedish Meatballs & Mash | Swedish | beef | pan | 45 | hob | family cosy | 0
 Little beef meatballs in creamy gravy with mash and a spoonful of cranberry sauce.
 500g beef-mince
 50g breadcrumbs
@@ -280,7 +280,7 @@ Melt {butter 25g} in the same pan and stir in {flour}. Whisk in {beef-stock} and
 Boil {green-beans} for [4 min]. Serve everything with {cranberry-sauce}.
 
 == beef-rendang
-Beef rendang | Malaysian | beef | curry | 25/150 | hob | batch treat ahead | 2
+Beef Rendang | Malaysian | beef | curry | 25/150 | hob | batch treat ahead | 2
 Cooked long and slow until the coconut milk turns into a dark, clinging, fragrant sauce.
 700g stewing-beef
 2 onion, roughly chopped
@@ -308,7 +308,7 @@ Toast {desiccated-coconut} in a dry pan for [3 min]. Stir into the curry with {t
 Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min], then stand for [5 min]. Serve with {cucumber} and {coriander}.
 
 == beef-goulash
-Beef goulash | Hungarian | beef | stew | 20/125 | hob | batch cosy onepan | 1
+Beef Goulash | Hungarian | beef | stew | 20/125 | hob | batch cosy onepan | 1
 A paprika-red stew with potatoes and peppers, better still the next day.
 600g stewing-beef
 2 tbsp oil
@@ -330,7 +330,7 @@ slow: Put it all in a slow cooker with {potato} and 300ml of water. Cook on low 
 Serve topped with {soured-cream}, with {bread} on the side.
 
 == beef-bibimbap
-Beef bibimbap | Korean | beef | bowl | 35 | hob | fresh | 2
+Beef Bibimbap | Korean | beef | bowl | 35 | hob | fresh | 2
 A rice bowl with a bit of everything: sizzling beef, greens, kimchi and a runny egg to stir through.
 400g beef-strips
 3 tbsp soy-sauce
@@ -355,7 +355,7 @@ Fry the beef in {oil 0.5tbsp} over a high heat for [4 min]. Fry {egg} in {oil 1t
 Stir {gochujang}, {rice-vinegar} and a splash of water together. Arrange everything over the rice with {kimchi} and {sesame-seeds} and mix it all up at the table.
 
 == beef-chickpea-pan
-Lemony beef, chickpeas & spinach | Middle Eastern | beef | pan | 20 | hob | onepan fresh | 1
+Lemony Beef, Chickpeas & Spinach | Middle Eastern | beef | pan | 20 | hob | onepan fresh | 1
 One pan, twenty minutes. Quick strips of beef with cumin, chickpeas and a heap of spinach.
 500g beef-strips
 2 tbsp olive-oil
@@ -375,7 +375,7 @@ Add {spinach} in handfuls until it wilts. Return the beef and squeeze over {lemo
 Serve from the pan with {yoghurt} and warm {flatbread}.
 
 == ginger-beef
-Ginger beef & pak choi | Chinese | beef | stir-fry | 20 | hob | fresh | 1
+Ginger Beef & Pak Choi | Chinese | beef | stir-fry | 20 | hob | fresh | 1
 Fast, clean and gingery, with plenty of crisp greens.
 450g beef-strips
 4 tbsp soy-sauce
@@ -396,7 +396,7 @@ Fry {ginger}, {garlic} and {chilli} in {oil 1tbsp} for [1 min]. Add {pak-choi} a
 Return the beef with {soy-sauce 3tbsp}, {honey} and {sesame-oil}. Toss for [1 min] and serve with the rice.
 
 == meatball-buns
-Cheesy meatball buns | American | beef | burger | 40 | hob grill | family | 0
+Cheesy Meatball Buns | American | beef | burger | 40 | hob grill | family | 0
 Saucy beef patties under melting cheese, piled into toasted buns with a crunchy salad.
 450g beef-mince
 40g breadcrumbs
@@ -418,7 +418,7 @@ Heat the grill. Split and toast {burger-bun}, then top each half with a patty, p
 Grill for [3 min], until the cheese melts. Serve with {lettuce} and {cucumber} dressed in {olive-oil 1tbsp}.
 
 == steak-fajitas
-Steak fajitas | Mexican | beef | wrap | 30 | hob | family fresh | 1
+Steak Fajitas | Mexican | beef | wrap | 30 | hob | family fresh | 1
 Smoky strips of steak with charred peppers. Put everything in the middle and let people build their own.
 450g beef-strips
 1 tbsp smoked-paprika
@@ -441,7 +441,7 @@ Sear the beef in {oil 1tbsp} for [3 min]. Return the vegetables and toss.
 Warm {tortilla} and serve with {soured-cream}, {tomato}, {jalapenos}, {lettuce} and the other {lime 1} in wedges.
 
 == sausage-mash
-Sausages, mash & red onion gravy | British | beef | pan | 45 | hob | family cosy | 0
+Sausages, Mash & Red Onion Gravy | British | beef | pan | 45 | hob | family cosy | 0
 Beef sausages on buttery mash with a sweet, sticky onion gravy.
 8 beef-sausage
 1 tbsp oil
@@ -463,7 +463,7 @@ Lift out the sausages. Cook {red-onion} and {brown-sugar} in the same pan for [1
 Add {beef-stock} and {water 400ml} and bubble for [5 min]. Serve over the sausages and mash with boiled {peas}.
 
 == sausage-squash-traybake
-Sausage & squash traybake | British | beef | traybake | 15/55 | oven | family onepan cosy | 0
+Sausage & Squash Traybake | British | beef | traybake | 15/55 | oven | family onepan cosy | 0
 Everything roasts together until the squash turns sweet and the edges catch.
 8 beef-sausage
 1 squash, in wedges
@@ -483,7 +483,7 @@ Stir in {butter-beans}, {honey} and {wholegrain-mustard} and roast for [12 min] 
 Squeeze the soft garlic out of its skins and stir through. Top with {rocket} and serve with {bread}.
 
 == sausage-potato-bake
-Sausage, potato & onion bake | British | beef | traybake | 10/55 | oven | family onepan cosy | 0
+Sausage, Potato & Onion Bake | British | beef | traybake | 10/55 | oven | family onepan cosy | 0
 Five minutes of chopping, then the oven takes over.
 8 beef-sausage
 900g new-potato, halved
@@ -501,7 +501,7 @@ Mix {wholegrain-mustard} and {honey} and brush over the sausages. Roast for [12 
 Steam {broccoli} for [5 min] and serve.
 
 == dan-dan-noodles
-Dan dan noodles | Chinese | beef | noodles | 25 | hob | - | 3
+Dan Dan Noodles | Chinese | beef | noodles | 25 | hob | - | 3
 Sichuan street noodles with crispy beef mince in a tingly sesame and chilli sauce.
 400g beef-mince
 300g egg-noodles
@@ -526,7 +526,7 @@ Cook {egg-noodles} for [4 min], adding {pak-choi} for the last minute. Drain.
 Toss the noodles in the sauce and top with the beef, {spring-onion} and {peanuts}.
 
 == beef-pepperoni-pizza
-Beef pepperoni & red onion pizza | Italian | beef | pizza | 30/100 | oven | family treat | 1
+Beef Pepperoni & Red Onion Pizza | Italian | beef | pizza | 30/100 | oven | family treat | 1
 A Friday-night pizza from scratch, with crisp halal pepperoni and sweet red onion.
 400g bread-flour
 1 yeast
@@ -546,7 +546,7 @@ Roll the dough into two large, thin rounds on baking paper. Spread with sauce, t
 Slide onto the hot trays and bake for [12 min], until blistered. Serve with {lettuce}.
 
 == beef-madras
-Beef madras | Indian | beef | curry | 20/110 | hob | batch cosy ahead | 3
+Beef Madras | Indian | beef | curry | 20/110 | hob | batch cosy ahead | 3
 A dark, hot, tangy curry with beef that falls apart.
 700g stewing-beef
 3 tbsp oil
@@ -572,7 +572,7 @@ Stir in {tamarind} and {garam-masala} and bubble until thick.
 Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min], then stand for [5 min]. Serve with {yoghurt}.
 
 == mince-potatoes
-Beef mince & new potatoes | British | beef | stew | 40 | hob | family batch cosy | 0
+Beef Mince & New Potatoes | British | beef | stew | 40 | hob | family batch cosy | 0
 Old-fashioned mince in rich gravy, spooned over buttery new potatoes.
 500g beef-mince
 1 tbsp oil
@@ -593,7 +593,7 @@ Boil {new-potato} for [18 min], until tender. Drain and toss with {butter}.
 Stir {peas} into the mince for [4 min]. Spoon over the potatoes and scatter with {parsley}.
 
 == korean-beef-tacos
-Korean beef tacos | Korean | beef | wrap | 25 | hob | fresh | 2
+Korean Beef Tacos | Korean | beef | wrap | 25 | hob | fresh | 2
 Sticky, spicy beef meets crunchy slaw in charred corn tortillas.
 450g beef-strips
 2 tbsp gochujang
@@ -617,7 +617,7 @@ Fry the beef in {oil} over a very high heat for [5 min], until sticky and charre
 Char {corn-tortilla} in a dry pan or over a flame for [20 sec] a side. Fill with slaw, beef, {coriander} and {sesame-seeds} and serve with the other {lime 1}.
 
 == beef-noodle-soup
-Beef noodle soup | Chinese | beef | soup | 20/120 | hob | batch cosy | 2
+Beef Noodle Soup | Chinese | beef | soup | 20/120 | hob | batch cosy | 2
 Fall-apart beef, springy noodles and greens in a dark, spiced broth.
 600g stewing-beef
 2 tbsp oil
@@ -642,7 +642,7 @@ Cook {egg-noodles} for [4 min], adding {pak-choi} for the last two. Drain and di
 Ladle over the beef and broth and top with {spring-onion}.
 
 == spicy-beef-noodles
-Coconut beef curry noodles | Thai | beef | soup | 30 | hob | cosy | 2
+Coconut Beef Curry Noodles | Thai | beef | soup | 30 | hob | cosy | 2
 A bowl of creamy, fiery curry broth with noodles, quick-cooked beef and crunchy bean sprouts.
 400g beef-strips
 80g thai-red-paste
@@ -665,7 +665,7 @@ Cook {egg-noodles} for [4 min], drain and divide between bowls.
 Slip {beef-strips} into the broth for [2 min], until just cooked. Ladle over the noodles and top with {bean-sprouts}, {spring-onion}, {coriander} and a squeeze of {lime}.
 
 == bulgogi-rice
-Beef bulgogi rice bowls | Korean | beef | bowl | 30 | hob | - | 1
+Beef Bulgogi Rice Bowls | Korean | beef | bowl | 30 | hob | - | 1
 Thin strips of beef, sweet with pear-like apple and soy, seared until they caramelise.
 500g beef-strips
 4 tbsp soy-sauce
@@ -689,7 +689,7 @@ Lift the beef out of its marinade and sear in {oil} in two batches for [4 min]. 
 Serve over the rice with the cucumber, {spring-onion} and {sesame-seeds}.
 
 == bulgogi-rolls
-Bulgogi beef rolls | Korean | beef | burger | 30 | hob | treat | 2
+Bulgogi Beef Rolls | Korean | beef | burger | 30 | hob | treat | 2
 Everything you love about a cheesesteak, with Korean flavours and a spicy mayo.
 450g beef-strips
 3 tbsp soy-sauce

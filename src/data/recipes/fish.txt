@@ -1,5 +1,5 @@
 == miso-salmon
-Sticky miso salmon | Japanese | fish | grill | 25 | grill hob | fresh | 0
+Sticky Miso Salmon | Japanese | fish | grill | 25 | grill hob | fresh | 0
 Salmon that turns glossy and caramelised under the grill in minutes.
 520g salmon
 2 tbsp miso
@@ -20,7 +20,7 @@ air: Air fry the salmon at 190°C for [9 min], until sticky and the fish flakes 
 Stir-fry {pak-choi} in {sesame-oil} for [4 min] and season with {soy-sauce 1tbsp}. Serve everything with {sesame-seeds} and {spring-onion}.
 
 == salmon-capers
-Blackened salmon with creamed spinach | American | fish | pan | 30 | hob | treat | 1
+Blackened Salmon with Creamed Spinach | American | fish | pan | 30 | hob | treat | 1
 Crisp, spiced salmon with lemony capers and garlicky greens.
 520g salmon
 2 tbsp cajun
@@ -39,7 +39,7 @@ Melt {butter 10g} in the same pan with {garlic} for [1 min]. Wilt {spinach} in h
 Warm {capers} with the juice of {lemon} and spoon over the salmon. Serve with the potatoes and spinach.
 
 == fish-tacos
-Crispy fish tacos | Mexican | fish | wrap | 35 | oven hob | family fresh | 1
+Crispy Fish Tacos | Mexican | fish | wrap | 35 | oven hob | family fresh | 1
 Crunchy oven-baked fish with avocado, tomato and a limey mayo.
 520g white-fish, in thick strips
 40g flour
@@ -63,7 +63,7 @@ Mix {tomato}, {red-onion} and {coriander} with the juice of {lime 1}. Stir the j
 Warm {tortilla} in a dry pan and fill with {lettuce}, fish, {avocado}, salsa and the mayo.
 
 == fish-chips
-Fish & chips with mushy peas | British | fish | bake | 45 | oven hob | family treat | 0
+Fish & Chips with Mushy Peas | British | fish | bake | 45 | oven hob | family treat | 0
 A Friday-night favourite, with a crisp batter and proper tartare sauce.
 520g white-fish
 150g self-raising-flour
@@ -86,7 +86,7 @@ Heat {oil} in a deep frying pan until a drop of batter sizzles. Fry the fish for
 Serve with the chips, peas, tartare sauce and {lemon}.
 
 == fish-pie
-Fish pie | British | fish | pie | 30/65 | hob oven | family cosy ahead | 0
+Fish Pie | British | fish | pie | 30/65 | hob oven | family cosy ahead | 0
 Creamy smoked haddock and white fish under a cheesy potato top.
 300g white-fish, in chunks
 280g smoked-haddock, in chunks
@@ -106,7 +106,7 @@ Off the heat, fold in {white-fish}, {smoked-haddock}, {peas} and {parsley}. Tip 
 Top with the mash and {cheddar} and bake for [28 min], until bubbling and golden. Serve with {rocket}.
 
 == prawn-linguine
-Garlic prawn linguine | Italian | seafood | pasta | 20 | hob | fresh | 1
+Garlic Prawn Linguine | Italian | seafood | pasta | 20 | hob | fresh | 1
 Garlic, chilli, lemon and butter. Dinner in the time it takes to cook the pasta.
 350g linguine
 350g prawn
@@ -124,7 +124,7 @@ Add the pasta, {butter}, the zest and juice of {lemon} and a good splash of past
 Finish with {parsley} and serve with {baguette}.
 
 == prawn-tomato-linguine
-Spicy tomato & prawn linguine | Italian | seafood | pasta | 25 | hob | - | 2
+Spicy Tomato & Prawn Linguine | Italian | seafood | pasta | 25 | hob | - | 2
 Sweet cherry tomatoes, a kick of chilli and juicy prawns.
 350g linguine
 350g prawn
@@ -143,7 +143,7 @@ Stir {prawn} into the sauce for [3 min], until pink all over. Toss with the past
 Serve with {rocket}.
 
 == prawn-curry
-Yellow curry prawn noodles | Malaysian | seafood | noodles | 25 | hob | - | 2
+Yellow Curry Prawn Noodles | Malaysian | seafood | noodles | 25 | hob | - | 2
 Soft rice noodles in a golden, coconutty curry sauce with prawns and greens.
 350g prawn
 250g rice-noodles
@@ -166,7 +166,7 @@ Stir in {coconut-milk}, {veg-stock}, {fish-sauce} and {water 250ml}. Add {pepper
 Add {prawn} and {mangetout} for [3 min], until the prawns are pink. Fold in the noodles and finish with {lime}.
 
 == prawn-fried-rice
-Prawn & egg fried rice | Chinese | seafood | rice | 25 | hob | family | 0
+Prawn & Egg Fried Rice | Chinese | seafood | rice | 25 | hob | family | 0
 A fridge-clearing favourite. Cold rice from last night works even better.
 280g rice
 300g prawn
@@ -186,7 +186,7 @@ Fry {carrot} in {oil 1tbsp} for [3 min]. Add {spring-onion}, {garlic}, {ginger} 
 Add the rice and toss over a high heat for [3 min]. Return the egg and prawns with {soy-sauce} and {sesame-oil}.
 
 == prawn-courgette-risotto
-Prawn & courgette risotto | Italian | seafood | rice | 40 | hob | cosy | 0
+Prawn & Courgette Risotto | Italian | seafood | rice | 40 | hob | cosy | 0
 Creamy, lemony rice with garlicky prawns on top.
 300g risotto-rice
 300g prawn
@@ -207,7 +207,7 @@ Fry {courgette} in {olive-oil} for [5 min]. Add {prawn}, {garlic 2} and {chilli-
 Off the heat, beat {parmesan}, {butter 20g} and the juice of {lemon} into the rice. Top with the prawns, courgette and {basil}.
 
 == tom-yum-rice
-Tom yum fried rice with prawns | Thai | seafood | rice | 25 | hob | - | 2
+Tom Yum Fried Rice with Prawns | Thai | seafood | rice | 25 | hob | - | 2
 All the hot, sour flavour of the soup, in a plate of fried rice.
 280g rice
 300g prawn
@@ -229,7 +229,7 @@ Push to one side and scramble {egg} in the gap. Add the rice, {fish-sauce} and {
 Finish with {spring-onion}, {coriander} and plenty of {lime}.
 
 == tuna-pasta-bake
-Tuna pasta bake | British | fish | bake | 15/45 | hob oven | family batch ahead cosy | 0
+Tuna Pasta Bake | British | fish | bake | 15/45 | hob oven | family batch ahead cosy | 0
 A store-cupboard hero with sweetcorn and a crunchy, cheesy top.
 320g penne
 3 tuna-tin, drained
@@ -248,7 +248,7 @@ Fold in the pasta, {tuna-tin}, {sweetcorn} and {peas}. Tip into a dish and top w
 Bake for [22 min], until crisp and bubbling.
 
 == tuna-nicoise
-Seared tuna niçoise | French | fish | salad | 30 | hob | fresh treat | 0
+Seared Tuna Niçoise | French | fish | salad | 30 | hob | fresh treat | 0
 A big, colourful salad with just-seared tuna steaks.
 4 tuna-steak
 500g new-potato, halved
@@ -267,7 +267,7 @@ Rub {tuna-steak} with {olive-oil 1tbsp}. Sear in a very hot pan for [2 min] a si
 Toss {lettuce}, potatoes, beans, {cherry-tomato} and {olives} in the dressing and top with the eggs and tuna.
 
 == puttanesca
-Penne puttanesca | Italian | fish | pasta | 25 | hob | - | 1
+Penne Puttanesca | Italian | fish | pasta | 25 | hob | - | 1
 Bold, salty and fast, made almost entirely from jars and tins.
 360g penne
 3 tbsp olive-oil
@@ -285,7 +285,7 @@ Add {chopped-tomatoes}, {olives} and {capers} and simmer for [15 min], until thi
 Cook {penne} for [10 min], drain and toss through the sauce. Finish with {parsley} and {parmesan}.
 
 == mackerel-fishcakes
-Smoked mackerel fishcakes with pea purée | British | fish | pan | 45 | hob blender | - | 0
+Smoked Mackerel Fishcakes with Pea Purée | British | fish | pan | 45 | hob blender | - | 0
 Crisp crumbs, smoky fish and two bright sides.
 240g smoked-mackerel, skinned and flaked
 600g potato, in chunks
@@ -307,7 +307,7 @@ Boil {peas} for [4 min], drain and blend with {butter} and {mint}.
 Serve the fishcakes on the pea purée, topped with {beetroot} dressed in the lemon juice.
 
 == sea-bass-salsa
-Sea bass with broad bean & tomato salsa | European | fish | pan | 30 | hob | fresh treat | 0
+Sea Bass with Broad Bean & Tomato Salsa | European | fish | pan | 30 | hob | fresh treat | 0
 Crisp-skinned fish with a warm, zingy vegetable salsa.
 4 sea-bass
 200g broad-beans
@@ -325,7 +325,7 @@ Season {sea-bass} and fry skin-side down in {olive-oil 1tbsp} for [4 min], press
 Spoon over the salsa and serve with the potatoes.
 
 == fish-stew
-Mediterranean fish stew | Spanish | fish | stew | 40 | hob | onepan fresh | 1
+Mediterranean Fish Stew | Spanish | fish | stew | 40 | hob | onepan fresh | 1
 Chunky white fish and fennel in a saffron-coloured tomato broth.
 520g white-fish, in chunks
 3 tbsp olive-oil
@@ -347,7 +347,7 @@ Slip in {white-fish}, cover and cook gently for [5 min], until it flakes. Try no
 Scatter with {parsley} and serve with {baguette}.
 
 == prawn-tacos
-Chilli prawn tacos | Mexican | seafood | wrap | 25 | hob | fresh | 2
+Chilli Prawn Tacos | Mexican | seafood | wrap | 25 | hob | fresh | 2
 Juicy prawns, sharp pickled onions and a cooling drizzle.
 400g prawn
 2 tsp smoked-paprika
@@ -369,7 +369,7 @@ Dress {red-cabbage} with the juice of {lime 1} and some salt.
 Warm {tortilla} and fill with cabbage, prawns, {tomato}, {avocado}, onions and {soured-cream}. Serve with the last {lime 1}.
 
 == fish-tagine
-Chermoula fish with couscous | Moroccan | fish | stew | 30 | hob | onepan fresh | 1
+Chermoula Fish with Couscous | Moroccan | fish | stew | 30 | hob | onepan fresh | 1
 White fish in a garlicky herb and tomato sauce, ready in half an hour.
 520g white-fish
 3 tbsp olive-oil
@@ -409,7 +409,7 @@ Soften {onion} in {butter} for [8 min]. Stir in {curry-powder}, {turmeric}, {car
 Flake in the fish, squeeze over {lemon} and top with the halved eggs and {parsley}.
 
 == sardine-spaghetti
-Sardine & lemon spaghetti | Italian | fish | pasta | 20 | hob | - | 1
+Sardine & Lemon Spaghetti | Italian | fish | pasta | 20 | hob | - | 1
 A clever, cheap supper that tastes of holidays.
 350g spaghetti
 3 sardines
@@ -427,7 +427,7 @@ Fry {garlic} and {chilli-flakes} in {olive-oil 2tbsp} for [1 min]. Add {cherry-t
 Toss in the pasta, {parsley}, the juice of {lemon} and a splash of the water. Top with the crunchy crumbs.
 
 == tuna-tomato-beans
-Tuscan tuna & beans | Italian | fish | pan | 20 | hob | onepan | 0
+Tuscan Tuna & Beans | Italian | fish | pan | 20 | hob | onepan | 0
 Tins into dinner in twenty minutes.
 3 tuna-tin, drained
 2 tin cannellini, drained
@@ -447,7 +447,7 @@ Fold in {tuna-tin}, {capers}, {parsley} and the juice of {lemon} and warm throug
 Toast {bread} and pile the beans on top or alongside.
 
 == turmeric-fish
-Turmeric fish with herby salad | Vietnamese | fish | salad | 25 | hob | fresh | 1
+Turmeric Fish with Herby Salad | Vietnamese | fish | salad | 25 | hob | fresh | 1
 Golden strips of fish over dressed leaves and noodles, after the Hanoi classic.
 520g white-fish, in strips
 50g cornflour
@@ -469,7 +469,7 @@ Toss {white-fish} in {cornflour}, {turmeric} and some salt. Fry in {oil} for [6 
 Toss the noodles, {spinach}, {dill} and {spring-onion} in the dressing. Top with the fish and {peanuts}.
 
 == smoked-salmon-chickpeas
-Smoked salmon, chickpea & spinach bowls | European | fish | salad | 15 | - | fresh | 0
+Smoked Salmon, Chickpea & Spinach Bowls | European | fish | salad | 15 | - | fresh | 0
 A no-cook dinner for the evenings when it’s too hot, or you’ve had enough.
 200g smoked-salmon
 2 tin chickpeas, drained
@@ -487,7 +487,7 @@ Stir {yoghurt}, {wholegrain-mustard} and the juice of {lemon 0.5} together.
 Drape {smoked-salmon} over the top, spoon on the dressing and serve with {bread}.
 
 == trout-thai-slaw
-Trout with crunchy Thai slaw | Thai | fish | salad | 25 | hob | fresh | 1
+Trout with Crunchy Thai Slaw | Thai | fish | salad | 25 | hob | fresh | 1
 Crisp, colourful and light, with a sweet-sour dressing.
 480g trout
 0.5 red-cabbage, finely shredded
@@ -507,7 +507,7 @@ Fry {trout} skin-side down in {oil} for [5 min]. Turn and cook for [2 min], unti
 Flake over the slaw, scatter with {peanuts} and serve with the rice.
 
 == anchovy-greens-spaghetti
-Spaghetti with anchovy, chilli & greens | Italian | fish | pasta | 20 | hob | - | 2
+Spaghetti with Anchovy, Chilli & Greens | Italian | fish | pasta | 20 | hob | - | 2
 Anchovies melt away and leave a deep, savoury flavour behind.
 350g spaghetti
 200g longstem
@@ -524,7 +524,7 @@ Gently melt {anchovy} with {garlic} and {chilli} in {olive-oil} for [3 min].
 Toss with the pasta, greens, the juice of {lemon} and enough water to make it glossy. Finish with {parmesan}.
 
 == sea-bass-tomatoes
-Baked sea bass with tomatoes & courgette | European | fish | traybake | 10/35 | oven | onepan fresh | 0
+Baked Sea Bass with Tomatoes & Courgette | European | fish | traybake | 10/35 | oven | onepan fresh | 0
 Fish roasted on a bed of sweet vegetables, with potatoes to soak up the juices.
 4 sea-bass
 600g new-potato, thickly sliced
@@ -542,7 +542,7 @@ Lay {sea-bass} on top, skin up. Brush with {olive-oil 1tbsp} and add {thyme}. Ro
 Squeeze over {lemon} and serve from the tray.
 
 == salmon-tabbouleh
-Spiced salmon with tabbouleh | Lebanese | fish | bowl | 30 | hob | fresh | 1
+Spiced Salmon with Tabbouleh | Lebanese | fish | bowl | 30 | hob | fresh | 1
 Peppery salmon on a pile of lemony, herby grains.
 520g salmon
 1 tbsp cumin-seeds, crushed
@@ -564,7 +564,7 @@ Toss the bulgur with {tomato}, {cucumber}, {red-onion}, {parsley}, {mint}, {oliv
 Serve with the salmon and {yoghurt}.
 
 == salmon-fennel-potatoes
-Roast salmon, fennel & new potatoes | British | fish | traybake | 10/45 | oven | onepan fresh | 0
+Roast Salmon, Fennel & New Potatoes | British | fish | traybake | 10/45 | oven | onepan fresh | 0
 One tray, very little effort, and it looks like you tried.
 520g salmon
 700g new-potato, halved
@@ -582,7 +582,7 @@ Boil {green-beans} for [4 min]. Stir {creme-fraiche}, {wholegrain-mustard}, {dil
 Serve the salmon and vegetables with the dill sauce.
 
 == prawn-stir-fry-noodles
-Prawn & broccoli noodles | Chinese | seafood | noodles | 20 | hob | family | 0
+Prawn & Broccoli Noodles | Chinese | seafood | noodles | 20 | hob | family | 0
 A ten-minute sauce, crisp veg and bouncy prawns.
 350g prawn
 250g egg-noodles
@@ -602,7 +602,7 @@ Stir-fry {broccoli}, {carrot} and {onion} in {oil} for [5 min]. Add {garlic} and
 Pour in the sauce and bubble for [1 min]. Toss through the noodles and finish with {sesame-oil}.
 
 == prawn-yakisoba
-Prawn yakisoba | Japanese | seafood | noodles | 25 | hob | - | 0
+Prawn Yakisoba | Japanese | seafood | noodles | 25 | hob | - | 0
 Savoury-sweet fried noodles with cabbage and pickled ginger.
 300g prawn
 300g egg-noodles
@@ -624,7 +624,7 @@ Stir-fry {onion}, {cabbage} and {carrot} in {oil} for [6 min]. Add {prawn} for [
 Add the noodles and sauce and toss for [2 min]. Top with the pickled ginger and {spring-onion}.
 
 == haddock-chowder
-Smoky haddock & sweetcorn chowder | British | fish | soup | 35 | hob | family cosy onepan | 0
+Smoky Haddock & Sweetcorn Chowder | British | fish | soup | 35 | hob | family cosy onepan | 0
 Thick, sweet and smoky, with potatoes and chunky fish.
 420g smoked-haddock, in chunks
 40g butter
@@ -644,7 +644,7 @@ Add {smoked-haddock} and {sweetcorn} and cook gently for [6 min], until the fish
 Season with pepper, scatter with {chives} and serve with {bread}.
 
 == baked-fish-tagliatelle
-Crispy baked fish with herby tagliatelle | Italian | fish | bake | 35 | oven hob | family | 0
+Crispy Baked Fish with Herby Tagliatelle | Italian | fish | bake | 35 | oven hob | family | 0
 Cheesy crumb-topped fish on buttery ribbons of pasta.
 520g white-fish
 50g breadcrumbs
@@ -665,7 +665,7 @@ Cook {tagliatelle} for [8 min]. Save some water and drain. Melt {butter} with {g
 Dress {lettuce} and {cherry-tomato} with {olive-oil 1tbsp} and the lemon juice and serve alongside.
 
 == prawn-paella
-Prawn paella | Spanish | seafood | rice | 45 | hob | family onepan treat | 0
+Prawn Paella | Spanish | seafood | rice | 45 | hob | family onepan treat | 0
 Golden, smoky rice with peppers and prawns, and a crisp layer at the bottom to fight over.
 350g prawn
 3 tbsp olive-oil
@@ -688,7 +688,7 @@ Tuck in {green-beans} and {peas} and cook for [5 min]. Lay {prawn} on top and co
 Cover off the heat for [5 min]. Finish with {parsley} and {lemon}.
 
 == prawn-kebabs-rice
-Prawn & pepper skewers | Middle Eastern | seafood | grill | 30 | grill | fresh | 1
+Prawn & Pepper Skewers | Middle Eastern | seafood | grill | 30 | grill | fresh | 1
 Lemony, garlicky prawns charred on skewers over fluffy couscous.
 400g prawn
 3 pepper, in chunks
@@ -710,7 +710,7 @@ Dissolve {veg-stock} in {water 300ml}, just boiled, and pour over {couscous}. Co
 Serve with {yoghurt} and the other {lemon 1}.
 
 == piri-piri-prawns
-Piri-piri prawns with crushed potatoes | Portuguese | seafood | pan | 35 | hob | treat | 3
+Piri-Piri Prawns with Crushed Potatoes | Portuguese | seafood | pan | 35 | hob | treat | 3
 Hot, garlicky, buttery prawns. You’ll want something to mop up with.
 400g prawn
 800g new-potato
@@ -730,7 +730,7 @@ Add {prawn} and cook for [4 min], until pink all over. Squeeze in {lemon} and st
 Serve over the potatoes with the beans.
 
 == fish-couscous
-Pan-fried sea bass with harissa couscous | North African | fish | pan | 25 | hob | fresh | 1
+Pan-Fried Sea Bass with Harissa Couscous | North African | fish | pan | 25 | hob | fresh | 1
 Crisp-skinned fillets, spicy couscous and a fresh tomato salsa.
 4 sea-bass
 240g couscous

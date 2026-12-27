@@ -1,4 +1,4 @@
-import { shelfName } from '../lib/format.ts'
+import { shelfName, titleCase } from '../lib/format.ts'
 import type { Ingredient, MainGroup, Recipe } from '../lib/types.ts'
 import { INGREDIENTS, ingredientBy, RECIPES } from '../lib/data.ts'
 import { fitRecipe, groupOf, isFit, type Fit } from '../lib/diet.ts'
@@ -249,7 +249,7 @@ export const listOf = memoBy(basketDeps, (week): List => {
   const extras = store.all<Extra>('extra').map(([id, e]): Added => {
       const deal = !e.price && e.seen ? deals().get(e.seen) : undefined
       const now = deal && dealPrice(deal, rules.book.day)
-      return { ...e, ...(now ? { price: now.price, ...(now.card ? { card: now.card } : {}), ...(deal.said === PER_KG ? { kilo: true as const } : {}), checked: deal.at } : {}), id, tick: ticks.get(`+${id}`) }
+      return { ...e, name: titleCase(e.name), ...(now ? { price: now.price, ...(now.card ? { card: now.card } : {}), ...(deal.said === PER_KG ? { kilo: true as const } : {}), checked: deal.at } : {}), id, tick: ticks.get(`+${id}`) }
     })
     .filter((e) => e.every ? e.week <= week : e.week === week || (e.week < week && !store.get(`tick:${e.week}:+${e.id}`)))
   const extrasTotal = extras.reduce((t, e) => t + (e.tick?.c ?? e.price ?? 0), 0)
@@ -373,15 +373,15 @@ export function reasons(c: Candidate, week: WeekId): string[] {
   const out: string[] = []
   const stock = kitchenAt(week)
   const using = r.lines.filter((l) => (stock.get(l.id) ?? 0) > 0 && !findIng(l.id)?.staple).map((l) => findIng(l.id)!.many)
-  if (loved().has(r.id)) out.push('A favourite')
-  if (using.length) out.push(`Uses up your ${using[0]}`)
+  if (loved().has(r.id)) out.push('Favourite')
+  if (using.length) out.push(`Uses Up ${titleCase(using[0])}`)
   const p = prefs()
-  if (p.cuisines[r.cuisine] === 'more') out.push(`${r.cuisine}, as you like`)
-  if (p.tastes.includes('protein') && c.n.protein >= 35) out.push(`${Math.round(c.n.protein)}g protein`)
+  if (p.cuisines[r.cuisine] === 'more') out.push(`You Like ${r.cuisine}`)
+  if (p.tastes.includes('protein') && c.n.protein >= 35) out.push(`${Math.round(c.n.protein)}g Protein`)
   if (timeOn(r, p.kit) <= 25) out.push('Quick')
-  if (c.perHead < 1.3) out.push('Good value')
-  if (inSeason(r, Number(week.slice(5, 7)))) out.push('In season')
-  if (p.halal.on && HALAL_KITCHENS.has(r.cuisine)) out.push('Halal kitchen')
+  if (c.perHead < 1.3) out.push('Good Value')
+  if (inSeason(r, Number(week.slice(5, 7)))) out.push('In Season')
+  if (p.halal.on && HALAL_KITCHENS.has(r.cuisine)) out.push('Halal Kitchen')
   return out.slice(0, 2)
 }
 

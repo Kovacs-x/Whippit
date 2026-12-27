@@ -70,6 +70,33 @@ export function amountOf(i: Ingredient, qty: number, as: Line['as'], units: Unit
 export const andList = (s: string[]) => (s.length < 2 ? s.join('') : `${s.slice(0, -1).join(', ')} and ${s.at(-1)}`)
 export const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
+/** Words that stay small in the middle of a title. */
+const SMALL = new Set('a al alla an and as at au aux by con de du en for from in la le nor of on or per the to vs with x à'.split(' '))
+const RAISED = /^(And|As|At|By|For|From|In|Of|On|Or|The|To|With)$/
+/** Always in capitals, and never. */
+const LETTERS = /^(bbq|blt|gf|hp|pg|uht|uk|usa|xl|xxl)$/i
+const UNITS = /^(g|kg|ml|cl|l|oz|lb|cm|mm|min|mins|hr|kcal|kj)$/
+/** Shops that write names IN CAPITALS. */
+const SHOUTED = /(?<!\p{L})[\p{Lu}’']{2,}(?:[\s&-]+[\p{Lu}’']{2,})+(?![\p{L}\d])|(?<!\p{L})[\p{Lu}’']{4,}(?![\p{L}\d])/gu
+
+/** "chicken tikka masala" → "Chicken Tikka Masala". Capitals that are already there are kept, so BBQ and M&S stay right. */
+export function titleCase(s: string): string {
+  const t = s.replace(SHOUTED, (w) => w.toLowerCase())
+  return t.replace(/\p{L}[\p{L}\p{M}\d’']*/gu, (word, at: number) => {
+    const before = t.slice(0, at), after = t.slice(at + word.length), w = RAISED.test(word) ? word.toLowerCase() : word
+    if (LETTERS.test(w)) return w.toUpperCase()
+    // Sizes such as 500g and x4, the "n" in mac ’n’ cheese, and Co-op.
+    if (/\d$/.test(before) || UNITS.test(w) || /^x\d|^n[’']?$/.test(w) || /\p{Lu}/u.test(w) || (w === 'op' && /\bco-$/i.test(before))) return w
+    const inside = /[\p{L}\d]-$/u.test(before), more = /^-[\p{L}\d]/u.test(after)
+    // "Ready-to-Eat" keeps its small word, but "Stir-In" and "On-the-Vine" don't.
+    const edge = inside || more ? !(inside && more) : !/[\p{L}\d]/u.test(before) || !/[\p{L}\d]/u.test(after) || /[:.?!–—]\s+$|[([“‘"]$/.test(before)
+    return SMALL.has(w) && !edge ? w : title(w)
+  })
+}
+
+/** Small facts on one line, each starting with a capital: "Pack of 6 · Mon, Tue". */
+export const facts = (parts: (string | false | null | undefined)[]) => parts.flatMap((x) => (x ? [title(x)] : [])).join(' · ')
+
 export function timeText(mins: number): string {
   if (mins < 60) return `${mins} min`
   const h = Math.floor(mins / 60)

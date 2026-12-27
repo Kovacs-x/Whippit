@@ -1,3 +1,4 @@
+import { titleCase } from './format.ts'
 import type { Form, Ingredient, Line, Main, Recipe, RecipeTag } from './types.ts'
 import type { Part } from './parse.ts'
 
@@ -226,7 +227,7 @@ export function makeHalal(r: OwnRecipe, find: Find): Switched {
     lines.push({ ...l, id: i.id, qty, as, label: hit.say, text: swapText(l.text) })
     changes.push({ from, to: hit.say })
   }
-  return { recipe: { ...r, title: swapText(r.title), blurb: r.blurb && swapText(r.blurb), lines, steps: r.steps.map(swapText) }, changes }
+  return { recipe: { ...r, title: titleCase(swapText(r.title)), blurb: r.blurb && swapText(r.blurb), lines, steps: r.steps.map(swapText) }, changes }
 }
 
 /** What it's mostly made of, from the ingredients. */
@@ -281,7 +282,7 @@ export interface Found { title: string; ingredients: string[]; steps: string[]; 
 export function build(f: Found, find: Find, words: [string, string][]): OwnRecipe {
   const lines = f.ingredients.map((t) => readLine(t, find, words)).filter((l): l is OwnLine => !!l)
   return {
-    title: f.title.slice(0, 120), serves: Math.min(24, Math.max(1, f.serves ?? 4)), mins: Math.min(1440, f.mins || 45), cuisine: f.cuisine || 'Our own', main: guessMain(lines, find), form: guessForm(f.title), spice: 0, tags: [],
+    title: titleCase(f.title.slice(0, 120)), serves: Math.min(24, Math.max(1, f.serves ?? 4)), mins: Math.min(1440, f.mins || 45), cuisine: f.cuisine || 'Our Own', main: guessMain(lines, find), form: guessForm(f.title), spice: 0, tags: [],
     lines, steps: f.steps, image: f.image, source: f.source, blurb: f.blurb,
   }
 }
@@ -289,7 +290,7 @@ export function build(f: Found, find: Find, words: [string, string][]): OwnRecip
 /** The saved form made into the same shape as a built-in dinner. */
 export function toRecipe(id: string, o: OwnRecipe): Recipe {
   return {
-    id, title: o.title, cuisine: o.cuisine, main: o.main, form: o.form, mins: o.mins, active: o.active ?? o.mins, kit: ['hob'], tags: o.tags, spice: o.spice,
+    id, title: titleCase(o.title), cuisine: titleCase(o.cuisine), main: o.main, form: o.form, mins: o.mins, active: o.active ?? o.mins, kit: ['hob'], tags: o.tags, spice: o.spice,
     blurb: o.blurb ?? '', serves: o.serves, own: true, image: o.image, source: o.source,
     lines: join(o.lines), steps: o.steps.map((text) => ({ text })),
   }

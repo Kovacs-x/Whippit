@@ -1,3 +1,5 @@
+import { titleCase } from './format.ts'
+
 /** Weeks are named by their Monday, as "2026-12-28". */
 export type WeekId = string
 
@@ -23,10 +25,13 @@ export function weekRange(w: WeekId): string {
   const end = `${b.getDate()} ${MONTHS[b.getMonth()].slice(0, 3)}`
   return a.getMonth() === b.getMonth() ? `${a.getDate()}–${end}` : `${a.getDate()} ${MONTHS[a.getMonth()].slice(0, 3)} – ${end}`
 }
-export function weekName(w: WeekId, today = new Date()): string {
+/** "this week", "next week" or its dates, for use in a sentence. */
+export function weekWords(w: WeekId, today = new Date()): string {
   const n = weeksBetween(mondayOf(today), w)
-  return n === 0 ? 'This week' : n === 1 ? 'Next week' : n === -1 ? 'Last week' : weekRange(w)
+  return n === 0 ? 'this week' : n === 1 ? 'next week' : n === -1 ? 'last week' : weekRange(w)
 }
+/** The same as a heading: "This Week". */
+export const weekName = (w: WeekId, today = new Date()) => titleCase(weekWords(w, today))
 /** "today", "yesterday" or "27 December", with the year only when it's a long way off. */
 export function nearDate(iso: string, now = new Date()): string {
   const ago = daysBetween(iso, isoDay(now))

@@ -6,22 +6,22 @@ export type Taste =
   | 'plants' | 'meat' | 'quick' | 'family' | 'comfort' | 'batch' | 'grill' | 'spicy'
 
 export const TASTES: { id: Taste; name: string; about: string }[] = [
-  { id: 'family', name: 'Family favourites', about: 'Crowd-pleasers that go easy on the chilli' },
+  { id: 'family', name: 'Family Favourites', about: 'Crowd-pleasers that go easy on the chilli' },
   { id: 'quick', name: 'Quick', about: 'On the table in half an hour' },
   { id: 'healthy', name: 'Balanced', about: 'Plenty of veg, sensible calories' },
-  { id: 'protein', name: 'High protein', about: '35g or more a portion' },
-  { id: 'grill', name: 'Kebabs & grills', about: 'Skewers, kofta and anything charred' },
-  { id: 'comfort', name: 'Comfort food', about: 'Pies, stews and bakes' },
+  { id: 'protein', name: 'High Protein', about: '35g or more a portion' },
+  { id: 'grill', name: 'Kebabs & Grills', about: 'Skewers, kofta and anything charred' },
+  { id: 'comfort', name: 'Comfort Food', about: 'Pies, stews and bakes' },
   { id: 'med', name: 'Mediterranean', about: 'Olive oil, fish, beans and bright veg' },
-  { id: 'spicy', name: 'Bring the heat', about: 'Properly spicy dinners' },
-  { id: 'plants', name: 'More plants', about: 'Beans, lentils, tofu and veg up front' },
-  { id: 'meat', name: 'Meat lover', about: 'More chicken, lamb and beef' },
-  { id: 'batch', name: 'Cook once, eat twice', about: 'Dinners that double and freeze well' },
-  { id: 'lowcarb', name: 'Lower carb', about: 'Under about 45g a portion' },
-  { id: 'lowfat', name: 'Lower fat', about: 'Under about 18g a portion' },
+  { id: 'spicy', name: 'Bring the Heat', about: 'Properly spicy dinners' },
+  { id: 'plants', name: 'More Plants', about: 'Beans, lentils, tofu and veg up front' },
+  { id: 'meat', name: 'Meat Lover', about: 'More chicken, lamb and beef' },
+  { id: 'batch', name: 'Cook Once, Eat Twice', about: 'Dinners that double and freeze well' },
+  { id: 'lowcarb', name: 'Lower Carb', about: 'Under about 45g a portion' },
+  { id: 'lowfat', name: 'Lower Fat', about: 'Under about 18g a portion' },
   { id: 'lowcal', name: 'Lighter', about: 'Around 550 calories or less' },
-  { id: 'lowsugar', name: 'Lower sugar', about: 'Under about 8g a portion' },
-  { id: 'fibre', name: 'High fibre', about: '10g or more a portion' },
+  { id: 'lowsugar', name: 'Lower Sugar', about: 'Under about 8g a portion' },
+  { id: 'fibre', name: 'High Fibre', about: '10g or more a portion' },
 ]
 
 /** Kitchens where halal is simply how the food is cooked. */

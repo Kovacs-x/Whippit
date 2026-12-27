@@ -550,7 +550,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
   :root { --gut: 28px; }
   .week-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .week { display: contents; }
-  .pair .facts dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .pair .facts dl div { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; padding: 6px 0; } .pair .facts dl div + div { border-top: 1px solid var(--line); } .pair .facts dd { font-size: 22px; } .pair .facts dt::first-letter { text-transform: uppercase; }
+  .pair .facts dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .pair .facts dl div { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; padding: 6px 0; } .pair .facts dl div + div { border-top: 1px solid var(--line); } .pair .facts dd { font-size: 22px; }
   .gone .card { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; } .gone-row:nth-child(2) { border-top: 0; }
   .week-wrap .pair { grid-column: 1 / -1; grid-template-columns: 1.35fr 1fr; }
   .night.big { grid-column: 1 / -1; grid-template-columns: 1.35fr 1fr; }

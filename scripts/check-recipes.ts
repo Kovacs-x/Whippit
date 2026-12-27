@@ -1,5 +1,6 @@
 // Reads every recipe and reports anything that would show up wrong in the app.
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { titleCase } from '../src/lib/format.ts'
 import { parseIngredients, parseRecipes, parseStep } from '../src/lib/parse.ts'
 
 const root = new URL('../', import.meta.url).pathname
@@ -27,6 +28,7 @@ for (const f of readdirSync(root + 'src/data/recipes').filter((f) => f.endsWith(
     if (seen.has(r.id)) say(`${at} written twice`)
     seen.add(r.id)
     if (!existsSync(`${root}public/photos/${r.id}.webp`)) say(`${at} no photo`)
+    if (titleCase(r.title) !== r.title) say(`${at} should be called ${titleCase(r.title)}`)
     if (!FORMS.includes(r.form)) say(`${at} form ${r.form}`)
     if (!MAINS.includes(r.main)) say(`${at} main ${r.main}`)
     if (!CUISINES.includes(r.cuisine)) say(`${at} cuisine ${r.cuisine}`)

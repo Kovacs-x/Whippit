@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { BadgePercent, ChevronRight, Download, Image as ImageIcon, Monitor, Moon, ReceiptText, Refrigerator, RotateCcw, Store as StoreIcon, Sun, Upload, Users } from 'lucide-react'
 import { CREDITS, recipeBy, RECIPES } from '../lib/data.ts'
+import { title } from '../lib/format.ts'
 import { GROUP_NAMES, GROUPS } from '../lib/diet.ts'
 import { hasItems } from '../lib/items.ts'
 import { shopBy, SHOPS } from '../lib/shops.ts'
@@ -24,7 +25,7 @@ import { clearTimers } from './timers.tsx'
 const names = (p: Prefs): Record<string, string> => ({
   shops: shopsOf(p).map((s) => shopBy[s].name).join(', '),
   people: `${p.adults} ${p.adults === 1 ? 'adult' : 'adults'}${p.kids ? `, ${p.kids} ${p.kids === 1 ? 'child' : 'children'}` : ''}`,
-  food: [p.diet === 'everything' ? '' : p.diet === 'pescatarian' ? 'Fish, no meat' : p.diet === 'vegan' ? 'Vegan' : 'Vegetarian', p.halal.on ? 'Halal' : '', p.prawns ? '' : 'No prawns', ...p.avoid.map((a) => `No ${ALLERGENS.find((x) => x.id === a)!.name.toLowerCase()}`), p.dislikes.length ? `${p.dislikes.length} ${p.dislikes.length === 1 ? 'dislike' : 'dislikes'}` : ''].filter(Boolean).join(', ') || 'Everything',
+  food: title([p.diet === 'everything' ? '' : p.diet === 'pescatarian' ? 'fish, no meat' : p.diet, p.halal.on ? 'halal' : '', p.prawns ? '' : 'no prawns', ...p.avoid.map((a) => `no ${ALLERGENS.find((x) => x.id === a)!.name.toLowerCase()}`), p.dislikes.length ? `${p.dislikes.length} ${p.dislikes.length === 1 ? 'dislike' : 'dislikes'}` : ''].filter(Boolean).join(', ') || 'everything'),
   nights: `${p.nights.filter((n) => n.on).length} nights a week`,
   tastes: p.tastes.map((t) => TASTES.find((x) => x.id === t)!.name).join(', ') || 'A bit of everything',
   variety: `${GROUPS.map((g) => `${GROUP_NAMES[g].split(' ')[0]} ${p.most[g]}`).join(', ')}`,
@@ -41,7 +42,7 @@ export function applyTheme() { const t = theme(); const r = document.documentEle
 function Backup() {
   const file = useRef<HTMLInputElement>(null)
   const load = async (f: File) => { const undo = await restoreBackup(f); if (undo) toast('Backup restored', undo); else toast('That isn’t a Whippit backup') }
-  return <><li><button type="button" onClick={saveBackup}><Download aria-hidden /><span className="grow">Save a backup</span></button></li><li><button type="button" onClick={() => file.current?.click()}><Upload aria-hidden /><span className="grow">Restore a backup</span></button><input ref={file} type="file" accept="application/json,.json" className="sr" tabIndex={-1} aria-label="Backup file" onChange={(e) => { const f = e.target.files?.[0]; if (f) void load(f); e.target.value = '' }} /></li></>
+  return <><li><button type="button" onClick={saveBackup}><Download aria-hidden /><span className="grow">Save a Backup</span></button></li><li><button type="button" onClick={() => file.current?.click()}><Upload aria-hidden /><span className="grow">Restore a Backup</span></button><input ref={file} type="file" accept="application/json,.json" className="sr" tabIndex={-1} aria-label="Backup file" onChange={(e) => { const f = e.target.files?.[0]; if (f) void load(f); e.target.value = '' }} /></li></>
 }
 
 export function YouPage() {
@@ -53,21 +54,21 @@ export function YouPage() {
     <div>
       <PageHead title="You" sub="Your household and how it eats" />
       <main id="main" className="stack you">
-        <Card className="list"><ul className="menu"><li><To to="/you/share"><Users aria-hidden /><span className="grow"><b>Household</b><span className="soft small-text block">{!householdCode() ? 'Share the plan with other phones' : status === 'live' ? (people > 1 ? `${people} phones connected` : 'Shared and up to date') : 'Shared, offline right now'}</span></span><ChevronRight size={20} aria-hidden /></To></li><li><To to="/kitchen"><Refrigerator aria-hidden /><span className="grow"><b>In the kitchen</b><span className="soft small-text block">What’s left from last time</span></span><ChevronRight size={20} aria-hidden /></To></li></ul></Card>
-        <Card className="list"><h2>What we plan around</h2><ul className="menu">{STEPS.map((s) => <li key={s.id}><To to={`/you/${s.id}`}><span className="grow"><b>{s.short}</b><span className="soft small-text block clip">{said[s.id]}</span></span><ChevronRight size={20} aria-hidden /></To></li>)}</ul></Card>
-        <Card className="list"><h2>What the shops sell</h2><ul className="menu">{shopsOf(p).filter(hasItems).map((s) => <li key={s}><To to={`/shop/${s}`}><Dot shop={s} /><span className="grow"><b>{shopBy[s].name}</b></span><ChevronRight size={20} aria-hidden /></To></li>)}</ul></Card>
+        <Card className="list"><ul className="menu"><li><To to="/you/share"><Users aria-hidden /><span className="grow"><b>Household</b><span className="soft small-text block">{!householdCode() ? 'Share the plan with other phones' : status === 'live' ? (people > 1 ? `${people} phones connected` : 'Shared and up to date') : 'Shared, offline right now'}</span></span><ChevronRight size={20} aria-hidden /></To></li><li><To to="/kitchen"><Refrigerator aria-hidden /><span className="grow"><b>In the Kitchen</b><span className="soft small-text block">What’s left from last time</span></span><ChevronRight size={20} aria-hidden /></To></li></ul></Card>
+        <Card className="list"><h2>What We Plan Around</h2><ul className="menu">{STEPS.map((s) => <li key={s.id}><To to={`/you/${s.id}`}><span className="grow"><b>{s.short}</b><span className="soft small-text block clip">{said[s.id]}</span></span><ChevronRight size={20} aria-hidden /></To></li>)}</ul></Card>
+        <Card className="list"><h2>What the Shops Sell</h2><ul className="menu">{shopsOf(p).filter(hasItems).map((s) => <li key={s}><To to={`/shop/${s}`}><Dot shop={s} /><span className="grow"><b>{shopBy[s].name}</b></span><ChevronRight size={20} aria-hidden /></To></li>)}</ul></Card>
         <Card><h2>Look</h2><Segments label="Look" value={theme()} onChange={(t) => { store.set('~:theme', t); applyTheme() }} options={[{ id: 'auto', name: <><Monitor size={17} aria-hidden />Auto</> }, { id: 'light', name: <><Sun size={17} aria-hidden />Light</> }, { id: 'dark', name: <><Moon size={17} aria-hidden />Dark</> }]} /></Card>
         <UnitsPanel />
-        <Card className="list"><h2>Everything else</h2><ul className="menu">
+        <Card className="list"><h2>Everything Else</h2><ul className="menu">
           <Backup />
-          <li><To to="/you/prices"><ReceiptText aria-hidden /><span className="grow">How prices work</span><ChevronRight size={20} aria-hidden /></To></li>
-          <li><To to="/you/photos"><ImageIcon aria-hidden /><span className="grow">Photo credits</span><ChevronRight size={20} aria-hidden /></To></li>
-          <li><button type="button" className="red" onClick={() => setSure(true)}><RotateCcw aria-hidden /><span className="grow">Start again</span></button></li>
+          <li><To to="/you/prices"><ReceiptText aria-hidden /><span className="grow">How Prices Work</span><ChevronRight size={20} aria-hidden /></To></li>
+          <li><To to="/you/photos"><ImageIcon aria-hidden /><span className="grow">Photo Credits</span><ChevronRight size={20} aria-hidden /></To></li>
+          <li><button type="button" className="red" onClick={() => setSure(true)}><RotateCcw aria-hidden /><span className="grow">Start Again</span></button></li>
         </ul></Card>
         {!installed() && <InstallCard />}
         {saving === 'unsaved' && <p className="warn">This browser isn’t letting us save, so changes will be lost when you close it. Private windows often do this.</p>}
       </main>
-      {sure && <Sheet title="Start again?" onClose={() => setSure(false)} foot={<><Button look="quiet" onClick={() => setSure(false)}>Keep it</Button><Button look="danger" onClick={() => { leaveHousehold(); clearTimers(); void wipeAll().then(() => { setSure(false); applyTheme(); go('/', true) }) }}>Delete everything</Button></>}><p>This deletes your plans, lists, prices and settings from this phone.{householdCode() ? ' The rest of the household keeps theirs.' : ' Save a backup first if you might want them.'}</p></Sheet>}
+      {sure && <Sheet title="Start Again?" onClose={() => setSure(false)} foot={<><Button look="quiet" onClick={() => setSure(false)}>Keep It</Button><Button look="danger" onClick={() => { leaveHousehold(); clearTimers(); void wipeAll().then(() => { setSure(false); applyTheme(); go('/', true) }) }}>Delete Everything</Button></>}><p>This deletes your plans, lists, prices and settings from this phone.{householdCode() ? ' The rest of the household keeps theirs.' : ' Save a backup first if you might want them.'}</p></Sheet>}
     </div>
   )
 }
@@ -83,20 +84,20 @@ export function PricesPage() {
   const p = prefs()
   return (
     <div>
-      <PageHead title="How prices work" up="/you" />
+      <PageHead title="How Prices Work" up="/you" />
       <main id="main" className="stack prose">
-        <Card><h2><StoreIcon size={20} aria-hidden /> Where they come from</h2>
+        <Card><h2><StoreIcon size={20} aria-hidden /> Where They Come From</h2>
           <p>Every price shows where it came from. We use the first of these we have:</p>
           <ol><li><b>Your price.</b> One you’ve corrected. It’s remembered for the whole household.</li><li><b>A checked price.</b> One read online, with the date.</li><li><b>Our estimate.</b> Shown in grey. It’s based on typical own-brand prices, moved up or down for each shop using Which?’s November 2026 supermarket comparison.</li></ol>
           <p>M&amp;S, Co-op and Iceland weren’t in that comparison, so theirs are rougher.</p></Card>
-        <Card><h2><BadgePercent size={20} aria-hidden /> Loyalty prices</h2>
+        <Card><h2><BadgePercent size={20} aria-hidden /> Loyalty Prices</h2>
           <p>Where a loyalty card makes something cheaper, that’s the price we use, with the card’s badge beside it. Tap the item to see what it is without the card, and when the offer ends.</p>
           <ul className="badge-key">{SHOPS.filter((s) => s.card).map((s) => <li key={s.id}><CardBadge shop={s.id} quiet />{s.card!.name}</li>)}</ul>
           <p>We find these at Tesco{service()?.on ? ', Sainsbury’s and Morrisons' : ' and Sainsbury’s'}. For the others, type in the price and mark it as the card’s. Asda Rewards and M&amp;S Sparks pay you back later, so they don’t change a price. <To to="/you/shops" className="text-link">Choose your cards</To></p></Card>
-        <Card><h2>Whole packs</h2><p>You can’t buy half a tin, so the total counts whole packs, and multi-buys when you need that many. The price a portion on each dinner only counts what goes in the pan. The gap between the two is food left for next time, and we take it off next week’s list if it keeps.</p></Card>
-        <Card><h2>More than one shop</h2><p>We price the list at every mix of your shops, up to {p.maxShops} at once, and only suggest an extra stop when it saves £{p.minSaving} or more.</p></Card>
+        <Card><h2>Whole Packs</h2><p>You can’t buy half a tin, so the total counts whole packs, and multi-buys when you need that many. The price a portion on each dinner only counts what goes in the pan. The gap between the two is food left for next time, and we take it off next week’s list if it keeps.</p></Card>
+        <Card><h2>More Than One Shop</h2><p>We price the list at every mix of your shops, up to {p.maxShops} at once, and only suggest an extra stop when it saves £{p.minSaving} or more.</p></Card>
         <ServiceCard />
-        <Card><h2>Making it more accurate</h2><p>Tap anything on the list, then the pencil, and type what you paid. After a few shops the prices are your own.</p></Card>
+        <Card><h2>Making It More Accurate</h2><p>Tap anything on the list, then the pencil, and type what you paid. After a few shops the prices are your own.</p></Card>
       </main>
     </div>
   )
@@ -106,7 +107,7 @@ export function PhotosPage() {
   const rows = RECIPES.filter((r) => CREDITS[r.id]).map((r) => ({ r, c: CREDITS[r.id] })).sort((a, b) => a.r.title.localeCompare(b.r.title))
   return (
     <div>
-      <PageHead title="Photo credits" sub={`${rows.length} photos, shared under CC BY 2.0`} up="/you" />
+      <PageHead title="Photo Credits" sub={`${rows.length} photos, shared under CC BY 2.0`} up="/you" />
       <main id="main" className="stack prose">
         <p>Thank you to the photographers. Each photo was cropped and its colours adjusted, and shows a dish like ours rather than our exact recipe. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">Read the licence</a>.</p>
         <Card><ul className="credits">{rows.map(({ r, c }) => <li key={r.id}><b>{recipeBy.get(r.id)!.title}</b><span><a href={c[2]} target="_blank" rel="noreferrer">{shorten(c[1])}</a> by {c[0]}</span></li>)}</ul></Card>

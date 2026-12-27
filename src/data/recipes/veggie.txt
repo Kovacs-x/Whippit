@@ -21,7 +21,7 @@ Make eight wells and crack in {egg}. Cover and cook for [6 min], until the white
 Scatter with {feta} and {parsley} and serve with warm {flatbread}.
 
 == margherita-pizza
-Margherita pizza | Italian | cheese | pizza | 25/95 | oven | family treat | 0
+Margherita Pizza | Italian | cheese | pizza | 25/95 | oven | family treat | 0
 Blistered, bubbling and better than delivery.
 400g bread-flour
 1 yeast
@@ -39,7 +39,7 @@ Roll the dough into two large, thin rounds on baking paper. Spread with sauce an
 Slide onto the hot trays and bake for [12 min], until blistered. Top with {basil} and {olive-oil 1tbsp} and serve with {rocket}.
 
 == pesto-spaghetti
-Pesto spaghetti with tomatoes & beans | Italian | beans | pasta | 15 | hob | family | 0
+Pesto Spaghetti with Tomatoes & Beans | Italian | beans | pasta | 15 | hob | family | 0
 On the table in fifteen minutes, with creamy beans to make it a proper meal.
 350g spaghetti
 120g pesto
@@ -53,7 +53,7 @@ Toss with {pesto}, {cherry-tomato} and a good splash of the water until everythi
 Fold in {rocket} and finish with {parmesan}.
 
 == mushroom-risotto
-Mushroom risotto | Italian | veg | rice | 45 | hob | cosy | 0
+Mushroom Risotto | Italian | veg | rice | 45 | hob | cosy | 0
 Deeply savoury and creamy, with a heap of golden mushrooms.
 300g risotto-rice
 500g mushroom, sliced
@@ -73,7 +73,7 @@ Add the stock a ladleful at a time, stirring, for [18 min], until creamy and jus
 Off the heat, beat in {butter 25g} and {parmesan}. Fold in half the mushrooms and top with the rest and {parsley}.
 
 == squash-risotto
-Roast squash risotto with crispy mushrooms | Italian | veg | rice | 25/60 | oven hob | cosy | 0
+Roast Squash Risotto with Crispy Mushrooms | Italian | veg | rice | 25/60 | oven hob | cosy | 0
 Bright orange, sweet and silky.
 1 squash, peeled and diced
 3 tbsp olive-oil
@@ -92,7 +92,7 @@ Add the stock a ladleful at a time, stirring, for [18 min]. Meanwhile, fry {mush
 Beat in the mashed squash, {parmesan} and {butter 20g}. Top with the rest of the squash, the mushrooms and {pumpkin-seeds}.
 
 == aubergine-parmigiana
-Aubergine parmigiana | Italian | cheese | bake | 30/80 | oven hob | family batch ahead cosy | 0
+Aubergine Parmigiana | Italian | cheese | bake | 30/80 | oven hob | family batch ahead cosy | 0
 Layers of soft aubergine, rich tomato sauce and melting mozzarella.
 4 aubergine, sliced lengthways
 5 tbsp olive-oil
@@ -113,7 +113,7 @@ Layer the aubergine, sauce, {basil}, torn {mozzarella} and {parmesan} in a dish.
 Bake for [28 min], until bubbling. Rest for [5 min] and serve with {baguette}.
 
 == aubergine-cannelloni
-Aubergine & ricotta rolls | Italian | cheese | bake | 25/65 | oven hob | family ahead | 0
+Aubergine & Ricotta Rolls | Italian | cheese | bake | 25/65 | oven hob | family ahead | 0
 Tender aubergine wrapped around lemony ricotta and spinach, baked in tomato sauce.
 3 aubergine, sliced lengthways
 3 tbsp olive-oil
@@ -134,7 +134,7 @@ Fry {garlic} in {olive-oil 1tbsp} for [1 min]. Add {passata} and half the basil,
 Spoon the filling onto the aubergine, roll up and sit in the sauce. Top with {mozzarella} and {parmesan 25g} and bake for [22 min]. Finish with {basil 8g} and serve with {baguette}.
 
 == veg-lasagne
-Roast vegetable lasagne | Italian | veg | bake | 35/90 | oven hob | family batch ahead cosy | 0
+Roast Vegetable Lasagne | Italian | veg | bake | 35/90 | oven hob | family batch ahead cosy | 0
 Sweet roasted veg between sheets of pasta with a creamy, cheesy top.
 2 courgette, sliced
 2 pepper, in chunks
@@ -158,7 +158,7 @@ Melt {butter}, stir in {flour} for [1 min], then whisk in {milk}. Simmer for [3 
 Layer the vegetables, {lasagne} and white sauce, finishing with sauce and {cheddar 60g}. Bake for [38 min], until golden. Rest for [10 min] and serve with {lettuce}.
 
 == palak-paneer
-Palak paneer | Indian | cheese | curry | 35 | hob blender | - | 2
+Palak Paneer | Indian | cheese | curry | 35 | hob blender | - | 2
 Golden cubes of paneer in a silky, garlicky spinach sauce.
 450g paneer, cubed
 3 tbsp oil
@@ -182,7 +182,7 @@ Stir in the spinach, {garam-masala} and {double-cream}. Return the paneer and si
 Rinse {rice} and simmer in {water 480ml} with the lid on for [10 min], then stand for [5 min].
 
 == halloumi-burgers
-Halloumi burgers | Greek | cheese | burger | 30 | hob oven | family | 1
+Halloumi Burgers | Greek | cheese | burger | 30 | hob oven | family | 1
 Crisp, salty halloumi with sweet chilli and crunchy salad.
 450g halloumi, sliced
 1 tbsp olive-oil
@@ -202,7 +202,7 @@ Toast {burger-bun} and spread with {hummus}. Fill with {rocket}, {cucumber}, {re
 Drizzle with {sweet-chilli} and serve with the chips.
 
 == halloumi-green-beans
-Chilli halloumi with green beans & couscous | Middle Eastern | cheese | pan | 25 | hob | fresh | 2
+Chilli Halloumi with Green Beans & Couscous | Middle Eastern | cheese | pan | 25 | hob | fresh | 2
 Squeaky, golden cheese with a sweet chilli and garlic dressing.
 450g halloumi, sliced
 400g green-beans
@@ -222,7 +222,7 @@ Fry {halloumi} in {olive-oil 1tbsp} for [2 min] a side, until golden. Lift out.
 Warm {chilli} and {garlic} in {olive-oil 2tbsp} for [1 min], then stir in {honey}. Toss the beans in half and spoon the rest over the halloumi and couscous.
 
 == bean-burritos
-Baked bean & cheese burritos | Mexican | beans | wrap | 20/45 | hob oven | family batch | 1
+Baked Bean & Cheese Burritos | Mexican | beans | wrap | 20/45 | hob oven | family batch | 1
 Stuffed, sauced and baked until the cheese melts.
 2 tbsp oil
 1 onion, chopped
@@ -247,7 +247,7 @@ Stir {passata} with {chilli-powder}, {garlic 1} and {smoked-paprika 1tsp}. Pour 
 Bake for [18 min], until bubbling. Serve with {coriander} and {lettuce}.
 
 == veggie-quesadillas
-Spinach, bean & cheese quesadillas | Mexican | beans | wrap | 25 | hob | family | 1
+Spinach, Bean & Cheese Quesadillas | Mexican | beans | wrap | 25 | hob | family | 1
 Crisp outside, melty inside, with guacamole for dunking.
 8 tortilla
 1 tin black-beans, drained
@@ -268,7 +268,7 @@ Fry in a lightly oiled pan, using {oil}, for [2 min] a side, until crisp and mel
 Mash {avocado} with the juice of {lime} and some salt. Serve with {soured-cream}.
 
 == spinach-feta-pie
-Spinach & feta filo pie | Greek | cheese | pie | 25/65 | hob oven | family ahead | 0
+Spinach & Feta Filo Pie | Greek | cheese | pie | 25/65 | hob oven | family ahead | 0
 Crackling layers of pastry around a herby, cheesy filling.
 500g spinach
 2 tbsp olive-oil
@@ -291,7 +291,7 @@ Layer half of {filo} into a baking dish, brushing each sheet with some of {butte
 Score into squares and bake for [38 min], until crisp and golden. Serve with {tomato}, {cucumber} and {olives} dressed in {olive-oil 1tbsp}.
 
 == gnocchi-courgette
-Crispy gnocchi with courgette & tomato | Italian | veg | pan | 25 | hob | family onepan | 0
+Crispy Gnocchi with Courgette & Tomato | Italian | veg | pan | 25 | hob | family onepan | 0
 Skip the boiling. Fry the gnocchi and they turn golden and chewy.
 800g gnocchi
 3 tbsp olive-oil
@@ -309,7 +309,7 @@ Return the gnocchi with {butter}, the zest and juice of {lemon} and {parmesan 25
 Top with {basil} and {parmesan 25g}.
 
 == sweet-potato-gnocchi
-Sweet potato gnocchi with greens | Italian | veg | pan | 60 | hob oven | treat cosy | 0
+Sweet Potato Gnocchi with Greens | Italian | veg | pan | 60 | hob oven | treat cosy | 0
 Soft little dumplings in butter with garlicky greens. A satisfying Sunday project.
 3 sweet-potato
 250g ricotta
@@ -327,7 +327,7 @@ Simmer in salted water until they float, about [3 min]. Lift out.
 Melt {butter} until it smells nutty, add {garlic} and {thyme} for [1 min], then {kale} for [4 min]. Toss in the gnocchi and top with {parmesan 30g}.
 
 == potato-tortilla
-Spanish tortilla with tomato salad | Spanish | eggs | pan | 45 | hob | family ahead | 0
+Spanish Tortilla with Tomato Salad | Spanish | eggs | pan | 45 | hob | family ahead | 0
 Eggs, potatoes and onions turned into something wonderful.
 700g potato, thinly sliced
 2 onion, thinly sliced
@@ -345,7 +345,7 @@ Pour into a hot, oiled frying pan and cook on low for [9 min]. Turn out onto a p
 Toss {cherry-tomato} with {red-onion}, {cider-vinegar}, {parsley} and a little of the oil. Serve with {bread}.
 
 == courgette-fritters
-Courgette & feta fritters | Turkish | cheese | pan | 30 | hob | fresh | 1
+Courgette & Feta Fritters | Turkish | cheese | pan | 30 | hob | fresh | 1
 Crisp, green and herby, with garlicky yoghurt.
 4 courgette, grated
 100g self-raising-flour
@@ -367,7 +367,7 @@ Fry spoonfuls in {oil}, in batches, for [3 min] a side, until crisp and golden.
 Stir {garlic} into {yoghurt}. Serve the fritters on {salad-leaves} with {chilli}, {feta 50g}, {lemon} and warm {flatbread}.
 
 == kimchi-fried-rice
-Kimchi fried rice with a fried egg | Korean | eggs | rice | 20 | hob | - | 2
+Kimchi Fried Rice with a Fried Egg | Korean | eggs | rice | 20 | hob | - | 2
 Fiery, funky and comforting. The runny yolk is the sauce.
 280g rice
 3 tbsp oil
@@ -387,7 +387,7 @@ Stir in {gochujang} and {soy-sauce}, then the rice. Fry for [4 min], letting it 
 Fry {egg} in {oil 1tbsp}. Serve on the rice with {sesame-oil} and {sesame-seeds}.
 
 == leek-potato-soup
-Leek & potato soup with cheesy toast | British | veg | soup | 40 | hob grill blender | family batch cosy | 0
+Leek & Potato Soup with Cheesy Toast | British | veg | soup | 40 | hob grill blender | family batch cosy | 0
 Velvety, warming and very cheap.
 50g butter
 4 leek, sliced
@@ -406,7 +406,7 @@ Heat the grill. Mix {cheddar} with {wholegrain-mustard}, pile onto {bread} and g
 Scatter the soup with {chives} and serve with the toast.
 
 == tomato-bean-soup
-Tomato & white bean soup | Italian | beans | soup | 35 | hob | family batch cosy onepan | 0
+Tomato & White Bean Soup | Italian | beans | soup | 35 | hob | family batch cosy onepan | 0
 Chunky and filling, with shavings of cheese and good bread.
 3 tbsp olive-oil
 1 onion, chopped
@@ -426,7 +426,7 @@ Crush some of the beans against the side of the pan to thicken.
 Top with {parmesan} and serve with {baguette}.
 
 == onion-soup
-French onion soup | French | cheese | soup | 20/75 | hob grill | cosy treat | 0
+French Onion Soup | French | cheese | soup | 20/75 | hob grill | cosy treat | 0
 Patience pays off: slowly browned onions under a lid of molten cheese toast.
 8 onion, thinly sliced
 50g butter
@@ -448,7 +448,7 @@ Heat the grill. Slice {baguette} and toast one side. Ladle the soup into ovenpro
 Grill for [4 min], until brown and bubbling.
 
 == mushroom-stroganoff
-Mushroom & asparagus stroganoff | European | veg | pasta | 25 | hob | cosy | 0
+Mushroom & Asparagus Stroganoff | European | veg | pasta | 25 | hob | cosy | 0
 Creamy, peppery mushrooms with ribbons of pasta.
 600g mushroom, sliced
 2 tbsp olive-oil
@@ -470,7 +470,7 @@ Cook {tagliatelle} for [8 min], adding {asparagus} for the last [3 min]. Drain.
 Stir {creme-fraiche} into the mushrooms and serve over the pasta with {parsley}.
 
 == mushroom-pie
-Mushroom, leek & lentil pie | British | veg | pie | 30/70 | hob oven | family cosy ahead | 0
+Mushroom, Leek & Lentil Pie | British | veg | pie | 30/70 | hob oven | family cosy ahead | 0
 A golden parcel stuffed with savoury mushrooms and lentils.
 500g mushroom, sliced
 2 leek, sliced
@@ -494,7 +494,7 @@ Bake for [32 min], until puffed and deep golden.
 Boil {potato} for [15 min], drain and mash with {milk} and {butter 20g}. Boil {green-beans} for [4 min] and serve.
 
 == spinach-quiche
-Spinach & cheddar quiche | French | eggs | pie | 25/75 | hob oven | family ahead | 0
+Spinach & Cheddar Quiche | French | eggs | pie | 25/75 | hob oven | family ahead | 0
 Crisp pastry, soft-set filling and just as good cold the next day.
 1 shortcrust
 1 onion, sliced
@@ -516,7 +516,7 @@ Bake for [30 min], until just set. Cool for [10 min].
 Boil {new-potato} for [18 min]. Serve with {lettuce} and {cherry-tomato}.
 
 == tomato-feta-tart
-Tomato & feta puff tart | Greek | cheese | pie | 15/45 | oven | family fresh | 0
+Tomato & Feta Puff Tart | Greek | cheese | pie | 15/45 | oven | family fresh | 0
 Hardly any work and it looks like it came from a deli.
 1 puff-pastry
 4 tomato, sliced
@@ -538,7 +538,7 @@ Bake for [26 min], until crisp and deep golden.
 Toss {chickpeas}, {cucumber}, {red-onion}, {olives}, {mint} and {feta 50g} with {olive-oil} and the juice of {lemon}. Serve with the tart.
 
 == stuffed-peppers
-Cheesy rice-stuffed peppers | Greek | cheese | bake | 20/60 | hob oven | family ahead | 0
+Cheesy Rice-Stuffed Peppers | Greek | cheese | bake | 20/60 | hob oven | family ahead | 0
 Sweet roasted peppers with a savoury, herby filling.
 6 pepper, halved
 2 tbsp olive-oil
@@ -559,7 +559,7 @@ Soften {onion} in {olive-oil 1tbsp} for [8 min]. Add {garlic}, {oregano}, {tomat
 Pile into the peppers, top with {cheddar} and bake for [20 min], until golden. Serve with {lettuce}.
 
 == broccoli-pine-nut-pasta
-Broccoli, lemon & pine nut pasta | Italian | veg | pasta | 20 | hob | family | 1
+Broccoli, Lemon & Pine Nut Pasta | Italian | veg | pasta | 20 | hob | family | 1
 The broccoli cooks down into a creamy green sauce.
 360g penne
 2 broccoli, in small florets
@@ -598,7 +598,7 @@ Stir {ketchup}, {mushroom-sauce}, {soy-sauce} and {sugar} together. Boil {edamam
 Brush the pancakes with the sauce, zigzag with {mayonnaise} and top with {spring-onion 2}. Serve with the edamame.
 
 == squash-kale-eggs
-Squash & kale hash with poached eggs | British | eggs | pan | 40 | hob oven | cosy | 1
+Squash & Kale Hash with Poached Eggs | British | eggs | pan | 40 | hob oven | cosy | 1
 Caramelised squash, crisp kale and a runny egg to bring it together.
 1 squash, diced
 3 tbsp olive-oil
@@ -617,7 +617,7 @@ Add {kale} and a splash of water for [4 min], then fold in the squash.
 Poach {egg} for [3 min]. Serve on the hash with {bread}, toasted.
 
 == mushroom-burgers
-Portobello mushroom burgers | American | cheese | burger | 30 | oven | - | 0
+Portobello Mushroom Burgers | American | cheese | burger | 30 | oven | - | 0
 Juicy, garlicky mushrooms with melted cheese and a crunchy slaw.
 8 portobello
 3 tbsp olive-oil
@@ -639,7 +639,7 @@ Toss {red-cabbage}, {carrot} and {apple} with {cider-vinegar} and {mayonnaise}.
 Toast {burger-bun} and fill each with two mushrooms, {rocket} and some slaw. Serve the rest on the side.
 
 == black-bean-burgers
-Jalapeño black bean burgers | American | beans | burger | 35 | hob oven | family | 2
+Jalapeño Black Bean Burgers | American | beans | burger | 35 | hob oven | family | 2
 Smoky, cheesy and properly filling, with sharp pickled jalapeños.
 2 tin black-beans, drained
 80g breadcrumbs
@@ -664,7 +664,7 @@ Fry in {oil} for [5 min] a side, until crisp. Top with {cheddar} for the last mi
 Toast {burger-bun}, spread with {mayonnaise} and fill with {lettuce}, burgers and {jalapenos}. Serve with the wedges.
 
 == beetroot-pizza
-Beetroot & goat’s cheese pizza | Italian | cheese | pizza | 25/95 | oven | - | 0
+Beetroot & Goat’s Cheese Pizza | Italian | cheese | pizza | 25/95 | oven | - | 0
 Sweet, earthy beetroot with tangy cheese on a crisp base.
 400g bread-flour
 1 yeast
@@ -684,7 +684,7 @@ Roll the dough into two large, thin rounds on baking paper. Spread with sauce an
 Slide onto the hot trays and bake for [13 min], until crisp. Finish with {rocket}.
 
 == lentil-meatballs
-Lentil & walnut balls in tomato sauce | Italian | beans | pasta | 45 | hob oven | family batch ahead | 0
+Lentil & Walnut Balls in Tomato Sauce | Italian | beans | pasta | 45 | hob oven | family batch ahead | 0
 All the comfort of spaghetti and meatballs.
 2 cooked-lentils
 60g walnuts
@@ -705,7 +705,7 @@ Soften {onion} in {olive-oil 2tbsp} for [8 min]. Add {garlic 2}, {chopped-tomato
 Cook {spaghetti} for [10 min] and drain. Serve with the sauce, lentil balls and {parmesan 25g}.
 
 == mushroom-ragu
-Mushroom ragu pasta | Italian | veg | pasta | 40 | hob | batch cosy | 0
+Mushroom Ragu Pasta | Italian | veg | pasta | 40 | hob | batch cosy | 0
 Dark and savoury enough that nobody asks where the meat is.
 600g mushroom, half chopped, half sliced
 3 tbsp olive-oil
@@ -727,7 +727,7 @@ Add {chopped-tomatoes}, {veg-stock}, {soy-sauce}, {lentils-tin}, the mushrooms a
 Cook {penne} for [10 min], drain and toss with the ragu. Finish with {parmesan}.
 
 == quinoa-biryani
-Roast vegetable quinoa biryani | Indian | beans | rice | 45 | oven hob | batch | 1
+Roast Vegetable Quinoa Biryani | Indian | beans | rice | 45 | oven hob | batch | 1
 A lighter biryani with crisp chickpeas, mint yoghurt and almonds.
 260g quinoa
 1 cauliflower, in small florets
@@ -750,7 +750,7 @@ Stir in rinsed {quinoa}, {veg-stock}, {sultanas} and {water 560ml}. Cover and si
 Fork in the roast vegetables. Top with {yoghurt}, {mint} and {almonds}.
 
 == roast-carrots-feta
-Honey-roast carrots, lentils & feta | British | beans | traybake | 10/45 | oven | fresh | 0
+Honey-Roast Carrots, Lentils & Feta | British | beans | traybake | 10/45 | oven | fresh | 0
 Sweet, sticky carrots over warm lentils with creamy cheese.
 8 carrot, halved lengthways
 3 tbsp olive-oil
@@ -770,7 +770,7 @@ Warm {cooked-lentils} and dress with {olive-oil 1tbsp} and the juice of {lemon}.
 Spread {yoghurt} on a plate and top with the lentils, {rocket}, carrots, {feta} and {walnuts}. Serve with warm {flatbread}.
 
 == spinach-tomato-frittata
-Spinach, tomato & cheese frittata | Italian | eggs | pan | 30 | hob grill | family onepan | 0
+Spinach, Tomato & Cheese Frittata | Italian | eggs | pan | 30 | hob grill | family onepan | 0
 A whole dinner from one pan and a box of eggs.
 500g new-potato, sliced
 2 tbsp olive-oil
@@ -788,7 +788,7 @@ Beat {egg} with {cheddar 50g}, pour over and dot with {cherry-tomato}. Cook on l
 Heat the grill. Top with {cheddar 50g} and grill for [4 min], until puffed and set. Serve with {salad-leaves} and {baguette}.
 
 == sweetcorn-chowder
-Sweetcorn & potato chowder | American | veg | soup | 35 | hob | family batch cosy onepan | 1
+Sweetcorn & Potato Chowder | American | veg | soup | 35 | hob | family batch cosy onepan | 1
 Sunny, creamy and a little bit smoky.
 40g butter
 1 onion, chopped
@@ -810,7 +810,7 @@ Add {sweetcorn} for [3 min]. Mash or blend about a third to thicken, then stir i
 Top with {spring-onion} and serve with {bread}.
 
 == red-pepper-egg-tarts
-Red pepper & baked egg tarts | Middle Eastern | eggs | pie | 20/50 | hob oven | treat | 0
+Red Pepper & Baked Egg Tarts | Middle Eastern | eggs | pie | 20/50 | hob oven | treat | 0
 Golden squares of pastry with sweet peppers and a just-set egg.
 1 puff-pastry
 4 pepper, sliced
@@ -831,7 +831,7 @@ Make a dip in each, crack in {egg} and bake for [9 min] more, until the whites a
 Serve with the potatoes and {salad-leaves} dressed in {olive-oil 1tbsp}.
 
 == cheese-omelette
-Herby cheese omelettes with chips & salad | French | eggs | pan | 30 | hob oven | family | 0
+Herby Cheese Omelettes with Chips & Salad | French | eggs | pan | 30 | hob oven | family | 0
 The fastest route to a proper dinner.
 12 egg
 40g butter
@@ -850,7 +850,7 @@ For each omelette, melt a quarter of {butter} in a hot pan, pour in a quarter of
 Toss {salad-leaves} and {cucumber} with {olive-oil} and {cider-vinegar} and serve.
 
 == tomato-pasta-bake
-Cheesy tomato pasta bake | Italian | cheese | bake | 15/50 | hob oven | family batch ahead | 0
+Cheesy Tomato Pasta Bake | Italian | cheese | bake | 15/50 | hob oven | family batch ahead | 0
 Rich tomato sauce, hidden veg and a stretchy, golden top.
 340g penne
 2 tbsp olive-oil
@@ -872,7 +872,7 @@ Stir in {cream-cheese} and the pasta. Tip into a dish and top with {mozzarella} 
 Bake for [20 min], until bubbling. Finish with {basil}.
 
 == asparagus-risotto
-Asparagus & pea risotto | Italian | veg | rice | 40 | hob | fresh | 0
+Asparagus & Pea Risotto | Italian | veg | rice | 40 | hob | fresh | 0
 Spring in a bowl, bright with lemon.
 300g risotto-rice
 250g asparagus, sliced
@@ -891,7 +891,7 @@ Stir in {asparagus} and {peas} with the last of the stock and cook for [4 min].
 Off the heat, beat in {butter 25g}, {parmesan}, {mint} and the juice of {lemon}. Rest for [2 min] before serving.
 
 == cauliflower-cheese
-Cauliflower mac & cheese | British | cheese | bake | 20/50 | hob oven | family cosy ahead | 0
+Cauliflower Mac & Cheese | British | cheese | bake | 20/50 | hob oven | family cosy ahead | 0
 Two favourites in one dish.
 240g macaroni
 1 cauliflower, in florets
@@ -910,7 +910,7 @@ Fold everything together in a dish. Top with {breadcrumbs}, {cheddar 50g} and {o
 Bake for [24 min], until golden. Serve with boiled {green-beans}.
 
 == harissa-aubergine
-Harissa aubergine with whipped yoghurt | Middle Eastern | veg | roast | 10/45 | oven | fresh | 2
+Harissa Aubergine with Whipped Yoghurt | Middle Eastern | veg | roast | 10/45 | oven | fresh | 2
 Soft, smoky aubergine on cool yoghurt with jewelled couscous.
 4 aubergine, halved
 4 tbsp olive-oil
@@ -932,7 +932,7 @@ Dissolve {veg-stock} in {water 280ml}, just boiled. Pour over {couscous} and {ch
 Stir {garlic} into {yoghurt}, spread on plates and top with the aubergine. Serve with the couscous.
 
 == burrito-bowl
-Black bean burrito bowls | Mexican | beans | bowl | 30 | hob | family fresh | 1
+Black Bean Burrito Bowls | Mexican | beans | bowl | 30 | hob | family fresh | 1
 Build your own, with every topping in its own bowl.
 280g rice
 2 tin black-beans, drained
@@ -955,7 +955,7 @@ Mix {tomato} and {red-onion} with the juice of {lime 1} and some salt.
 Pile everything into bowls with {lettuce}, {avocado}, {cheddar} and {soured-cream}.
 
 == bean-feta-soup
-Mexican bean soup with feta | Mexican | beans | soup | 35 | hob | batch onepan cosy | 2
+Mexican Bean Soup with Feta | Mexican | beans | soup | 35 | hob | batch onepan cosy | 2
 Smoky and chunky, with salty cheese melting on top.
 2 tbsp oil
 1 onion, chopped
@@ -977,7 +977,7 @@ Add {chopped-tomatoes}, {black-beans}, {sweetcorn}, {veg-stock} and {water 600ml
 Squeeze in {lime}. Top with {feta} and serve with {tortilla-chips}.
 
 == potato-rosti
-Potato rösti with fried eggs & tomatoes | Austrian | eggs | pan | 35 | hob | - | 0
+Potato Rösti with Fried Eggs & Tomatoes | Austrian | eggs | pan | 35 | hob | - | 0
 Crisp-edged potato cakes with eggs and garlicky tomatoes.
 900g potato, coarsely grated
 1 onion, grated
@@ -995,7 +995,7 @@ Fry {garlic} and {cherry-tomato} in {oil 0.5tbsp} for [4 min]. Add {spinach} unt
 Fry {egg} in {oil 0.5tbsp} and serve on the rösti with the vegetables.
 
 == pea-lentil-risotto
-Pea & lentil risotto | Italian | beans | rice | 45 | hob | family batch | 0
+Pea & Lentil Risotto | Italian | beans | rice | 45 | hob | family batch | 0
 Extra protein from red lentils that melt into the rice.
 220g risotto-rice
 120g red-lentils
@@ -1015,7 +1015,7 @@ Add the stock a ladleful at a time, stirring, for [22 min], until the rice and l
 Add {peas} for [3 min], then beat in {butter} and the juice of {lemon}. Top with {parmesan}.
 
 == baked-mac-cheese
-Courgette mac & cheese | American | cheese | bake | 20/50 | hob oven | family cosy ahead | 0
+Courgette Mac & Cheese | American | cheese | bake | 20/50 | hob oven | family cosy ahead | 0
 Properly cheesy, with a sneaky layer of green.
 320g macaroni
 2 courgette, grated and squeezed
@@ -1034,7 +1034,7 @@ Stir in {wholegrain-mustard} and {cheddar 150g}, then the pasta and courgette. T
 Top with {cheddar 50g}, {parmesan} and {breadcrumbs} and bake for [22 min], until crisp. Serve with {spinach}.
 
 == bean-nachos
-Loaded chilli bean nachos | American | beans | bake | 30 | hob oven | family treat | 2
+Loaded Chilli Bean Nachos | American | beans | bake | 30 | hob oven | family treat | 2
 Dinner you eat with your hands.
 250g tortilla-chips
 1 tbsp oil
@@ -1058,7 +1058,7 @@ Mash {avocado} with the juice of {lime} and some salt.
 Top the nachos with {tomato}, {jalapenos}, {soured-cream} and the guacamole.
 
 == sun-dried-tomato-farfalle
-Sun-dried tomato & rocket farfalle | Italian | cheese | pasta | 20 | hob | fresh | 0
+Sun-Dried Tomato & Rocket Farfalle | Italian | cheese | pasta | 20 | hob | fresh | 0
 Bows of pasta with olives, peppers and peppery leaves. Good hot or cold.
 340g farfalle
 120g sun-dried-tomatoes, sliced
@@ -1076,7 +1076,7 @@ Toss in the pasta, {olives}, the juice of {lemon} and a splash of the water.
 Fold in {rocket} and {feta}.
 
 == cauliflower-couscous
-Spiced cauliflower ‘couscous’ with feta | Middle Eastern | cheese | bowl | 30 | hob | fresh | 1
+Spiced Cauliflower ‘Couscous’ with Feta | Middle Eastern | cheese | bowl | 30 | hob | fresh | 1
 Cauliflower blitzed into fluffy grains, with chickpeas, almonds and herbs.
 2 cauliflower
 3 tbsp olive-oil
@@ -1099,7 +1099,7 @@ Add the cauliflower, {chickpeas} and {sultanas} and fry over a high heat for [7 
 Stir in the juice of {lemon} and top with {feta}, {almonds} and {coriander}. Serve with {flatbread}.
 
 == samosa-bowls
-Samosa chaat bowls | Pakistani | beans | bowl | 40 | oven hob | family treat | 2
+Samosa Chaat Bowls | Pakistani | beans | bowl | 40 | oven hob | family treat | 2
 All the best bits of a samosa stall: crisp pastry, spiced potato, chickpeas, chutney and yoghurt.
 150g filo
 3 tbsp oil
@@ -1122,7 +1122,7 @@ Fry {onion} and {cumin-seeds} in {oil 2tbsp} for [7 min]. Add {curry-powder}, {c
 Pile into bowls with shards of pastry. Top with {yoghurt}, {mango-chutney}, {red-onion}, {coriander} and {chilli}.
 
 == turkish-eggs-peppers
-Turkish eggs with peppers | Turkish | eggs | pan | 25 | hob | onepan family | 1
+Turkish Eggs with Peppers | Turkish | eggs | pan | 25 | hob | onepan family | 1
 Menemen’s chunky cousin: eggs set among sweet peppers and courgettes.
 3 tbsp olive-oil
 3 pepper, sliced
@@ -1144,7 +1144,7 @@ Make eight gaps, crack in {egg}, cover and cook for [5 min], until the whites ar
 Top with {feta} and serve with {yoghurt} and warm {flatbread}.
 
 == stuffed-tomatoes
-Couscous-stuffed tomatoes with halloumi | Greek | cheese | bake | 20/45 | oven hob | fresh | 0
+Couscous-Stuffed Tomatoes with Halloumi | Greek | cheese | bake | 20/45 | oven hob | fresh | 0
 Juicy tomatoes filled with herby couscous, plus slices of golden halloumi.
 8 tomato
 160g couscous
@@ -1165,7 +1165,7 @@ Pack into the tomatoes and bake for [20 min], until soft.
 Fry {halloumi} for [2 min] a side, until golden. Toss {butter-beans} and {rocket} with {olive-oil 1tbsp} and the juice of {lemon} and serve it all together.
 
 == peanut-noodles
-Peanut noodles with cucumber | Chinese | beans | noodles | 15 | hob | family fresh | 1
+Peanut Noodles with Cucumber | Chinese | beans | noodles | 15 | hob | family fresh | 1
 Slippery noodles in a creamy peanut sauce. Hot or cold, both are good.
 300g egg-noodles
 120g peanut-butter
@@ -1185,7 +1185,7 @@ Cook {egg-noodles} with {edamame} for [4 min]. Drain and rinse briefly.
 Toss the noodles in the sauce. Top with {cucumber}, {carrot}, {spring-onion} and {peanuts}.
 
 == sticky-aubergine-noodles
-Sticky aubergine & tofu noodles | Japanese | tofu | noodles | 35 | hob | - | 1
+Sticky Aubergine & Tofu Noodles | Japanese | tofu | noodles | 35 | hob | - | 1
 Glossy, sweet and savoury aubergine tangled with noodles.
 2 aubergine, in chunks
 280g tofu, cubed
@@ -1207,7 +1207,7 @@ Add {garlic} and {ginger} to the tofu for [1 min], then {pak-choi} for [2 min]. 
 Toss through the noodles with {spring-onion} and {sesame-seeds}.
 
 == hot-sour-soup
-Hot & sour noodle soup | Chinese | tofu | soup | 30 | hob | cosy | 2
+Hot & Sour Noodle Soup | Chinese | tofu | soup | 30 | hob | cosy | 2
 Sharp, peppery and warming. The thing to make when you have a cold.
 250g egg-noodles
 300g tofu, in strips
@@ -1232,7 +1232,7 @@ Mix {cornflour} with a splash of cold water and stir in until slightly thick. Ad
 Cook {egg-noodles} for [4 min], drain and divide between bowls. Ladle over the soup and finish with {sesame-oil} and {spring-onion}.
 
 == bean-burgers
-Spicy chickpea burgers | British | beans | burger | 40 | hob oven | family | 1
+Spicy Chickpea Burgers | British | beans | burger | 40 | hob oven | family | 1
 Crisp-edged and full of flavour, with chips on the side.
 2 tin chickpeas, drained
 100g breadcrumbs
@@ -1257,7 +1257,7 @@ Fry in {oil} for [5 min] a side, until deep golden.
 Toast {burger-bun} and fill with {mango-chutney}, {lettuce}, burgers, {tomato} and {red-onion}. Serve with the chips.
 
 == veg-mee-goreng
-Vegetable mee goreng | Malaysian | tofu | noodles | 25 | hob | family | 2
+Vegetable Mee Goreng | Malaysian | tofu | noodles | 25 | hob | family | 2
 Spicy, tangy fried noodles from the hawker stalls.
 280g egg-noodles
 280g tofu, cubed

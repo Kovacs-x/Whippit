@@ -18,7 +18,7 @@ The app needs somewhere to live. These steps use [Cloudflare Workers](https://wo
 1. Sign in to Cloudflare, open **Workers & Pages**, choose **Create**, then import this repository from GitHub.
 2. Set the build command to `npm run build`. Leave the deploy command as `npx wrangler deploy`.
 3. Deploy. The app appears at `https://whippit.<your-account>.workers.dev`, and updates whenever `main` changes.
-4. Open it on each phone, choose **Add to home screen**, and use **You → Household** to share one plan.
+4. Open it on each phone, choose **Add to Home Screen**, and use **You → Household** to share one plan.
 
 From a computer, `npm ci` and `npm run deploy` do the same thing.
 
@@ -61,7 +61,7 @@ Dinners are plain text in `src/data/recipes`. Each serves four.
 
 ```
 == lamb-keema
-Lamb keema peas | Pakistani | lamb | curry | 35 | hob | family batch | 2
+Lamb Keema Peas | Pakistani | lamb | curry | 35 | hob | family batch | 2
 Spiced mince with sweet peas, scooped up with warm naan.
 500g lamb-mince
 1 onion, finely chopped
@@ -71,7 +71,7 @@ Fry {onion} for [8 min], until golden.
 Add {lamb-mince} and brown for [6 min]. Scatter over {coriander}.
 ```
 
-The second line is title, cuisine, main ingredient, type, minutes, equipment, tags and spice from 0 to 3. Ingredient names come from `src/data/ingredients.txt`, `?` marks something optional, `{name}` puts the right amount into a step and `[8 min]` makes a timer. A line starting `air:` or `slow:` replaces the step above it for an air fryer or slow cooker. `npm run check` says if anything doesn’t add up.
+The second line is title, cuisine, main ingredient, type, minutes, equipment, tags and spice from 0 to 3. Write the title with a capital on each main word, as in “Chicken Tikka Masala” or “Sea Bass with Lemon & Herbs”. Ingredient names come from `src/data/ingredients.txt`, `?` marks something optional, `{name}` puts the right amount into a step and `[8 min]` makes a timer. A line starting `air:` or `slow:` replaces the step above it for an air fryer or slow cooker. `npm run check` says if anything doesn’t add up.
 
 ### Refresh what the shops sell
 
@@ -80,7 +80,7 @@ The product lists come from Open Food Facts. The top of `scripts/build-items.ts`
 ## Where things come from
 
 - **Products:** [Open Food Facts](https://world.openfoodfacts.org/), under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/). Shoppers scan them, so there are gaps. `public/items` is shared under the same licence.
-- **Photos:** Flickr photographers, through Open Images, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Every one is credited beside its recipe and in **You → Photo credits**.
+- **Photos:** Flickr photographers, through Open Images, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Every one is credited beside its recipe and in **You → Photo Credits**.
 - **Daily prices:** [Yappman Data](https://data.yappman.com/), UK Supermarket Prices: Daily 212-Item Basket, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app matches them to the things in its dinners.
 - **Looked-up prices:** [Grocery Stats](https://grocerystats.com/), with your own key.
 - **Estimated prices:** typical own-brand prices, moved up or down for each shop using Which?’s November 2026 supermarket comparison.

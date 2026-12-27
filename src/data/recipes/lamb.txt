@@ -1,5 +1,5 @@
 == shepherds-pie
-Shepherd’s pie | British | lamb | pie | 30/75 | hob oven | family batch cosy ahead | 0
+Shepherd’s Pie | British | lamb | pie | 30/75 | hob oven | family batch cosy ahead | 0
 Lamb mince, carrots and peas in gravy beneath a golden, fork-ruffled potato top.
 500g lamb-mince
 1 onion, finely chopped
@@ -20,7 +20,7 @@ Boil {potato} for [15 min], until tender. Drain well and mash with {butter} and 
 Heat the oven to @200. Spread over the mash, rough it up with a fork and bake for [25 min], until golden.
 
 == lamb-tagine
-Lamb tagine with almonds | Moroccan | lamb | stew | 25/130 | hob | batch cosy treat ahead | 1
+Lamb Tagine with Almonds | Moroccan | lamb | stew | 25/130 | hob | batch cosy treat ahead | 1
 Sweet spice, apricots and lamb so tender you can cut it with a spoon.
 600g lamb-diced
 1 tbsp olive-oil
@@ -45,7 +45,7 @@ Put {couscous} and {turmeric} in a bowl with a pinch of salt. Pour over {water 3
 Serve the tagine on the couscous with {almonds} and {coriander}.
 
 == moussaka
-Lamb moussaka | Greek | lamb | bake | 40/95 | oven hob | family batch cosy ahead | 0
+Lamb Moussaka | Greek | lamb | bake | 40/95 | oven hob | family batch cosy ahead | 0
 Silky aubergine and cinnamon-scented lamb under a thick, cheesy white sauce.
 500g lamb-mince
 3 aubergine, sliced
@@ -69,7 +69,7 @@ Melt {butter}, stir in {flour} for [1 min], then whisk in {milk} until smooth an
 Layer the aubergine and lamb in a dish, pour over the sauce and top with {parmesan 25g}. Bake for [35 min], until deep golden. Rest for [10 min] and serve with {lettuce}.
 
 == rogan-josh
-Lamb rogan josh | Indian | lamb | curry | 20/110 | hob | batch cosy ahead | 2
+Lamb Rogan Josh | Indian | lamb | curry | 20/110 | hob | batch cosy ahead | 2
 Aromatic and rich, with peppers and yellow pilau.
 600g lamb-diced
 2 tbsp oil
@@ -97,7 +97,7 @@ Off the heat, stir in {yoghurt} and {garam-masala}.
 Rinse {rice} and simmer with {turmeric} in {water 560ml} with the lid on for [10 min], then stand for [5 min].
 
 == lamb-keema
-Keema curry | Pakistani | lamb | curry | 40 | hob | family batch | 2
+Keema Curry | Pakistani | lamb | curry | 40 | hob | family batch | 2
 Spiced lamb mince cooked down until thick and dark, with rice and pickled onions.
 500g lamb-mince
 2 onion, finely chopped
@@ -124,7 +124,7 @@ Rinse {rice} and simmer in {water 600ml} with the lid on for [10 min], then stan
 Serve with the onions, {yoghurt} and the last {lemon 0.5} in wedges.
 
 == lamb-chops
-Lamb chops with new potatoes | British | lamb | grill | 35 | grill hob | fresh treat | 0
+Lamb Chops with New Potatoes | British | lamb | grill | 35 | grill hob | fresh treat | 0
 Minty, garlicky chops with simple spring vegetables.
 8 lamb-chop
 2 tbsp olive-oil
@@ -143,7 +143,7 @@ air: Air fry the chops at 200°C for [10 min], turning once.
 Rest for [3 min], then spoon over the rest of the dressing and serve with the vegetables.
 
 == irish-stew
-Irish stew | Irish | lamb | stew | 20/110 | hob | batch cosy onepan ahead | 0
+Irish Stew | Irish | lamb | stew | 20/110 | hob | batch cosy onepan ahead | 0
 Lamb, carrots and potatoes, slowly cooked in one pot. Bread is not optional.
 600g lamb-diced
 1 tbsp oil
@@ -166,7 +166,7 @@ slow: Put it all in a slow cooker with {carrot} and {potato} and 600ml of water.
 Scatter with {parsley} and serve with {bread} and {butter}.
 
 == lamb-burgers
-Lamb burgers with aubergine & feta yoghurt | Greek | lamb | burger | 35 | hob | fresh treat | 0
+Lamb Burgers with Aubergine & Feta Yoghurt | Greek | lamb | burger | 35 | hob | fresh treat | 0
 Juicy, cumin-spiked burgers stacked with charred aubergine and warm tomatoes.
 500g lamb-mince
 2 tsp cumin
@@ -212,7 +212,7 @@ Bake in batches for [9 min], until the lamb is cooked and the edges are crisp.
 Top with {coriander}, {parsley 10g}, {pomegranate}, {yoghurt} and {lettuce} and serve with {lemon}.
 
 == lamb-biryani
-Lamb biryani | Pakistani | lamb | rice | 30/100 | hob | family treat batch | 2
+Lamb Biryani | Pakistani | lamb | rice | 30/100 | hob | family treat batch | 2
 Layers of spiced lamb and fragrant rice, steamed together under a tight lid.
 600g lamb-diced
 150g yoghurt
@@ -240,7 +240,7 @@ Scatter the lamb with half the herbs, {mint 10g} and {coriander 10g}, and {garam
 Fork together gently, top with the other {mint 5g} and {coriander 5g} and serve with {yoghurt 50g}.
 
 == lamb-shanks-beans
-Slow lamb shanks with beans | French | lamb | roast | 25/180 | oven hob | treat cosy ahead | 0
+Slow Lamb Shanks with Beans | French | lamb | roast | 25/180 | oven hob | treat cosy ahead | 0
 A weekend special. The oven does nearly all the work and the meat slides off the bone.
 4 lamb-shank
 1 tbsp olive-oil
@@ -261,7 +261,7 @@ slow: Put everything in a slow cooker with half the water and cook on low for [8
 Stir in {cannellini} and cook uncovered for [20 min] more, until the meat is falling off the bone. Serve with {baguette}.
 
 == merguez-beans-rice
-Merguez, beans & sweetcorn | North African | lamb | pan | 35 | hob | family | 2
+Merguez, Beans & Sweetcorn | North African | lamb | pan | 35 | hob | family | 2
 Spicy lamb sausages with a bright pan of peppers, corn and beans.
 8 merguez
 2 pepper, diced
@@ -283,7 +283,7 @@ Fry {pepper}, {red-onion} and {courgette} for [7 min]. Add {garlic}, {cumin}, {s
 Squeeze over {lime}, stir in {coriander} and serve with the rice and sausages.
 
 == lamb-ragu-pappardelle
-Slow lamb ragu with ribbons | Italian | lamb | pasta | 25/130 | hob | batch cosy treat ahead | 0
+Slow Lamb Ragu with Ribbons | Italian | lamb | pasta | 25/130 | hob | batch cosy treat ahead | 0
 Lamb cooked until it shreds into a glossy tomato sauce, then tossed with wide ribbons of pasta.
 600g lamb-diced
 1 tbsp olive-oil
@@ -305,7 +305,7 @@ Shred the lamb into the sauce with two forks. Bubble until thick.
 Cook {tagliatelle} for [8 min], drain and toss with the ragu. Finish with {parmesan}.
 
 == seekh-kebab-pizza
-Seekh kebab naan pizzas | Pakistani | lamb | pizza | 30 | oven hob | family treat | 2
+Seekh Kebab Naan Pizzas | Pakistani | lamb | pizza | 30 | oven hob | family treat | 2
 Naan makes a brilliant pizza base. Top with spicy little kebab pieces, tomato and coriander.
 400g lamb-mince
 1 onion, grated
@@ -327,7 +327,7 @@ Heat the oven to @220. Spread {naan} with {tomato-puree}, let down with a splash
 Bake for [8 min], until the cheese bubbles. Top with {coriander 10g} and {yoghurt} and serve with {lettuce}.
 
 == adana-kebabs
-Adana kebabs with bulgur | Turkish | lamb | grill | 40 | grill hob | family | 2
+Adana Kebabs with Bulgur | Turkish | lamb | grill | 40 | grill hob | family | 2
 Long, juicy, pepper-red lamb kebabs with sumac onions and buttery bulgur.
 500g lamb-mince
 2 garlic, crushed
@@ -353,7 +353,7 @@ air: Air fry the kebabs at 200°C for [12 min], turning once, until browned and 
 Rub {red-onion} with {sumac}, {parsley} and the juice of {lemon}. Serve with the kebabs, bulgur, {tomato}, {lettuce} and warm {flatbread}.
 
 == lamb-shish
-Lamb shish kebabs | Turkish | lamb | grill | 35 | grill | fresh treat | 1
+Lamb Shish Kebabs | Turkish | lamb | grill | 35 | grill | fresh treat | 1
 Charred, garlicky lamb on skewers with a sharp tomato and onion salad.
 700g lamb-diced
 100g yoghurt
@@ -377,7 +377,7 @@ air: Air fry the skewers at 200°C for [11 min], turning once.
 Arrange {tomato}, {onion} and {parsley} on a plate and dress with {olive-oil 1tbsp} and the juice of {lemon}. Serve with the kebabs, {hummus} and warm {flatbread}.
 
 == doner-kebabs
-Homemade doner kebabs | Turkish | lamb | wrap | 15/75 | oven | family treat | 1
+Homemade Doner Kebabs | Turkish | lamb | wrap | 15/75 | oven | family treat | 1
 All the joy of a late-night kebab, made with good lamb, crisp salad and two sauces.
 600g lamb-mince
 1 onion, grated
@@ -402,7 +402,7 @@ Crush the last {garlic 1} into {yoghurt} with the juice of {lemon 0.5}. Warm {pi
 Finish with the garlic sauce, {sriracha} and a squeeze of the other {lemon 0.5}.
 
 == kefta-egg-tagine
-Kefta & egg tagine | Moroccan | lamb | stew | 40 | hob | family onepan | 1
+Kefta & Egg Tagine | Moroccan | lamb | stew | 40 | hob | family onepan | 1
 Little lamb meatballs simmered in spiced tomato sauce with eggs poached on top.
 400g lamb-mince
 2 onion, one grated, one chopped
@@ -425,7 +425,7 @@ Return the meatballs for [8 min], until cooked through. Make four wells, crack i
 Scatter with {parsley 10g} and scoop up with {flatbread}.
 
 == lamb-kofta
-Lamb kofta with mint yoghurt | Middle Eastern | lamb | grill | 30 | hob | family fresh | 1
+Lamb Kofta with Mint Yoghurt | Middle Eastern | lamb | grill | 30 | hob | family fresh | 1
 Herby, griddled kofta with a crisp salad and cool mint yoghurt.
 500g lamb-mince
 1 onion, grated
@@ -448,7 +448,7 @@ Stir {mint} into {yoghurt} with a pinch of salt.
 Serve with {cucumber}, {tomato}, warm {flatbread} and {lemon}.
 
 == kofta-potato-stew
-Lamb & potato tomato stew | Lebanese | lamb | stew | 15/80 | hob | family batch cosy | 0
+Lamb & Potato Tomato Stew | Lebanese | lamb | stew | 15/80 | hob | family batch cosy | 0
 A homely Lebanese stew of lamb and potatoes in a garlicky tomato broth, spooned over rice.
 500g lamb-diced
 1 tbsp olive-oil
@@ -473,7 +473,7 @@ slow: Put it all in a slow cooker with {potato} and 300ml of water. Cook on low 
 Brown {vermicelli} in {butter} for [2 min]. Stir in rinsed {rice} and {water 520ml}, cover and simmer for [11 min]. Stand for [5 min] and serve with the stew.
 
 == lamb-plov
-Lamb plov | Central Asian | lamb | rice | 20/85 | hob | family batch onepan | 0
+Lamb Plov | Central Asian | lamb | rice | 20/85 | hob | family batch onepan | 0
 A one-pot celebration rice from Uzbekistan, with sweet carrots and whole garlic.
 500g lamb-diced
 3 tbsp oil
@@ -496,7 +496,7 @@ Cover tightly and cook on low for [18 min], until the rice is tender. Stand for 
 Turn it all out onto a plate and serve with {parsley} and {tomato}.
 
 == roast-lamb
-Slow-roast lamb shoulder | British | lamb | roast | 20/210 | oven hob | family treat | 0
+Slow-Roast Lamb Shoulder | British | lamb | roast | 20/210 | oven hob | family treat | 0
 A proper Sunday roast with crisp potatoes, peas and mint. Leftovers make great wraps.
 1200g lamb-shoulder
 4 garlic, sliced
@@ -520,7 +520,7 @@ Mix {mint}, {cider-vinegar} and {sugar} with a splash of hot water.
 Skim the fat off the lamb juices, stir in {flour} and {beef-stock} with {water 200ml} and bubble for [5 min]. Serve with boiled {peas} and the mint sauce.
 
 == harissa-lamb-lentils
-Harissa lamb with lentils & walnuts | Middle Eastern | lamb | pan | 30 | hob | fresh | 2
+Harissa Lamb with Lentils & Walnuts | Middle Eastern | lamb | pan | 30 | hob | fresh | 2
 Quick-fried lamb on earthy lentils with walnuts and herbs.
 500g lamb-diced, sliced thinly
 2 tbsp harissa
@@ -541,7 +541,7 @@ Stir in {cooked-lentils} and a splash of water for [3 min]. Add the juice of {le
 Top with the lamb, {walnuts}, {yoghurt} and {coriander 10g} and serve with warm {pitta}.
 
 == coconut-lamb-curry
-South Indian coconut lamb | Indian | lamb | curry | 20/100 | hob | batch cosy ahead | 2
+South Indian Coconut Lamb | Indian | lamb | curry | 20/100 | hob | batch cosy ahead | 2
 A Keralan-style curry with coconut, mustard seeds and potatoes.
 500g lamb-diced
 2 tbsp oil
@@ -566,7 +566,7 @@ slow: Put it all in a slow cooker with {potato} and 100ml of water. Cook on low 
 Finish with the juice of {lime} and {coriander} and serve with warm {flatbread}.
 
 == curry-lamb-caribbean
-Caribbean curry lamb | Jamaican | lamb | curry | 20/120 | hob | batch cosy ahead | 3
+Caribbean Curry Lamb | Jamaican | lamb | curry | 20/120 | hob | batch cosy ahead | 3
 The Jamaican classic often made with goat. Use goat if your butcher has it.
 700g lamb-diced
 3 tbsp curry-powder
@@ -592,7 +592,7 @@ slow: Put it all in a slow cooker with {carrot} and {potato} and 300ml of water.
 Rinse {rice} and simmer with {kidney-beans} in {water 480ml} with the lid on for [10 min], then stand for [5 min]. Serve with {lime}.
 
 == lamb-couscous
-Lamb & chickpea couscous | Moroccan | lamb | stew | 20/105 | hob | family batch ahead | 1
+Lamb & Chickpea Couscous | Moroccan | lamb | stew | 20/105 | hob | family batch ahead | 1
 A Friday couscous: tender lamb and big pieces of vegetable in a spiced broth.
 500g lamb-diced
 2 tbsp olive-oil
@@ -617,7 +617,7 @@ Pour {water 300ml}, just boiled, over {couscous} with {olive-oil 1tbsp} and a pi
 Pile the lamb and vegetables on the couscous, ladle over the broth and serve with {coriander} and {harissa}.
 
 == aloo-gosht
-Aloo gosht | Pakistani | lamb | curry | 20/100 | hob | family batch cosy ahead | 2
+Aloo Gosht | Pakistani | lamb | curry | 20/100 | hob | family batch cosy ahead | 2
 The everyday Pakistani lamb and potato curry, with a sauce made for naan.
 600g lamb-diced
 3 tbsp oil
@@ -642,7 +642,7 @@ slow: Put it all in a slow cooker with {potato} and 250ml of water. Cook on low 
 Stir in {garam-masala} and {coriander} and serve with warm {naan}.
 
 == lamb-ragu-gnocchi
-Gnocchi with lamb & mint | Italian | lamb | pan | 35 | hob | cosy | 0
+Gnocchi with Lamb & Mint | Italian | lamb | pan | 35 | hob | cosy | 0
 Crisp-edged gnocchi with tender lamb, peas and a buttery lemon sauce.
 500g lamb-diced, in small pieces
 800g gnocchi
@@ -662,7 +662,7 @@ Fry {gnocchi} in {olive-oil 1tbsp} and {butter} in a separate pan for [8 min], u
 Stir {peas} into the lamb for [3 min], then add the gnocchi, the juice of {lemon} and {mint}. Finish with {parmesan}.
 
 == merguez-rolls
-Merguez rolls with fried egg | North African | lamb | burger | 25 | hob | treat | 2
+Merguez Rolls with Fried Egg | North African | lamb | burger | 25 | hob | treat | 2
 Spicy sausages, a fried egg, harissa and rocket in a crusty roll. Messy in the best way.
 8 merguez
 4 sub-roll
@@ -681,7 +681,7 @@ Fry {egg} in {olive-oil} for [3 min], or until done to your liking.
 Toast {sub-roll} and spread with {yoghurt} and {harissa}. Fill with the sausages, peppers, eggs and {rocket}.
 
 == seekh-kebabs
-Seekh kebabs with mint chutney | Pakistani | lamb | grill | 35 | grill blender | family fresh | 2
+Seekh Kebabs with Mint Chutney | Pakistani | lamb | grill | 35 | grill blender | family fresh | 2
 Spiced, smoky kebabs to wrap in warm naan with a bright green chutney.
 500g lamb-mince
 1 onion, grated

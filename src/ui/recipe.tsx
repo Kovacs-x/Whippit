@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, CalendarPlus, Check, ChefHat, ChevronLeft, Clock, Ellipsis, EyeOff, Flame, Heart, Pencil, Share2, Timer as TimerIcon, Trash2, Volume2, VolumeX, X } from 'lucide-react'
 import type { Recipe } from '../lib/types.ts'
 import { CREDITS } from '../lib/data.ts'
-import { amountOf, timeText, title } from '../lib/format.ts'
+import { amountOf, timeText, titleCase } from '../lib/format.ts'
 import { CHECK, sayPlainly, sayStep, waysOf, type Said, type Way } from '../lib/method.ts'
 import { isMeat } from '../lib/shops.ts'
 import { DAYS, dayDate, weekName, type WeekId } from '../lib/weeks.ts'
@@ -17,12 +17,12 @@ import { back, go } from './nav.ts'
 import { startTimer } from './timers.tsx'
 import { currentWeek } from './plan.tsx'
 
-export const WAY_NAMES: Record<Way, string> = { usual: 'Oven or hob', air: 'Air fryer', slow: 'Slow cooker' }
+export const WAY_NAMES: Record<Way, string> = { usual: 'Oven or Hob', air: 'Air Fryer', slow: 'Slow Cooker' }
 
 const Words = ({ parts, timers = true }: { parts: Said[]; timers?: boolean }) => <>{parts.map((p, k): ReactNode => p.t === 'text' ? p.v : p.t === 'timer' ? (timers ? <button key={k} type="button" className="in-timer" onClick={() => { startTimer(near(parts, k), p.secs); toast(`Timer set for ${p.label}`) }} aria-label={`Start a timer for ${p.label}`}><TimerIcon size={15} strokeWidth={2.4} aria-hidden />{p.label}</button> : p.label) : p.gone ? <s key={k} className="soft">{p.name}</s> : <span key={k}>{p.amount && <b>{p.amount} </b>}{p.amount ? p.name : <span>{p.name}</span>}</span>)}</>
 
 /** A few words of the step, to say what a timer is for. */
-const near = (parts: Said[], k: number) => { const before = sayPlainly(parts.slice(0, k).map((q) => (q.t === 'ing' ? { ...q, amount: '' } : q))).split(/[.;]\s/).at(-1)!.trim(); return title(before.split(' ').slice(0, 6).join(' ').replace(/(,|\s+(for|and|then|in|the|with|a|an|on|over|to|until|of|at))+$/i, '').trim()) || 'Timer' }
+const near = (parts: Said[], k: number) => { const before = sayPlainly(parts.slice(0, k).map((q) => (q.t === 'ing' ? { ...q, amount: '' } : q))).split(/[.;]\s/).at(-1)!.trim(); return titleCase(before.split(' ').slice(0, 6).join(' ').replace(/(,|\s+(for|and|then|in|the|with|a|an|on|over|to|until|of|at))+$/i, '').trim()) || 'Timer' }
 
 /** Everything the recipe and cooking screens both need. */
 function useDinner(id: string, week?: WeekId, slot?: string) {
@@ -46,9 +46,9 @@ export function AddSheet({ r, onClose }: { r: Recipe; onClose: () => void }) {
   const nights = nightsOf(weeks.includes(week) ? week : weeks[0]).filter((n) => !n.second && !n.past)
   const put = (slot: string) => { const undo = choose(week, slot, r.id); onClose(); toast(`On for ${DAYS[Number(slot[0])]}`, undo) }
   return (
-    <Sheet title="Which night?" onClose={onClose}>
+    <Sheet title="Which Night?" onClose={onClose}>
       <Segments label="Week" value={week} onChange={setWeek} options={weeks.map((w) => ({ id: w, name: weekName(w) }))} />
-      <ul className="menu">{nights.map((n) => <li key={n.slot}><button type="button" onClick={() => put(n.slot)}><b className="menu-day">{DAYS[n.day].slice(0, 3)}<small>{dayDate(week, n.day)}</small></b><span className="soft">{n.recipe ? `Instead of ${n.recipe.title.toLowerCase()}` : n.from ? 'Instead of leftovers' : n.meal?.off ?? 'Free'}</span></button></li>)}</ul>
+      <ul className="menu">{nights.map((n) => <li key={n.slot}><button type="button" onClick={() => put(n.slot)}><b className="menu-day">{DAYS[n.day].slice(0, 3)}<small>{dayDate(week, n.day)}</small></b><span className="soft">{n.recipe ? `Instead of ${n.recipe.title}` : n.from ? 'Instead of Leftovers' : titleCase(n.meal?.off ?? 'Free')}</span></button></li>)}</ul>
     </Sheet>
   )
 }
@@ -59,7 +59,7 @@ function Macros({ d }: { d: NonNullable<ReturnType<typeof detailsOf>> }) {
   const rows = [['protein', 'Protein', d.n.protein], ['carbs', 'Carbs', d.n.carbs], ['fat', 'Fat', d.n.fat]] as const
   return (
     <Card className="macros">
-      <h2>In each portion</h2>
+      <h2>In Each Portion</h2>
       <p className="soft">{Math.round(d.n.kcal)} calories, with {Math.round(d.n.fibre)}g of fibre and {Math.round(d.n.sugars)}g of sugar.</p>
       <div className="macro-bar" aria-hidden>{rows.map(([id]) => <span key={id} className={`m-${id}`} style={{ flexGrow: kcal[id] / sum }} />)}</div>
       <dl>{rows.map(([id, name, g]) => <div key={id}><dt><span className={`swatch m-${id}`} aria-hidden />{name}</dt><dd>{Math.round(g)}g</dd></div>)}</dl>
@@ -76,7 +76,7 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
   const saved = store.get<string>(`note:${id}`) ?? ''
   const [text, setText] = useState(saved)
   useEffect(() => setText(saved), [saved])
-  if (!d || !written) return <main id="main" className="stack pad"><Empty icon={ChefHat} title="That dinner isn’t here any more"><Button onClick={() => go('/discover')}>Find another</Button></Empty></main>
+  if (!d || !written) return <main id="main" className="stack pad"><Empty icon={ChefHat} title="That Dinner Isn’t Here Any More"><Button onClick={() => go('/discover')}>Find Another</Button></Empty></main>
   const r = d.recipe
   const fit = fitOf(id)
   const blocked = fit && 'blocked' in fit ? fit.blocked : null
@@ -102,12 +102,12 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
           <h1 tabIndex={-1}>{r.title}</h1>
           {r.blurb && <p className="lede">{r.blurb}</p>}
           <ul className="stats">
-            <li><Clock size={18} aria-hidden /><b>{timeText(r.mins)}</b><span>{r.active < r.mins ? `${timeText(r.active)} hands-on` : 'start to finish'}</span></li>
-            <li><Price n={d.perHead} /><span>a portion</span></li>
-            <li><b>{Math.round(d.n.kcal)}</b><span>calories</span></li>
-            <li>{r.spice ? <span className="heat">{Array.from({ length: r.spice }, (_, x) => <Flame key={x} size={17} aria-hidden />)}</span> : <b>None</b>}<span>{r.spice ? ['', 'Mild', 'Medium', 'Hot'][r.spice] : 'chilli heat'}</span></li>
+            <li><Clock size={18} aria-hidden /><b>{timeText(r.mins)}</b><span>{r.active < r.mins ? `${timeText(r.active)} Hands-On` : 'Start to Finish'}</span></li>
+            <li><Price n={d.perHead} /><span>Per Portion</span></li>
+            <li><b>{Math.round(d.n.kcal)}</b><span>Calories</span></li>
+            <li>{r.spice ? <span className="heat">{Array.from({ length: r.spice }, (_, x) => <Flame key={x} size={17} aria-hidden />)}</span> : <b>None</b>}<span>{r.spice ? ['', 'Mild', 'Medium', 'Hot'][r.spice] : 'Chilli Heat'}</span></li>
           </ul>
-          <div className="row cta"><Button icon={ChefHat} onClick={() => go(cook)}>Start cooking</Button><Button look="quiet" icon={CalendarPlus} onClick={() => setAdd(true)}>{night ? 'Another night' : 'Add to a night'}</Button></div>
+          <div className="row cta"><Button icon={ChefHat} onClick={() => go(cook)}>Start Cooking</Button><Button look="quiet" icon={CalendarPlus} onClick={() => setAdd(true)}>{night ? 'Another Night' : 'Add to a Night'}</Button></div>
           {blocked && <p className="warn">This has {blocked} in it, which you’ve said you don’t eat.</p>}
           {haram && <p className="warn">This mentions pork or alcohol. <To to={`/own/${id}`}>Change it</To> before you cook.</p>}
           {night?.gives && <p className="note">Cooking enough for {DAYS[Number(night.gives[0])]} as well.</p>}
@@ -115,12 +115,12 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
         </div>
 
         <section className="ings" aria-labelledby="ings-h">
-          <div className="row"><h2 id="ings-h" className="grow">Ingredients</h2><Stepper label="portions" value={n} min={1} max={24} step={n % 1 ? 0.5 : 1} show={(x) => `${x} ${x === 1 ? 'portion' : 'portions'}`} onChange={setN} /></div>
+          <div className="row"><h2 id="ings-h" className="grow">Ingredients</h2><Stepper label="portions" value={n} min={1} max={24} step={n % 1 ? 0.5 : 1} show={(x) => `${x} ${x === 1 ? 'Portion' : 'Portions'}`} onChange={setN} /></div>
           <ul>
             {r.lines.map((l) => { const a = say(l); const on = got.includes(l.id); return <li key={l.id}><button type="button" className={cx('ing', on && 'on')} aria-pressed={on} onClick={() => setGot(on ? got.filter((x) => x !== l.id) : [...got, l.id])}><span className="tick" aria-hidden>{on && <Check size={15} strokeWidth={3.2} />}</span><span><b>{a.amount}</b> {a.name}{l.note && <span className="soft">, {l.note}</span>}{l.from && <span className="soft"> (instead of {findIng(l.from)?.many})</span>}</span></button></li> })}
           </ul>
           <div className="row between"><p className="soft small-text">Plus salt, pepper and water.</p><Segments label="Measurements" value={p.units} onChange={(units) => setPrefs({ units })} options={[{ id: 'metric', name: 'g' }, { id: 'imperial', name: 'oz' }]} /></div>
-          {checks.length > 0 && <details className="checks"><summary>{checks.length} {checks.length === 1 ? 'label' : 'labels'} to check for halal</summary><ul>{checks.map((x) => <li key={x}><b>{title(findIng(x)?.many ?? x)}.</b> {CHECK[x]}</li>)}</ul></details>}
+          {checks.length > 0 && <details className="checks"><summary>{checks.length} {checks.length === 1 ? 'Label' : 'Labels'} to Check for Halal</summary><ul>{checks.map((x) => <li key={x}><b>{titleCase(findIng(x)?.many ?? x)}.</b> {CHECK[x]}</li>)}</ul></details>}
         </section>
 
         <section className="method" aria-labelledby="method-h">
@@ -131,7 +131,7 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
 
         <div className="recipe-side">
           <Macros d={d} />
-          <Card className="field"><label htmlFor="note"><h2>Your notes</h2></label><textarea id="note" rows={3} placeholder="Less chilli next time…" value={text} onChange={(e) => setText(e.target.value)} onBlur={() => { if (text !== saved) note(id, text) }} /></Card>
+          <Card className="field"><label htmlFor="note"><h2>Your Notes</h2></label><textarea id="note" rows={3} placeholder="Less chilli next time…" value={text} onChange={(e) => setText(e.target.value)} onBlur={() => { if (text !== saved) note(id, text) }} /></Card>
           {credit && !r.own && <p className="credit">Photo: <a href={credit[2]} target="_blank" rel="noreferrer">{credit[1] || 'Untitled'}</a> by {credit[0]}, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>, cropped and adjusted. It shows a dish like this one, not this exact recipe.</p>}
           {r.source && <p className="credit">From <a href={r.source} target="_blank" rel="noreferrer">{r.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</a></p>}
         </div>
@@ -139,10 +139,10 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
 
       {add && <AddSheet r={r} onClose={() => setAdd(false)} />}
       {more && <Sheet title={r.title} onClose={() => setMore(false)}><ul className="menu">
-        <li><button type="button" onClick={() => { setMore(false); void share() }}><Share2 aria-hidden />Share the recipe</button></li>
-        {r.own && <li><button type="button" onClick={() => go(`/own/${id}`)}><Pencil aria-hidden />Edit it</button></li>}
-        <li><button type="button" onClick={() => { const on = !hidden().has(id); const undo = hide(id, on); setMore(false); toast(on ? 'We won’t suggest it again' : 'It can come up again', undo) }}><EyeOff aria-hidden />{hidden().has(id) ? 'Suggest it again' : 'Never suggest this'}</button></li>
-        {r.own && <li><button type="button" className="red" onClick={() => { const undo = deleteOwn(id); setMore(false); go('/saved', true); toast('Dinner deleted', undo) }}><Trash2 aria-hidden />Delete it</button></li>}
+        <li><button type="button" onClick={() => { setMore(false); void share() }}><Share2 aria-hidden />Share the Recipe</button></li>
+        {r.own && <li><button type="button" onClick={() => go(`/own/${id}`)}><Pencil aria-hidden />Edit It</button></li>}
+        <li><button type="button" onClick={() => { const on = !hidden().has(id); const undo = hide(id, on); setMore(false); toast(on ? 'We won’t suggest it again' : 'It can come up again', undo) }}><EyeOff aria-hidden />{hidden().has(id) ? 'Suggest It Again' : 'Never Suggest This'}</button></li>
+        {r.own && <li><button type="button" className="red" onClick={() => { const undo = deleteOwn(id); setMore(false); go('/saved', true); toast('Dinner deleted', undo) }}><Trash2 aria-hidden />Delete It</button></li>}
       </ul></Sheet>}
     </div>
   )
@@ -187,7 +187,7 @@ export function CookPage({ id, week, slot }: { id: string; week?: WeekId; slot?:
         <p className="say"><Words parts={parts} /></p>
         {using.length > 0 && <ul className="using" aria-label="For this step">{using.map((q) => <li key={q.name}><b>{q.amount}</b> {q.name}</li>)}</ul>}
       </div>
-      <footer><Button look="line" icon={ArrowLeft} disabled={at === 0} onClick={() => move(at - 1)}>Back</Button>{last ? <Button icon={Check} onClick={() => { setAt(0); back(`/recipe/${id}`); setTimeout(() => toast('Enjoy your dinner'), 250) }}>All done</Button> : <Button icon={ArrowRight} onClick={() => move(at + 1)}>Next</Button>}</footer>
+      <footer><Button look="line" icon={ArrowLeft} disabled={at === 0} onClick={() => move(at - 1)}>Back</Button>{last ? <Button icon={Check} onClick={() => { setAt(0); back(`/recipe/${id}`); setTimeout(() => toast('Enjoy your dinner'), 250) }}>All Done</Button> : <Button icon={ArrowRight} onClick={() => move(at + 1)}>Next</Button>}</footer>
     </main>
   )
 }

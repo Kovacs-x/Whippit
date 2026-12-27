@@ -23,7 +23,7 @@ export interface ShopItem {
 }
 
 export const ITEM_AISLES: Record<string, string> = {
-  v: 'Fruit and veg', m: 'Meat', f: 'Fish', d: 'Dairy, eggs and desserts', b: 'Bread and cakes', c: 'Cupboard', w: 'World food', s: 'Sauces and spices', z: 'Frozen', r: 'Ready meals and deli', n: 'Snacks and sweets', k: 'Drinks', o: 'Everything else',
+  v: 'Fruit and Veg', m: 'Meat', f: 'Fish', d: 'Dairy, Eggs and Desserts', b: 'Bread and Cakes', c: 'Cupboard', w: 'World Food', s: 'Sauces and Spices', z: 'Frozen', r: 'Ready Meals and Deli', n: 'Snacks and Sweets', k: 'Drinks', o: 'Everything Else',
 }
 
 /** One product to a line: code|name|brand|size|aisle|flags */

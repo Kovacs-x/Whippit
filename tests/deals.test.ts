@@ -20,11 +20,11 @@ describe('products we have prices for', () => {
   })
   it('never loses a size that means something else', () => {
     expect(made('Original Tea Bags 240 Pack', '750g')).toEqual(['Original Tea Bags 240 Pack', '750g'])
-    expect(made('Heinz Baked Beans In Tomato Sauce 4X415g', '4x415g')[0]).toContain('4X415g')
+    expect(made('Heinz Baked Beans In Tomato Sauce 4X415g', '4x415g')[0]).toContain('4 x 415g')
     expect(made('6 Bananas', '6PK')).toEqual(['6 Bananas', ''])
     expect(made('Tesco Bananas Loose')).toEqual(['Bananas Loose', ''])
   })
-  it('takes the shop’s name off only at the front', () => { expect([called("Sainsbury's Onions 1kg", 'sainsburys'), called("Sainsbury's Onions 1kg"), called('Barber’s Cheddar', 'tesco')]).toEqual(['Onions 1kg', 'Sainsbury’s Onions 1kg', 'Barber’s Cheddar']) })
+  it('takes the shop’s name off only at the front', () => { expect([called("Sainsbury's Onions 1kg", 'sainsburys'), called("Sainsbury's Onions 1kg"), called('Barber’s Cheddar', 'tesco'), called('ASDA mature cheddar', 'asda'), called('Heinz Baked Beans In Tomato Sauce 4X415G', 'tesco')]).toEqual(['Onions 1kg', 'Sainsbury’s Onions 1kg', 'Barber’s Cheddar', 'Mature Cheddar', 'Heinz Baked Beans in Tomato Sauce 4 x 415g']) })
   it('knows which aisle everyday things are in', () => {
     expect(['Yorkshire Tea 210 Tea Bags 656G', 'Pure Orange Juice 1L', 'Baked Beans in Tomato Sauce', 'Fusilli Pasta 1kg', 'Soft White Medium Sliced Bread', 'Extra Virgin Olive Oil', 'Semi Skimmed Milk', 'British Chicken Breast', 'Bananas Loose', 'Washing-up liquid'].map(aisleOf)).toEqual(['k', 'k', 'c', 'c', 'b', 's', 'd', 'm', 'v', 'o'])
   })

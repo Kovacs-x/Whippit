@@ -54,7 +54,7 @@ Method
 describe('pasted recipes', () => {
   const r = readText(CARBONARA, find, words)
   it('are split into their parts', () => {
-    expect(r).toMatchObject({ title: 'Spaghetti carbonara', serves: 4, mins: 25, form: 'pasta' })
+    expect(r).toMatchObject({ title: 'Spaghetti Carbonara', serves: 4, mins: 25, form: 'pasta' })
     expect(r.lines.map((l) => l.id)).toEqual(['x-pancetta', 'parmesan', 'egg', 'spaghetti', 'garlic', 'x-white-wine'])
     expect(r.steps).toHaveLength(3)
     expect(r.steps[0]).toBe('Fry the pancetta for 5 minutes, until crisp.')
@@ -69,7 +69,7 @@ describe('pasted recipes', () => {
   })
   it('change what the method calls them too', () => {
     const { recipe } = makeHalal({ ...r, steps: ['Add the wine and bubble for 2 minutes.', 'Finish with the bacon and a splash of red wine vinegar.'] }, find)
-    expect(makeHalal({ ...r, title: 'Sausage pasta' }, find).recipe.title).toBe('Beef sausage pasta')
+    expect(makeHalal({ ...r, title: 'Sausage pasta' }, find).recipe.title).toBe('Beef Sausage Pasta')
     expect(recipe.steps).toEqual(['Add the stock and bubble for 2 minutes.', 'Finish with the turkey rashers and a splash of red wine vinegar.'])
   })
   it('turn times into timers', () => {
@@ -93,7 +93,7 @@ describe('spotting pork and alcohol', () => {
   it('keeps the amounts sensible', () => {
     const r = build({ title: 'Chorizo and bean stew', ingredients: ['200g chorizo, sliced', '150ml red wine', '2 tins cannellini beans'], steps: ['Fry the chorizo.', 'Add the wine.'], serves: 4 }, find, words)
     const { recipe } = makeHalal(r, find)
-    expect(recipe.title).toBe('Merguez sausages and bean stew')
+    expect(recipe.title).toBe('Merguez Sausages and Bean Stew')
     expect(recipe.lines[0].id).toBe('merguez')
     expect(recipe.lines[0].qty * find('merguez')!.each!).toBeCloseTo(200)
     expect(recipe.lines[1]).toMatchObject({ id: 'beef-stock', as: 'ea' })

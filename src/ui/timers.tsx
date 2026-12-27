@@ -56,7 +56,7 @@ export function Timers() {
     <div className="timers" role="group" aria-label="Timers">
       {list.map((t) => { const left = (t.ends - Date.now()) / 1000; const done = left <= 0; return (
         <div key={t.id} className={cx('timer', done && 'done')} role={done ? 'alert' : undefined}>
-          {done ? <BellRing size={18} aria-hidden /> : <TimerIcon size={18} aria-hidden />}<b>{done ? 'Time’s up' : clock(left)}</b><span className="ellipsis">{t.label}</span>
+          {done ? <BellRing size={18} aria-hidden /> : <TimerIcon size={18} aria-hidden />}<b>{done ? 'Time’s Up' : clock(left)}</b><span className="ellipsis">{t.label}</span>
           <button type="button" aria-label={`Stop the timer for ${t.label}`} onClick={() => stopTimer(t.id)}><X size={18} aria-hidden /></button>
         </div>
       ) })}

@@ -1,12 +1,13 @@
 import type { ShopItem } from './items.ts'
 import { NOT_HALAL, type Deal, type Found } from './live.ts'
+import { titleCase } from './format.ts'
 import { shopBy, type ShopId } from './shops.ts'
 import { sizeOf } from './size.ts'
 
-/** A product's name with proper apostrophes, and without the shop's own name when that's already beside it. */
+/** A product's name with proper apostrophes, sizes and capitals, and without the shop's own name when that's already beside it. */
 export function called(name: string, beside?: ShopId | null): string {
-  const n = name.replace(/'/g, '’'), shop = beside && `${shopBy[beside].name} `
-  return shop && n.toLowerCase().startsWith(shop.toLowerCase()) ? n.slice(shop.length) : n
+  const n = name.replace(/'/g, '’').replace(/(\d) ?[x×] ?(?=\d)/gi, '$1 x ').replace(/(\d ?)(KG|G|ML|CL)\b/g, (_, d: string, u: string) => d + u.toLowerCase()), shop = beside && `${shopBy[beside].name} `
+  return titleCase(shop && n.toLowerCase().startsWith(shop.toLowerCase()) ? n.slice(shop.length) : n)
 }
 
 /** Which part of a shop's list something belongs in, going by its name. The first that fits wins. */

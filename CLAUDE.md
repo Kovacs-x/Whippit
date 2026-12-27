@@ -11,7 +11,8 @@ A dinner planner for one household. The README covers running, hosting and the r
 - **Nothing costs money.** Free hosting, open data, and a price service held to its free allowance. Never read prices off the shops’ own websites, because their terms don’t allow it.
 - **Prices say where they came from:** your correction, then a checked price, then an estimate in grey.
 - **Loyalty prices wear their card’s badge.** They count only when the household has the card and the offer lasts until that week’s shop, and the item always says what it costs without. Asda Rewards and M&S Sparks pay back later, so they have no badge. The badges in `src/ui/badges.tsx` are our own drawings. Don’t copy the shops’ files in.
-- **Keep to the price sources’ terms.** The daily list is CC BY 4.0, so its credit stays on How prices work. Barcodes from Grocery Stats are never kept or shown.
+- **Keep to the price sources’ terms.** The daily list is CC BY 4.0, so its credit stays on How Prices Work. Barcodes from Grocery Stats are never kept or shown.
+- **Titles look like titles.** Dinner, product and ingredient names, headings, buttons, tabs, chips and setting names are in Title Case: “Chicken Tikka Masala”, “Add to a Night”. Anything read as a sentence stays one: descriptions, hints, messages, cooking steps and ingredient lines such as “300g halal chicken breasts”. Names that come from data go through `titleCase` when they’re shown, and `facts` joins small print. `tests/titles.test.ts` checks dinners and screens.
 - **This is its own app.** Never use Whipp’s name, logo, recipes, photos or wording.
 - **The repository may be public.** No keys, and nothing about the household.
 

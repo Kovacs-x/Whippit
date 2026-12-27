@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { stockAt, type StockEntry, type Use } from '../src/lib/stock.ts'
-import { addWeeks, mondayOf, weekName, weekRange } from '../src/lib/weeks.ts'
+import { addWeeks, mondayOf, weekName, weekRange, weekWords } from '../src/lib/weeks.ts'
 import { amountOf, gasMark, money, nice, timeText } from '../src/lib/format.ts'
 import { find } from './helpers.ts'
 
@@ -37,7 +37,9 @@ describe('weeks', () => {
     expect(mondayOf('2026-12-28')).toBe('2026-12-28')
     expect(addWeeks('2026-12-28', 1)).toBe('2027-01-04')
     expect(weekRange('2026-12-28')).toBe('28 Dec – 3 Jan')
-    expect(weekName('2026-12-28', new Date(2026, 11, 27))).toBe('Next week')
+    expect(weekName('2026-12-28', new Date(2026, 11, 27))).toBe('Next Week')
+    expect(weekWords('2026-12-28', new Date(2026, 11, 27))).toBe('next week')
+    expect([weekName, weekWords].map((f) => f('2026-12-28', new Date(2026, 10, 1)))).toEqual(['28 Dec – 3 Jan', '28 Dec – 3 Jan'])
   })
 })
 

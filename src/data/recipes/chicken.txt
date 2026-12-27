@@ -1,5 +1,5 @@
 == chicken-tikka-masala
-Chicken tikka masala | Indian | chicken | curry | 45 | oven hob | family batch | 1
+Chicken Tikka Masala | Indian | chicken | curry | 45 | oven hob | family batch | 1
 Charred, yoghurt-marinated chicken in a mellow tomato and cream sauce, with rice and naan to mop it up.
 600g chicken-breast, in chunks
 150g yoghurt
@@ -23,7 +23,7 @@ Rinse {rice}, then simmer in {water 480ml} with the lid on for [10 min]. Leave t
 Stir {double-cream} and the chicken with its juices into the sauce and bubble for [2 min]. Check the chicken is white all the way through, then serve with the rice, warm {naan} and {coriander}.
 
 == butter-chicken
-Butter chicken | Indian | chicken | curry | 40 | hob | family batch | 1
+Butter Chicken | Indian | chicken | curry | 40 | hob | family batch | 1
 Silky, gently spiced and rich with butter. The one to make for anyone who says they don’t like curry.
 600g chicken-thigh, in chunks
 150g yoghurt
@@ -47,7 +47,7 @@ Meanwhile, rinse {rice} and simmer in {water 600ml} with the lid on for [10 min]
 Stir {double-cream} and the last {butter 20g} into the sauce. Serve with the rice and beans.
 
 == tandoori-skewers
-Tandoori chicken skewers | Indian | chicken | grill | 40 | grill | family fresh | 1
+Tandoori Chicken Skewers | Indian | chicken | grill | 40 | grill | family fresh | 1
 Smoky red skewers straight from the grill, with warm flatbreads and a cooling cucumber raita.
 700g chicken-breast, in large chunks
 300g yoghurt
@@ -69,7 +69,7 @@ Squeeze out {cucumber} and stir into the remaining {yoghurt 150g} with {mint} an
 Warm {flatbread} and pile up with {lettuce}, chicken, onion and raita.
 
 == chicken-katsu-curry
-Chicken katsu curry | Japanese | chicken | curry | 45 | hob | family | 1
+Chicken Katsu Curry | Japanese | chicken | curry | 45 | hob | family | 1
 Shatteringly crisp chicken, sticky rice and that sweet, savoury curry sauce you end up drinking off the plate.
 4 chicken-breast, halved through the middle
 60g flour
@@ -94,7 +94,7 @@ air: Coat {chicken-breast} in the remaining {flour 40g}, then {egg}, then {bread
 Slice the chicken and serve over the rice with the sauce and a heap of {white-cabbage}.
 
 == teriyaki-chicken
-Teriyaki chicken & rainbow veg | Japanese | chicken | stir-fry | 30 | hob | family | 0
+Teriyaki Chicken & Rainbow Veg | Japanese | chicken | stir-fry | 30 | hob | family | 0
 Sticky-glazed griddled chicken over rice, with peppers, carrots and broccoli.
 600g chicken-breast, halved through the middle
 4 tbsp soy-sauce
@@ -117,7 +117,7 @@ Stir-fry {broccoli}, {pepper} and {carrot} in the other {oil 1tbsp} for [5 min] 
 Slice the chicken, spoon over the sauce and veg and finish with {sesame-seeds}.
 
 == gochujang-chicken
-Sticky gochujang chicken | Korean | chicken | stir-fry | 35 | hob | - | 2
+Sticky Gochujang Chicken | Korean | chicken | stir-fry | 35 | hob | - | 2
 Crisp little pieces of chicken in a sweet, spicy Korean glaze, with rice and quick cucumber pickle.
 600g chicken-thigh, in bite-size pieces
 60g cornflour
@@ -141,7 +141,7 @@ Bubble {gochujang}, {honey}, {soy-sauce} and {garlic} in the same pan with {wate
 Scatter with {sesame-seeds} and {spring-onion} and serve with the rice and pickled cucumber.
 
 == chicken-fajitas
-Chicken fajitas with guacamole | Mexican | chicken | wrap | 30 | hob | family | 1
+Chicken Fajitas with Guacamole | Mexican | chicken | wrap | 30 | hob | family | 1
 Smoky chicken and peppers, warm wraps, and guacamole and salsa you make while the pan’s going.
 600g chicken-breast, in strips
 2 pepper, sliced
@@ -164,7 +164,7 @@ Fry the chicken in the same pan for [7 min], until golden and cooked through, th
 Warm {tortilla} and let everyone fill their own with the chicken, guacamole, salsa and {soured-cream}.
 
 == chicken-enchiladas
-Cheesy chicken enchiladas | Mexican | chicken | bake | 50 | oven hob | family batch cosy | 1
+Cheesy Chicken Enchiladas | Mexican | chicken | bake | 50 | oven hob | family batch cosy | 1
 Rolled tortillas packed with chicken, beans and sweetcorn, baked under bubbling cheese.
 500g chicken-breast, diced
 1 red-onion, sliced
@@ -187,7 +187,7 @@ Divide between {tortilla}, roll up and pack seam-side down into a large baking d
 Bake for [20 min], until golden and bubbling. Serve with {lettuce}.
 
 == chicken-shawarma
-Chicken shawarma wraps | Middle Eastern | chicken | wrap | 45 | oven | family | 1
+Chicken Shawarma Wraps | Middle Eastern | chicken | wrap | 45 | oven | family | 1
 Warmly spiced roast chicken, crunchy salad and garlicky yoghurt, rolled up tight.
 700g chicken-thigh
 2 tsp cumin
@@ -212,7 +212,7 @@ Stir the last {garlic 1} into {yoghurt} with a pinch of salt. Dress {white-cabba
 Slice the chicken thinly and toss in its juices. Warm {flatbread}, then fill with chicken, cabbage, salad and yoghurt and roll up.
 
 == chicken-souvlaki
-Chicken souvlaki & Greek salad | Greek | chicken | grill | 45 | grill hob | fresh family | 0
+Chicken Souvlaki & Greek Salad | Greek | chicken | grill | 45 | grill hob | fresh family | 0
 Lemon and oregano skewers with a big feta salad and olive-oil potatoes. Holiday on a plate.
 600g chicken-thigh, in chunks
 2 lemon
@@ -233,7 +233,7 @@ Heat the grill to high. Thread the chicken onto skewers and grill for [14 min], 
 air: Thread the chicken onto skewers and air fry at 200°C for [14 min], turning once, until charred and cooked through. Serve with the potatoes and salad.
 
 == jerk-chicken
-Jerk chicken, rice & peas | Jamaican | chicken | roast | 20/60 | oven hob | family | 2
+Jerk Chicken, Rice & Peas | Jamaican | chicken | roast | 20/60 | oven hob | family | 2
 Sticky, spicy thighs with coconut rice and kidney beans, charred corn and lime.
 1000g chicken-thigh-bone
 2 tbsp jerk
@@ -255,7 +255,7 @@ Boil {corn-cob} for [5 min], then char in a hot dry pan for [3 min].
 Fluff the rice and serve with the chicken, corn, the rest of the {spring-onion} and the other {lime 1} in wedges.
 
 == satay-chicken
-Chicken satay, black rice slaw | Malaysian | chicken | grill | 40 | hob grill | - | 1
+Chicken Satay with Black Rice Slaw | Malaysian | chicken | grill | 40 | hob grill | - | 1
 Turmeric-gold chicken with a proper peanut sauce, rice and a sharp, crunchy slaw.
 600g chicken-breast, in long strips
 1 tsp turmeric
@@ -279,7 +279,7 @@ air: Air fry the chicken at 200°C for [10 min], turning once, until charred and
 Toss {white-cabbage}, {carrot} and {coriander} with the juice of the other {lime 1}. Serve everything with plenty of sauce.
 
 == panang-chicken
-Panang chicken curry | Thai | chicken | curry | 30 | hob | - | 2
+Panang Chicken Curry | Thai | chicken | curry | 30 | hob | - | 2
 A thick, nutty Thai curry with peppers and basil. Richer than a green curry and just as quick.
 600g chicken-breast, thinly sliced
 3 tbsp thai-red-paste
@@ -300,7 +300,7 @@ Add {onion} and {pepper} and cook for [5 min]. Add {chicken-breast} and simmer f
 Stir in {fish-sauce}, {brown-sugar}, the juice of {lime} and most of the {basil}. Taste, then serve over the rice.
 
 == chicken-parmigiana
-Chicken parm with spaghetti | Italian | chicken | pasta | 45 | oven hob | family treat | 0
+Chicken Parmigiana with Spaghetti | Italian | chicken | pasta | 45 | oven hob | family treat | 0
 Crisp chicken under tomato sauce and melted mozzarella, with a tangle of spaghetti and broccoli.
 4 chicken-breast, bashed to 1.5cm thick
 40g flour
@@ -323,7 +323,7 @@ air: Spoon a little sauce over each piece of chicken, top with {mozzarella} and 
 Boil {spaghetti} for [10 min], adding {broccoli} for the last [4 min]. Drain, toss with the rest of the sauce and serve alongside.
 
 == chicken-caesar
-Warm chicken Caesar | American | chicken | salad | 30 | hob oven | fresh | 0
+Warm Chicken Caesar | American | chicken | salad | 30 | hob oven | fresh | 0
 Griddled chicken, crunchy croutons and a proper creamy, garlicky dressing.
 600g chicken-breast, halved through the middle
 4 bread, torn into chunks
@@ -346,7 +346,7 @@ Whisk {mayonnaise}, {yoghurt}, {garlic}, {anchovy}, {wholegrain-mustard} and the
 Toss {lettuce} with the dressing and top with the chicken, halved eggs, croutons and the rest of the {parmesan}.
 
 == lemon-rosemary-chicken
-Lemon & rosemary chicken traybake | French | chicken | traybake | 15/60 | oven | family onepan | 0
+Lemon & Rosemary Chicken Traybake | French | chicken | traybake | 15/60 | oven | family onepan | 0
 One tin, very little effort: crisp-skinned chicken, sweet roast garlic, courgettes and new potatoes.
 1000g chicken-thigh-bone
 700g new-potato, halved
@@ -364,7 +364,7 @@ Roast for [40 min], until the skin is crisp and the juices run clear.
 Boil {green-beans} for [4 min]. Squeeze the soft garlic from its skins into the pan juices and spoon over everything.
 
 == chicken-leek-pie
-Chicken & leek pie | British | chicken | pie | 30/65 | oven hob | family cosy batch | 0
+Chicken & Leek Pie | British | chicken | pie | 30/65 | oven hob | family cosy batch | 0
 Creamy chicken and soft leeks under a golden pastry lid, with peas and mash on the side.
 600g chicken-thigh, in chunks
 3 leek, sliced
@@ -385,7 +385,7 @@ Lay {puff-pastry} over the top, trim and crimp the edges, cut a small hole in th
 Meanwhile, boil {potato} for [15 min], drain and mash with the last {milk 50ml}. Boil {peas} for [3 min] and serve.
 
 == chicken-noodle-soup
-Creamy chicken noodle soup | American | chicken | soup | 40 | hob | family batch cosy | 0
+Creamy Chicken Noodle Soup | American | chicken | soup | 40 | hob | family batch cosy | 0
 A bowl of comfort: soft noodles, carrots and chicken in a thyme-scented creamy broth.
 500g chicken-breast
 1 onion, finely chopped
@@ -407,7 +407,7 @@ Lift out the chicken and shred it. Add {tagliatelle} to the pan and cook for [7 
 Return the chicken with {milk}, {double-cream} and {parsley}. Warm through, season well and serve with {bread}.
 
 == chicken-chow-mein
-Chicken chow mein | Chinese | chicken | noodles | 25 | hob | family | 0
+Chicken Chow Mein | Chinese | chicken | noodles | 25 | hob | family | 0
 Fast, savoury and full of veg. Get everything chopped first, because it moves quickly.
 500g chicken-breast, in thin strips
 250g egg-noodles
@@ -430,7 +430,7 @@ Add {oil 1tbsp}, {broccoli}, {carrot}, {onion} and {mushroom} and stir-fry for [
 Return the chicken with the noodles, {soy-sauce 3tbsp}, {mushroom-sauce} and {sesame-oil}. Toss for [2 min] over a high heat and finish with {spring-onion}.
 
 == chicken-biryani
-Chicken biryani | Indian | chicken | rice | 25/60 | hob | family batch | 2
+Chicken Biryani | Indian | chicken | rice | 25/60 | hob | family batch | 2
 Fragrant layers of spiced chicken and golden rice, steamed together under one lid.
 600g chicken-thigh, in chunks
 200g yoghurt
@@ -454,7 +454,7 @@ Spread the rice over the chicken, scatter with the reserved onions and half the 
 Stir {cucumber} into the last {yoghurt 100g}. Fork the biryani through with {coriander} and {mint} and serve with the raita.
 
 == chicken-korma
-Chicken korma | Indian | chicken | curry | 40 | hob | family batch | 0
+Chicken Korma | Indian | chicken | curry | 40 | hob | family batch | 0
 Mild, creamy and nutty, with golden rice and a tomato and cucumber salad.
 600g chicken-breast, in chunks
 2 onion, chopped
@@ -479,7 +479,7 @@ Add {chicken-breast} and simmer for [12 min], until cooked through. Turn the hea
 Serve with the yellow rice and {tomato} tossed with {cucumber}.
 
 == chicken-tagine
-Chicken & preserved lemon tagine | Moroccan | chicken | stew | 20/60 | hob | cosy batch | 1
+Chicken & Preserved Lemon Tagine | Moroccan | chicken | stew | 20/60 | hob | cosy batch | 1
 Saffron-coloured chicken with soft onions, green olives and sharp little pieces of lemon.
 1000g chicken-thigh-bone
 2 onion, in wedges
@@ -501,7 +501,7 @@ Add {preserved-lemon}, {olives} and {chickpeas} and bubble without the lid for [
 Pour {water 300ml}, just boiled, over {couscous} with a pinch of salt. Cover for [5 min], then fluff with {parsley} and serve.
 
 == crispy-chicken-burgers
-Crispy chicken burgers | American | chicken | burger | 40 | oven hob | family treat | 0
+Crispy Chicken Burgers | American | chicken | burger | 40 | oven hob | family treat | 0
 Craggy, golden chicken in a soft bun with a quick burger sauce, lettuce and chips.
 4 chicken-thigh, large
 150g yoghurt
@@ -525,7 +525,7 @@ air: Spray the chicken well with oil and air fry at 200°C for [18 min], turning
 Mix {mayonnaise}, {ketchup} and half the {gherkins .}. Toast {burger-bun} and build the burgers with {lettuce}, {tomato}, chicken, sauce and the rest of the {gherkins}.
 
 == peri-peri-chicken
-Peri-peri chicken, carrot tabbouleh | Portuguese | chicken | grill | 45 | grill hob | fresh | 2
+Peri-Peri Chicken with Carrot Tabbouleh | Portuguese | chicken | grill | 45 | grill hob | fresh | 2
 Fiery, lemony chicken with a bright carrot, parsley and bulgur salad to cool things down.
 700g chicken-thigh
 3 chilli, deseeded if you like
@@ -547,7 +547,7 @@ air: Air fry the chicken at 200°C for [16 min], turning once, until charred and
 Toss the bulgur with {carrot}, {parsley}, {spring-onion}, {olive-oil 2tbsp} and the juice of the other {lemon 1}. Serve with the chicken, reserved sauce and {yoghurt}.
 
 == chicken-quesadillas
-BBQ chicken quesadillas | Mexican | chicken | wrap | 30 | hob | family | 1
+BBQ Chicken Quesadillas | Mexican | chicken | wrap | 30 | hob | family | 1
 Toasted tortillas oozing cheese, with smoky barbecue chicken, beans and a sharp little tomato salsa.
 400g chicken-breast, diced small
 1 red-onion, finely sliced
@@ -570,7 +570,7 @@ Toast each one in a dry pan over a medium heat for [2 min] a side, until crisp a
 Mix {tomato}, {coriander} and the juice of {lime}. Cut the quesadillas into wedges and serve with the salsa and {soured-cream}.
 
 == chicken-gyros
-Chicken gyros with chips | Greek | chicken | wrap | 40 | oven hob | family treat | 0
+Chicken Gyros with Chips | Greek | chicken | wrap | 40 | oven hob | family treat | 0
 Everything in one wrap, the way they do it on the harbour: chicken, chips, tomato, onion and tzatziki.
 600g chicken-thigh, in strips
 2 tsp oregano
@@ -594,7 +594,7 @@ Fry the chicken in a very hot pan for [10 min], until crisp at the edges and coo
 Warm {flatbread}, spread with tzatziki, then pile on chicken, {tomato}, {red-onion} and a handful of chips. Roll and eat straight away.
 
 == chicken-adobo
-Filipino chicken adobo | Filipino | chicken | stew | 15/50 | hob | onepan batch cosy | 0
+Filipino Chicken Adobo | Filipino | chicken | stew | 15/50 | hob | onepan batch cosy | 0
 Chicken and potatoes simmered in soy, vinegar, garlic and bay. Sharp, savoury and dead easy.
 1000g chicken-thigh-bone
 1 tbsp oil
@@ -614,7 +614,7 @@ slow: Put the browned chicken, {potato} and everything else into the slow cooker
 Meanwhile, rinse {rice} and simmer in {water 560ml} with the lid on for [10 min], then stand for [5 min]. Boil {green-beans} for [4 min] and serve.
 
 == chicken-laksa
-Chicken laksa | Malaysian | chicken | noodles | 35 | hob | - | 2
+Chicken Laksa | Malaysian | chicken | noodles | 35 | hob | - | 2
 Spicy coconut broth, slippery noodles, a jammy egg and something crunchy on top.
 500g chicken-breast
 90g laksa-paste
@@ -637,7 +637,7 @@ Add {green-beans} to the broth for [3 min], then {bean-sprouts}, {fish-sauce} an
 Divide the noodles between bowls and ladle over the broth. Top with chicken, egg, {coriander}, {peanuts} and the other {lime 1} in wedges.
 
 == chicken-schnitzel
-Chicken schnitzel & potato salad | Austrian | chicken | pan | 40 | hob | family | 0
+Chicken Schnitzel & Potato Salad | Austrian | chicken | pan | 40 | hob | family | 0
 Thin, crisp and golden, with a mustardy warm potato salad and a wedge of lemon.
 4 chicken-breast, bashed to 1cm thick
 50g flour
@@ -660,7 +660,7 @@ air: Brush the chicken with a little oil and air fry at 200°C for [10 min], tur
 Serve with the potato salad, {cucumber} and {lemon}.
 
 == chicken-tacos
-Smoky chicken tacos | Mexican | chicken | wrap | 35 | hob | family | 1
+Smoky Chicken Tacos | Mexican | chicken | wrap | 35 | hob | family | 1
 Shredded chipotle-style chicken in warm tortillas, with rice, black beans and a green yoghurt sauce.
 600g chicken-breast
 1 onion, sliced
@@ -684,7 +684,7 @@ Blend or finely chop {coriander} into {yoghurt} with the juice of {lime 0.5} and
 Warm {corn-tortilla} in a dry pan. Fill with chicken and green sauce, and serve with the rice, beans and the last {lime 1} in wedges.
 
 == chicken-lettuce-cups
-Hoisin chicken lettuce cups | Chinese | chicken | stir-fry | 25 | hob | fresh | 1
+Hoisin Chicken Lettuce Cups | Chinese | chicken | stir-fry | 25 | hob | fresh | 1
 Savoury minced-up chicken and mushrooms, scooped into crisp lettuce with rice on the side.
 600g chicken-thigh, chopped small
 150g mushroom, finely chopped
@@ -706,7 +706,7 @@ Stir in {garlic} and {ginger} for [1 min], then {hoisin} and {soy-sauce}. Bubble
 Pull {lettuce} into cups. Fill with rice and chicken, and top with {spring-onion}, {red-onion} and {cashews}.
 
 == chicken-pesto-pasta
-Creamy chicken pesto penne | Italian | chicken | pasta | 25 | hob | family | 0
+Creamy Chicken Pesto Penne | Italian | chicken | pasta | 25 | hob | family | 0
 A weeknight hero: juicy chicken, pesto and a splash of cream, with peas for good measure.
 500g chicken-breast, in chunks
 1 tbsp olive-oil
@@ -724,7 +724,7 @@ Turn down the heat and stir in {cream-cheese}, {pesto} and a good splash of the 
 Toss with the pasta and peas, then finish with {parmesan} and {parsley}.
 
 == bbq-chicken-pizza
-BBQ chicken pizza | American | chicken | pizza | 45 | oven hob | family treat | 0
+BBQ Chicken Pizza | American | chicken | pizza | 45 | oven hob | family treat | 0
 A quick no-yeast dough with barbecue sauce, chicken, melting mozzarella and basil.
 350g self-raising-flour
 280g yoghurt
@@ -743,7 +743,7 @@ Roll the dough into two large rounds on floured baking paper. Mix {passata} with
 Slide onto the hot trays and bake for [13 min], until puffed and golden. Finish with {basil} and serve with {lettuce}.
 
 == chicken-congee
-Ginger chicken congee | Chinese | chicken | soup | 10/50 | hob | cosy batch onepan | 0
+Ginger Chicken Congee | Chinese | chicken | soup | 10/50 | hob | cosy batch onepan | 0
 Silky rice porridge with ginger and spring onion. What you want when it’s cold, or you are.
 500g chicken-thigh
 200g rice
@@ -763,7 +763,7 @@ Boil {egg} for [7 min], cool, peel and halve.
 Stir the chicken back in with {soy-sauce}. Top with the eggs, {spring-onion}, the last {ginger 10g}, {sesame-oil}, {peanuts} and {chilli-flakes}.
 
 == five-spice-chicken
-Five-spice chicken noodle salad | Chinese | chicken | salad | 35 | grill | fresh | 1
+Five-Spice Chicken Noodle Salad | Chinese | chicken | salad | 35 | grill | fresh | 1
 Crisp, sticky chicken strips over rice noodles and leaves, with a lime dressing.
 700g chicken-thigh, in thick strips
 1 tbsp five-spice
@@ -785,7 +785,7 @@ Soak {vermicelli} in boiling water for [5 min], then rinse under cold water and 
 Whisk {soy-sauce 2tbsp}, {honey 1tbsp}, {sesame-oil} and the juice of {lime 1}. Toss with the noodles, {cucumber}, {carrot}, {salad-leaves} and {mint}. Top with the chicken and the other {lime 1} in wedges.
 
 == thai-chicken-soup
-Thai coconut chicken soup | Thai | chicken | soup | 30 | hob | - | 1
+Thai Coconut Chicken Soup | Thai | chicken | soup | 30 | hob | - | 1
 Sour, salty, creamy and fragrant, with noodles to make it dinner.
 500g chicken-breast, thinly sliced
 2 tbsp thai-green-paste
@@ -806,7 +806,7 @@ Add {chicken-breast} and {mushroom} and simmer for [7 min], until the chicken is
 Season with {fish-sauce}, {sugar} and the juice of {lime 1.5}. Ladle over the noodles with {coriander} and the last {lime 0.5} in wedges.
 
 == chicken-karaage
-Chicken karaage rice bowls | Japanese | chicken | bowl | 40 | hob | family | 0
+Chicken Karaage Rice Bowls | Japanese | chicken | bowl | 40 | hob | family | 0
 Japanese-style fried chicken: gingery, juicy and impossibly crisp, with rice and slaw.
 700g chicken-thigh, in chunks
 4 tbsp soy-sauce
@@ -828,7 +828,7 @@ air: Toss the chicken in {cornflour}, spray well with oil and air fry at 200°C 
 Dress {white-cabbage} and {carrot} with the last {soy-sauce 1tbsp}. Stir {sriracha} into {mayonnaise}. Serve over the rice with {lemon}.
 
 == ginger-chicken-egg-rice
-Ginger chicken & greens with egg rice | Chinese | chicken | stir-fry | 30 | hob | family | 0
+Ginger Chicken & Greens with Egg Rice | Chinese | chicken | stir-fry | 30 | hob | family | 0
 Crunchy broccoli and carrots, gingery chicken and golden egg rice.
 500g chicken-breast, sliced
 2 tsp cornflour
@@ -850,7 +850,7 @@ Stir-fry {broccoli} and {carrot} in {oil 1tbsp} with a splash of water for [5 mi
 Scramble {egg} in the last {oil 1tbsp} in a second pan and fold through the rice. Serve together with {sesame-seeds}.
 
 == mojo-chicken
-Cuban mojo chicken, black beans | Cuban | chicken | roast | 20/60 | oven hob | family | 1
+Cuban Mojo Chicken with Black Beans | Cuban | chicken | roast | 20/60 | oven hob | family | 1
 Citrus and garlic-soaked roast chicken with cumin black beans, rice and broccoli.
 1000g chicken-thigh-bone
 2 orange
@@ -870,7 +870,7 @@ Meanwhile, soften {onion} in {olive-oil 1tbsp} for [8 min]. Add the other {garli
 Rinse {rice} and simmer in {water 480ml} with the lid on for [10 min], then stand for [5 min]. Boil {broccoli} for [4 min]. Serve with the pan juices poured over.
 
 == mushroom-chicken
-Chicken in creamy mushroom sauce | French | chicken | pan | 35 | hob | family | 0
+Chicken in Creamy Mushroom Sauce | French | chicken | pan | 35 | hob | family | 0
 Golden chicken in a silky mushroom and mustard sauce, with mash to catch every drop.
 4 chicken-breast
 1 tbsp olive-oil
@@ -892,7 +892,7 @@ Stir in {chicken-stock}, {water 200ml} and {wholegrain-mustard}, return the chic
 Serve with the mash and {salad-leaves}.
 
 == bbq-chicken-slaw
-BBQ chicken, slaw & wedges | American | chicken | roast | 20/55 | oven | family treat | 0
+BBQ Chicken, Slaw & Wedges | American | chicken | roast | 20/55 | oven | family treat | 0
 Sticky barbecue chicken legs with a crunchy slaw and crisp potato wedges.
 1000g chicken-drumstick
 8 tbsp bbq-sauce
@@ -913,7 +913,7 @@ Brush with the rest of the {bbq-sauce} and roast for [8 min], until sticky and t
 Mix {white-cabbage}, {carrot} and {red-onion} with {yoghurt}, {mayonnaise} and the juice of {lemon}. Serve everything together.
 
 == cheesy-stuffed-chicken
-Cheese-stuffed chicken with asparagus | French | chicken | bake | 20/45 | oven | family | 0
+Cheese-Stuffed Chicken with Asparagus | French | chicken | bake | 20/45 | oven | family | 0
 Crumbed chicken with a molten cheese middle, roast new potatoes and asparagus.
 4 chicken-breast
 100g mozzarella, in 4 slices
@@ -932,7 +932,7 @@ Brush the tops with {wholegrain-mustard} and press on {breadcrumbs} mixed with {
 Roast for [20 min]. Add {asparagus} tossed in {olive-oil 1tbsp} and roast for [8 min] more, until the chicken is cooked through.
 
 == tikka-naans
-Chicken tikka naans | Indian | chicken | wrap | 30 | hob | family | 1
+Chicken Tikka Naans | Indian | chicken | wrap | 30 | hob | family | 1
 Speedy spiced chicken piled on hot naan with peppers, onion and cool yoghurt.
 500g chicken-breast, in strips
 3 tbsp tikka-paste
@@ -952,7 +952,7 @@ Stir {mint} and the juice of {lemon} into the last {yoghurt 150g}.
 Warm {naan} and top with {lettuce}, the chicken, {tomato} and minty yoghurt.
 
 == crunchy-oven-chicken
-Crunchy oven-fried chicken | American | chicken | bake | 20/55 | oven | family | 1
+Crunchy Oven-Fried Chicken | American | chicken | bake | 20/55 | oven | family | 1
 All the crunch of a bucket of fried chicken, baked, with sweet potato wedges and corn.
 1000g chicken-drumstick
 200g yoghurt
@@ -975,7 +975,7 @@ air: Air fry the chicken at 190°C for [25 min], turning once, until crisp and t
 Boil {corn-cob} for [5 min]. Stir {mayonnaise}, {honey} and {wholegrain-mustard} together for dipping.
 
 == chicken-vindaloo
-Chicken vindaloo | Indian | chicken | curry | 45 | hob | batch | 3
+Chicken Vindaloo | Indian | chicken | curry | 45 | hob | batch | 3
 Hot, sharp and deeply savoury. Potatoes and yoghurt on the side for the faint-hearted.
 700g chicken-thigh, in chunks
 4 garlic
@@ -1000,7 +1000,7 @@ Stir in {chopped-tomatoes}, {potato} and {water 200ml}. Cover and simmer for [22
 Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min], then stand for [5 min]. Serve with {yoghurt}.
 
 == spring-chicken-stew
-Spring chicken stew | British | chicken | stew | 20/45 | hob | family onepan batch | 0
+Spring Chicken Stew | British | chicken | stew | 20/45 | hob | family onepan batch | 0
 A light, brothy stew with new potatoes, carrots and peas. Sunday dinner without the oven.
 700g chicken-thigh, in chunks
 1 tbsp olive-oil
@@ -1022,7 +1022,7 @@ slow: Put everything so far into the slow cooker with only 600ml of water and co
 Stir in {peas} and {wholegrain-mustard} for [3 min]. Finish with {parsley} and a squeeze of {lemon}, and serve with {bread}.
 
 == roast-chicken
-Roast chicken with all the trimmings | British | chicken | roast | 25/110 | oven hob | family treat | 0
+Roast Chicken with All the Trimmings | British | chicken | roast | 25/110 | oven hob | family treat | 0
 Crisp skin, proper gravy, roast potatoes and greens. Leftovers make tomorrow’s lunch.
 1 whole-chicken
 1 lemon
@@ -1042,7 +1042,7 @@ Check the chicken: the juices from the thickest part of the thigh should run cle
 Make up {gravy} with {water 300ml}, just boiled, and stir in the roasting juices. Carve and serve.
 
 == thai-basil-chicken
-Thai basil chicken | Thai | chicken | stir-fry | 25 | hob | - | 2
+Thai Basil Chicken | Thai | chicken | stir-fry | 25 | hob | - | 2
 Fast, fiery and full of basil, with courgette, peppers and carrots for crunch.
 600g chicken-breast, thinly sliced
 2 tbsp oil
@@ -1064,7 +1064,7 @@ Add {pepper}, {courgette} and {carrot} and cook for [4 min], until the chicken i
 Stir in {mushroom-sauce}, {soy-sauce}, {fish-sauce} and {sugar} for [1 min]. Take off the heat, fold through {basil} until it wilts and serve over the rice.
 
 == chicken-cacciatore
-Chicken cacciatore | Italian | chicken | stew | 20/60 | hob | onepan batch cosy | 0
+Chicken Cacciatore | Italian | chicken | stew | 20/60 | hob | onepan batch cosy | 0
 Hunter’s chicken: slow-simmered in tomatoes with peppers, olives and rosemary, and soft polenta.
 1000g chicken-thigh-bone
 2 tbsp olive-oil
@@ -1085,7 +1085,7 @@ Bring {water 1000ml} to the boil with a pinch of salt. Pour in {polenta} in a st
 Spoon the chicken and sauce over the polenta.
 
 == honey-mustard-chicken
-Honey mustard chicken & cheesy mash | British | chicken | roast | 20/55 | oven hob | family | 0
+Honey Mustard Chicken & Cheesy Mash | British | chicken | roast | 20/55 | oven hob | family | 0
 Sticky, tangy chicken legs with soft, cheesy mash and roasted asparagus.
 1000g chicken-drumstick
 3 tbsp wholegrain-mustard
@@ -1105,7 +1105,7 @@ Boil {potato} for [15 min], drain and mash with {milk} and {cheddar}.
 Toss {asparagus} in {olive-oil} and roast alongside for the last [10 min]. Serve with the pan juices.
 
 == chicken-mushroom-penne
-Creamy chicken & mushroom penne | Italian | chicken | pasta | 30 | hob | family | 0
+Creamy Chicken & Mushroom Penne | Italian | chicken | pasta | 30 | hob | family | 0
 Chestnut mushrooms, garlic and a light cream sauce that comes together while the pasta boils.
 500g chicken-breast, in chunks
 300g mushroom, sliced
@@ -1125,7 +1125,7 @@ Stir {chicken-stock}, {water 150ml} and {creme-fraiche} into the mushrooms and s
 Add the chicken, {spinach} and drained pasta and toss until the spinach wilts. Finish with {parmesan} and {parsley}.
 
 == mango-chicken-curry
-Mango & coconut chicken curry | Indian | chicken | curry | 40 | hob | family batch | 1
+Mango & Coconut Chicken Curry | Indian | chicken | curry | 40 | hob | family batch | 1
 Sweet, sunny and mild, with chunks of mango and toasted coconut flavour throughout.
 600g chicken-breast, in chunks
 1 onion, sliced
@@ -1148,7 +1148,7 @@ Rinse {rice} and simmer in {water 600ml} with the lid on for [10 min], then stan
 Add {mango}, {tomato}, {mango-chutney} and {spinach} to the curry and simmer for [4 min], until the chicken is cooked through. Finish with the juice of {lime} and serve with the rice.
 
 == chicken-pad-thai
-Chicken pad thai | Thai | chicken | noodles | 30 | hob | family | 1
+Chicken Pad Thai | Thai | chicken | noodles | 30 | hob | family | 1
 Sweet, sour, salty and nutty noodles, with bean sprouts for crunch and a squeeze of lime.
 400g chicken-breast, thinly sliced
 250g rice-noodles

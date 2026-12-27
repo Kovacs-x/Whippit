@@ -17,7 +17,7 @@ export function InstallCard() {
   const can = useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, () => ask)
   return (
     <Card>
-      <h2>Put it on your home screen</h2>
+      <h2>Put It on Your Home Screen</h2>
       {onIphone() ? (
         <>
           <ol className="how"><li><Share size={20} aria-hidden />Press Share in Safari</li><li><SquarePlus size={20} aria-hidden />Choose Add to Home Screen</li></ol>
