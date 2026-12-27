@@ -13,7 +13,7 @@ import { addExtra, alreadyGot, buyFrom, cupboard, editExtra, setPrice, setProduc
 import { prefs } from '../state/prefs.ts'
 import { Button, Card, Chip, cx, Dot, Empty, IconButton, Meter, PageHead, Price, Sheet, ShopName, To, toast, Toggle, useKept } from './kit.tsx'
 import { go } from './nav.ts'
-import { LivePrices } from './live.tsx'
+import { LivePrices, PriceNote, usePrices } from './live.tsx'
 
 export const AISLES: [Aisle, string][] = [
   ['veg', 'Fruit and veg'], ['meat', 'Meat'], ['fish', 'Fish'], ['dairy', 'Milk, cheese and eggs'], ['chilled', 'Chilled'], ['bakery', 'Bread'], ['tins', 'Tins and jars'], ['dry', 'Rice, pasta and pulses'], ['world', 'World food'], ['sauces', 'Oils, sauces and stock'], ['spices', 'Herbs and spices'], ['baking', 'Baking and nuts'], ['frozen', 'Frozen'], ['other', 'Everything else'],
@@ -35,7 +35,7 @@ function sayPack(pack: Pack & { product?: string }, count = 1): string {
 }
 export const itemName = (i: Ingredient, halal: boolean) => { const n = shelfName(i); return title(halal && isMeat(i) && !/halal/.test(n) ? `halal ${n}` : n) }
 /** The exact product if you've picked one, otherwise what to look for. */
-const rowName = (x: ListItem, halal: boolean) => { const p = x.choice?.packs[0].pack.product; return p ? title(p) : itemName(x.ing, halal) }
+const rowName = (x: ListItem, halal: boolean) => { const p = x.choice?.packs[0].pack; return p?.picked && p.product ? title(p.product) : itemName(x.ing, halal) }
 const sourceText = (p: Pick<ShopPack, 'source' | 'at'>) => (p.source === 'you' ? `Your price${p.at ? `, ${longDate(p.at)}` : ''}` : p.source === 'live' ? `Checked ${p.at ? longDate(p.at) : 'online'}` : 'Our estimate')
 const needText = (i: Ingredient, qty: number) => { const a = amountOf(i, qty, i.unit === 'ea' ? 'ea' : i.unit, prefs().units); return i.unit === 'ea' && !i.packs.length ? '' : a.amount }
 
@@ -186,13 +186,13 @@ function ItemSheet({ x, week, onClose }: { x: ListItem; week: WeekId; onClose: (
         </ul>
       ) : <p className="warn">{isMeat(i) && p.halal.on && !p.halal.shops.length ? <>You haven’t said where you buy halal meat. <To to="/you/shops">Choose now</To>.</> : <>None of your shops usually sell this. {SHOPS.filter((s) => sells(s, i, { on: false, shops: [] }) && !s.meatOnly).slice(0, 4).map((s) => s.name).join(', ')} do.</>}</p>}
 
-      <LivePrices ing={i} shops={x.options.map((o) => o.shop)} />
+      <LivePrices ing={i} />
 
       <ul className="menu">
         <li><button type="button" onClick={() => { const undo = i.staple ? cupboard(i.id, true) : alreadyGot(week, i.id, true); onClose(); toast('Off the list', undo) }}><Check aria-hidden />We’ve already got it</button></li>
         {at && hasItems(at) && <li><button type="button" onClick={() => setProductFor(at)}><Store aria-hidden />{chosen ? 'Change' : 'Choose'} the exact product at {shopBy[at].name}</button></li>}
         {at && chosen && <li><button type="button" onClick={() => { const undo = setProduct(at, i.id, null); toast('Back to any brand', undo) }}><Repeat aria-hidden />Any brand will do</button></li>}
-        {at && shopBy[at].search && <li><a href={shopBy[at].search!(i.one.replace(/^halal /, ''))} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />See it on {shopBy[at].name}’s website</a></li>}
+        {at && shopBy[at].search && <li><a href={x.choice?.packs[0].pack.url ?? shopBy[at].search!(i.one.replace(/^halal /, ''))} target="_blank" rel="noreferrer"><ExternalLink aria-hidden />See it on {shopBy[at].name}’s website</a></li>}
       </ul>
       {product && <ProductSheet ing={i} shop={product} onClose={() => setProductFor(null)} />}
     </Sheet>
@@ -293,6 +293,7 @@ export function ShoppingPage({ week }: { week: WeekId }) {
   const cheaper = trips.find((t) => !t.missing && t.total < list.total - 2)
   const freeze = toFreeze(week).filter((x) => daysBetween(x.bought, todayIso()) <= 1)
   const empty = !list.items.length && !list.extras.length
+  usePrices(list)
   const ended = useRef(false)
   useEffect(() => { if (list.count > 0 && list.done === list.count && !ended.current) { ended.current = true; toast('That’s everything. Well shopped.') } else if (list.done < list.count) ended.current = false }, [list.count, list.done])
   const share = async (how: 'share' | 'copy' | 'print') => {
@@ -326,7 +327,7 @@ export function ShoppingPage({ week }: { week: WeekId }) {
           {freeze.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Freeze when you get home: {andList(freeze.map((x) => `${shelfName(x.ing)} (for ${DAYS[x.night.day]})`))}.</p>}
           {home.length > 0 && <details className="card aisle folded"><summary><h2>Already at home<span>{home.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{home.map((y) => <li key={y.id} className="buy"><span className="buy-body"><span className="grow"><b>{title(y.ing.many)}</b><span className="soft small-text block">{y.status === 'cupboard' ? 'In the cupboard' : needText(y.ing, y.need) ? `You need ${needText(y.ing, y.need)}` : ''}</span></span><Button look="quiet" small onClick={() => { const undo = y.status === 'cupboard' ? cupboard(y.id, false) : both(alreadyGot(week, y.id, false), setStock(y.id, null, `${week < thisWeek() ? thisWeek() : week}`)); toast(`${title(y.ing.many)} is on the list`, undo) }}>We’re out</Button></span></li>)}</ul></details>}
           {list.spare.length > 0 && <details className="card aisle folded"><summary><h2>Bought but not on the menu<span>{list.spare.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{list.spare.map((y) => <li key={y.ing.id} className="buy"><span className="buy-body"><span className="grow"><b>{title(y.ing.many)}</b><span className="soft small-text block">{weightOrCount(y.ing, y.tick.q)}</span></span><To to={`/discover?with=${y.ing.id}`} className="btn quiet small">Use it up</To></span></li>)}</ul></details>}
-          <p className="soft small-text center">{list.used > 0 && <>About {money(list.used)} of this gets eaten this week. </>}Prices in grey are estimates. <To to="/you/prices" className="text-link">How prices work</To></p>
+          <p className="soft small-text center">{list.used > 0 && <>About {money(list.used)} of this gets eaten this week. </>}<PriceNote list={list} /><To to="/you/prices" className="text-link">How prices work</To></p>
         </>}
       </main>
       {x && <ItemSheet x={x} week={week} onClose={() => setOpen(null)} />}

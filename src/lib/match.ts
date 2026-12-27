@@ -1,3 +1,4 @@
+import BRANDS from '../data/brands.json' with { type: 'json' }
 import type { Ingredient } from './types.ts'
 import { weight } from './format.ts'
 import { plain, stem, type ShopItem } from './items.ts'
@@ -43,7 +44,7 @@ const COOKED = new Set(['roasted', 'toasted', 'roast', 'chargrilled', 'grilled']
 /** What things come in. */
 const LIQUID = new Set('water juice brine oil sunflower olive spring vegetable extra virgin tomato rich natural own its salted'.split(' ').map((w) => stem(w)))
 /** Imitations, which matter to someone after the real thing. */
-const PRETEND = /\b(vegan|plant|plants|veggie|meatless|meat free|vegetarian|freefrom|no (?:beef|chicken|lamb|prawn|fish|cheese|pork))\b/
+const PRETEND = /\b(vegan|plant|plants|veggie|meatless|meat free|vegetarian|freefrom|quorn|linda mccartneys?|vivera|violife|sheese|beyond meat|this isnt|tofoo|cauldron|squeaky bean|naturli|heura|alpro|oatly|koko|no (?:beef|chicken|lamb|prawn|fish|cheese|pork))\b/
 
 const words = (s: string) => plain(s).replace(/free from/g, 'freefrom').replace(/[!?.()]/g, ' ').split(/\s+/).filter(Boolean).map(stem)
 const looks = new Map<string, { terms: string[]; not: Set<string> }>()
@@ -127,8 +128,24 @@ export function itemsFor(list: ShopItem[], i: Wanted, o: { halal?: boolean; most
 /** Whether a list shows a shop selling this. */
 export const inRange = (list: ShopItem[], i: Wanted) => { const near = nearFor(i); return list.some((x) => { const off = offBy(x.name, i); return off < 1 || (off < 2 && (!near || near.includes(x.aisle))) }) }
 
+const SHOPS = 'tescos?|asda|sainsburys?|by sainsburys?|morrisons?|aldi|lidl|waitrose(?: and partners| partners)?|m s|marks spencer|marks and spencer|co op|coop|iceland|ocado'
+const RANGES = 'finest|exceptional|the deli|extra special|the best|taste the difference|no ?1|savers|select farms|collection|duchy organic|so organic|essentials?|just essentials(?: by asda)?|smart price|market street|honest value|irresistible|exclusively at tesco|made without|cook with ms|our best ever'
+let starts: RegExp | null = null
+/** "Tesco Finest Basmati Rice" and "Tilda Basmati Rice" are both basmati rice, so shop and brand names come off the front. */
+export function withoutBrand(name: string): string {
+  starts ??= new RegExp(`^(?:the )?(?:${[SHOPS, RANGES, ...[...BRANDS].sort((a, b) => b.length - a.length).map((b) => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))].join('|')})(?![a-z0-9]) *`)
+  let s = plain(name).replace(/\s+/g, ' ').trim()
+  for (let n = 0; n < 4; n++) { const t = s.replace(starts, ''); if (t === s || !t) break; s = t }
+  return s
+}
+
 /** For a price to be trusted: how close the name is, or null if it's something else. */
-export const plainEnough = (name: string, i: Wanted): number | null => { const off = offBy(name, i); return off < 1.95 ? off : null }
+export function plainEnough(name: string, i: Wanted): number | null {
+  // An imitation's brand can be the only thing that gives it away.
+  if (PRETEND.test(plain(name)) && offBy(name, i) === Infinity) return null
+  const off = Math.min(offBy(withoutBrand(name), i), offBy(name, i))
+  return off < 1.95 ? off : null
+}
 
 /** What to type into a shop's search for this. */
 export const queryFor = (i: Pick<Ingredient, 'id' | 'one' | 'many'>) => lookFor(i).terms[0]
@@ -142,6 +159,8 @@ export function itemSize(i: Pick<Ingredient, 'unit' | 'each' | 'packs' | 'aisle'
   const said = by === 'ea' ? (n === 1 ? 'each' : `${n} pack`) : by ? weight(n, by as 'g' | 'ml', 'metric') : ''
   if (i.unit === 'ea') {
     if (by === 'ea') return { size: n, label: said }
+    // Lemons don't come in litres. That's a drink.
+    if (by === 'ml') return null
     if (by) return i.each ? { size: Math.max(1, Math.round(n / i.each)), label: said } : null
     // "Cucumber, each" and "Lemon" have no size to read.
     return i.packs.some((p) => p.size === 1) ? { size: 1, label: 'each' } : null

@@ -12,18 +12,39 @@ export interface Found {
   url?: string
   /** When somebody last saw this price. */
   at: string
+  /** The barcode. */
+  code?: string
   /** Only with the shop's loyalty card. */
   card?: boolean
 }
 
-export interface LivePack { name: string; size: number; label: string; price: number; url?: string; card?: true }
+export interface LivePack { name: string; size: number; label: string; price: number; url?: string; code?: string; card?: true }
 /** What one shop sells an ingredient in, with real prices. Empty when it was looked for and not found. */
 export interface LivePacks { at: string; packs: LivePack[] }
 
-/** Look again after this many days. */
-export const LOOK_AGAIN = 10
+/** One lookup's results: what was looked for, when, and everything it turned up. */
+export type Looked = [id: string, at: number, found: Found[]]
+
+/** What the server says about prices. */
+export interface PriceNews {
+  /** Whether a price service has been set up. */
+  on: boolean
+  from?: { name: string; url: string }
+  /** Free lookups left this month, and how many there are to start with. */
+  left?: number
+  of?: number
+  /** Why it stopped early: the key was refused, the service is having trouble, or the free lookups have run out. */
+  why?: 'key' | 'trouble' | 'spent'
+  prices: Looked[]
+}
+
+/** Most things to ask about at once. */
+export const AT_ONCE = 8
 /** An older price than this isn't worth showing. */
 export const TOO_OLD = 60
+
+/** How many days before it's worth looking again. Longer as the free lookups run down. */
+export const lookAgain = (left: number, of: number) => (left > of / 2 ? 10 : left > of / 5 ? 21 : 45)
 
 const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosciutto|salami|pepperoni|gelatine|beer|ale|brandy|rum|sherry|wine(?! vinegar)|cider(?! vinegar))\b/i
 
@@ -45,7 +66,7 @@ export function readFound(i: Ingredient, found: Found[], halal: HalalRules): Map
     // Ten times the usual price for the size means we've matched the wrong thing.
     const near = i.packs.length ? i.packs.reduce((a, b) => (Math.abs(Math.log(b.size / s.size)) < Math.abs(Math.log(a.size / s.size)) ? b : a)) : null
     if (near) { const k = f.price / s.size / (estimate(i, near, shop) / near.size); if (k > 3.2 || k < 0.28) continue }
-    const pack: LivePack = { name: f.name, size: s.size, label: s.label, price: f.price, ...(f.url ? { url: f.url } : {}), ...(f.card ? { card: true as const } : {}) }
+    const pack: LivePack = { name: f.name, size: s.size, label: s.label, price: f.price, ...(f.url ? { url: f.url } : {}), ...(f.code ? { code: f.code } : {}), ...(f.card ? { card: true as const } : {}) }
     const list = by.get(f.shop) ?? []
     if (!list.length) by.set(f.shop, list)
     list.push({ off, pack, at: f.at })

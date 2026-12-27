@@ -15,6 +15,7 @@ import { ALLERGENS, UnitsPanel } from './panels.tsx'
 import { Button, Card, Dot, PageHead, Segments, Sheet, To, toast } from './kit.tsx'
 import { STEPS } from './setup.tsx'
 import { InstallCard, installed } from './install.tsx'
+import { ServiceCard } from './live.tsx'
 import { go } from './nav.ts'
 import { clearTimers } from './timers.tsx'
 
@@ -86,6 +87,7 @@ export function PricesPage() {
           <p>M&amp;S, Co-op and Iceland weren’t in that comparison, so theirs are rougher.</p></Card>
         <Card><h2>Whole packs</h2><p>You can’t buy half a tin, so the total counts whole packs. The price a portion on each dinner only counts what goes in the pan. The gap between the two is food left for next time, and we take it off next week’s list if it keeps.</p></Card>
         <Card><h2>More than one shop</h2><p>We price the list at every mix of your shops, up to {p.maxShops} at once, and only suggest an extra stop when it saves £{p.minSaving} or more.</p></Card>
+        <ServiceCard />
         <Card><h2>Making it more accurate</h2><p>Tap anything on the list, then the pencil, and type what you paid. After a few shops the prices are your own.</p></Card>
       </main>
     </div>

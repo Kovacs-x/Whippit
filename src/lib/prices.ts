@@ -9,7 +9,7 @@ export interface KnownPrice { price: number; at: string; source: PriceSource; na
 /** A real product somebody picked for an ingredient at one shop. */
 export interface Product { code?: string; name: string; brand?: string; size: number; price?: number; at?: string }
 
-export interface ShopPack extends Pack { source: PriceSource; at?: string; product?: string; url?: string; /** Only with the shop's loyalty card. */ card?: boolean }
+export interface ShopPack extends Pack { source: PriceSource; at?: string; product?: string; /** The household chose this exact product. */ picked?: true; url?: string; /** Only with the shop's loyalty card. */ card?: boolean }
 
 export const priceKey = (shop: ShopId, ing: string, size: number) => `${shop}:${ing}:${size}`
 
@@ -45,12 +45,13 @@ export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPac
     ? [{ size: pick.size, label: pick.name, price: guessFor(i, pick.size) }]
     : i.packs
   return packs.map((p) => {
+    const mine = pick && { product: pick.name, picked: true as const }
     const known = book.known.get(priceKey(shopId, i.id, p.size))
-    if (known) return { ...p, price: known.price, source: known.source, at: known.at, product: pick?.name ?? known.name }
-    const same = pick && live?.packs.find((l) => l.name === pick.name)
-    if (same && pick.price == null) return { ...p, price: same.price, source: 'live', at: live!.at, product: pick.name, url: same.url }
-    if (pick?.price != null) return { ...p, price: pick.price, source: 'you', at: pick.at, product: pick.name }
-    return { ...p, price: estimate(i, p, shop), source: 'estimate', product: pick?.name }
+    if (known) return { ...p, price: known.price, source: known.source, at: known.at, product: known.name, ...mine }
+    if (pick?.price != null) return { ...p, ...mine, price: pick.price, source: 'you', at: pick.at }
+    const same = pick && live?.packs.find((l) => (l.code && l.code === pick.code) || l.name === pick.name)
+    if (same) return { ...p, ...mine, price: same.price, source: 'live', at: live!.at, url: same.url }
+    return { ...p, ...mine, price: estimate(i, p, shop), source: 'estimate' }
   })
 }
 

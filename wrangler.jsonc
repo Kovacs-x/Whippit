@@ -10,6 +10,6 @@
     "not_found_handling": "none",
     "run_worker_first": ["/api/*"]
   },
-  "durable_objects": { "bindings": [{ "name": "HOUSEHOLD", "class_name": "Household" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Household"] }]
+  "durable_objects": { "bindings": [{ "name": "HOUSEHOLD", "class_name": "Household" }, { "name": "PRICES", "class_name": "Prices" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Household", "Prices"] }]
 }

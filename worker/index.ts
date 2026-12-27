@@ -1,9 +1,13 @@
+import type { Prices } from './prices.ts'
 import { recipeAt } from './recipe.ts'
+import type { PriceKeys } from './sources.ts'
 
 export { Household } from './household.ts'
+export { Prices } from './prices.ts'
 
-export interface Env {
+export interface Env extends PriceKeys {
   HOUSEHOLD: DurableObjectNamespace
+  PRICES: DurableObjectNamespace<Prices>
 }
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers } })
@@ -17,6 +21,8 @@ function tooMany(req: Request, most: number): boolean {
   if (!r || now - r.from > 60_000) { if (recent.size > 5000) recent.clear(); recent.set(who, { n: 1, from: now }); return false }
   return ++r.n > most
 }
+
+const safely = <T>(f: () => T): T | undefined => { try { return f() } catch { return undefined } }
 
 /** Only the app itself may use this, not other websites. */
 function fromApp(req: Request, url: URL): boolean {
@@ -34,8 +40,16 @@ export default {
       return req.headers.get('sec-fetch-mode') === 'navigate' ? Response.redirect(`${url.origin}/`, 302) : new Response('Not found', { status: 404 })
     }
     if (!fromApp(req, url)) return json({ error: 'not allowed' }, 403)
-    if (req.method !== 'GET') return json({ error: 'not allowed' }, 405)
     if (tooMany(req, 60)) return json({ error: 'slow down' }, 429)
+    if (url.pathname === '/api/prices') {
+      const prices = env.PRICES.get(env.PRICES.idFromName('uk'))
+      if (req.method === 'GET') return json(await prices.news())
+      if (req.method !== 'POST') return json({ error: 'not allowed' }, 405)
+      const said = (await req.text()).slice(0, 2000)
+      const look = safely(() => (JSON.parse(said) as { look?: unknown }).look)
+      return Array.isArray(look) ? json(await prices.look(look.filter((x): x is string => typeof x === 'string' && x.length < 60))) : json({ error: 'not understood' }, 400)
+    }
+    if (req.method !== 'GET') return json({ error: 'not allowed' }, 405)
 
     const room = url.pathname.match(/^\/api\/room\/([0-9a-f]{32})$/)
     if (room) {

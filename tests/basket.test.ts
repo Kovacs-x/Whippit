@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { RECIPES } from '../src/lib/data.ts'
-import { buildBasket, needsOf, type Dish } from '../src/lib/basket.ts'
+import { buildBasket, needsOf, pickShops, type Dish } from '../src/lib/basket.ts'
 import { canMiss, choosePacks, packsAt, priceKey, type ShopPack } from '../src/lib/prices.ts'
-import { isMeat } from '../src/lib/shops.ts'
+import { isMeat, type ShopId } from '../src/lib/shops.ts'
 import { rng } from '../src/lib/planner.ts'
 import { basketRules, book, find } from './helpers.ts'
 
@@ -69,6 +69,18 @@ describe('the shopping list', () => {
       expect(markets.length).toBeLessThanOrEqual(2)
       if (markets.length === 2 && one.missing.length === two.missing.length) expect(one.total - two.total).toBeGreaterThanOrEqual(4.99)
     }
+  })
+
+  it('never adds a stop just because a shop might be out of something', () => {
+    const at = (aldi: number, tesco: number) => new Map<ShopId, number>([['aldi', aldi], ['tesco', tesco]])
+    const costs = [at(1, 4), ...Array.from({ length: 6 }, () => at(1, 1.2))]
+    const doubts = costs.map((_, k) => new Set<ShopId>(k ? ['aldi'] : []))
+    // Aldi is cheapest but may be missing six things, so it's Tesco. Going to both would save £3.
+    expect(pickShops(costs, ['aldi', 'tesco'], new Set(), 2, 4, doubts)).toEqual(['tesco'])
+    expect(pickShops(costs, ['aldi', 'tesco'], new Set(), 2, 3, doubts)).toEqual(['aldi', 'tesco'])
+    expect(pickShops(costs, ['aldi', 'tesco'], new Set(), 2, 4)).toEqual(['aldi'])
+    // The same price either way is one trip, not two.
+    expect(pickShops([at(2, 2)], ['aldi', 'tesco'], new Set(), 2, 0)).toHaveLength(1)
   })
 
   it('leaves out what is already in the kitchen', () => {

@@ -86,21 +86,35 @@ export function* subsets<T>(all: T[], most: number, from = 0, picked: T[] = []):
   for (let i = from; i < all.length; i++) yield* subsets(all, most, i + 1, [...picked, all[i]])
 }
 
-/** Which shops to visit, given what each item costs in each of them. */
-export function pickShops(costs: Map<ShopId, number>[], shops: ShopId[], pinned: Set<ShopId>, maxShops: number, minSaving: number): ShopId[] {
+/**
+ * Which shops to visit, given what each item costs in each of them. Another
+ * stop has to save real money. `doubts` lists shops that might not have an item,
+ * which steers the choice between equal trips but is never a reason for a longer one.
+ */
+export function pickShops(costs: Map<ShopId, number>[], shops: ShopId[], pinned: Set<ShopId>, maxShops: number, minSaving: number, doubts?: Set<ShopId>[]): ShopId[] {
   const markets = shops.filter((s) => !shopBy[s].meatOnly)
   const butcher = shops.filter((s) => shopBy[s].meatOnly)
   const must = [...pinned].filter((s) => markets.includes(s))
-  let best: { shops: ShopId[]; score: number } | null = null
+  /** The best trip with one stop, two stops and so on. */
+  const best: ({ shops: ShopId[]; score: number; cash: number } | undefined)[] = []
   const consider = (set: ShopId[]) => {
-    let score = (set.length - 1) * minSaving
-    for (const c of costs) {
+    const now = best[set.length]
+    let score = 0
+    let cash = 0
+    for (let k = 0; k < costs.length; k++) {
       let low = MISSING
-      for (const s of set) { const v = c.get(s); if (v !== undefined && v < low) low = v }
+      let pay = MISSING
+      for (const s of set) {
+        const v = costs[k].get(s)
+        if (v === undefined) continue
+        const w = doubts?.[k].has(s) ? v + DOUBT : v
+        if (w < low) { low = w; pay = v }
+      }
       score += low
-      if (best && score >= best.score) return
+      cash += pay
+      if (now && score >= now.score) return
     }
-    best = { shops: set, score }
+    best[set.length] = { shops: set, score, cash }
   }
   const sets: Iterable<ShopId[]> = markets.length ? subsets(markets, Math.max(maxShops, must.length, 1)) : [[]]
   for (const set of sets) {
@@ -108,7 +122,13 @@ export function pickShops(costs: Map<ShopId, number>[], shops: ShopId[], pinned:
     if (set.length && !pinned.has('butcher')) consider(set)
     for (const b of butcher) consider([...set, b])
   }
-  return best ? (best as { shops: ShopId[] }).shops : shops.slice(0, 1)
+  let pick: { shops: ShopId[]; cash: number } | undefined
+  for (const b of best) {
+    if (!b) continue
+    const saves = pick ? pick.cash - b.cash : Infinity
+    if (!pick || (saves > 0.005 && saves >= (b.shops.length - pick.shops.length) * minSaving - 0.005)) pick = b
+  }
+  return pick?.shops ?? shops.slice(0, 1)
 }
 
 export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
@@ -131,14 +151,16 @@ export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
     items.push({ ...base, have, buy, status: 'buy', options })
   }
   const buying = items.filter((x) => x.status === 'buy')
-  const costs = buying.map((x) => {
+  const able = buying.map((x) => {
     const pin = r.pins.get(x.id)
     const pinned = pin && x.options.find((o) => o.shop === pin)
-    return new Map((pinned ? [pinned] : x.options).map((o) => [o.shop, weigh(o)]))
+    return pinned ? [pinned] : x.options
   })
+  const costs = able.map((o) => new Map(o.map((x) => [x.shop, x.choice.cost])))
+  const doubts = able.map((o) => new Set(o.filter((x) => x.unsure).map((x) => x.shop)))
   const pinned = new Set<ShopId>()
   for (const x of buying) { const p = r.pins.get(x.id); if (p && x.options.some((o) => o.shop === p)) pinned.add(p) }
-  const chosen = pickShops(costs, r.shops, pinned, r.maxShops, r.minSaving)
+  const chosen = pickShops(costs, r.shops, pinned, r.maxShops, r.minSaving, doubts)
 
   const missing: string[] = []
   let used = 0

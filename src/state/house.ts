@@ -11,6 +11,7 @@ import { stockAt, type StockEntry, type Use } from '../lib/stock.ts'
 import { toRecipe, unknownIngredient, wordList, type OwnRecipe } from '../lib/own.ts'
 import { HALAL_KITCHENS, inSeason } from '../lib/tastes.ts'
 import { daysBetween, addDays, addWeeks, isoDay, mondayOf, toDate, weekday, weeksBetween, type WeekId } from '../lib/weeks.ts'
+import { livePacks } from './live.ts'
 import { memo, memoBy, store } from './store.ts'
 import { dietRules, portionsFor, prefs, type Prefs } from './prefs.ts'
 
@@ -83,8 +84,8 @@ const fits = memo(() => [library(), dietRules()], () => new Map(library().map((r
 /** The dinner with any swaps this household needs, or why it's not suitable. */
 export const fitOf = (id: string) => fits().get(id)
 
-export const book = memo(() => [store.rev('price'), store.rev('product'), prefs().halal], (): PriceBook => ({
-  known: new Map(store.all<KnownPrice>('price')), products: new Map(store.all<Product>('product')), halal: prefs().halal,
+export const book = memo(() => [store.rev('price'), store.rev('product'), livePacks(), prefs().halal], (): PriceBook => ({
+  known: new Map(store.all<KnownPrice>('price')), products: new Map(store.all<Product>('product')), live: livePacks(), halal: prefs().halal,
 }))
 
 /** Shops the household uses, with the butcher added when that's where the meat comes from. */
