@@ -1,0 +1,126 @@
+import type { Ingredient } from './types.ts'
+import { plain, stem, type ShopItem } from './items.ts'
+
+/**
+ * What it says on the packet, where that isn't the recipe's own word for it.
+ * First choice first. After a "!", words that mean it's something else.
+ */
+const LOOK: Record<string, string> = {
+  asparagus: 'asparagus spears, asparagus tips, asparagus',
+  orzo: 'orzo',
+  'red-lentils': 'red split lentils, red lentils',
+  spinach: 'spinach ! ricotta',
+  cauliflower: 'cauliflower ! cheese broccoli',
+  macaroni: 'macaroni ! cheese',
+  egg: 'free range eggs, eggs, egg ! scotch noodles mayonnaise chocolate',
+  'bean-sprouts': 'beansprouts, bean sprouts',
+  onion: 'brown onion, onion ! spring salad pickled crispy', garlic: 'garlic bulb, garlic', ginger: 'root ginger, fresh ginger, ginger ! ground beer tea', celery: 'celery', 'new-potato': 'new potatoes, baby potatoes ! tin', potato: 'white potatoes, maris piper potatoes, potatoes ! sweet new salad baby water',
+  broccoli: 'broccoli ! tenderstem stem cauliflower', longstem: 'tenderstem broccoli, long stem broccoli, tenderstem ! butter stir', cabbage: 'savoy cabbage, sweetheart cabbage, pointed cabbage, green cabbage, spring greens', 'red-cabbage': 'red cabbage ! pickled',
+  'salad-leaves': 'mixed leaf salad, leaf salad, salad leaves, mixed salad, mixed leaves', lettuce: 'little gem, gem lettuce, romaine lettuce, lettuce', 'corn-cob': 'corn on the cob, corn cobs, cobettes', mangetout: 'mangetout, sugar snap peas', 'pak-choi': 'pak choi, pak choy, bok choi',
+  fennel: 'fennel ! seeds tea', beetroot: 'cooked beetroot, beetroot ! pickled crinkle', pepper: 'mixed peppers, red peppers, peppers ! black white ground cracked stuffed', chilli: 'red chillies, fresh chillies, chillies', lemongrass: 'lemongrass, lemon grass', pomegranate: 'pomegranate seeds, pomegranate ! juice molasses',
+  coriander: 'coriander ! ground seeds dried', parsley: 'flat leaf parsley, parsley ! dried', basil: 'basil ! dried pesto', mint: 'mint ! dried sauce tea chocolate gum', dill: 'dill ! dried', chives: 'chives ! dried', thyme: 'thyme ! dried', rosemary: 'rosemary ! dried', 'cherry-tomato': 'cherry tomatoes, baby plum tomatoes', tomato: 'salad tomatoes, vine tomatoes, tomatoes ! cherry plum chopped dried ketchup soup puree sauce', mushroom: 'closed cup mushrooms, chestnut mushrooms, mushrooms', portobello: 'portobello mushrooms, flat mushrooms', squash: 'butternut squash',
+  'chicken-breast': 'chicken breast fillets, chicken breasts ! cooked wafer sliced roast', 'chicken-thigh': 'chicken thigh fillets, boneless chicken thighs', 'chicken-thigh-bone': 'chicken thighs ! fillets boneless', 'whole-chicken': 'whole chicken ! cooked', 'beef-strips': 'beef stir fry strips, beef stir fry, beef strips, steak strips', 'stewing-beef': 'diced beef, stewing beef, braising steak, casserole steak', 'beef-steak': 'rump steak, sirloin steak', 'lamb-shoulder': 'lamb shoulder', 'beef-sausage': 'beef sausages ! lorne', merguez: 'merguez', 'turkey-rashers': 'turkey rashers', 'beef-pepperoni': 'beef pepperoni, halal pepperoni', 'lamb-chop': 'lamb chops, lamb cutlets', 'lamb-diced': 'diced lamb',
+  salmon: 'salmon fillets', 'white-fish': 'white fish fillets, cod fillets, haddock fillets, pollock fillets, basa fillets ! breaded battered smoked', trout: 'trout fillets', prawn: 'raw king prawns, king prawns, raw prawns ! cooked tempura breaded', 'fish-fingers': 'fish fingers',
+  milk: 'semi skimmed milk, whole milk, milk ! coconut oat almond soya chocolate powder', butter: 'unsalted butter, salted butter, butter ! peanut garlic spreadable', parmesan: 'italian hard cheese, italian style hard cheese, parmigiano reggiano, grana padano, parmesan', 'goats-cheese': 'goats cheese', 'cream-cheese': 'soft cheese, cream cheese ! goats garlic', 'creme-fraiche': 'creme fraiche', yoghurt: 'greek style yogurt, greek yogurt, natural yogurt', tofu: 'firm tofu, tofu ! silken smoked', 'puff-pastry': 'puff pastry', shortcrust: 'shortcrust pastry', filo: 'filo pastry, filo',
+  bread: 'crusty bread, sourdough, bloomer, farmhouse loaf ! garlic', baguette: 'baguettes, baguette ! garlic', 'burger-bun': 'burger buns', 'sub-roll': 'sub rolls, hot dog rolls, finger rolls, white rolls', tortilla: 'tortilla wraps, plain wraps, white wraps, wraps', 'corn-tortilla': 'corn tortillas ! wheat chips', pitta: 'pitta breads, pitta', naan: 'naan breads, naan ! mini', breadcrumbs: 'panko breadcrumbs, breadcrumbs, panko', 'taco-shells': 'taco shells', 'tortilla-chips': 'tortilla chips',
+  'tomato-puree': 'tomato puree', 'lentils-tin': 'green lentils, lentils ! dried', jalapenos: 'sliced jalapenos, jalapenos', 'sun-dried-tomatoes': 'sun dried tomatoes, sundried tomatoes ! paste pesto', 'roasted-peppers': 'roasted red peppers, roasted peppers, chargrilled peppers', artichokes: 'artichoke hearts, artichokes', olives: 'black olives, pitted olives, olives', pesto: 'green pesto, basil pesto, pesto ! red',
+  'vegan-thai-red-paste': 'vegan thai red curry paste, vegan red curry paste', 'vegan-thai-green-paste': 'vegan thai green curry paste, vegan green curry paste', 'thai-green-paste': 'thai green curry paste, green curry paste', 'thai-red-paste': 'thai red curry paste, red curry paste', 'massaman-paste': 'massaman curry paste, massaman paste', 'laksa-paste': 'laksa curry paste, laksa paste', 'tikka-paste': 'tikka curry paste, tikka paste, tikka masala paste, tikka masala curry paste', harissa: 'harissa paste, rose harissa, harissa', pineapple: 'pineapple chunks, pineapple slices, pineapple pieces, pineapple rings', 'tuna-tin': 'tuna chunks, tuna steak, tuna ! mayonnaise', sardines: 'sardines', anchovy: 'anchovy fillets, anchovies',
+  lasagne: 'lasagne sheets, egg lasagne', cannelloni: 'cannelloni ! spinach beef', rice: 'basmati rice ! microwave pouch', 'risotto-rice': 'risotto rice, arborio rice', bulgur: 'bulgur wheat, bulgur', polenta: 'polenta', 'cooked-lentils': 'puy lentils, ready to eat lentils, cooked lentils', 'split-peas': 'split peas', 'green-lentils': 'green lentils ! water', 'egg-noodles': 'egg noodles', 'rice-noodles': 'flat rice noodles, rice noodles, ribbon noodles', vermicelli: 'rice vermicelli, vermicelli rice noodles, vermicelli', udon: 'udon noodles, udon', soba: 'soba noodles, soba', 'glass-noodles': 'glass noodles, mung bean noodles, sweet potato noodles',
+  yeast: 'fast action yeast, dried yeast, easy bake yeast, yeast ! extract', sugar: 'granulated sugar, caster sugar', 'brown-sugar': 'light brown sugar, light brown soft sugar, soft light brown sugar', cashews: 'cashew nuts, cashews', peanuts: 'roasted peanuts, salted peanuts, peanuts ! chocolate', almonds: 'flaked almonds, almonds', 'dried-apricots': 'dried apricots, soft apricots', 
+  'veg-stock': 'vegetable stock cubes, vegetable stock pots, vegetable stock', 'chicken-stock': 'chicken stock cubes, chicken stock pots, chicken stock', 'beef-stock': 'beef stock cubes, beef stock pots, beef stock', oil: 'vegetable oil, sunflower oil, rapeseed oil', 'fish-sauce': 'fish sauce, nam pla fish sauce, nam pla', 'mushroom-sauce': 'vegetarian oyster sauce, vegetarian stir fry sauce, mushroom stir fry sauce', 'sweet-chilli': 'sweet chilli sauce, sweet chilli dipping sauce', sriracha: 'sriracha sauce, sriracha ! mayo', gochujang: 'gochujang paste, gochujang ! mayo', miso: 'miso paste, white miso, miso ! soup', 'rice-vinegar': 'rice vinegar, rice wine vinegar', worcestershire: 'worcestershire sauce, worcester sauce', 'pomegranate-molasses': 'pomegranate molasses', tamarind: 'tamarind paste, tamarind', tamari: 'tamari soy sauce, tamari', 'soy-sauce': 'light soy sauce, soy sauce ! dark', 'dark-soy': 'dark soy sauce', 'bbq-sauce': 'bbq sauce, barbecue sauce', mayonnaise: 'mayonnaise, mayo ! vegan', ketchup: 'tomato ketchup',
+  cumin: 'ground cumin, cumin ! seeds', 'ground-coriander': 'ground coriander', turmeric: 'ground turmeric, turmeric', paprika: 'paprika ! smoked', 'chilli-flakes': 'chilli flakes, crushed chillies, crushed chilli', 'chilli-powder': 'mild chilli powder, chilli powder', 'curry-powder': 'mild curry powder, curry powder', cinnamon: 'ground cinnamon, cinnamon ! sticks', cardamom: 'cardamom pods, green cardamom, cardamom ! ground', 'bay-leaf': 'bay leaves, bay leaf', 'star-anise': 'star anise', oregano: 'oregano', 'dried-thyme': 'dried thyme, thyme', 'mixed-herbs': 'mixed herbs', cajun: 'cajun seasoning, cajun spice', jerk: 'jerk seasoning', 'five-spice': 'five spice', 'ras-el-hanout': 'ras el hanout', allspice: 'allspice, all spice', nutmeg: 'nutmeg', 'fennel-seeds': 'fennel seeds', 'mustard-seeds': 'mustard seeds', 'garlic-granules': 'garlic granules, garlic powder', sumac: 'sumac', 'sichuan-pepper': 'sichuan pepper, szechuan pepper, sichuan peppercorns',
+  peas: 'garden peas, petits pois, peas ! water mushy chick', edamame: 'edamame beans, soya beans, edamame', 'broad-beans': 'broad beans', 'oven-chips': 'oven chips, straight cut chips, chunky chips',
+  'gf-spaghetti': 'gluten free spaghetti, free from spaghetti', 'gf-penne': 'gluten free penne, free from penne, gluten free pasta', 'gf-flour': 'gluten free plain flour, gluten free flour, free from plain flour', 'gf-breadcrumbs': 'gluten free breadcrumbs', 'gf-wraps': 'gluten free wraps, free from wraps', 'gf-rolls': 'gluten free rolls, gluten free buns, free from rolls', 'gf-bread': 'gluten free bread, gluten free loaf, free from bread', 'gf-stock': 'gluten free vegetable stock cubes, gluten free stock cubes, gluten free stock',
+  'oat-milk': 'oat milk, oat drink', 'soya-milk': 'soya milk, soya drink', 'soya-yoghurt': 'soya yogurt, soya alternative to yogurt, soya alternative to greek style yogurt', 'dairy-free-cream': 'dairy free cream, oat cream, soya cream, plant cream, alternative to cream', 'dairy-free-spread': 'dairy free spread, vegan spread, plant butter, vegan butter, sunflower spread', 'vegan-cheese': 'dairy free cheese, vegan cheese, free from cheese, vegan grated, dairy free grated', 'vegan-mayo': 'vegan mayo, vegan mayonnaise, egg free mayo',
+}
+
+/** Words on a packet that don't change what's in it. */
+const SAME = new Set('british english scottish scotch welsh irish northern uk spanish italian greek cypriot french dutch danish belgian turkish indian chinese japanese thai korean moroccan mexican canadian american norwegian zealand new jersey organic fresh freshly large small medium big jumbo mini baby loose bagged ripe ripened perfectly vine ready class pack packs twin value finest specially selected premium quality everyday essential essentials the best simply taste difference deluxe extra special free range lean fat less reduced low lower high no added salt salted unsalted lightly sea semi skimmed whole skinless boneless skin bone on and of a trimmed washed prepared cut sliced diced chopped grated crumbled shredded mild mature vintage strong smooth crunchy plain natural pure raw dried dry ground tinned tin can bag jar tub frozen sugar approx per kg g ml l litre pint pints ea each x style traditional classic original authentic real tender succulent juicy sweet supersweet golden fine coarse thick thin long short green red white black yellow brown gluten vegetarian aberdeen angus wild farm farmed sustainable msc responsibly sourced hand picked selection mixed multi multipack family single halal eat cook cooking oven pitted stoned drained firm super fully sheet sheets roll rolled fillet fillets pieces piece chunks strips halves leaf leaves bunch bunched pot potted growing living flat curly loch atlantic king queen pacific pasta cheese steak steaks approximately freefrom under than'.split(' ').map((w) => stem(w)))
+/** Fine for nuts and jars, but on fresh food they mean it's already cooked. */
+const COOKED = new Set(['roasted', 'toasted', 'roast', 'chargrilled', 'grilled'].map((w) => stem(w)))
+/** What things come in. */
+const LIQUID = new Set('water juice brine oil sunflower olive spring vegetable extra virgin tomato rich natural own its salted'.split(' ').map((w) => stem(w)))
+/** Imitations, which matter to someone after the real thing. */
+const PRETEND = /\b(vegan|plant|plants|veggie|meatless|meat free|vegetarian|freefrom|no (?:beef|chicken|lamb|prawn|fish|cheese|pork))\b/
+
+const words = (s: string) => plain(s).replace(/free from/g, 'freefrom').replace(/[!?.()]/g, ' ').split(/\s+/).filter(Boolean).map(stem)
+const looks = new Map<string, { terms: string[]; not: Set<string> }>()
+/** What to search a shop's products for. */
+export function lookFor(i: Pick<Ingredient, 'id' | 'one' | 'many'>): { terms: string[]; not: Set<string> } {
+  let l = looks.get(i.id)
+  if (!l) {
+    const [yes, no = ''] = (LOOK[i.id] ?? '').split('!')
+    const terms = yes.trim() ? yes.split(',').map((t) => t.trim()) : [...new Set([i.many, i.one].map((n) => n.replace(/^(halal|fresh|raw|dried|frozen) /, '').replace(/,.*$/, '')))]
+    looks.set(i.id, (l = { terms, not: new Set(words(no)) }))
+  }
+  return l
+}
+
+/** Where each of our aisles is likely to be in a shop's own list. */
+const NEAR: Partial<Record<Ingredient['aisle'], string>> = { veg: 'v', meat: 'm', fish: 'f', dairy: 'd', chilled: 'rdcbz', bakery: 'b', tins: 'cswv', dry: 'cw', world: 'wsc', sauces: 'scw', spices: 's', baking: 'cn', frozen: 'z' }
+const NEAR_ALSO: Record<string, string> = { garlic: 'vs', ginger: 'vs', chilli: 'vs', coriander: 'vs', parsley: 'vs', basil: 'vs', mint: 'vs', dill: 'vs', chives: 'vs', thyme: 'vs', rosemary: 'vs', lemongrass: 'vs', 'corn-tortilla': 'bw', breadcrumbs: 'bcs', 'taco-shells': 'bnw', 'tortilla-chips': 'n', kimchi: 'wvrsc', tahini: 'wscd', anchovy: 'cf', 'tuna-tin': 'cf', sardines: 'cf', jalapenos: 'wscv', 'fish-sauce': 'wscf', yeast: 'cb', 'gf-breadcrumbs': 'cb', 'beef-strips': 'mv', 'dairy-free-spread': 'dc' }
+export const nearFor = (i: Pick<Ingredient, 'id' | 'aisle'>) => NEAR_ALSO[i.id] ?? NEAR[i.aisle] ?? ''
+
+/** A name in two parts: "Chickpeas" and "in water". */
+interface Name { all: Set<string>; head: string[]; tail: string[]; pretend: boolean }
+const names = new Map<string, Name>()
+function read(name: string): Name {
+  let n = names.get(name)
+  if (!n) {
+    const low = plain(name).replace(/free from/g, 'freefrom')
+    const at = low.search(/ (?:in|with|for|from|made) /)
+    const head = words(at > 0 ? low.slice(0, at) : low), tail = at > 0 ? words(low.slice(at)).slice(1) : []
+    names.set(name, (n = { all: new Set([...head, ...tail]), head, tail, pretend: PRETEND.test(low) }))
+  }
+  return n
+}
+
+type Wanted = Pick<Ingredient, 'id' | 'one' | 'many' | 'aisle'>
+const ANIMAL = new Set<Ingredient['aisle']>(['meat', 'fish', 'dairy'])
+
+/**
+ * How far a product is from being the ingredient itself: under 1 is the plain
+ * thing, under 2 has something extra about it, and more is something made with it.
+ */
+export function offBy(name: string, i: Wanted): number {
+  const { terms, not } = lookFor(i)
+  const n = read(name)
+  for (const w of not) if (n.all.has(w)) return Infinity
+  if (n.pretend && ANIMAL.has(i.aisle) && !terms.some((t) => PRETEND.test(` ${t}`) || /soya|oat/.test(t))) return Infinity
+  const raw = i.aisle === 'meat' || i.aisle === 'fish' || i.aisle === 'veg'
+  const odd = (w: string) => !SAME.has(w) && !/^\d/.test(w) && (raw || !COOKED.has(w))
+  let best = Infinity
+  terms.forEach((t, k) => {
+    const want = words(t)
+    for (const w of want) if (!n.head.includes(w)) return
+    // "Fish sauce" isn't "fish in butter sauce", so the words have to run together.
+    const at = n.head.findIndex((_, j) => want.every((w, m) => n.head[j + m] === w))
+    let off = at < 0 ? 1.5 : 0
+    let same = 0
+    n.head.forEach((w, j) => {
+      if (want.includes(w)) return
+      // The last word says what it is: rose harissa is harissa, but a harissa flatbread is a flatbread.
+      if (odd(w)) off += at >= 0 && j > at ? 2 : 1
+      else same++
+    })
+    for (const w of n.tail) if (odd(w) && !LIQUID.has(w)) off += 1
+    best = Math.min(best, off + Math.min(0.9, k * 0.12 + same * 0.05))
+  })
+  return best
+}
+
+/** The products that could be this ingredient, the plainest first. */
+export function itemsFor(list: ShopItem[], i: Wanted, o: { halal?: boolean; most?: number } = {}): ShopItem[] {
+  const near = nearFor(i)
+  const hits: [number, number, ShopItem][] = []
+  list.forEach((x, k) => {
+    if (o.halal && x.avoid) return
+    const off = offBy(x.name, i)
+    // People scan the popular things most, and the lists come in that order.
+    if (off < 2) hits.push([off + (near && !near.includes(x.aisle) ? 1.4 : 0) + (x.size ? 0 : 0.3) + Math.log10(1 + k / 60) * 0.5, k, x])
+  })
+  return hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, o.most ?? 60).map((h) => h[2])
+}
+
+/** Whether a list shows a shop selling this. */
+export const inRange = (list: ShopItem[], i: Wanted) => { const near = nearFor(i); return list.some((x) => { const off = offBy(x.name, i); return off < 1 || (off < 2 && (!near || near.includes(x.aisle))) }) }

@@ -120,3 +120,5 @@ console.log(`${seen.toLocaleString('en-GB')} current UK products read`)
 if (report) {
   console.log('\nnot sorted:', lost.slice(0, 260).join(' / '))
 }
+// The smaller shops' lists also tell us what they don't seem to sell.
+if (out === 'public/items') await import('./ranges.ts')

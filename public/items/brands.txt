@@ -66,7 +66,7 @@
 5025125000075|Sliced White Sourdough Bread with Protein|Jason’s|120g|b|
 5053827199469|Trésor|Kellogg’s|750g|n|h
 5010044010854|Soft White Our Dough|Warburtons|400g|b|
-5060043225353|LOW SUGAR GRANOLA Nuts & Seeds|Lizi’s||c|
+5060043225353|LOW SUGAR Granola Nuts & Seeds|Lizi’s||c|
 5060360508733|Icelandic Style Strained Yoghurt|Danone|800g|d|
 50457250|Tomato Ketchup|Heinz|700g|s|
 5000328192871|Sensations Thai Sweet Chilli Crisps|Walkers|150g|n|
@@ -116,7 +116,7 @@
 5014213711290|Crunchy Peanut Butter|Meridian|280g|c|
 5060201621805|Chocolate chunks granola protein boosted|Fuel|400g|n|
 5010029231212|Muesli|Alpen|950g|c|
-5060092030977|HIGH PROTEIN GRANOLA Nuts & Seeds|Lizi’s|350g|c|
+5060092030977|HIGH PROTEIN Granola Nuts & Seeds|Lizi’s|350g|c|
 5018095011271|Puy Lentils & French green lentils|Merchant Gourmet|250g|c|
 5060198645617|Durum Wheat Midi Piadina|Crosta & Mollica|240g|b|
 5060317350033|97% 6 SAUSAGES|Heck|400g|m|p
@@ -1529,7 +1529,7 @@
 5027952009542|Chocolate Filled Crepe|St Pierre||n|
 3045320094169|Blackcurrant Conserve|Bonne Maman|370g|c|
 5010034014206|Wholegrainn Spicy Mexican Style Rice|Ben’s Original|220g|c|
-5022374059861|Maple & Toasted Pecan GRANOLA|Just Live A Little||c|
+5022374059861|Maple & Toasted Pecan Granola|Just Live A Little||c|
 5032722309791|Organic black beans|Biona Organic|400g|c|
 6430056289915|Mango Lemonade|Celsius|355ml|k|
 5000396008784|Digestive (Biscuits) (Light)|McVitie’s|250g|n|

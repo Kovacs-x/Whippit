@@ -1,6 +1,6 @@
 import type { Ingredient, Recipe } from './types.ts'
-import { ANY_SIZE, canMiss, choosePacks, packsAt, unitCost, type PackChoice, type PriceBook } from './prices.ts'
-import { shopBy, type ShopId } from './shops.ts'
+import { ANY_SIZE, canMiss, choosePacks, packsAt, unitCost, unsureAt, type PackChoice, type PriceBook } from './prices.ts'
+import { DOUBT, shopBy, type ShopId } from './shops.ts'
 
 export interface Dish {
   /** Day number, with "+" for a second dish the same night. */
@@ -43,7 +43,9 @@ export interface BasketRules {
   pins: ReadonlyMap<string, ShopId>
 }
 
-export interface Option { shop: ShopId; choice: PackChoice }
+export interface Option { shop: ShopId; choice: PackChoice; /** It isn't in the list we have of their products. */ unsure?: boolean }
+/** What an option counts as when choosing between shops. */
+const weigh = (o: Option) => o.choice.cost + (o.unsure ? DOUBT : 0)
 
 export interface BasketItem {
   id: string
@@ -123,16 +125,16 @@ export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
     const options: Option[] = []
     for (const shop of r.shops) {
       const choice = choosePacks(packsAt(i, shop, r.book), buy, canMiss(i, buy))
-      if (choice) options.push({ shop, choice })
+      if (choice) options.push({ shop, choice, ...(unsureAt(i, shop, r.book) ? { unsure: true } : {}) })
     }
-    options.sort((a, b) => a.choice.cost - b.choice.cost)
+    options.sort((a, b) => weigh(a) - weigh(b))
     items.push({ ...base, have, buy, status: 'buy', options })
   }
   const buying = items.filter((x) => x.status === 'buy')
   const costs = buying.map((x) => {
     const pin = r.pins.get(x.id)
     const pinned = pin && x.options.find((o) => o.shop === pin)
-    return new Map((pinned ? [pinned] : x.options).map((o) => [o.shop, o.choice.cost]))
+    return new Map((pinned ? [pinned] : x.options).map((o) => [o.shop, weigh(o)]))
   })
   const pinned = new Set<ShopId>()
   for (const x of buying) { const p = r.pins.get(x.id); if (p && x.options.some((o) => o.shop === p)) pinned.add(p) }

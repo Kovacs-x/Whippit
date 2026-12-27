@@ -1,5 +1,5 @@
 import type { Ingredient, Pack } from './types.ts'
-import { estimate, shopBy, sells, type HalalRules, type ShopId } from './shops.ts'
+import { doubtful, estimate, isMeat, shopBy, sells, type HalalRules, type ShopId } from './shops.ts'
 
 export type PriceSource = 'you' | 'live' | 'estimate'
 
@@ -24,7 +24,8 @@ export const ANY_SIZE = 1e6
 /** Everything this shop sells the ingredient in, each with the best price we know. */
 export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPack[] {
   const shop = shopBy[shopId]
-  if (!shop || !sells(shop, i, book.halal)) return []
+  // If you've picked a product there, or told us what they charge, then they sell it.
+  if (!shop || !(sells(shop, i, book.halal) || (!isMeat(i) && !shop.meatOnly && (book.products.has(`${shopId}:${i.id}`) || i.packs.some((p) => book.known.has(priceKey(shopId, i.id, p.size))))))) return []
   if (!i.packs.length && !book.products.has(`${shopId}:${i.id}`)) {
     const known = book.known.get(priceKey(shopId, i.id, ANY_SIZE))
     return [{ size: ANY_SIZE, label: 'as much as you need', price: known?.price ?? 0, source: known?.source ?? 'estimate', at: known?.at }]
@@ -40,6 +41,9 @@ export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPac
     return { ...p, price: estimate(i, p, shop), source: 'estimate', product: pick?.name }
   })
 }
+
+/** Whether we're only guessing that a shop sells this. */
+export const unsureAt = (i: Ingredient, shop: ShopId, book: PriceBook) => doubtful(shop, i) && !book.products.has(`${shop}:${i.id}`) && !i.packs.some((p) => book.known.has(priceKey(shop, i.id, p.size)))
 
 /** A fair guess for a pack size we have no figure for: the nearest pack's price per gram, with a small discount for bigger packs. */
 function guessFor(i: Ingredient, size: number): number {

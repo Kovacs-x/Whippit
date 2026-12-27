@@ -103,4 +103,16 @@ describe('the shopping list', () => {
     const b = buildBasket(needsOf([{ slot: '0', recipe: pho, portions: 4 }]), basketRules({ shops: ['aldi', 'butcher'] }))
     expect(b.missing).toContain('gochujang')
   })
+
+  it('buys what a shop may not have from one that surely does', () => {
+    const dinner = { ...RECIPES[0], lines: [{ id: 'harissa', qty: 30, as: 'g' as const }, { id: 'rice', qty: 300, as: 'g' as const }] }
+    const b = buildBasket(needsOf([{ slot: '0', recipe: dinner, portions: 4 }]), basketRules({ shops: ['aldi', 'tesco'], pins: new Map([['rice', 'tesco']]) }))
+    const x = b.items.find((i) => i.id === 'harissa')!
+    expect(x.options.find((o) => o.shop === 'aldi')!.unsure).toBe(true)
+    expect(x.options.find((o) => o.shop === 'aldi')!.choice.cost).toBeLessThan(x.options.find((o) => o.shop === 'tesco')!.choice.cost)
+    expect(x.shop).toBe('tesco')
+    // Until you pick the exact one you buy there.
+    const known = buildBasket(needsOf([{ slot: '0', recipe: dinner, portions: 4 }]), basketRules({ shops: ['aldi', 'tesco'], maxShops: 2, minSaving: 0, book: book({ products: new Map([['aldi:harissa', { name: 'Rose harissa', size: 90, price: 0.99 }]]) }) }))
+    expect(known.items.find((i) => i.id === 'harissa')!.shop).toBe('aldi')
+  })
 })

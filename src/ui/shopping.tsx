@@ -4,6 +4,7 @@ import type { Aisle, Ingredient, Pack } from '../lib/types.ts'
 import { amountOf, andList, money, shelfName, title, weight } from '../lib/format.ts'
 import { CHECK } from '../lib/method.ts'
 import { hasItems, ITEM_AISLES, loadItems, searchItems, sizeText, type ShopItem } from '../lib/items.ts'
+import { itemsFor, nearFor } from '../lib/match.ts'
 import { ANY_SIZE, packsAt, type PackChoice, type ShopPack } from '../lib/prices.ts'
 import { isMeat, sells, shopBy, SHOPS, type ShopId } from '../lib/shops.ts'
 import { addWeeks, DAYS, DAYS_SHORT, daysBetween, longDate, weekName, weekRange, type WeekId } from '../lib/weeks.ts'
@@ -54,7 +55,7 @@ function Row({ x, onOpen, onTick }: { x: ListItem; onOpen: () => void; onTick: (
     <li className={cx('buy', x.tick && 'done')}>
       <button type="button" className="tick-btn" role="checkbox" aria-checked={!!x.tick} aria-label={`${x.ing.many}: ${x.tick ? 'bought' : 'not bought yet'}`} onClick={(e) => { keepPlace(e); onTick() }}><span className="tick" aria-hidden>{x.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
       <button type="button" className="buy-body" onClick={onOpen}>
-        <span className="grow"><b>{rowName(x, p.halal.on)}</b><span className="soft small-text block">{[x.short ? `${needText(x.ing, x.short)} more` : x.choice && packText(x.choice), days.length < 5 ? days.map((d) => DAYS_SHORT[d]).join(', ') : 'most nights'].filter(Boolean).join(' · ')}</span></span>
+        <span className="grow"><b>{rowName(x, p.halal.on)}</b><span className="soft small-text block">{[x.short ? `${needText(x.ing, x.short)} more` : x.choice && packText(x.choice), days.length < 5 ? days.map((d) => DAYS_SHORT[d]).join(', ') : 'most nights', !x.tick && x.options.find((o) => o.shop === x.shop)?.unsure && 'may not have it'].filter(Boolean).join(' · ')}</span></span>
         {x.cost > 0 ? <Price n={x.cost} className={x.choice?.packs[0].pack.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft small-text">No price</span>}
       </button>
     </li>
@@ -114,20 +115,17 @@ function AddSheet({ week, shop, edit, onClose }: { week: WeekId; shop: ShopId; e
 const fullName = (i: ShopItem) => `${i.name}${sizeText(i) ? ` ${sizeText(i)}` : ''}`
 export const ItemFlags = ({ i }: { i: ShopItem }) => i.halal ? <span className="tag good">Halal</span> : i.avoid ? <span className="tag bad">{i.avoid === 'pork' ? 'Pork or gelatine' : 'Has alcohol'}</span> : i.meat && prefs().halal.on ? <span className="tag">Check it’s halal</span> : null
 
-/** Where each of our aisles is likely to be in a shop's own list. */
-const NEAR: Partial<Record<Ingredient['aisle'], string>> = { veg: 'v', meat: 'm', fish: 'f', dairy: 'd', chilled: 'rdc', bakery: 'b', tins: 'c', dry: 'cw', world: 'wsc', sauces: 'scw', spices: 's', baking: 'cn', frozen: 'z' }
-
 /** Picks the exact product a household buys for an ingredient. */
 function ProductSheet({ ing, shop, onClose }: { ing: Ingredient; shop: ShopId; onClose: () => void }) {
   const { items, loading, bad } = useItems(shop)
-  const [q, setQ] = useState(ing.one.replace(/^(halal|fresh|raw|dried|ground|plain|firm) /, '').replace(/,.*$/, ''))
+  const [q, setQ] = useState('')
   const [pick, setPick] = useState<ShopItem | null>(null)
   const [price, setP] = useState('')
   const [size, setSize] = useState('')
   const p = prefs()
   const found = useDeferredValue(q)
-  const near = NEAR[ing.aisle]
-  const hits = useMemo(() => (found.trim() ? searchItems(items, found, { halal: p.halal.on, near, most: 60 }) : []), [items, found, near, p.halal.on])
+  const typed = found.trim().length > 1
+  const hits = useMemo(() => (typed ? searchItems(items, found, { halal: p.halal.on, near: nearFor(ing), most: 60 }) : itemsFor(items, ing, { halal: p.halal.on, most: 40 })), [items, found, typed, ing, p.halal.on])
   const unit = ing.unit === 'ea' ? 'ea' : ing.unit
   const choose = (i: ShopItem) => { setPick(i); setSize(i.size && (i.unit === unit || (unit === 'g' && i.unit === 'ml') || (unit === 'ml' && i.unit === 'g')) ? String(i.size) : unit === 'ea' && i.size && i.unit === 'g' && ing.each ? String(Math.max(1, Math.round(i.size / ing.each))) : '') }
   const save = () => {
@@ -136,8 +134,8 @@ function ProductSheet({ ing, shop, onClose }: { ing: Ingredient; shop: ShopId; o
     toast('We’ll use that one from now on', undo)
   }
   return (
-    <Sheet tall title={pick ? 'Is this right?' : `${title(ing.many)} at ${shopBy[shop].name}`} onClose={onClose}
-      head={!pick && <div className="sheet-tools"><div className="search"><Search size={19} aria-hidden /><input type="search" aria-label="Search products" value={q} onChange={(e) => setQ(e.target.value)} /></div></div>}
+    <Sheet tall title={pick ? 'Is this right?' : `${title(shelfName(ing))} at ${shopBy[shop].name}`} onClose={onClose}
+      head={!pick && <div className="sheet-tools"><div className="search"><Search size={19} aria-hidden /><input type="search" aria-label={`Search ${shopBy[shop].name}’s products`} placeholder={`Search ${shopBy[shop].name}’s products`} value={q} onChange={(e) => setQ(e.target.value)} /></div></div>}
       foot={pick && <><Button look="quiet" onClick={() => setPick(null)}>Back</Button><Button wide icon={Check} disabled={!(Number(size) > 0)} onClick={save}>Use this one</Button></>}>
       {pick ? (
         <>
@@ -149,7 +147,7 @@ function ProductSheet({ ing, shop, onClose }: { ing: Ingredient; shop: ShopId; o
       ) : loading ? <p className="soft center" role="status">Fetching {shopBy[shop].name}’s products…</p> : bad ? <p className="warn">We couldn’t fetch the products. Check you’re online and try again.</p> : (
         <>
           <ul className="products">{hits.map((i) => <li key={i.code}><button type="button" onClick={() => choose(i)}><span className="grow"><b>{i.name}</b><span className="soft small-text block">{[i.brand, sizeText(i)].filter(Boolean).join(' · ')}</span></span><ItemFlags i={i} /></button></li>)}</ul>
-          {!hits.length && <p className="soft center">Nothing matches. Try fewer words.</p>}
+          {!hits.length && (typed ? <p className="soft center">Nothing matches. Try fewer words.</p> : <Empty icon={Search} title={`No ${shelfName(ing)} that we can see`}><p className="soft">Our list of {shopBy[shop].name}’s products has gaps, so it may still sell it. Try a search, or buy it somewhere else.</p></Empty>)}
         </>
       )}
     </Sheet>
@@ -180,7 +178,7 @@ function ItemSheet({ x, week, onClose }: { x: ListItem; week: WeekId; onClose: (
         <ul className="offers">
           {x.options.map((o) => { const s = o.choice.packs[0].pack; const here = o.shop === x.shop; return (
             <li key={o.shop} className={cx(here && 'here')}>
-              <button type="button" className="offer" disabled={!pinned} aria-pressed={here} onClick={() => { const undo = buyFrom(week, i.id, o.shop); toast(`Moved to ${shopBy[o.shop].name}`, undo) }}><span className="radio" aria-hidden /><span className="grow"><ShopName shop={o.shop} /><span className="soft small-text block">{[s.product, packText(o.choice), sourceText(s)].filter(Boolean).join(' · ')}</span></span>{o.choice.cost > 0 ? <Price n={o.choice.cost} className={s.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft">No price</span>}</button>
+              <button type="button" className="offer" disabled={!pinned} aria-pressed={here} onClick={() => { const undo = buyFrom(week, i.id, o.shop); toast(`Moved to ${shopBy[o.shop].name}`, undo) }}><span className="radio" aria-hidden /><span className="grow"><ShopName shop={o.shop} /><span className="soft small-text block">{[s.product, packText(o.choice), sourceText(s)].filter(Boolean).join(' · ')}</span>{o.unsure && <span className="soft small-text block">May not have it</span>}</span>{o.choice.cost > 0 ? <Price n={o.choice.cost} className={s.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft">No price</span>}</button>
               <IconButton icon={Pencil} size={18} label={`Correct the price at ${shopBy[o.shop].name}`} onClick={() => setFix(fix === o.shop ? null : o.shop)} />
               {fix === o.shop && <FixPrice ing={i} shop={o.shop} onDone={() => setFix(null)} />}
             </li>

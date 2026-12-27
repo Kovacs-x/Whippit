@@ -1,3 +1,4 @@
+import RANGES from '../data/ranges.json' with { type: 'json' }
 import type { Ingredient, Pack } from './types.ts'
 
 export type ShopId =
@@ -51,8 +52,16 @@ export const isMeat = (i: Pick<Ingredient, 'aisle'>) => i.aisle === 'meat'
 export function sells(shop: Shop, i: Ingredient, halal: HalalRules): boolean {
   if (isMeat(i)) return halal.on ? halal.shops.includes(shop.id) : shop.id !== 'butcher' || halal.shops.includes('butcher')
   if (shop.meatOnly) return false
-  return !(i.rare && shop.small)
+  return !(i.rare && shop.small) || seenAt(shop.id, i)
 }
+
+const ranges = new Map(Object.entries(RANGES).map(([shop, r]) => [shop, { has: new Set<string>(r.has), not: new Set<string>(r.not) }]))
+/** An unusual thing that this shop's own product list shows it does sell. */
+const seenAt = (shop: ShopId, i: Pick<Ingredient, 'id'>) => !!ranges.get(shop)?.has.has(i.id)
+/** We'd expect them to sell it, but it isn't in the list of their products. The lists have gaps, so it's a maybe. */
+export const doubtful = (shop: ShopId, i: Pick<Ingredient, 'id'>) => !!ranges.get(shop)?.not.has(i.id)
+/** Worth paying this much more to get something from a shop that surely has it. */
+export const DOUBT = 1
 
 /** Our starting guess, used until a real price is known. */
 export function estimate(i: Ingredient, pack: Pack, shop: Shop): number {

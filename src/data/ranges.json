@@ -1,0 +1,119 @@
+{
+ "aldi": {
+  "has": [
+   "pomegranate",
+   "kimchi",
+   "laksa-paste",
+   "soba",
+   "edamame"
+  ],
+  "not": [
+   "filo",
+   "capers",
+   "tahini",
+   "harissa",
+   "farfalle",
+   "cannelloni",
+   "bulgur",
+   "pearl-barley",
+   "green-lentils",
+   "cooked-lentils",
+   "split-peas",
+   "fish-sauce",
+   "mushroom-sauce",
+   "rice-vinegar",
+   "cumin-seeds",
+   "cardamom",
+   "allspice",
+   "nutmeg",
+   "fennel-seeds",
+   "mustard-seeds",
+   "broad-beans",
+   "gf-spaghetti",
+   "gf-penne",
+   "gf-flour",
+   "vegan-mayo"
+  ]
+ },
+ "lidl": {
+  "has": [
+   "pomegranate",
+   "silken-tofu",
+   "kimchi",
+   "massaman-paste",
+   "gochujang",
+   "edamame"
+  ],
+  "not": [
+   "taco-shells",
+   "refried-beans",
+   "jalapenos",
+   "farfalle",
+   "orzo",
+   "cannelloni",
+   "red-lentils",
+   "green-lentils",
+   "cooked-lentils",
+   "vermicelli",
+   "sesame-seeds",
+   "fish-sauce",
+   "mushroom-sauce",
+   "sriracha",
+   "cumin-seeds",
+   "cardamom",
+   "five-spice",
+   "allspice",
+   "fennel-seeds",
+   "mustard-seeds",
+   "broad-beans",
+   "gf-penne",
+   "gf-flour"
+  ]
+ },
+ "mands": {
+  "has": [
+   "kimchi",
+   "polenta",
+   "edamame",
+   "vegan-cheese"
+  ],
+  "not": [
+   "shortcrust",
+   "taco-shells",
+   "black-beans",
+   "refried-beans",
+   "artichokes",
+   "gherkins",
+   "cranberry-sauce",
+   "macaroni",
+   "farfalle",
+   "cannelloni",
+   "pearl-barley",
+   "cooked-lentils",
+   "vermicelli",
+   "yeast",
+   "mushroom-sauce",
+   "hoisin",
+   "rice-vinegar",
+   "cumin-seeds",
+   "cardamom",
+   "five-spice",
+   "allspice",
+   "mustard-seeds",
+   "broad-beans",
+   "gf-spaghetti",
+   "gf-penne",
+   "vegan-mayo"
+  ]
+ },
+ "coop": {
+  "has": [
+   "pomegranate"
+  ],
+  "not": []
+ },
+ "iceland": {
+  "has": [],
+  "not": []
+ }
+}

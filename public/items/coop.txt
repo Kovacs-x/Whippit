@@ -2436,7 +2436,7 @@
 5000128123112|Vodka||700ml|k|a
 5000128947602|Garlic and coriander mini naan breads|||b|
 5000129290318|Chocolate fudge pudding||250g|n|
-5000128665599|Spiced porked belly slices||340g|m|
+5000128665599|Spiced porked belly slices||340g|m|p
 5000129303995|Giant choc orange buttons||119g|n|
 5000129305623|Purple boost smoothie||750ml|k|
 5000128795173|Thai style chicken cuppa oup||92g|m|m

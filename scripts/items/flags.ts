@@ -1,7 +1,7 @@
 /** Halal, pork, gelatine, alcohol and meat, worked out from the label, the name and the ingredients. When unsure it leans towards caution. */
 export interface Row { name: string; brands: string; cats: string; labels: string; ingredients: string; analysis: string }
 
-const PIG = /\b(pork|bacon|hams?|gammon|lard|lardons|pancetta|prosciutto|serrano|guanciale|chorizo|salami|pepperoni|'?nduja|mortadella|speck|saucisson|frankfurters?|bratwursts?|chipolatas?|black pudding|scratchings|crackling|porcine|pigs?|swine|jamon|iberico|parma ham|pigs in blankets|scotch eggs?|haslet|brawn|luncheon meat|spam|meat feast|porkpies?|sausage ?rolls?|bangers|kabanos\w*|peperami|streaky rashers|back rashers|bauchspeck|brussels pate|ardennes pate)\b/
+const PIG = /\b(pork|porked|bacon|hams?|gammon|lard|lardons|pancetta|prosciutto|serrano|guanciale|chorizo|salami|pepperoni|'?nduja|mortadella|speck|saucisson|frankfurters?|bratwursts?|chipolatas?|black pudding|scratchings|crackling|porcine|pigs?|swine|jamon|iberico|parma ham|pigs in blankets|scotch eggs?|haslet|brawn|luncheon meat|spam|meat feast|porkpies?|sausage ?rolls?|bangers|kabanos\w*|peperami|streaky rashers|back rashers|bauchspeck|brussels pate|ardennes pate)\b/
 const GELATINE = /\bgelatin(e|a)?\b/
 const FAKE = /\b(no[- ](chicken|beef|pork|duck|lamb|steak|bacon|ham)|un-?chicken|vegan|vegetarian|veggie|meat[- ]?free|plant[- ]?based|plant|no meat|meatless|quorn|linda mccartney|this isn.?t|beyond|soya|tofu|gelatine[- ]free|flavou?r)\b/
 const OTHER = /\b(turkey|beef|chicken|lamb|duck|salmon|halal|venison)\b/

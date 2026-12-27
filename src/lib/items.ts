@@ -52,16 +52,19 @@ const FEW_BRANDS: ShopId[] = ['aldi', 'lidl', 'mands']
 
 /** Everything we know a shop sells: its own products first, then the brands most shops carry. */
 export async function loadItems(shop: ShopId): Promise<ShopItem[]> {
-  const [own, brands] = await Promise.all([fetchList(shop, false), FEW_BRANDS.includes(shop) ? [] : fetchList('brands', true)])
+  // Ocado sells the M&S food range alongside its own.
+  const [own, brands, ms] = await Promise.all([fetchList(shop, false), FEW_BRANDS.includes(shop) ? [] : fetchList('brands', true), shop === 'ocado' ? fetchList('mands', false) : []])
   const seen = new Set(own.map((i) => i.code))
-  return [...own, ...brands.filter((i) => !seen.has(i.code))]
+  const more = ms.filter((i) => !seen.has(i.code)).map((i) => ({ ...i, brand: i.brand || 'M&S' }))
+  for (const i of more) seen.add(i.code)
+  return [...own, ...more, ...brands.filter((i) => !seen.has(i.code))]
 }
 
 /** Shops spell things their own way, so "chillies" should find "chilli" and "yoghurt" should find "yogurt". */
-const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[-/&,]+/g, ' ').replace(/yoghurt/g, 'yogurt').replace(/ho?umm?ous|humm?ous|humous/g, 'hummus').replace(/chill?i(es|s)?\b/g, 'chilli')
+export const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[-/&,]+/g, ' ').replace(/yoghurt/g, 'yogurt').replace(/ho?umm?ous|humm?ous|humous/g, 'hummus').replace(/chill?i(es|s)?\b/g, 'chilli')
 /** Words shops often leave off. */
 const MINOR = /^(fresh|dried|ground|whole|large|medium|small|baby|style|plain|firm|raw|cooked|boneless|skinless|bone|in|ready|rolled|light|dark|reduced|fat|low|salt|mild|hot|toasted|roasted|halal|chopped|sliced|grated|organic|free|range|and|of|the)$/
-const stem = (w: string) => (w.length > 4 ? w.replace(/(oes|ies|es|s)$/, (e) => (e === 'oes' ? 'o' : '')) : w)
+export const stem = (w: string) => (w.length > 4 ? w.replace(/(oes|ies|es|s)$/, (e) => (e === 'oes' ? 'o' : '')) : w)
 
 /** Each product's name ready for searching. `head` is the word that says what it is: "tomatoes" in "Chopped tomatoes in juice". */
 const keys = new WeakMap<ShopItem, { name: string; all: string; head: string }>()

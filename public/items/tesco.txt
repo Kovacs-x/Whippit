@@ -42,10 +42,10 @@
 5057753031664|Super nutty granola|Finest|500g|c|
 5057967395132|Full fat soft cheese||200g|d|
 5057753127275|Low fat cottage cheese|Creamfields|300g|d|
+5057753937133|Granola|Stockwell|1000g|c|
 5000119118615|Tomato purée||200g|c|
 5057545744765|Porridge oats|Grower’s Harvest|1000g|c|
 5000119117359|Wheat biscuits||912g|c|
-5057753937133|Gronola|Stockwell|1000g|v|
 5057373748423|Black beans||400g|c|
 5054269711073|Cocoa powder||250g|c|
 5057545918814|White loaf||800g|b|
@@ -4387,7 +4387,6 @@
 5063250548994|Cumberland chicken chipolatas|||m|m
 5052319334845|Banoffee pie|||r|
 5059697708657|Katsu veg spring rolls|||r|
-5051399535876|Granola|||c|
 5059697701412|Piri piri chicken escalopes|||m|m
 5063250547751|Cheddar and peppercorn slices|||d|
 5063250551833|Italian violetta artichokes|Finest||v|

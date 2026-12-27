@@ -9,7 +9,7 @@ const flag = (name: string, more: Partial<Parameters<typeof flagsOf>[0]> = {}) =
 
 describe('halal flags', () => {
   it('catches pork however it’s named', () => {
-    for (const n of ['Smoked back bacon', 'Honey roast ham', 'Pork loin steaks', 'Chicken & chorizo pasta', 'Chicken and bacon sandwich', 'Chicken bacon & lettuce', 'Pepperoni pizza', 'Sausage rolls', 'Cumberland sausages', 'BBQ meat feast pizza', 'Scotch eggs', 'Pigs in blankets', 'Black pudding', 'Gammon joint', 'Peppered salami', 'Hot dogs', 'Brussels pâté']) expect(flag(n), n).toBe('p')
+    for (const n of ['Smoked back bacon', 'Honey roast ham', 'Pork loin steaks', 'Spiced porked belly slices', 'Chicken & chorizo pasta', 'Chicken and bacon sandwich', 'Chicken bacon & lettuce', 'Pepperoni pizza', 'Sausage rolls', 'Cumberland sausages', 'BBQ meat feast pizza', 'Scotch eggs', 'Pigs in blankets', 'Black pudding', 'Gammon joint', 'Peppered salami', 'Hot dogs', 'Brussels pâté']) expect(flag(n), n).toBe('p')
     expect(flag('Wiltshire ham slices', { labels: 'en:vegetarian' })).toBe('p')
     expect(flag('Wafer thin Brunswick ham', { cats: 'en:hams,en:meat-analogues', ingredients: 'Pork (98%), salt' })).toBe('p')
     expect(flag('Bean soup', { ingredients: 'beans, water, smoked bacon (3%)' })).toBe('p')
