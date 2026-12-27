@@ -1,7 +1,7 @@
 import type { Allergen, Kit, MainGroup } from '../lib/types.ts'
 import type { Diet, DietRules } from '../lib/diet.ts'
 import type { Units } from '../lib/format.ts'
-import type { HalalRules, ShopId } from '../lib/shops.ts'
+import { SHOPS, type HalalRules, type ShopId } from '../lib/shops.ts'
 import type { Taste } from '../lib/tastes.ts'
 import { memo, store } from './store.ts'
 
@@ -11,6 +11,8 @@ export const NO_LIMIT = 999
 export interface Prefs {
   shops: ShopId[]
   halal: HalalRules
+  /** Shops the household has a loyalty card for. */
+  cards: ShopId[]
   /** Most supermarkets in a week. The butcher is extra. */
   maxShops: number
   minSaving: number
@@ -38,6 +40,8 @@ export interface Prefs {
 export const DEFAULTS: Prefs = {
   shops: [],
   halal: { on: true, shops: ['butcher'] },
+  // They're free, or a pound at the Co-op, so most people have the ones for where they shop.
+  cards: SHOPS.filter((s) => s.card).map((s) => s.id),
   maxShops: 2,
   minSaving: 4,
   budget: 75,

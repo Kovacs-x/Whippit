@@ -6,7 +6,7 @@ import { App } from './app.tsx'
 import { connect } from './state/disk.ts'
 import { store } from './state/store.ts'
 import { startSync } from './state/sync.ts'
-import { checkService } from './state/live.ts'
+import { checkDaily, checkService } from './state/live.ts'
 import { startNav } from './ui/nav.ts'
 import { applyTheme } from './ui/you.tsx'
 import { toast } from './ui/kit.tsx'
@@ -17,7 +17,9 @@ await connect(store)
 applyTheme()
 createRoot(document.getElementById('root')!).render(<App />)
 startSync()
-void checkService()
+const checkPrices = () => { if (!document.hidden) { void checkService(); void checkDaily() } }
+checkPrices()
+document.addEventListener('visibilitychange', checkPrices)
 void navigator.storage?.persist?.().catch(() => {})
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   let had = !!navigator.serviceWorker.controller

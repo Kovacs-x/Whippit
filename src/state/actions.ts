@@ -92,7 +92,7 @@ export const setTrip = (week: WeekId, shops: ShopId[] | null): Undo => save({ [`
 export const addExtra = (e: Extra): Undo => save({ [`extra:${newId()}`]: e })
 export const editExtra = (id: string, e: Extra | null): Undo => save({ [`extra:${id}`]: e })
 
-export const setPrice = (shop: ShopId, ing: string, size: number, price: number | null): Undo => save({ [`price:${priceKey(shop, ing, size)}`]: price === null ? null : ({ price, at: new Date().toISOString(), source: 'you' } satisfies KnownPrice) })
+export const setPrice = (shop: ShopId, ing: string, size: number, price: number | null, card = false): Undo => save({ [`price:${priceKey(shop, ing, size)}`]: price === null ? null : ({ price, at: new Date().toISOString(), source: 'you', ...(card ? { card } : {}) } satisfies KnownPrice) })
 export const setProduct = (shop: ShopId, ing: string, p: Product | null): Undo => save({ [`product:${shop}:${ing}`]: p })
 
 export const cupboard = (id: string, on: boolean): Undo => save({ [`cup:${id}`]: on ? 'in' : 'out' })

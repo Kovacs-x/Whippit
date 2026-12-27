@@ -51,6 +51,10 @@ export default {
     }
     if (req.method !== 'GET') return json({ error: 'not allowed' }, 405)
 
+    if (url.pathname === '/api/daily.json') {
+      const list = await env.PRICES.get(env.PRICES.idFromName('uk')).daily()
+      return list ? new Response(list, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' } }) : json({ error: 'nothing yet' }, 503)
+    }
     const room = url.pathname.match(/^\/api\/room\/([0-9a-f]{32})$/)
     if (room) {
       if (req.headers.get('upgrade')?.toLowerCase() !== 'websocket') return json({ error: 'not allowed' }, 426)

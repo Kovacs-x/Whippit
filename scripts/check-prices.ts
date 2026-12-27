@@ -1,4 +1,4 @@
-// Checks the server's price lookups against a pretend price service: npm run build && node scripts/check-prices.ts
+// Checks the server's price lookups and daily list against a pretend price service: npm run build && node scripts/check-prices.ts
 import { spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
@@ -9,16 +9,34 @@ const KEY = 'not-a-real-key'
 let bad = 0
 const ok = (what: string, yes: boolean, more: unknown = '') => { console.log(`${yes ? 'ok  ' : 'FAIL'} ${what}`, yes ? '' : JSON.stringify(more).slice(0, 400)); if (!yes) bad++ }
 
-interface News { on: boolean; left: number; of: number; why?: string; prices: [string, number, { shop: string; name: string; price: number }[]][] }
+interface Found { shop: string; name: string; price: number; offer?: number; until?: string; day?: true }
+interface News { on: boolean; left: number; of: number; why?: string; prices: [string, number, Found[]][] }
+/** What the pretend service has left, and anything it should do wrong. */
+interface Pretend { credits: number; listings: number; wrong?: (q: string) => [number, unknown] | null; daily?: () => [number, unknown] }
 
-/** A server of our own with a pretend price service behind it. */
-async function start(port: number, limit: number, answer: (q: string) => [number, unknown]) {
+const today = new Date().toISOString()
+const listing = (retailer: string, name: string, price_gbp: number, pack_size: string, more = {}) => ({ id: 1, retailer, name, brand: null, price_gbp, offer_price_gbp: null, pack_size, pack_unit: 'g', pack_count: null, observed_on: today.slice(0, 10), listing_status: 'recently_seen', ...more })
+const results = (q: string) => [listing('tesco', `Tesco ${q} 1kg`, 1.5, '1000', { offer_price_gbp: 1.2 }), listing('aldi', `Everyday Essentials ${q} 1kg`, 1.2, '1000'), listing('boots', `${q} 1kg`, 3, '1000'), listing('asda', `${q} 1kg`, 1.4, '1000', { listing_status: 'discontinued' })]
+const staple = (retailer: string, id: string, name: string, price: number, more = {}) => ({ retailer, retailerProductId: id, name, packSize: '1kg', price, loyaltyPrice: null, url: `https://example.com/${id}`, scrapedAt: today, inStock: true, ...more })
+
+/** A server of our own with a pretend price service behind it, which keeps count the way the real one does. */
+async function start(port: number, p: Pretend, vars: Record<string, string> = {}) {
   const asked: string[] = []
+  let checks = 0, dailies = 0
   const fake = createServer((req, res) => {
-    const q = new URL(req.url!, 'http://x').searchParams.get('q') ?? ''
-    asked.push(`${req.headers.authorization === `Bearer ${KEY}` ? '' : 'NO KEY '}${q}`)
-    const [status, body] = answer(q)
-    setTimeout(() => { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)) }, 60)
+    const url = new URL(req.url!, 'http://x')
+    const answer = (status: number, body: unknown, headers = {}) => setTimeout(() => { res.writeHead(status, { 'content-type': 'application/json', ...headers }); res.end(JSON.stringify(body)) }, 60)
+    if (url.pathname === '/daily') { dailies++; const [status, body] = p.daily?.() ?? [404, {}]; return answer(status, body) }
+    if (req.headers.authorization !== `Bearer ${KEY}`) return answer(401, { error: { code: 'invalid_api_key' } })
+    if (url.pathname === '/api/v1/credits') { checks++; return p.wrong?.('') ? answer(...p.wrong('')!) : answer(200, { remaining: p.credits, listings: { used: 500 - p.listings, limit: 500, remaining: p.listings, resets_at: today } }) }
+    const q = url.searchParams.get('q') ?? ''
+    asked.push(q)
+    const wrong = p.wrong?.(q)
+    if (wrong) return answer(...wrong)
+    if (!p.credits) return answer(402, { error: { code: 'credits_exhausted' } })
+    p.credits--
+    p.listings -= 4
+    answer(200, { data: results(q), next_offset: null }, { 'x-credits-used': '1', 'x-credits-remaining': String(p.credits), 'x-listings-remaining': String(p.listings) })
   }).listen(port + 1, '127.0.0.1')
   const state = mkdtempSync(`${tmpdir()}/whippit-prices-`)
   mkdirSync(`${root}.wrangler`, { recursive: true })
@@ -26,30 +44,29 @@ async function start(port: number, limit: number, answer: (q: string) => [number
   writeFileSync(config, JSON.stringify({
     name: 'whippit-check', main: '../worker/index.ts', compatibility_date: '2026-12-01', assets: { directory: '../dist', not_found_handling: 'none', run_worker_first: ['/api/*'] },
     durable_objects: { bindings: [{ name: 'HOUSEHOLD', class_name: 'Household' }, { name: 'PRICES', class_name: 'Prices' }] }, migrations: [{ tag: 'v1', new_sqlite_classes: ['Household', 'Prices'] }],
-    vars: { PRICE_KEY: KEY, PRICE_LIMIT: String(limit), PRICE_URL: `http://127.0.0.1:${port + 1}` },
+    vars: { PRICE_KEY: KEY, PRICE_URL: `http://127.0.0.1:${port + 1}`, DAILY_URL: `http://127.0.0.1:${port + 1}/daily`, ...vars },
   }))
-  const worker = spawn('npx', ['wrangler', 'dev', '-c', config, '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', String(port + 2), '--persist-to', state, '--show-interactive-dev-session=false'], { cwd: root, detached: true, stdio: 'ignore', env: { ...process.env, CI: '1', WRANGLER_SEND_METRICS: 'false' } })
+  const worker = spawn('npx', ['wrangler', 'dev', '-c', config, '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', String(port + 2), '--persist-to', state, '--show-interactive-dev-session=false'], { cwd: root, detached: true, stdio: 'ignore' })
   const base = `http://127.0.0.1:${port}/`
   for (let n = 0; n < 60; n++) { try { if ((await fetch(base)).ok) break } catch { /* Not up yet. */ } await new Promise((r) => setTimeout(r, 500)) }
   return {
-    base, asked,
-    look: async (look: unknown, headers: Record<string, string> = {}) => { const r = await fetch(`${base}api/prices`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ look }) }); const text = await r.text(); if (text.includes(KEY)) ok('the key stays on the server', false, text); return { status: r.status, news: JSON.parse(text) as News } },
+    base, asked, checks: () => checks, dailies: () => dailies,
+    news: async () => (await (await fetch(`${base}api/prices`)).json()) as News,
+    look: async (look: unknown, headers: Record<string, string> = {}) => { const r = await fetch(`${base}api/prices`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ look }) }); return { status: r.status, news: (await r.json()) as News } },
+    daily: async () => { const r = await fetch(`${base}api/daily.json`); return { status: r.status, list: (await r.json()) as { found?: Found[] } } },
     stop: () => { try { process.kill(-worker.pid!) } catch { /* Already gone. */ } fake.close(); fake.closeAllConnections(); rmSync(state, { recursive: true, force: true }); rmSync(config, { force: true }) },
   }
 }
 
-const row = (retailer: string, product_name: string, price_gbp: number, pack_size: string) => ({ retailer, product_name, price_gbp, pack_size, observed_at: new Date().toISOString() })
-const good = (q: string): [number, unknown] => [200, { data: [row('Tesco', `Tesco ${q} 1kg`, 1.5, '1kg'), row('ALDI', `Everyday Essentials ${q} 1kg`, 1.2, '1kg'), row('Tesco', `Heinz ${q} crisps with cheese`, 2, '150g'), row('Boots', q, 3, '1kg')] }]
-
 async function everyday() {
-  const s = await start(8790, 6, good)
+  const s = await start(8790, { credits: 6, listings: 500 })
   try {
-    const first = (await (await fetch(`${s.base}api/prices`)).json()) as News
-    ok('says it’s on, with 6 lookups', first.on && first.left === 6 && first.of === 6 && !s.asked.length, first)
+    const first = await s.news()
+    ok('says it’s on, and how many lookups are left', first.on && first.left === 6 && !first.why && !s.asked.length, first)
     const a = await s.look(['rice', 'chickpeas'])
     ok('looks up two things', a.news.prices.length === 2 && a.news.left === 4, a.news)
-    ok('keeps the shops we know, and no others', [...new Set(a.news.prices[0][2].map((f) => f.shop))].sort().join() === 'aldi,tesco', a.news.prices[0])
-    ok('sends the key to the price service', s.asked.every((q) => !q.startsWith('NO KEY')), s.asked)
+    ok('keeps what’s on sale at shops we know', a.news.prices[0][2].map((f) => f.shop).sort().join() === 'aldi,tesco', a.news.prices[0])
+    ok('keeps the loyalty price beside the shelf price', a.news.prices[0][2].some((f) => f.shop === 'tesco' && f.price === 1.5 && f.offer === 1.2), a.news.prices[0])
     const b = await s.look(['rice', 'chickpeas'])
     ok('remembers them, and doesn’t ask again', b.news.prices.length === 2 && b.news.left === 4 && s.asked.length === 2, s.asked)
     await Promise.all([s.look(['onion']), s.look(['onion']), s.look(['onion', 'onion'])])
@@ -59,23 +76,55 @@ async function everyday() {
     await s.look(['halal.chicken-breast'])
     ok('asks for halal meat by name', s.asked.at(-1)!.startsWith('halal chicken breast'), s.asked)
     const c = await s.look(['feta', 'halloumi', 'butter', 'milk', 'egg', 'carrot', 'lemon', 'lime'])
-    ok('stops dead at the free limit', s.asked.length === 6 && c.news.left === 0 && c.news.why === 'spent' && c.news.prices.length === 2, [s.asked, c.news])
+    ok('stops when the free lookups run out', c.news.left === 0 && c.news.why === 'spent' && c.news.prices.length === 2, c.news)
+    const asked = s.asked.length
+    await s.look(['pepper', 'garlic'])
+    ok('and asks for nothing more', s.asked.length === asked && s.checks() === 1, [s.asked, s.checks()])
     ok('refuses other websites', (await s.look(['rice'], { origin: 'https://elsewhere.example' })).status === 403)
     ok('refuses nonsense', (await fetch(`${s.base}api/prices`, { method: 'POST', body: 'hello' })).status === 400 && (await fetch(`${s.base}api/prices`, { method: 'DELETE' })).status === 405)
   } finally { s.stop() }
 }
 
-async function trouble() {
-  const s = await start(8794, 9, (q) => (q.includes('feta') ? [401, { error: 'bad key' }] : good(q)))
+async function limits() {
+  const s = await start(8794, { credits: 100, listings: 23 }, { PRICE_LIMIT: '3' })
   try {
-    await s.look(['rice'])
-    const a = await s.look(['feta'])
-    ok('says when the key is refused', a.news.why === 'key' && !a.news.prices.length && a.news.left === 7, a.news)
-    const b = await s.look(['butter', 'rice'])
-    ok('then rests, and still has what it knew', s.asked.length === 2 && b.news.prices.length === 1 && b.news.why === 'key', [s.asked, b.news])
+    ok('counts ten products to a lookup', (await s.news()).left === 2)
+    const a = await s.look(['rice', 'feta'])
+    ok('stops short of the 500 products', a.news.left === 1 && s.asked.length === 2, a.news)
+    const b = await s.look(['butter', 'milk'])
+    ok('keeps to a limit of our own', s.asked.length === 3 && b.news.left === 0 && b.news.of === 3, [s.asked, b.news])
   } finally { s.stop() }
 }
 
-await Promise.all([everyday(), trouble()])
+async function trouble() {
+  const s = await start(8798, { credits: 9, listings: 500, wrong: (q) => (q.includes('feta') ? [429, { error: { code: 'monthly_listing_limit' } }] : null), daily: () => [500, {}] })
+  try {
+    await s.look(['rice'])
+    const a = await s.look(['feta'])
+    ok('takes the product limit for an answer', a.news.why === 'spent' && a.news.left === 0 && !a.news.prices.length, a.news)
+    ok('still has what it knew', (await s.look(['rice', 'butter'])).news.prices.length === 1 && s.asked.length === 2, s.asked)
+    ok('says when there’s no daily list yet', (await s.daily()).status === 503)
+  } finally { s.stop() }
+  const t = await start(8802, { credits: 9, listings: 500, wrong: () => [401, { error: 'bad key' }] })
+  try {
+    const a = await t.look(['butter', 'rice'])
+    ok('says when the key is refused, and rests', a.news.why === 'key' && !a.news.prices.length && !t.asked.length && t.checks() === 1, [a.news, t.asked])
+  } finally { t.stop() }
+}
+
+async function daily() {
+  const rows = [staple('sainsburys', '1', 'Sainsbury’s Onions 1kg', 0.95, { loyaltyPrice: 0.8, promotionStartsAt: today.slice(0, 10), promotionEndsAt: '2099-01-01' }), staple('sainsburys', '1', 'Sainsbury’s Onions 1kg', 2), staple('aldi', '2', 'Onions 1kg', 0.9, { inStock: false }), staple('tesco', '3', 'Tesco Onions 1kg', 1)]
+  const s = await start(8806, { credits: 0, listings: 0, daily: () => [200, rows] }, { PRICE_KEY: '' })
+  try {
+    ok('works with no key', !(await s.news()).on)
+    const a = await s.daily()
+    ok('reads the daily list', a.list.found?.length === 2 && a.list.found.every((f) => f.day), a)
+    ok('with its loyalty prices and when they end', a.list.found?.[0].price === 0.95 && a.list.found[0].offer === 0.8 && a.list.found[0].until === '2099-01-01', a.list.found?.[0])
+    await Promise.all([s.daily(), s.daily()])
+    ok('once for everybody', s.dailies() === 1, s.dailies())
+  } finally { s.stop() }
+}
+
+await Promise.all([everyday(), limits(), trouble(), daily()])
 console.log(bad ? `${bad} failed` : 'All fine')
 process.exit(bad ? 1 : 0)

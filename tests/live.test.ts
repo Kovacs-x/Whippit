@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { lookAgain, readFound, trim, type Found } from '../src/lib/live.ts'
+import { lookAgain, mix, readFound, trim, type Found } from '../src/lib/live.ts'
 import { itemSize, queryFor } from '../src/lib/match.ts'
-import { packsAt, priceKey, unsureAt } from '../src/lib/prices.ts'
+import { cardSaves, choosePacks, needsCard, packsAt, priceKey, unsureAt } from '../src/lib/prices.ts'
 import { sizeOf } from '../src/lib/size.ts'
 import type { ShopId } from '../src/lib/shops.ts'
-import { pounds, readRows, shopFrom } from '../worker/sources.ts'
+import { readDaily, readListings } from '../worker/sources.ts'
 import { book, find } from './helpers.ts'
 
 const at = '2026-12-20T09:00:00.000Z'
@@ -71,15 +71,92 @@ describe('using them', () => {
   })
 })
 
-describe('the price service’s answers', () => {
-  it('knows the shops however they’re written', () => { expect(['Tesco', 'sainsburys-uk', "Sainsbury's", 'ALDI UK', 'Co-op', 'M&S', 'Marks & Spencer', 'Boots'].map(shopFrom)).toEqual(['tesco', 'sainsburys', 'sainsburys', 'aldi', 'coop', 'mands', 'mands', null]) })
-  it('reads prices in pounds or pence', () => { expect(['£1.25', 1.25, '85p', { amount: 2 }, 'free', null].map(pounds)).toEqual([1.25, 1.25, 0.85, 2, 0, 0]) })
-  it('reads a list of products', () => {
-    expect(readRows({ data: [{ retailer: 'Tesco', product_name: 'Tesco  Onions 1kg', price_gbp: 0.95, pack_size: '1kg', source_url: 'https://www.tesco.com/x', observed_at: at, barcode: '05000119014184' }, { retailer: 'Boots', name: 'Soap', price: 1 }, null] }))
-      .toEqual([{ shop: 'tesco', name: 'Tesco Onions 1kg', price: 0.95, size: '1kg', url: 'https://www.tesco.com/x', code: '05000119014184', at }])
+describe('loyalty prices', () => {
+  const now = Date.parse('2026-12-27T09:00:00Z')
+  const butter = find('butter')!
+  const seenAt = (o: Partial<Found> = {}): Found => ({ shop: 'sainsburys', name: 'Anchor Salted Butter 200g', price: 2.75, offer: 1.6, until: '2026-12-31', at: '2026-12-27T05:30:00.000Z', ...o })
+  const read = (f: Found, cards: ShopId[] = ['sainsburys'], when = now) => readFound(butter, [f], halal, cards, when).get('sainsburys')!.packs[0]
+  const live = (f: Found, cards: ShopId[] = ['sainsburys']) => new Map([...readFound(butter, [f], halal, cards, now)].map(([s, p]) => [`${s}:butter`, p]))
+  it('uses the lower price when there’s a card, and remembers what it is without', () => {
+    expect(read(seenAt())).toMatchObject({ price: 1.6, full: 2.75, until: '2026-12-31' })
+    expect(read(seenAt())).not.toHaveProperty('offer')
   })
-  it('reads one product with a price for each shop', () => {
-    expect(readRows([{ name: 'Heinz Beans 415g', offers: [{ retailer: 'asda', price: '£1.10', date: at }, { retailer: 'aldi', price: '99p', date: at }] }]).map((f) => [f.shop, f.price])).toEqual([['asda', 1.1], ['aldi', 0.99]])
+  it('uses the shelf price without one, and says what it could be', () => {
+    expect(read(seenAt(), ['tesco'])).toMatchObject({ price: 2.75, offer: 1.6 })
+    expect(read(seenAt(), ['tesco'])).not.toHaveProperty('full')
   })
-  it('makes nothing of nonsense', () => { expect([readRows(null), readRows('hi'), readRows({ products: 'no' }), readRows({})]).toEqual([[], [], [], []]) })
+  it('stops when the offer does', () => {
+    expect(read(seenAt(), ['sainsburys'], Date.parse('2026-12-31T12:00:00Z')).price).toBe(1.6)
+    expect(read(seenAt(), ['sainsburys'], Date.parse('2027-01-01T12:00:00Z'))).toMatchObject({ price: 2.75 })
+  })
+  it('gives one with no last day two weeks', () => {
+    expect(read(seenAt({ until: undefined }), ['sainsburys'], now + 13 * 864e5).price).toBe(1.6)
+    expect(read(seenAt({ until: undefined }), ['sainsburys'], now + 15 * 864e5).price).toBe(2.75)
+  })
+  it('doesn’t count one that ends before the week’s shopping', () => {
+    const b = { live: live(seenAt()), cards: ['sainsburys' as const] }
+    expect(packsAt(butter, 'sainsburys', book({ ...b, day: '2026-12-31' }))[0]).toMatchObject({ price: 1.6, card: true, full: 2.75 })
+    const later = packsAt(butter, 'sainsburys', book({ ...b, day: '2027-01-01' }))[0]
+    expect([later.price, later.card, later.full]).toEqual([2.75, undefined, undefined])
+  })
+  it('counts one somebody typed in only while there’s a card for it', () => {
+    const known = new Map([[priceKey('coop', 'butter', 250), { price: 1.5, at, source: 'you' as const, card: true as const }]])
+    const at250 = (cards: ShopId[]) => packsAt(butter, 'coop', book({ known, cards })).find((p) => p.size === 250)!
+    expect(at250(['coop'])).toMatchObject({ price: 1.5, card: true, source: 'you' })
+    expect(at250([]).source).toBe('estimate')
+  })
+  it('gives way to a price somebody corrected', () => {
+    const known = new Map([[priceKey('sainsburys', 'butter', 200), { price: 2.5, at, source: 'you' as const }]])
+    const p = packsAt(butter, 'sainsburys', book({ live: live(seenAt()), known, cards: ['sainsburys'] }))[0]
+    expect([p.price, p.source, p.card, p.full]).toEqual([2.5, 'you', undefined, undefined])
+  })
+  it('adds up what the card saves', () => {
+    const c = choosePacks(packsAt(butter, 'sainsburys', book({ live: live(seenAt()), cards: ['sainsburys'] })), 400, 0)!
+    expect([c.cost, needsCard(c), Math.round(cardSaves(c) * 100)]).toEqual([3.2, true, 230])
+    const none = choosePacks(packsAt(butter, 'sainsburys', book()), 400, 0)
+    expect([needsCard(none), cardSaves(none)]).toEqual([false, 0])
+  })
+})
+
+describe('putting sightings together', () => {
+  const url = 'https://www.tesco.com/groceries/en-GB/products/254516076'
+  it('keeps the latest of the same product, however it’s written', () => {
+    const old = { ...seen('tesco', 'Tesco Basmati Rice 1kg', 1.9), url }, fresh = { ...seen('tesco', 'Tesco Basmati Rice 1Kg', 1.8), url: 'https://www.tesco.com/shop/en-GB/products/254516076?x=1', at: '2026-12-27T05:00:00.000Z' }
+    expect(mix([old], [fresh])).toEqual([fresh])
+    expect(mix([fresh], [old])).toEqual([fresh])
+  })
+  it('keeps different products, and the same one at another shop', () => {
+    expect(mix([seen('tesco', 'Basmati Rice 1kg', 1.9)], [seen('tesco', 'Basmati Rice 2kg', 3), seen('aldi', 'Basmati Rice 1kg', 1.5)])).toHaveLength(3)
+  })
+})
+
+describe('Grocery Stats’ answers', () => {
+  const row = { id: 339393, name: 'Lurpak Slightly Salted Spreadable', brand: 'LURPAK', pack_size: '750', pack_unit: 'g', pack_count: null, retailer: 'tesco', price_gbp: 6.25, offer_price_gbp: 5, observed_on: '2026-12-04', source_url: 'https://www.tesco.com/groceries/en-GB/products/312574321', listing_status: 'recently_seen' }
+  const one = (o: object) => readListings({ data: [{ ...row, ...o }], next_offset: null })[0]
+  it('reads the shop, size, price, date and page, and keeps nothing else', () => {
+    expect(one({})).toEqual({ shop: 'tesco', name: 'Lurpak Slightly Salted Spreadable', price: 6.25, offer: 5, size: '750g', url: row.source_url, at: '2026-12-04T00:00:00.000Z' })
+  })
+  it('takes an offer as the price where it doesn’t need a card', () => {
+    expect(one({ retailer: 'asda' })).toMatchObject({ price: 5 })
+    expect(one({ retailer: 'asda' })).not.toHaveProperty('offer')
+    expect(one({ offer_price_gbp: null })).not.toHaveProperty('offer')
+  })
+  it('reads multipacks', () => {
+    expect([one({ pack_size: '6', pack_unit: 'each' }).size, one({ pack_size: '400', pack_count: '4' }).size, one({ name: 'Beans 4 x 415g', pack_size: '1660', pack_count: '4' }).size, one({ pack_size: null, pack_unit: null, pack_count: '6' }).size]).toEqual(['6 pack', '4 x 400g', undefined, '6 pack'])
+  })
+  it('leaves out what’s gone, and shops we don’t have', () => { expect([one({ listing_status: 'discontinued' }), one({ listing_status: 'not_seen_recently' }), one({ retailer: 'boots' }), one({ price_gbp: 0 }), one({ observed_on: 'soon' })]).toEqual(Array(5).fill(undefined)) })
+  it('makes nothing of nonsense', () => { expect([readListings(null), readListings('hi'), readListings({ data: 'no' }), readListings({}), readListings([1, null])]).toEqual([[], [], [], [], []]) })
+})
+
+describe('the free daily list', () => {
+  const day = (n: number) => new Date(Date.now() - n * 864e5).toISOString()
+  const row = { retailer: 'sainsburys', retailerProductId: '1', name: 'Sainsbury\'s Onions 1kg', packSize: '1kg', price: 0.95, loyaltyPrice: 0.8, promotionStartsAt: day(9).slice(0, 10), promotionEndsAt: day(-4).slice(0, 10), ean: ['00000012'], url: 'https://www.sainsburys.co.uk/gol-ui/product/onions-1kg', scrapedAt: day(0), inStock: true }
+  it('reads products with their loyalty prices, and when those end', () => {
+    expect(readDaily([row])).toEqual([{ shop: 'sainsburys', name: 'Sainsbury\'s Onions 1kg', price: 0.95, offer: 0.8, until: row.promotionEndsAt, size: '1kg', url: row.url, code: '00000012', at: row.scrapedAt, day: true }])
+  })
+  it('keeps only the newest of each, in stock and recent', () => {
+    expect(readDaily([row, { ...row, price: 1.2, scrapedAt: day(1) }, { ...row, retailerProductId: '2', inStock: false }, { ...row, retailerProductId: '3', scrapedAt: day(30) }, { ...row, retailerProductId: '4', retailer: 'boots' }]).map((f) => f.price)).toEqual([0.95])
+  })
+  it('leaves an offer that hasn’t started', () => { expect(readDaily([{ ...row, promotionStartsAt: day(-5).slice(0, 10) }])[0]).not.toHaveProperty('offer') })
+  it('makes nothing of nonsense', () => { expect([readDaily(null), readDaily({ error: 'x' }), readDaily([1, null, {}])]).toEqual([[], [], []]) })
 })

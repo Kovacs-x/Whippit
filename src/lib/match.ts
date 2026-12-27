@@ -138,8 +138,11 @@ export const inRange = (list: ShopItem[], i: Wanted) => { const near = nearFor(i
 /** Shops and their ranges, as they come out of plain(). "M&S" becomes "m s". */
 const SHOPS = 'tesco,tescos,asda,sainsbury,sainsburys,by sainsburys,morrison,morrisons,aldi,lidl,waitrose,waitrose partners,waitrose and partners,m s,marks spencer,marks and spencer,co op,coop,iceland,ocado,finest,exceptional,extra special,the deli,the best,taste the difference,no1,no 1,savers,select farms,collection,duchy organic,so organic,essential,essentials,just essentials,just essentials by asda,smart price,market street,honest value,irresistible,exclusively at tesco,made without,cook with m s,our best ever'
 let front: Set<string> | null = null
+const bare = new Map<string, string>()
 /** "Tesco Finest Basmati Rice" and "Tilda Basmati Rice" are both basmati rice, so shop and brand names come off the front. */
 export function withoutBrand(name: string): string {
+  const done = bare.get(name)
+  if (done !== undefined) return done
   front ??= new Set([...SHOPS.split(','), ...BRANDS])
   let w = plain(name).trim().split(/\s+/)
   for (let again = true; again;) {
@@ -147,13 +150,15 @@ export function withoutBrand(name: string): string {
     const the = w[0] === 'the' ? 1 : 0
     for (let n = Math.min(5, w.length - 1); n > 0 && !again; n--) if (front.has(w.slice(0, n).join(' ')) || (the && n > 1 && front.has(w.slice(1, n).join(' ')))) { w = w.slice(n); again = true }
   }
-  return w.join(' ')
+  const left = w.join(' ')
+  bare.set(name, left)
+  return left
 }
 
 /** For a price to be trusted: how close the name is, or null if it's something else. */
 export function plainEnough(name: string, i: Wanted): number | null {
   // An imitation's brand can be the only thing that gives it away.
-  if (PRETEND.test(plain(name)) && offBy(name, i) === Infinity) return null
+  if (read(name).pretend && offBy(name, i) === Infinity) return null
   const off = Math.min(offBy(withoutBrand(name), i), offBy(name, i))
   return off < 1.95 ? off : null
 }

@@ -54,7 +54,7 @@ export interface Night {
 }
 
 export interface Tick { /** Amount bought. */ q: number; /** What it cost. */ c: number; s: ShopId; at: string }
-export interface Extra { name: string; shop?: ShopId; price?: number; every?: boolean; week: WeekId; code?: string; note?: string }
+export interface Extra { name: string; shop?: ShopId; price?: number; /** The price is with the shop's loyalty card. */ card?: true; every?: boolean; week: WeekId; code?: string; note?: string }
 
 export const todayIso = () => isoDay(new Date())
 export const thisWeek = () => mondayOf(new Date())
@@ -84,8 +84,8 @@ const fits = memo(() => [library(), dietRules()], () => new Map(library().map((r
 /** The dinner with any swaps this household needs, or why it's not suitable. */
 export const fitOf = (id: string) => fits().get(id)
 
-export const book = memo(() => [store.rev('price'), store.rev('product'), livePacks(), prefs().halal], (): PriceBook => ({
-  known: new Map(store.all<KnownPrice>('price')), products: new Map(store.all<Product>('product')), live: livePacks(), halal: prefs().halal,
+export const book = memo(() => [store.rev('price'), store.rev('product'), livePacks(), prefs().halal, prefs().cards], (): PriceBook => ({
+  known: new Map(store.all<KnownPrice>('price')), products: new Map(store.all<Product>('product')), live: livePacks(), halal: prefs().halal, cards: prefs().cards,
 }))
 
 /** Shops the household uses, with the butcher added when that's where the meat comes from. */
@@ -204,8 +204,10 @@ function rulesFor(week: WeekId, any = false): BasketRules {
   const pins = new Map(store.all<ShopId>('pin', `${week}:`))
   // Something already in the trolley stays with the shop it came from.
   for (const [id, t] of ticksOf(week)) if (shops().includes(t.s)) pins.set(id, t.s)
+  // People shop from the Friday before.
+  const day = [todayIso(), addDays(week, -3)].sort()[1]
   return {
-    find: findIng, book: book(), have: kitchenAt(week), always: cupboard(), pins: any ? new Map() : pins,
+    find: findIng, book: { ...book(), day }, have: kitchenAt(week), always: cupboard(), pins: any ? new Map() : pins,
     got: new Set(store.all('got', `${week}:`).map(([id]) => id)),
     shops: trip?.length ? [...trip, ...shops().filter((s) => !isMarket(s))] : shops(),
     maxShops: trip?.length ? trip.length : any ? 1 : p.maxShops, minSaving: trip?.length ? 0 : p.minSaving,

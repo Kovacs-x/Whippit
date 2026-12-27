@@ -1,5 +1,5 @@
 import type { Ingredient, Recipe } from './types.ts'
-import { ANY_SIZE, canMiss, choosePacks, packsAt, unitCost, unsureAt, type PackChoice, type PriceBook } from './prices.ts'
+import { ANY_SIZE, canMiss, choosePacks, needsCard, packsAt, unitCost, unsureAt, type PackChoice, type PriceBook } from './prices.ts'
 import { DOUBT, shopBy, type ShopId } from './shops.ts'
 
 export interface Dish {
@@ -209,7 +209,7 @@ export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
   }
 }
 
-export interface Trip { shops: ShopId[]; total: number; missing: number }
+export interface Trip { shops: ShopId[]; total: number; missing: number; /** Shops where the total counts on a loyalty card. */ cards: ShopId[] }
 
 /** What the same list would come to on different trips, best first. Pass a basket worked out with every shop allowed. */
 export function compareTrips(items: BasketItem[], shops: ShopId[], most: number, minSaving: number): Trip[] {
@@ -219,8 +219,9 @@ export function compareTrips(items: BasketItem[], shops: ShopId[], most: number,
   const price = (set: ShopId[]): Trip => {
     let total = 0
     let missing = 0
-    for (const x of buying) { const o = x.options.find((y) => set.includes(y.shop)); if (o) total += o.choice.cost; else missing++ }
-    return { shops: set, total: pence(total), missing }
+    const cards = new Set<ShopId>()
+    for (const x of buying) { const o = x.options.find((y) => set.includes(y.shop)); if (o) { total += o.choice.cost; if (needsCard(o.choice)) cards.add(o.shop) } else missing++ }
+    return { shops: set, total: pence(total), missing, cards: [...cards] }
   }
   const out: Trip[] = []
   for (const set of subsets(markets, most)) {

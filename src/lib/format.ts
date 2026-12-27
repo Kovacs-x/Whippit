@@ -86,3 +86,6 @@ const ON_SHELF: Record<string, string> = {
   'chicken-thigh-bone': 'bone-in chicken thighs', 'lamb-shoulder': 'lamb shoulder', 'puff-pastry': 'ready-rolled puff pastry', shortcrust: 'ready-rolled shortcrust pastry', anchovy: 'anchovies', 'squash': 'butternut squash', lettuce: 'little gem lettuce',
 }
 export const shelfName = (i: Pick<Ingredient, 'id' | 'many'>) => ON_SHELF[i.id] ?? i.many
+
+/** "Tesco’s", "Morrisons’", and "Sainsbury’s" just as it is. */
+export const whose = (name: string) => (name.endsWith('’s') ? name : name.endsWith('s') ? `${name}’` : `${name}’s`)

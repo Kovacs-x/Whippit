@@ -18,6 +18,11 @@ export interface Shop {
   /** Smaller shops don't carry the less common ingredients. */
   small?: boolean
   meatOnly?: boolean
+  /**
+   * The loyalty scheme with lower prices there, and what you need to get them.
+   * Asda's and M&S's pay you back later instead, so they don't change a price.
+   */
+  card?: { name: string; need: string }
   search?: (q: string) => string
 }
 
@@ -28,17 +33,17 @@ const q = encodeURIComponent
  * M&S, Co-op and Iceland weren't in it, so theirs are our own estimates.
  */
 export const SHOPS: Shop[] = [
-  { id: 'tesco', name: 'Tesco', colour: '#0A4EA2', ink: '#fff', level: 1, matched: 1, search: (s) => `https://www.tesco.com/groceries/en-GB/search?query=${q(s)}` },
-  { id: 'sainsburys', name: 'Sainsbury’s', colour: '#E96A0C', ink: '#1d0d00', level: 1.02, matched: 1, search: (s) => `https://www.sainsburys.co.uk/gol-ui/SearchResults/${q(s)}` },
+  { id: 'tesco', name: 'Tesco', colour: '#0A4EA2', ink: '#fff', level: 1, matched: 1, card: { name: 'Clubcard', need: 'a Clubcard' }, search: (s) => `https://www.tesco.com/groceries/en-GB/search?query=${q(s)}` },
+  { id: 'sainsburys', name: 'Sainsbury’s', colour: '#E96A0C', ink: '#1d0d00', level: 1.02, matched: 1, card: { name: 'Nectar', need: 'a Nectar card' }, search: (s) => `https://www.sainsburys.co.uk/gol-ui/SearchResults/${q(s)}` },
   { id: 'asda', name: 'Asda', colour: '#4E8F2B', ink: '#fff', level: 0.97, matched: 1, search: (s) => `https://www.asda.com/groceries/search/${q(s)}` },
-  { id: 'morrisons', name: 'Morrisons', colour: '#F4C400', ink: '#1c1a00', level: 1.02, matched: 1, search: (s) => `https://groceries.morrisons.com/search?q=${q(s)}` },
+  { id: 'morrisons', name: 'Morrisons', colour: '#F4C400', ink: '#1c1a00', level: 1.02, matched: 1, card: { name: 'More Card', need: 'a More Card' }, search: (s) => `https://groceries.morrisons.com/search?q=${q(s)}` },
   { id: 'aldi', name: 'Aldi', colour: '#1C2C6B', ink: '#fff', level: 0.8, matched: 1, small: true, search: (s) => `https://www.aldi.co.uk/results?q=${q(s)}` },
-  { id: 'lidl', name: 'Lidl', colour: '#D5202C', ink: '#fff', level: 0.81, matched: 1, small: true, search: (s) => `https://www.lidl.co.uk/q/search?q=${q(s)}` },
-  { id: 'waitrose', name: 'Waitrose', colour: '#53703B', ink: '#fff', level: 1.2, matched: 1.25, search: (s) => `https://www.waitrose.com/ecom/shop/search?searchTerm=${q(s)}` },
+  { id: 'lidl', name: 'Lidl', colour: '#D5202C', ink: '#fff', level: 0.81, matched: 1, small: true, card: { name: 'Lidl Plus', need: 'Lidl Plus' }, search: (s) => `https://www.lidl.co.uk/q/search?q=${q(s)}` },
+  { id: 'waitrose', name: 'Waitrose', colour: '#53703B', ink: '#fff', level: 1.2, matched: 1.25, card: { name: 'myWaitrose', need: 'myWaitrose' }, search: (s) => `https://www.waitrose.com/ecom/shop/search?searchTerm=${q(s)}` },
   { id: 'mands', name: 'M&S', colour: '#232323', ink: '#fff', level: 1.18, matched: 1.15, small: true, search: (s) => `https://www.ocado.com/search?q=${q(`M&S ${s}`)}` },
   { id: 'ocado', name: 'Ocado', colour: '#5B2A86', ink: '#fff', level: 1.1, matched: 1.08, search: (s) => `https://www.ocado.com/search?q=${q(s)}` },
-  { id: 'coop', name: 'Co-op', colour: '#0E9DC2', ink: '#00222c', level: 1.28, matched: 1.3, small: true, search: (s) => `https://www.coop.co.uk/products/search?query=${q(s)}` },
-  { id: 'iceland', name: 'Iceland', colour: '#B81F24', ink: '#fff', level: 1.03, matched: 1.1, small: true, search: (s) => `https://www.iceland.co.uk/search?q=${q(s)}` },
+  { id: 'coop', name: 'Co-op', colour: '#0E9DC2', ink: '#00222c', level: 1.28, matched: 1.3, small: true, card: { name: 'Co-op member', need: 'Co-op membership' }, search: (s) => `https://www.coop.co.uk/products/search?query=${q(s)}` },
+  { id: 'iceland', name: 'Iceland', colour: '#B81F24', ink: '#fff', level: 1.03, matched: 1.1, small: true, card: { name: 'Bonus Card', need: 'a Bonus Card' }, search: (s) => `https://www.iceland.co.uk/search?q=${q(s)}` },
   { id: 'butcher', name: 'Halal butcher', colour: '#8A3B2E', ink: '#fff', level: 0.93, matched: 0.93, meatOnly: true },
 ]
 

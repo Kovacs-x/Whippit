@@ -10,6 +10,7 @@ import { DAYS } from '../lib/weeks.ts'
 import { candidates, inCupboard, leastFor, staples, thisWeek, typicalFor } from '../state/house.ts'
 import { NO_LIMIT, portionsFor, prefs, setPrefs, type Prefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
+import { CardBadge } from './badges.tsx'
 import { Card, Chip, cx, Segments, Stepper, Toggle } from './kit.tsx'
 
 const flip = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x])
@@ -35,6 +36,13 @@ export function ShopsPanel() {
           </button>
         ))}
       </div>
+      {p.shops.some((s) => shopBy[s].card) && (
+        <Card>
+          <h2 className="sub">Which loyalty cards have you got?</h2>
+          <div className="chips">{markets.filter((s) => s.card && p.shops.includes(s.id)).map((s) => <Chip key={s.id} on={p.cards.includes(s.id)} onClick={() => setPrefs({ cards: flip(p.cards, s.id) })}><CardBadge shop={s.id} quiet />{s.card!.name}</Chip>)}</div>
+          <p className="soft small-text">We’ll use their lower prices, and put the card’s badge beside each one.</p>
+        </Card>
+      )}
       {p.shops.length > 1 && (
         <Card>
           <h2 className="sub">Most supermarkets in one week</h2>

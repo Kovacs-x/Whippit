@@ -1,12 +1,18 @@
+import { plain } from './items.ts'
 import { itemSize, plainEnough } from './match.ts'
 import { estimate, isMeat, shopBy, type HalalRules, type ShopId } from './shops.ts'
 import type { Ingredient } from './types.ts'
+import { isoDay } from './weeks.ts'
 
-/** One thing a price search turned up. */
+/** One product somebody saw at one shop, with its price. */
 export interface Found {
   shop: ShopId
   name: string
   price: number
+  /** What it costs with the shop's loyalty card, when that's less. */
+  offer?: number
+  /** The offer's last day, like 2026-12-31. */
+  until?: string
   /** As the shop writes it: "500g", "4 x 400g", "each". */
   size?: string
   url?: string
@@ -14,11 +20,25 @@ export interface Found {
   at: string
   /** The barcode. */
   code?: string
-  /** Only with the shop's loyalty card. */
-  card?: boolean
+  /** It came from the free daily list. */
+  day?: true
 }
 
-export interface LivePack { name: string; size: number; label: string; price: number; url?: string; code?: string; card?: true }
+export interface LivePack {
+  name: string
+  size: number
+  label: string
+  price: number
+  /** The price is with the shop's loyalty card, and this is what it is without. */
+  full?: number
+  /** What it would be with a loyalty card the household hasn't got. */
+  offer?: number
+  /** The last day of either. */
+  until?: string
+  url?: string
+  code?: string
+  day?: true
+}
 /** What one shop sells an ingredient in, with real prices. Empty when it was looked for and not found. */
 export interface LivePacks { at: string; packs: LivePack[] }
 
@@ -29,14 +49,18 @@ export type Looked = [id: string, at: number, found: Found[]]
 export interface PriceNews {
   /** Whether a price service has been set up. */
   on: boolean
-  from?: { name: string; url: string }
-  /** Free lookups left this month, and how many there are to start with. */
+  from?: { name: string; url: string; shops: ShopId[] }
+  /** Free lookups left this month, and about how many there are to start with. */
   left?: number
   of?: number
   /** Why it stopped early: the key was refused, the service is having trouble, or the free lookups have run out. */
   why?: 'key' | 'trouble' | 'spent'
   prices: Looked[]
 }
+
+/** Everyday things at four shops, read every morning and given away. */
+export interface DayList { at: number; found: Found[] }
+export const DAY_LIST = { name: 'Yappman Data', title: 'UK Supermarket Prices: Daily 212-Item Basket', url: 'https://data.yappman.com/', licence: 'https://creativecommons.org/licenses/by/4.0/' }
 
 /** Most things to ask about at once. */
 export const AT_ONCE = 8
@@ -53,14 +77,27 @@ export function trim(i: Ingredient, found: Found[]): Found[] {
     .filter((f) => { const n = (shops.get(f.shop) ?? 0) + 1; shops.set(f.shop, n); return n <= 10 })
 }
 
+/** A product's page says which one it is, however the name's written. */
+const same = (f: Found) => `${f.shop} ${f.url?.split(/[?#]/)[0].split('/').filter(Boolean).at(-1) ?? plain(f.name)}`
+/** Puts newer sightings with older ones. Where the same product's in both, the latest price wins. */
+export function mix(old: Found[], fresh: Found[]): Found[] {
+  const by = new Map<string, Found>()
+  for (const f of [...old, ...fresh]) { const k = same(f); const b = by.get(k); if (!b || f.at >= b.at) by.set(k, f) }
+  return [...by.values()]
+}
+
+/** Loyalty prices come and go. One with no last day counts for two weeks after it was seen. */
+const stillOn = (f: Found, now: number) => !!f.offer && f.offer < f.price && (f.until ? f.until >= isoDay(new Date(now)) : Date.parse(f.at) > now - 14 * 864e5)
+
 const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosciutto|salami|pepperoni|gelatine|beer|ale|brandy|rum|sherry|wine(?! vinegar)|cider(?! vinegar))\b/i
 
 /**
  * Turns search results into packs we can shop with. It would rather miss a
  * price than show the wrong one, so only the plain thing counts, in a size we
- * understand, at a price that's believable.
+ * understand, at a price that's believable. Loyalty prices only count at
+ * shops the household has a card for.
  */
-export function readFound(i: Ingredient, found: Found[], halal: HalalRules): Map<ShopId, LivePacks> {
+export function readFound(i: Ingredient, found: Found[], halal: HalalRules, cards: ShopId[] = [], now = Date.now()): Map<ShopId, LivePacks> {
   const by = new Map<ShopId, { off: number; pack: LivePack; at: string }[]>()
   for (const f of found) {
     const shop = shopBy[f.shop]
@@ -73,7 +110,9 @@ export function readFound(i: Ingredient, found: Found[], halal: HalalRules): Map
     // Ten times the usual price for the size means we've matched the wrong thing.
     const near = i.packs.length ? i.packs.reduce((a, b) => (Math.abs(Math.log(b.size / s.size)) < Math.abs(Math.log(a.size / s.size)) ? b : a)) : null
     if (near) { const k = f.price / s.size / (estimate(i, near, shop) / near.size); if (k > 3.2 || k < 0.28) continue }
-    const pack: LivePack = { name: f.name, size: s.size, label: s.label, price: f.price, ...(f.url ? { url: f.url } : {}), ...(f.code ? { code: f.code } : {}), ...(f.card ? { card: true as const } : {}) }
+    const offer = stillOn(f, now) ? { offer: f.offer!, ...(f.until ? { until: f.until } : {}) } : null
+    const pack: LivePack = { name: f.name, size: s.size, label: s.label, price: f.price, ...(f.url ? { url: f.url } : {}), ...(f.code ? { code: f.code } : {}), ...(f.day ? { day: f.day } : {}), ...offer }
+    if (offer && cards.includes(f.shop)) { pack.price = offer.offer; pack.full = f.price; delete pack.offer }
     const list = by.get(f.shop) ?? []
     if (!list.length) by.set(f.shop, list)
     list.push({ off, pack, at: f.at })

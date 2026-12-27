@@ -5,6 +5,7 @@ A weekly dinner planner for one household. It picks seven different dinners, wor
 - 281 dinners, all halal-friendly, with limits on how often beef or anything else comes up and no repeats for weeks
 - Several shops at once: Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Lidl, Waitrose, M&S, Ocado, Co-op, Iceland and a halal butcher
 - About 66,000 real products to search and pick from
+- Clubcard, Nectar and other loyalty prices, each marked with its card’s badge
 - One plan shared between phones, scrambled so the server can’t read it
 - Works without signal, and adds to the home screen like an app
 
@@ -23,16 +24,22 @@ From a computer, `npm ci` and `npm run deploy` do the same thing.
 
 The files also work on any plain web host, without sharing, live prices or reading recipes from links.
 
-## Turn on live prices
+## Prices
 
-Until this is set up, prices are estimates, shown in grey. Correct one and the app remembers it.
+Real prices for about 20 everyday things, such as milk, eggs, onions and rice, arrive each morning from Tesco, Sainsbury’s, Asda and Aldi, loyalty prices included. That needs no setting up. Everything else is an estimate, shown in grey. Correct one and the app remembers it.
 
-1. Make a free account with [Grocery Stats](https://grocerystats.com/) and copy its API key.
+To look up most of the rest, at Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Waitrose and Ocado:
+
+1. Make a free account with [Grocery Stats](https://grocerystats.com/signin) and create an API key. It doesn’t ask for a bank card.
 2. In Cloudflare, open the `whippit` Worker, then **Settings → Variables and Secrets → Add**. Choose **Secret**, name it `PRICE_KEY`, paste the key and deploy.
 
-Opening a shopping list then looks up its prices, dearest first. Every answer is kept, so nothing is looked up twice in a hurry, and lookups stop at the free monthly limit. To stop sooner, add a variable called `PRICE_LIMIT`.
+Opening a shopping list then looks up its prices, dearest first. Every answer is kept, so nothing is looked up twice in a hurry. The free allowance is about 50 lookups a month, and lookups stop when it’s used up, so there’s never a charge. To stop sooner, add a variable called `PRICE_LIMIT`.
 
-The key stays on the server. Never put it in this repository.
+The key stays on the server. Never put it in this repository. The free account is for private use, so take out a paid one before opening the app to other people.
+
+### Loyalty cards
+
+The app assumes you have the card for each shop you use. Change that under **You → Shops**. Loyalty prices are found by themselves at Tesco and Sainsbury’s, and at Morrisons with a key. Anywhere else, type in the price and mark it as the card’s. Asda Rewards and M&S Sparks pay you back later, so they don’t change a price.
 
 ## Work on it
 
@@ -46,7 +53,7 @@ npm test             # tests
 npm run check        # checks every dinner
 ```
 
-`node scripts/check-household.ts <address>` tests sharing against a running server, and `node scripts/check-prices.ts` tests price lookups against a pretend price service.
+`node scripts/check-household.ts <address>` tests sharing against a running server, and `node scripts/check-prices.ts` tests price lookups and the daily list against a pretend price service.
 
 ### Add or change a dinner
 
@@ -74,7 +81,10 @@ The product lists come from Open Food Facts. The top of `scripts/build-items.ts`
 
 - **Products:** [Open Food Facts](https://world.openfoodfacts.org/), under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/). Shoppers scan them, so there are gaps. `public/items` is shared under the same licence.
 - **Photos:** Flickr photographers, through Open Images, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Every one is credited beside its recipe and in **You → Photo credits**.
+- **Daily prices:** [Yappman Data](https://data.yappman.com/), UK Supermarket Prices: Daily 212-Item Basket, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app matches them to the things in its dinners.
+- **Looked-up prices:** [Grocery Stats](https://grocerystats.com/), with your own key.
 - **Estimated prices:** typical own-brand prices, moved up or down for each shop using Which?’s November 2026 supermarket comparison.
 - **Recipes:** written for this app.
+- **Loyalty badges:** small drawings made for this app, so each card is easy to spot. The cards belong to their shops.
 
 Halal labels and recipes change, so check the pack. This project has no connection with any of the shops it names.

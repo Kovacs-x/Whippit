@@ -27,4 +27,10 @@ export function weekName(w: WeekId, today = new Date()): string {
   const n = weeksBetween(mondayOf(today), w)
   return n === 0 ? 'This week' : n === 1 ? 'Next week' : n === -1 ? 'Last week' : weekRange(w)
 }
+/** "today", "yesterday" or "27 December", with the year only when it's a long way off. */
+export function nearDate(iso: string, now = new Date()): string {
+  const ago = daysBetween(iso, isoDay(now))
+  const d = toDate(iso)
+  return ({ '-1': 'tomorrow', 0: 'today', 1: 'yesterday' } as Record<number, string>)[ago] ?? `${d.getDate()} ${MONTHS[d.getMonth()]}${Math.abs(ago) > 180 ? ` ${d.getFullYear()}` : ''}`
+}
 export const longDate = (iso: string) => { const d = toDate(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}` }

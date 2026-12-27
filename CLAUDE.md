@@ -10,6 +10,8 @@ A dinner planner for one household. The README covers running, hosting and the r
 - **Whole packs.** Totals count what you’d really pay. Leftovers that keep come off next week’s list.
 - **Nothing costs money.** Free hosting, open data, and a price service held to its free allowance. Never read prices off the shops’ own websites, because their terms don’t allow it.
 - **Prices say where they came from:** your correction, then a checked price, then an estimate in grey.
+- **Loyalty prices wear their card’s badge.** They count only when the household has the card and the offer lasts until that week’s shop, and the item always says what it costs without. Asda Rewards and M&S Sparks pay back later, so they have no badge. The badges in `src/ui/badges.tsx` are our own drawings. Don’t copy the shops’ files in.
+- **Keep to the price sources’ terms.** The daily list is CC BY 4.0, so its credit stays on How prices work. Barcodes from Grocery Stats are never kept or shown.
 - **This is its own app.** Never use Whipp’s name, logo, recipes, photos or wording.
 - **The repository may be public.** No keys, and nothing about the household.
 
@@ -18,7 +20,7 @@ A dinner planner for one household. The README covers running, hosting and the r
 - `src/lib` is plain logic with no screen code: planner, basket, prices, diet, matching, stock. Tests are in `tests`.
 - `src/state` keeps everything as `key: value` pairs where the newest change wins. That’s how phones agree after being offline. Keys starting `~` stay on one device.
 - `src/ui` is the screens, `src/styles.css` the design. Colours are variables at the top, for light and dark.
-- `worker` is the server: `household.ts` passes scrambled changes between phones, `prices.ts` looks prices up and keeps them, `recipe.ts` reads a recipe from a link. Free servers get very little processing time, so phones do the heavy work.
+- `worker` is the server: `household.ts` passes scrambled changes between phones, `prices.ts` looks prices up and keeps them, `sources.ts` reads what the price services send, `recipe.ts` reads a recipe from a link. Free servers get very little processing time, so phones do the heavy work.
 - `src/lib/match.ts` decides whether a product is the ingredient itself. Product search, live prices and “may not have it” all use it. If a shop calls something by another name, add it to `LOOK`.
 - `src/data/brands.json` and `ranges.json` are generated from `public/items`. Don’t edit them by hand.
 
