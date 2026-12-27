@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers'
 import list from '../src/data/ingredients.txt'
 import { AT_ONCE, lookAgain, type Found, type Looked, type PriceNews } from '../src/lib/live.ts'
-import { plainEnough, queryFor } from '../src/lib/match.ts'
+import { queryFor } from '../src/lib/match.ts'
 import { parseIngredients } from '../src/lib/parse.ts'
 import type { Ingredient } from '../src/lib/types.ts'
 import type { Env } from './index.ts'
@@ -11,14 +11,15 @@ const HOUR = 36e5
 const DAY = 24 * HOUR
 /** Free allowances are monthly. Counting back over the longest month means we stay inside one whenever it starts. */
 const MONTH = 31 * DAY
+const MOST_KEPT = 120
 
 let known: Map<string, Ingredient> | null = null
 /** Only things the dinners use can be looked up, so nobody can waste the free lookups on anything else. */
-function wanted(id: string): { i: Ingredient; q: string } | null {
+function wanted(id: string): string | null {
   known ??= new Map(parseIngredients(list).map((i) => [i.id, i]))
   const halal = id.startsWith('halal.')
   const i = known.get(halal ? id.slice(6) : id)
-  return i && i.packs.length && (!halal || i.aisle === 'meat') ? { i, q: `${halal ? 'halal ' : ''}${queryFor(i)}` } : null
+  return i && i.packs.length && (!halal || i.aisle === 'meat') ? `${halal ? 'halal ' : ''}${queryFor(i)}` : null
 }
 
 /** Remembers every price that's been looked up, and stops when the free lookups run out. */
@@ -67,7 +68,7 @@ export class Prices extends DurableObject<Env> {
   }
 
   private async fetchOne(id: string, source: Source) {
-    const { i, q } = wanted(id)!
+    const q = wanted(id)!
     const now = Date.now()
     const left = this.left(source)
     const last = this.sql.exec<{ at: number }>('SELECT at FROM looked WHERE id = ?', id).toArray()[0]?.at ?? 0
@@ -76,11 +77,9 @@ export class Prices extends DurableObject<Env> {
     this.sql.exec('INSERT INTO used (at) VALUES (?)', now)
     this.sql.exec('DELETE FROM used WHERE at < ?', now - MONTH)
     try {
-      const found = await source.find(q, this.env)
-      const shops = new Map<string, number>()
-      const kept = found.map((f) => ({ f, off: plainEnough(f.name, i) ?? 9 })).filter((x) => x.off < 9).sort((a, b) => a.off - b.off).map((x) => x.f)
-        .filter((f) => { const n = (shops.get(f.shop) ?? 0) + 1; shops.set(f.shop, n); return n <= 10 })
-      this.sql.exec('INSERT OR REPLACE INTO looked (id, at, body) VALUES (?, ?, ?)', id, Date.now(), JSON.stringify(kept))
+      // Kept as it came. The phone works out which are the thing itself, because free servers get very little time to think.
+      const found = (await source.find(q, this.env)).slice(0, MOST_KEPT)
+      this.sql.exec('INSERT OR REPLACE INTO looked (id, at, body) VALUES (?, ?, ?)', id, Date.now(), JSON.stringify(found))
     } catch (e) {
       const why = e instanceof Refused ? e.why : 'trouble'
       this.sql.exec('INSERT OR REPLACE INTO rest (one, until, why) VALUES (1, ?, ?)', Date.now() + (why === 'trouble' ? 10 * 60_000 : why === 'key' ? HOUR : 12 * HOUR), why)

@@ -128,15 +128,19 @@ export function itemsFor(list: ShopItem[], i: Wanted, o: { halal?: boolean; most
 /** Whether a list shows a shop selling this. */
 export const inRange = (list: ShopItem[], i: Wanted) => { const near = nearFor(i); return list.some((x) => { const off = offBy(x.name, i); return off < 1 || (off < 2 && (!near || near.includes(x.aisle))) }) }
 
-const SHOPS = 'tescos?|asda|sainsburys?|by sainsburys?|morrisons?|aldi|lidl|waitrose(?: and partners| partners)?|m s|marks spencer|marks and spencer|co op|coop|iceland|ocado'
-const RANGES = 'finest|exceptional|the deli|extra special|the best|taste the difference|no ?1|savers|select farms|collection|duchy organic|so organic|essentials?|just essentials(?: by asda)?|smart price|market street|honest value|irresistible|exclusively at tesco|made without|cook with ms|our best ever'
-let starts: RegExp | null = null
+/** Shops and their ranges, as they come out of plain(). "M&S" becomes "m s". */
+const SHOPS = 'tesco,tescos,asda,sainsbury,sainsburys,by sainsburys,morrison,morrisons,aldi,lidl,waitrose,waitrose partners,waitrose and partners,m s,marks spencer,marks and spencer,co op,coop,iceland,ocado,finest,exceptional,extra special,the deli,the best,taste the difference,no1,no 1,savers,select farms,collection,duchy organic,so organic,essential,essentials,just essentials,just essentials by asda,smart price,market street,honest value,irresistible,exclusively at tesco,made without,cook with m s,our best ever'
+let front: Set<string> | null = null
 /** "Tesco Finest Basmati Rice" and "Tilda Basmati Rice" are both basmati rice, so shop and brand names come off the front. */
 export function withoutBrand(name: string): string {
-  starts ??= new RegExp(`^(?:the )?(?:${[SHOPS, RANGES, ...[...BRANDS].sort((a, b) => b.length - a.length).map((b) => b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))].join('|')})(?![a-z0-9]) *`)
-  let s = plain(name).replace(/\s+/g, ' ').trim()
-  for (let n = 0; n < 4; n++) { const t = s.replace(starts, ''); if (t === s || !t) break; s = t }
-  return s
+  front ??= new Set([...SHOPS.split(','), ...BRANDS])
+  let w = plain(name).trim().split(/\s+/)
+  for (let again = true; again;) {
+    again = false
+    const the = w[0] === 'the' ? 1 : 0
+    for (let n = Math.min(5, w.length - 1); n > 0 && !again; n--) if (front.has(w.slice(0, n).join(' ')) || (the && n > 1 && front.has(w.slice(1, n).join(' ')))) { w = w.slice(n); again = true }
+  }
+  return w.join(' ')
 }
 
 /** For a price to be trusted: how close the name is, or null if it's something else. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lookAgain, readFound, type Found } from '../src/lib/live.ts'
+import { lookAgain, readFound, trim, type Found } from '../src/lib/live.ts'
 import { itemSize, queryFor } from '../src/lib/match.ts'
 import { packsAt, priceKey, unsureAt } from '../src/lib/prices.ts'
 import { sizeOf } from '../src/lib/size.ts'
@@ -42,6 +42,11 @@ describe('reading prices', () => {
     expect(itemSize(find('lemon')!, '2l', 'Lemon')).toBeNull()
   })
   it('has something to search for, for everything we sell', () => { for (const id of ['rice', 'onion', 'harissa', 'halloumi']) expect(queryFor(find(id)!).length).toBeGreaterThan(2) })
+  it('keeps only the thing itself, and not too much of it', () => {
+    const lots = Array.from({ length: 14 }, (_, n) => seen('tesco', `Basmati Rice ${n + 1}kg`, n + 1))
+    const kept = trim(find('rice')!, [seen('tesco', 'Rice Pudding 400g', 1), ...lots, seen('aldi', 'Basmati Rice 1kg', 1.2)])
+    expect([kept.length, kept.filter((f) => f.shop === 'tesco').length, kept.some((f) => /pudding/i.test(f.name))]).toEqual([11, 10, false])
+  })
   it('looks less often as the free lookups run down', () => { expect([lookAgain(90, 100), lookAgain(40, 100), lookAgain(5, 100)]).toEqual([10, 21, 45]) })
 })
 

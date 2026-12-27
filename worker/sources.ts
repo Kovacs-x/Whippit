@@ -23,7 +23,8 @@ export interface Source {
 
 /** The service said no, and there's no point asking again straight away. */
 export class Refused extends Error {
-  constructor(readonly why: 'key' | 'trouble' | 'spent') { super(why) }
+  why: 'key' | 'trouble' | 'spent'
+  constructor(why: 'key' | 'trouble' | 'spent') { super(why); this.why = why }
 }
 
 const NAMES: [RegExp, ShopId][] = [

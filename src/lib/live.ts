@@ -46,6 +46,13 @@ export const TOO_OLD = 60
 /** How many days before it's worth looking again. Longer as the free lookups run down. */
 export const lookAgain = (left: number, of: number) => (left > of / 2 ? 10 : left > of / 5 ? 21 : 45)
 
+/** Drops everything that isn't the thing itself, so there's less to keep and share. */
+export function trim(i: Ingredient, found: Found[]): Found[] {
+  const shops = new Map<ShopId, number>()
+  return found.map((f) => ({ f, off: plainEnough(f.name, i) })).filter((x) => x.off !== null && shopBy[x.f.shop]).sort((a, b) => a.off! - b.off!).map((x) => x.f)
+    .filter((f) => { const n = (shops.get(f.shop) ?? 0) + 1; shops.set(f.shop, n); return n <= 10 })
+}
+
 const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosciutto|salami|pepperoni|gelatine|beer|ale|brandy|rum|sherry|wine(?! vinegar)|cider(?! vinegar))\b/i
 
 /**

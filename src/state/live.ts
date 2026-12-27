@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { AT_ONCE, lookAgain, readFound, TOO_OLD, type Found, type LivePacks, type PriceNews } from '../lib/live.ts'
+import { AT_ONCE, lookAgain, readFound, TOO_OLD, trim, type Found, type LivePacks, type PriceNews } from '../lib/live.ts'
 import { ingredientBy } from '../lib/data.ts'
 import { isMeat, shopBy } from '../lib/shops.ts'
 import type { Ingredient } from '../lib/types.ts'
@@ -12,6 +12,7 @@ interface Row { at: number; found: Found[] }
 /** How this device last found the price service. */
 interface Service extends Omit<PriceNews, 'prices'> { at: number }
 
+const plainId = (id: string) => id.replace(/^halal\./, '')
 const idOf = (i: Ingredient) => (prefs().halal.on && isMeat(i) ? `halal.${i.id}` : i.id)
 export const rowOf = (i: Ingredient) => store.get<Row>(`live:${idOf(i)}`)
 export const service = (): Service | undefined => store.get<Service>('~:live')
@@ -21,7 +22,7 @@ export const livePacks = memo(() => [store.rev('live'), prefs().halal], (): Map<
   const m = new Map<string, LivePacks>()
   const old = new Date(Date.now() - TOO_OLD * DAY).toISOString()
   for (const [id, row] of store.all<Row>('live')) {
-    const i = ingredientBy.get(id.replace(/^halal\./, ''))
+    const i = ingredientBy.get(plainId(id))
     if (i && idOf(i) === id) for (const [shop, packs] of readFound(i, row.found.filter((f) => f.at > old), prefs().halal)) m.set(`${shop}:${i.id}`, packs)
   }
   return m
@@ -45,7 +46,7 @@ async function ask(look?: string[]): Promise<PriceNews | null> {
 function take(news: PriceNews) {
   const { prices, ...rest } = news
   store.set('~:live', { ...rest, at: Date.now() } satisfies Service)
-  store.write(Object.fromEntries(prices.filter(([id, at]) => at > (store.get<Row>(`live:${id}`)?.at ?? 0)).map(([id, at, found]) => [`live:${id}`, { at, found } satisfies Row])))
+  store.write(Object.fromEntries(prices.flatMap(([id, at, found]) => { const i = ingredientBy.get(plainId(id)); return i && at > (store.get<Row>(`live:${id}`)?.at ?? 0) ? [[`live:${id}`, { at, found: trim(i, found) } satisfies Row]] : [] })))
 }
 
 /** Finds out whether prices can be looked up. Once a day is plenty. */

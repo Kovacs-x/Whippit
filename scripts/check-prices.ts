@@ -48,7 +48,7 @@ async function everyday() {
     ok('says it’s on, with 6 lookups', first.on && first.left === 6 && first.of === 6 && !s.asked.length, first)
     const a = await s.look(['rice', 'chickpeas'])
     ok('looks up two things', a.news.prices.length === 2 && a.news.left === 4, a.news)
-    ok('keeps the shops we know and drops what isn’t the thing itself', a.news.prices[0][2].map((f) => f.shop).sort().join() === 'aldi,tesco', a.news.prices[0])
+    ok('keeps the shops we know, and no others', [...new Set(a.news.prices[0][2].map((f) => f.shop))].sort().join() === 'aldi,tesco', a.news.prices[0])
     ok('sends the key to the price service', s.asked.every((q) => !q.startsWith('NO KEY')), s.asked)
     const b = await s.look(['rice', 'chickpeas'])
     ok('remembers them, and doesn’t ask again', b.news.prices.length === 2 && b.news.left === 4 && s.asked.length === 2, s.asked)
