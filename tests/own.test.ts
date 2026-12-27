@@ -67,6 +67,11 @@ describe('pasted recipes', () => {
     expect(recipe.steps[0]).toBe('Fry the turkey rashers for 5 minutes, until crisp.')
     expect([recipe.title, ...recipe.steps, ...recipe.lines.map((l) => l.text)].some(notHalal)).toBe(false)
   })
+  it('change what the method calls them too', () => {
+    const { recipe } = makeHalal({ ...r, steps: ['Add the wine and bubble for 2 minutes.', 'Finish with the bacon and a splash of red wine vinegar.'] }, find)
+    expect(makeHalal({ ...r, title: 'Sausage pasta' }, find).recipe.title).toBe('Beef sausage pasta')
+    expect(recipe.steps).toEqual(['Add the stock and bubble for 2 minutes.', 'Finish with the turkey rashers and a splash of red wine vinegar.'])
+  })
   it('turn times into timers', () => {
     expect(plainStep('Fry for 5 minutes, then rest for 1 hour.').filter((p) => p.t === 'timer')).toEqual([{ t: 'timer', secs: 300, label: '5 minutes' }, { t: 'timer', secs: 3600, label: '1 hour' }])
   })

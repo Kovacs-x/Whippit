@@ -1,3 +1,4 @@
+import { shelfName } from '../lib/format.ts'
 import type { Ingredient, MainGroup, Recipe } from '../lib/types.ts'
 import { INGREDIENTS, ingredientBy, RECIPES } from '../lib/data.ts'
 import { fitRecipe, groupOf, isFit, type Fit } from '../lib/diet.ts'
@@ -315,14 +316,16 @@ export function toFreeze(week: WeekId): { ing: Ingredient; night: Night; bought:
   return nightsOf(week).flatMap((night) => (night.past ? [] : night.recipe?.lines ?? []).flatMap((l) => {
     const t = ticks.get(l.id)
     const ing = findIng(l.id)
-    return t && ing?.freezes && (ing.aisle === 'meat' || ing.aisle === 'fish') && daysBetween(t.at, night.date) > ing.keeps ? [{ ing, night, bought: t.at }] : []
+    if (!t || !ing?.freezes || (ing.aisle !== 'meat' && ing.aisle !== 'fish') || daysBetween(t.at, night.date) <= ing.keeps) return []
+    // A frozen bag is already where it should be.
+    return ing.packs.some((p) => /frozen/.test(p.label) && t.q > 0 && t.q % p.size === 0) ? [] : [{ ing, night, bought: t.at }]
   }))
 }
 /** What to take out of the freezer tonight. */
 export function toThaw(): { what: string; night: Night }[] {
   const tomorrow = addDays(todayIso(), 1)
   const week = mondayOf(tomorrow)
-  const fresh = toFreeze(week).filter((x) => x.night.date === tomorrow).map((x) => ({ what: x.ing.many, night: x.night }))
+  const fresh = toFreeze(week).filter((x) => x.night.date === tomorrow).map((x) => ({ what: shelfName(x.ing), night: x.night }))
   const again = nightsOf(week).filter((n) => n.date === tomorrow && n.from?.recipe && n.day - n.from.day > 2).map((night) => ({ what: 'leftovers', night }))
   return [...fresh, ...again]
 }

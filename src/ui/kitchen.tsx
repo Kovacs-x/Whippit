@@ -3,7 +3,6 @@ import { Plus, Refrigerator, Search, X } from 'lucide-react'
 import type { Ingredient } from '../lib/types.ts'
 import { INGREDIENTS } from '../lib/data.ts'
 import { amountOf, title } from '../lib/format.ts'
-import { addWeeks } from '../lib/weeks.ts'
 import { findIng, kitchenAt, thisWeek, ticksOf, todayIso } from '../state/house.ts'
 import { setStock } from '../state/actions.ts'
 import { prefs } from '../state/prefs.ts'
@@ -30,7 +29,7 @@ export function KitchenPage() {
       <main id="main" className="stack">
         <div className="row"><Button look="deep" small icon={Plus} onClick={() => setAdd(true)}>Add something</Button><To to="/you/cupboard" className="btn quiet small">Oils, spices and basics</To></div>
         {rows.length ? <>{list('Use soon', soon)}{list('Keeps longer', later)}</> : <Empty icon={Refrigerator} title="Nothing counted yet"><p className="soft">Tick things off as you shop and we’ll work out what’s left each week. Or add what you’ve got now.</p></Empty>}
-        <p className="soft small-text">Worked out from what you’ve bought and cooked, up to {week < addWeeks(week, 1) ? 'today' : 'now'}. Correct anything that’s wrong.</p>
+        <p className="soft small-text">Worked out from what you’ve bought and cooked, up to today. Correct anything that’s wrong.</p>
       </main>
       {add && <AddStock onClose={() => setAdd(false)} />}
     </div>

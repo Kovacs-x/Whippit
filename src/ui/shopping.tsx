@@ -1,7 +1,7 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { Amphora, ArrowLeftRight, Beef, Carrot, Check, ChevronDown, ChevronLeft, ChevronRight, Cookie, Croissant, CupSoda, ExternalLink, Fish, Info, ListChecks, Milk, Pencil, Pizza, Plus, Printer, Repeat, Search, Share2, ShoppingBasket, Snowflake, Soup, Store, Trash2, Wheat, type LucideIcon } from 'lucide-react'
 import type { Aisle, Ingredient, Pack } from '../lib/types.ts'
-import { amountOf, money, title, weight } from '../lib/format.ts'
+import { amountOf, andList, money, shelfName, title, weight } from '../lib/format.ts'
 import { CHECK } from '../lib/method.ts'
 import { hasItems, ITEM_AISLES, loadItems, searchItems, sizeText, type ShopItem } from '../lib/items.ts'
 import { ANY_SIZE, packsAt, type PackChoice, type ShopPack } from '../lib/prices.ts'
@@ -32,23 +32,27 @@ function sayPack(pack: Pack & { product?: string }, count = 1): string {
   if (/^\d/.test(pack.label)) return count > 1 ? `${count} × ${pack.label}` : pack.label
   return `${count} ${count > 1 ? plural(pack.label) : pack.label}`
 }
-/** What a shop calls it, where that isn't what a cook calls it. */
-const ON_SHELF: Record<string, string> = {
-  garlic: 'garlic', celery: 'celery', broccoli: 'broccoli', fennel: 'fennel', lemongrass: 'lemongrass', bread: 'crusty bread', 'gf-bread': 'gluten-free bread', yeast: 'fast-action yeast', 'beef-pepperoni': 'beef pepperoni',
-  'chicken-thigh-bone': 'bone-in chicken thighs', 'lamb-shoulder': 'lamb shoulder', 'puff-pastry': 'ready-rolled puff pastry', shortcrust: 'ready-rolled shortcrust pastry', anchovy: 'anchovies', 'squash': 'butternut squash', lettuce: 'little gem lettuce',
-}
-export const itemName = (i: Ingredient, halal: boolean) => { const n = ON_SHELF[i.id] ?? i.many; return title(halal && isMeat(i) && !/halal/.test(n) ? `halal ${n}` : n) }
+export const itemName = (i: Ingredient, halal: boolean) => { const n = shelfName(i); return title(halal && isMeat(i) && !/halal/.test(n) ? `halal ${n}` : n) }
 /** The exact product if you've picked one, otherwise what to look for. */
 const rowName = (x: ListItem, halal: boolean) => { const p = x.choice?.packs[0].pack.product; return p ? title(p) : itemName(x.ing, halal) }
 const sourceText = (p: Pick<ShopPack, 'source' | 'at'>) => (p.source === 'you' ? `Your price${p.at ? `, ${longDate(p.at)}` : ''}` : p.source === 'live' ? `Checked ${p.at ? longDate(p.at) : 'online'}` : 'Our estimate')
 const needText = (i: Ingredient, qty: number) => { const a = amountOf(i, qty, i.unit === 'ea' ? 'ea' : i.unit, prefs().units); return i.unit === 'ea' && !i.packs.length ? '' : a.amount }
+
+/** Ticked things move to the trolley, so someone using a keyboard needs putting on the next one. */
+function keepPlace(e: MouseEvent<HTMLElement>) {
+  if (e.detail) return
+  const all = [...document.querySelectorAll<HTMLElement>('.aisles .tick-btn')]
+  const at = all.indexOf(e.currentTarget)
+  const next = all[at + 1] ?? all[at - 1]
+  setTimeout(() => (next?.isConnected ? next : document.querySelector<HTMLElement>('.page-head h1'))?.focus(), 50)
+}
 
 function Row({ x, onOpen, onTick }: { x: ListItem; onOpen: () => void; onTick: () => void }) {
   const p = prefs()
   const days = [...new Set(x.uses.map((u) => Number(u.slot[0])))].sort()
   return (
     <li className={cx('buy', x.tick && 'done')}>
-      <button type="button" className="tick-btn" role="checkbox" aria-checked={!!x.tick} aria-label={`${x.ing.many}: ${x.tick ? 'bought' : 'not bought yet'}`} onClick={onTick}><span className="tick" aria-hidden>{x.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
+      <button type="button" className="tick-btn" role="checkbox" aria-checked={!!x.tick} aria-label={`${x.ing.many}: ${x.tick ? 'bought' : 'not bought yet'}`} onClick={(e) => { keepPlace(e); onTick() }}><span className="tick" aria-hidden>{x.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
       <button type="button" className="buy-body" onClick={onOpen}>
         <span className="grow"><b>{rowName(x, p.halal.on)}</b><span className="soft small-text block">{[x.short ? `${needText(x.ing, x.short)} more` : x.choice && packText(x.choice), days.length < 5 ? days.map((d) => DAYS_SHORT[d]).join(', ') : 'most nights'].filter(Boolean).join(' · ')}</span></span>
         {x.cost > 0 ? <Price n={x.cost} className={x.choice?.packs[0].pack.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft small-text">No price</span>}
@@ -60,7 +64,7 @@ function Row({ x, onOpen, onTick }: { x: ListItem; onOpen: () => void; onTick: (
 function ExtraRow({ e, week, shop, onEdit }: { e: Extra & { id: string; tick?: Tick }; week: WeekId; shop: ShopId; onEdit: () => void }) {
   return (
     <li className={cx('buy', e.tick && 'done')}>
-      <button type="button" className="tick-btn" role="checkbox" aria-checked={!!e.tick} aria-label={`${e.name}: ${e.tick ? 'bought' : 'not bought yet'}`} onClick={() => tickExtra(week, e, shop)}><span className="tick" aria-hidden>{e.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
+      <button type="button" className="tick-btn" role="checkbox" aria-checked={!!e.tick} aria-label={`${e.name}: ${e.tick ? 'bought' : 'not bought yet'}`} onClick={(ev) => { keepPlace(ev); tickExtra(week, e, shop) }}><span className="tick" aria-hidden>{e.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
       <button type="button" className="buy-body" onClick={onEdit}><span className="grow"><b>{e.name}</b><span className="soft small-text block">{[e.note, e.every ? 'every week' : 'you added this'].filter(Boolean).join(' · ')}</span></span>{e.price ? <Price n={e.price} /> : <span className="soft small-text">No price</span>}</button>
     </li>
   )
@@ -297,7 +301,7 @@ export function ShoppingPage({ week }: { week: WeekId }) {
             {extras.some((e) => !e.tick) && <Card className="aisle"><h2>Added by you<span>{extras.filter((e) => !e.tick).length}</span></h2><ul>{extras.filter((e) => !e.tick).map((e) => <ExtraRow key={e.id} e={e} week={week} shop={e.shop ?? p.shops[0]} onEdit={() => setAdd(e.id)} />)}</ul></Card>}
           </div>
           {done.length + extras.filter((e) => e.tick).length > 0 && <details className="card aisle folded" open={list.done === list.count}><summary><h2>In the trolley<span>{done.length + extras.filter((e) => e.tick).length}</span></h2><ChevronDown aria-hidden /></summary><ul>{done.map((y) => <Row key={y.id} x={y} onOpen={() => setOpen(y.id)} onTick={() => tick(week, y)} />)}{extras.filter((e) => e.tick).map((e) => <ExtraRow key={e.id} e={e} week={week} shop={e.shop ?? p.shops[0]} onEdit={() => setAdd(e.id)} />)}</ul></details>}
-          {freeze.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Freeze when you get home: {freeze.map((x) => `${x.ing.many} (for ${DAYS[x.night.day]})`).join(', ')}.</p>}
+          {freeze.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Freeze when you get home: {andList(freeze.map((x) => `${shelfName(x.ing)} (for ${DAYS[x.night.day]})`))}.</p>}
           {home.length > 0 && <details className="card aisle folded"><summary><h2>Already at home<span>{home.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{home.map((y) => <li key={y.id} className="buy"><span className="buy-body"><span className="grow"><b>{title(y.ing.many)}</b><span className="soft small-text block">{y.status === 'cupboard' ? 'In the cupboard' : needText(y.ing, y.need) ? `You need ${needText(y.ing, y.need)}` : ''}</span></span><Button look="quiet" small onClick={() => { const undo = y.status === 'cupboard' ? cupboard(y.id, false) : both(alreadyGot(week, y.id, false), setStock(y.id, null, `${week < thisWeek() ? thisWeek() : week}`)); toast(`${title(y.ing.many)} is on the list`, undo) }}>We’re out</Button></span></li>)}</ul></details>}
           {list.spare.length > 0 && <details className="card aisle folded"><summary><h2>Bought but not on the menu<span>{list.spare.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{list.spare.map((y) => <li key={y.ing.id} className="buy"><span className="buy-body"><span className="grow"><b>{title(y.ing.many)}</b><span className="soft small-text block">{weightOrCount(y.ing, y.tick.q)}</span></span><To to={`/discover?with=${y.ing.id}`} className="btn quiet small">Use it up</To></span></li>)}</ul></details>}
           <p className="soft small-text center">{list.used > 0 && <>About {money(list.used)} of this gets eaten this week. </>}Prices in grey are estimates. <To to="/you/prices" className="text-link">How prices work</To></p>

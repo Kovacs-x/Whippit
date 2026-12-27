@@ -22,7 +22,7 @@ export const WAY_NAMES: Record<Way, string> = { usual: 'Oven or hob', air: 'Air 
 const Words = ({ parts, timers = true }: { parts: Said[]; timers?: boolean }) => <>{parts.map((p, k): ReactNode => p.t === 'text' ? p.v : p.t === 'timer' ? (timers ? <button key={k} type="button" className="in-timer" onClick={() => { startTimer(near(parts, k), p.secs); toast(`Timer set for ${p.label}`) }} aria-label={`Start a timer for ${p.label}`}><TimerIcon size={15} strokeWidth={2.4} aria-hidden />{p.label}</button> : p.label) : p.gone ? <s key={k} className="soft">{p.name}</s> : <span key={k}>{p.amount && <b>{p.amount} </b>}{p.amount ? p.name : <span>{p.name}</span>}</span>)}</>
 
 /** A few words of the step, to say what a timer is for. */
-const near = (parts: Said[], k: number) => { const before = sayPlainly(parts.slice(0, k)).split(/[.;]\s/).at(-1)!.trim(); const w = before.replace(/\b(for|and|then|in|the|with)$/i, '').trim().split(' '); return title(w.slice(0, 6).join(' ')) || 'Timer' }
+const near = (parts: Said[], k: number) => { const before = sayPlainly(parts.slice(0, k).map((q) => (q.t === 'ing' ? { ...q, amount: '' } : q))).split(/[.;]\s/).at(-1)!.trim(); return title(before.split(' ').slice(0, 6).join(' ').replace(/(,|\s+(for|and|then|in|the|with|a|an|on|over|to|until|of|at))+$/i, '').trim()) || 'Timer' }
 
 /** Everything the recipe and cooking screens both need. */
 function useDinner(id: string, week?: WeekId, slot?: string) {
@@ -89,7 +89,7 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
     const words = `${r.title}\nFor ${n}\n\n${lines.join('\n')}\n\n${r.steps.map((s, i) => `${i + 1}. ${sayPlainly(sayStep(s, way, r, written, k, p.units, findIng))}`).join('\n')}`
     try { if (navigator.share) await navigator.share({ title: r.title, text: words }); else { await navigator.clipboard.writeText(words); toast('Recipe copied') } } catch { /* They changed their mind. */ }
   }
-  const say = (l: Recipe['lines'][number]) => { const i = findIng(l.id); const a = i ? amountOf(i, l.qty * k, l.as, p.units) : { amount: '', name: l.label ?? l.id }; return { amount: a.amount, name: l.label ?? (p.halal.on && i && isMeat(i) ? `halal ${a.name}` : a.name) } }
+  const say = (l: Recipe['lines'][number]) => { const i = findIng(l.id); const a = i ? amountOf(i, l.qty * k, l.as, p.units) : { amount: '', name: l.label ?? l.id }; const mine = l.label && ![i?.one, i?.many].includes(l.label.toLowerCase()) ? l.label : undefined; return { amount: a.amount, name: mine ?? (p.halal.on && i && isMeat(i) ? `halal ${a.name}` : a.name) } }
   const cook = `/cook/${id}${week && slot ? `/${week}/${slot}` : ''}`
   return (
     <div className="recipe">
@@ -187,7 +187,7 @@ export function CookPage({ id, week, slot }: { id: string; week?: WeekId; slot?:
         <p className="say"><Words parts={parts} /></p>
         {using.length > 0 && <ul className="using" aria-label="For this step">{using.map((q) => <li key={q.name}><b>{q.amount}</b> {q.name}</li>)}</ul>}
       </div>
-      <footer><Button look="line" icon={ArrowLeft} disabled={at === 0} onClick={() => move(at - 1)}>Back</Button>{last ? <Button icon={Check} onClick={() => { setAt(0); back(`/recipe/${id}`); toast('Enjoy your dinner') }}>All done</Button> : <Button icon={ArrowRight} onClick={() => move(at + 1)}>Next</Button>}</footer>
+      <footer><Button look="line" icon={ArrowLeft} disabled={at === 0} onClick={() => move(at - 1)}>Back</Button>{last ? <Button icon={Check} onClick={() => { setAt(0); back(`/recipe/${id}`); setTimeout(() => toast('Enjoy your dinner'), 250) }}>All done</Button> : <Button icon={ArrowRight} onClick={() => move(at + 1)}>Next</Button>}</footer>
     </main>
   )
 }

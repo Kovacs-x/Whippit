@@ -3,7 +3,7 @@ import { Check, ChevronLeft, Minus, Plus, X, type LucideIcon } from 'lucide-reac
 import type { Recipe } from '../lib/types.ts'
 import { shopBy, type ShopId } from '../lib/shops.ts'
 import { money } from '../lib/format.ts'
-import { back, go, href, openLayer } from './nav.ts'
+import { back, go, here, href, openLayer, usePath } from './nav.ts'
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 
@@ -17,8 +17,8 @@ export function IconButton({ icon: Icon, label, on, className, size = 21, ...res
 }
 
 /** A link inside the app that still opens properly in a new tab. */
-export function To({ to, className, children, label, replace }: { to: string; className?: string; children: ReactNode; label?: string; replace?: boolean }) {
-  return <a href={href(to)} className={className} aria-label={label} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(to, replace) }}>{children}</a>
+export function To({ to, className, children, label, replace, twin }: { to: string; className?: string; children: ReactNode; label?: string; replace?: boolean; /** The same link again, on a photo, so keyboards and screen readers can pass it by. */ twin?: boolean }) {
+  return <a href={href(to)} className={className} aria-label={label} tabIndex={twin ? -1 : undefined} aria-hidden={twin || undefined} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(to, replace) }}>{children}</a>
 }
 
 export function Toggle({ on, onChange, label, about }: { on: boolean; onChange: (v: boolean) => void; label: string; about?: ReactNode }) {
@@ -125,21 +125,23 @@ export const Card = ({ children, className, style }: { children: ReactNode; clas
 
 // ---- Short messages at the bottom, with Undo ----
 
-interface Toast { id: number; text: string; undo?: () => void; name: string }
+interface Toast { id: number; text: string; undo?: () => void; name: string; path: string }
 let toasts: Toast[] = []
 let next = 1
 const listeners = new Set<() => void>()
 const setToasts = (t: Toast[]) => { toasts = t; listeners.forEach((f) => f()) }
 export function toast(text: string, undo?: () => void, name = 'Undo') {
   const id = next++
-  setToasts([{ id, text, undo, name }])
+  setToasts([{ id, text, undo, name, path: here() }])
   setTimeout(() => setToasts(toasts.filter((t) => t.id !== id)), name !== 'Undo' ? 20_000 : undo ? 7000 : 3500)
 }
 export function Toasts() {
   const list = useSyncExternalStore((f) => { listeners.add(f); return () => { listeners.delete(f) } }, () => toasts)
+  const path = usePath()
   return (
     <div className="toasts" role="status" aria-live="polite">
-      {list.map((t) => <div key={t.id} className="toast"><span>{t.text}</span>{t.undo && <button type="button" onClick={() => { t.undo!(); setToasts(toasts.filter((x) => x.id !== t.id)) }}>{t.name}</button>}</div>)}
+      {/* An old Undo mustn't sit on top of the next page's buttons. */}
+      {list.filter((t) => t.name !== 'Undo' || t.path === path).map((t) => <div key={t.id} className="toast"><span>{t.text}</span>{t.undo && <button type="button" onClick={() => { t.undo!(); setToasts(toasts.filter((x) => x.id !== t.id)) }}>{t.name}</button>}</div>)}
     </div>
   )
 }

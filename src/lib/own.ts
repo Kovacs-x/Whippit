@@ -190,6 +190,8 @@ export const SWITCHES: { test: RegExp; id: string | null; say: string }[] = [
   { test: /\b(?:dry |full-bodied |good )*red wine\b(?! vinegar)/gi, id: 'beef-stock', say: 'beef stock' },
   { test: /\b(?:dry |medium )*(?:white wine|vermouth|cooking wine)\b(?! vinegar)|\b(?:dry |medium )?sherry\b(?! vinegar)|\bmarsala\b|\bmadeira\b/gi, id: 'chicken-stock', say: 'chicken stock' },
   { test: /\b(?:shaoxing(?: rice)? wine|shaohsing(?: rice)? wine|chinese (?:rice|cooking) wine|rice wine(?! vinegar)|mirin|sake)\b/gi, id: 'rice-vinegar', say: 'rice vinegar' },
+  // Methods often just say "add the wine".
+  { test: /\bwine\b(?! vinegar| glass)/gi, id: 'chicken-stock', say: 'stock' },
   { test: /\b(?:beer|ale|stout|lager|guinness|dry cider|cider(?! vinegar))\b/gi, id: 'beef-stock', say: 'beef stock' },
   { test: /\b(?:brandy|cognac|rum|vodka|whisky|whiskey|bourbon|calvados|liqueur|tequila|port wine|ruby port)\b/gi, id: null, say: '' },
 ]
@@ -201,7 +203,11 @@ export interface Switched { recipe: OwnRecipe; changes: { from: string; to: stri
 /** Changes pork and alcohol to something halal, in the ingredients and in the method. */
 export function makeHalal(r: OwnRecipe, find: Find): Switched {
   const changes: Switched['changes'] = []
-  const swapText = (t: string) => SWITCHES.reduce((x, s) => x.replace(s.test, (m) => (s.say ? (/^[A-Z]/.test(m) ? s.say.charAt(0).toUpperCase() + s.say.slice(1) : s.say) : 'stock')), t)
+  const swapText = (t: string) => SWITCHES.reduce((x, s) => x.replace(s.test, (m) => {
+    // "Sausage pasta" becomes "beef sausage pasta", not "beef sausages pasta".
+    const say = (/sausage$/i.test(m) ? s.say.replace(/sausages$/, 'sausage') : s.say) || 'stock'
+    return /^[A-Z]/.test(m) ? say.charAt(0).toUpperCase() + say.slice(1) : say
+  }), t)
   const lines: OwnLine[] = []
   for (const l of r.lines) {
     const hit = SWITCHES.find((s) => { s.test.lastIndex = 0; return s.test.test(l.text) })

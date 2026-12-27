@@ -5,10 +5,10 @@ import { GROUP_NAMES, GROUPS } from '../lib/diet.ts'
 import { hasItems } from '../lib/items.ts'
 import { shopBy } from '../lib/shops.ts'
 import { TASTES } from '../lib/tastes.ts'
-import { isoDay } from '../lib/weeks.ts'
 import { shopsOf, staples, inCupboard } from '../state/house.ts'
 import { prefs, type Prefs } from '../state/prefs.ts'
-import { store, type Cells } from '../state/store.ts'
+import { restoreBackup, saveBackup } from '../state/backup.ts'
+import { store } from '../state/store.ts'
 import { saving, wipeAll } from '../state/disk.ts'
 import { householdCode, leaveHousehold, useSync } from '../state/sync.ts'
 import { ALLERGENS, UnitsPanel } from './panels.tsx'
@@ -16,6 +16,7 @@ import { Button, Card, Dot, PageHead, Segments, Sheet, To, toast } from './kit.t
 import { STEPS } from './setup.tsx'
 import { InstallCard, installed } from './install.tsx'
 import { go } from './nav.ts'
+import { clearTimers } from './timers.tsx'
 
 const names = (p: Prefs): Record<string, string> => ({
   shops: shopsOf(p).map((s) => shopBy[s].name).join(', '),
@@ -34,22 +35,8 @@ export function applyTheme() { const t = theme(); const r = document.documentEle
 
 function Backup() {
   const file = useRef<HTMLInputElement>(null)
-  const save = () => {
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'whippit', at: new Date().toISOString(), cells: store.dump() })], { type: 'application/json' }))
-    a.download = `whippit-${isoDay(new Date())}.json`
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000)
-  }
-  const load = async (f: File) => {
-    try {
-      const d = JSON.parse(await f.text()) as { app?: string; cells?: Cells }
-      if (d.app !== 'whippit' || !d.cells || typeof d.cells !== 'object') throw new Error('other')
-      const before = store.write(Object.fromEntries(Object.entries(d.cells).filter(([k, c]) => /^[a-z]+(:|$)/.test(k) && c && typeof c === 'object' && 'v' in c).map(([k, c]) => [k, c.v])))
-      toast('Backup restored', () => { store.write(before) })
-    } catch { toast('That isn’t a Whippit backup') }
-  }
-  return <><li><button type="button" onClick={save}><Download aria-hidden /><span className="grow">Save a backup</span></button></li><li><button type="button" onClick={() => file.current?.click()}><Upload aria-hidden /><span className="grow">Restore a backup</span></button><input ref={file} type="file" accept="application/json,.json" className="sr" tabIndex={-1} aria-label="Backup file" onChange={(e) => { const f = e.target.files?.[0]; if (f) void load(f); e.target.value = '' }} /></li></>
+  const load = async (f: File) => { const undo = await restoreBackup(f); if (undo) toast('Backup restored', undo); else toast('That isn’t a Whippit backup') }
+  return <><li><button type="button" onClick={saveBackup}><Download aria-hidden /><span className="grow">Save a backup</span></button></li><li><button type="button" onClick={() => file.current?.click()}><Upload aria-hidden /><span className="grow">Restore a backup</span></button><input ref={file} type="file" accept="application/json,.json" className="sr" tabIndex={-1} aria-label="Backup file" onChange={(e) => { const f = e.target.files?.[0]; if (f) void load(f); e.target.value = '' }} /></li></>
 }
 
 export function YouPage() {
@@ -75,7 +62,7 @@ export function YouPage() {
         {!installed() && <InstallCard />}
         {saving === 'unsaved' && <p className="warn">This browser isn’t letting us save, so changes will be lost when you close it. Private windows often do this.</p>}
       </main>
-      {sure && <Sheet title="Start again?" onClose={() => setSure(false)} foot={<><Button look="quiet" onClick={() => setSure(false)}>Keep it</Button><Button look="danger" onClick={() => { leaveHousehold(); void wipeAll().then(() => { setSure(false); applyTheme(); go('/', true) }) }}>Delete everything</Button></>}><p>This deletes your plans, lists, prices and settings from this phone.{householdCode() ? ' The rest of the household keeps theirs.' : ' Save a backup first if you might want them.'}</p></Sheet>}
+      {sure && <Sheet title="Start again?" onClose={() => setSure(false)} foot={<><Button look="quiet" onClick={() => setSure(false)}>Keep it</Button><Button look="danger" onClick={() => { leaveHousehold(); clearTimers(); void wipeAll().then(() => { setSure(false); applyTheme(); go('/', true) }) }}>Delete everything</Button></>}><p>This deletes your plans, lists, prices and settings from this phone.{householdCode() ? ' The rest of the household keeps theirs.' : ' Save a backup first if you might want them.'}</p></Sheet>}
     </div>
   )
 }

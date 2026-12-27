@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, ChevronLeft, Share, Users } from 'lucide-react'
+import { ArrowRight, ChevronLeft, Share, Upload, Users } from 'lucide-react'
 import { RECIPES } from '../lib/data.ts'
+import { restoreBackup } from '../state/backup.ts'
 import { firstWeek, planWeek } from '../state/house.ts'
 import { prefs, setPrefs, type Prefs } from '../state/prefs.ts'
-import { Button, IconButton, Logo } from './kit.tsx'
+import { Button, IconButton, Logo, toast } from './kit.tsx'
 import { BudgetPanel, CupboardPanel, FoodPanel, KitPanel, NightsPanel, PeoplePanel, ShopsPanel, TastesPanel, VarietyPanel } from './panels.tsx'
 import { back, go } from './nav.ts'
 import { installed, onIphone } from './install.tsx'
@@ -24,6 +25,11 @@ export const STEPS: Step[] = [
 
 const PLATES = ['lamb-kofta', 'shakshuka', 'miso-salmon', 'chicken-shawarma', 'prawn-paella', 'halloumi-traybake', 'beef-lasagne', 'pad-thai', 'butter-chicken', 'lahmacun', 'fattoush-chicken', 'veggie-chilli']
 export function Welcome() {
+  const load = async (f: File) => {
+    if (!(await restoreBackup(f))) return toast('That isn’t a Whippit backup')
+    if (prefs().ready) go('/plan', true)
+    toast('Backup restored')
+  }
   const have = PLATES.filter((id) => RECIPES.some((r) => r.id === id))
   const show = [...have, ...RECIPES.map((r) => r.id).filter((id) => !have.includes(id))].slice(0, 9)
   return (
@@ -35,6 +41,7 @@ export function Welcome() {
         <p>A week of dinners that don’t repeat themselves, and one shopping list priced across your shops.</p>
         <Button icon={ArrowRight} wide onClick={() => go('/setup/shops')}>Set up our kitchen</Button>
         <Button look="line" icon={Users} wide onClick={() => go('/join')}>Join someone’s household</Button>
+        <label className="text-link restore"><Upload size={17} aria-hidden /> Restore a backup<input type="file" accept="application/json,.json" className="sr" onChange={(e) => { const f = e.target.files?.[0]; if (f) void load(f); e.target.value = '' }} /></label>
         {onIphone() && !installed() && <p className="hint"><Share size={17} aria-hidden /> On an iPhone, add Whippit to your Home Screen first and set it up from there. Press Share, then Add to Home Screen.</p>}
       </div>
     </main>

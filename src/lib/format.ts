@@ -16,7 +16,7 @@ export function nice(n: number): string {
   return `${whole || ''}${best[1]}`
 }
 
-export const money = (n: number) => (n < 0 ? '−' : '') + '£' + Math.abs(n).toFixed(2)
+export const money = (n: number) => { const a = Math.abs(n); return (n < 0 ? '−' : '') + (a > 0.004 && a < 0.995 ? `${Math.round(a * 100)}p` : `£${a.toFixed(2)}`) }
 export const roughMoney = (n: number) => '£' + Math.round(n)
 
 function grams(n: number, units: Units): string {
@@ -62,10 +62,12 @@ export function amountOf(i: Ingredient, qty: number, as: Line['as'], units: Unit
     if (i.eachName === 'nest') return { amount: `${nice(n)} ${plural(n, 'nest')}`, name: i.many }
     return { amount: `${nice(n)} × ${weight(i.each, i.unit, units)} ${plural(n, i.eachName)}`, name: i.many }
   }
-  if (as === 'ea' && i.each) { const n = qty / i.each; return { amount: nice(n), name: i.many } }
+  if (as === 'ea' && i.each) { const n = qty / i.each; return { amount: nice(n), name: n > 1.01 ? i.many : i.one } }
   return { amount: weight(qty, i.unit, units), name: i.many }
 }
 
+/** "a", "a and b", "a, b and c". */
+export const andList = (s: string[]) => (s.length < 2 ? s.join('') : `${s.slice(0, -1).join(', ')} and ${s.at(-1)}`)
 export const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export function timeText(mins: number): string {
@@ -77,3 +79,10 @@ export function timeText(mins: number): string {
 
 export const celsiusToF = (c: number) => Math.round((c * 9) / 5 / 5 + 32 / 5) * 5
 export const gasMark = (c: number) => { const g = Math.round((c - 121) / 13.9); return g < 1 ? '½' : String(Math.min(9, g)) }
+
+/** What a shop calls it, where that isn't what a cook calls it. */
+const ON_SHELF: Record<string, string> = {
+  garlic: 'garlic', celery: 'celery', broccoli: 'broccoli', fennel: 'fennel', lemongrass: 'lemongrass', bread: 'crusty bread', 'gf-bread': 'gluten-free bread', yeast: 'fast-action yeast', 'beef-pepperoni': 'beef pepperoni',
+  'chicken-thigh-bone': 'bone-in chicken thighs', 'lamb-shoulder': 'lamb shoulder', 'puff-pastry': 'ready-rolled puff pastry', shortcrust: 'ready-rolled shortcrust pastry', anchovy: 'anchovies', 'squash': 'butternut squash', lettuce: 'little gem lettuce',
+}
+export const shelfName = (i: Pick<Ingredient, 'id' | 'many'>) => ON_SHELF[i.id] ?? i.many

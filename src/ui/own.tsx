@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUp, ClipboardPaste, ImagePlus, Link2, PenLine, Plus, Tr
 import type { Main } from '../lib/types.ts'
 import { INGREDIENTS } from '../lib/data.ts'
 import { build, guessForm, guessMain, makeHalal, notHalal, readLine, readText, type Found, type OwnRecipe } from '../lib/own.ts'
-import { amountOf, money, title } from '../lib/format.ts'
+import { amountOf, andList, money } from '../lib/format.ts'
 import { costPerHead } from '../lib/nutrition.ts'
 import { toRecipe } from '../lib/own.ts'
 import { book, findIng, shopsOf, wordsList } from '../state/house.ts'
@@ -100,19 +100,19 @@ export function OwnPage({ id }: { id: string }) {
     <div className="editor">
       <PageHead title={fresh ? 'Your dinner' : 'Edit dinner'} up="/saved" />
       <main id="main" className="stack">
-        {swaps.length > 0 && <div className="note"><b>Made halal.</b> {swaps.map((s) => `${title(s.from)} is now ${s.to || 'left out'}`).join('. ')}. Read it through before you cook.</div>}
+        {swaps.length > 0 && <div className="note"><b>Made halal.</b> We {andList([...swaps.filter((s) => s.to !== 'left out').map((s, k) => `${k ? '' : 'swapped '}${s.from} for ${s.to}`), ...swaps.filter((s) => s.to === 'left out').map((s) => `left out the ${s.from}`)])}. Read it through before you cook.</div>}
         {haram && !swaps.length && <div className="note row"><span className="grow">This mentions pork or alcohol.</span><Button look="quiet" small onClick={fixAll}>Make it halal</Button></div>}
         <Card>
           <div className="field"><label htmlFor="o-title">Name</label><input id="o-title" value={r.title} maxLength={90} onChange={(e) => setR({ ...r, title: e.target.value })} /></div>
           <div className="photo-pick">{r.image && <img src={r.image} alt="" />}<label className="btn quiet small"><ImagePlus size={17} aria-hidden />{r.image ? 'Change photo' : 'Add a photo'}<input type="file" accept="image/*" className="sr" onChange={(e) => { const f = e.target.files?.[0]; if (f) shrink(f).then((image) => setR((x) => ({ ...x, image })), () => toast('That photo didn’t open')) }} /></label>{r.image && <Button look="quiet" small icon={X} onClick={() => setR({ ...r, image: undefined })}>Remove</Button>}</div>
           <div className="line"><span className="grow strong">Serves</span><Stepper label="servings" value={r.serves} min={1} max={24} onChange={(serves) => setR({ ...r, serves })} /></div>
           <div className="line"><span className="grow strong">Minutes</span><Stepper label="minutes" value={r.mins} min={5} max={600} step={5} onChange={(mins) => setR({ ...r, mins })} /></div>
-          <h3>Heat</h3><Segments label="Heat" value={r.spice} onChange={(spice) => setR({ ...r, spice })} options={(['None', 'Mild', 'Medium', 'Hot'] as const).map((name, id) => ({ id: id as OwnRecipe['spice'], name }))} />
+          <h2 className="sub">Heat</h2><Segments label="Heat" value={r.spice} onChange={(spice) => setR({ ...r, spice })} options={(['None', 'Mild', 'Medium', 'Hot'] as const).map((name, id) => ({ id: id as OwnRecipe['spice'], name }))} />
           <div className="chips"><Chip on={r.tags.includes('family')} onClick={() => setR({ ...r, tags: r.tags.includes('family') ? r.tags.filter((t) => t !== 'family') : [...r.tags, 'family'] })}>The children like it</Chip><Chip on={r.tags.includes('batch')} onClick={() => setR({ ...r, tags: r.tags.includes('batch') ? r.tags.filter((t) => t !== 'batch') : [...r.tags, 'batch'] })}>Freezes well</Chip></div>
         </Card>
         <Card>
           <div className="field"><label htmlFor="o-ings">Ingredients, one on each line</label><textarea id="o-ings" rows={Math.max(6, rows.split('\n').length + 1)} value={rows} placeholder={'600g chicken thighs\n2 onions, sliced\n1 tin chopped tomatoes'} onChange={(e) => { setRows(e.target.value); setSwaps([]) }} /></div>
-          {lines.length > 0 && <><h3>What we’ll buy</h3><ul className="read">{lines.map((l, k) => { const i = findIng(l.id); const known = i && INGREDIENTS.includes(i); return <li key={k} className={cx(!known && 'soft')}>{known ? <><b>{amountOf(i, l.qty, l.as, p.units).amount}</b> {i.many}</> : <>{l.label} <span className="small-text">(no price yet)</span></>}</li> })}</ul>{each > 0 && <p className="soft small-text">About {money(each)} a portion. If something’s been misread, reword the line, such as “400g tin chickpeas”.</p>}</>}
+          {lines.length > 0 && <><h2 className="sub">What we’ll buy</h2><ul className="read">{lines.map((l, k) => { const i = findIng(l.id); const known = i && INGREDIENTS.includes(i); const a = known && amountOf(i, l.qty, l.as, p.units); return <li key={k} className={cx(!known && 'soft')}>{a ? <><b>{a.amount}</b> {a.name}</> : <>{l.label} <span className="small-text">(no price yet)</span></>}</li> })}</ul>{each > 0 && <p className="soft small-text">About {money(each)} a portion. If something’s been misread, reword the line, such as “400g tin chickpeas”.</p>}</>}
         </Card>
         <Card>
           <h2>Method</h2>

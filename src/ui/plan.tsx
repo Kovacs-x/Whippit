@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ArrowLeftRight, CalendarX2, ChefHat, ChevronLeft, ChevronRight, Clock, CookingPot, Ellipsis, Flame, Heart, Lock, LockOpen, Moon, Plus, RefreshCw, Save, Search, ShoppingBasket, Shuffle, Snowflake, Sparkles, ThumbsDown, Trash2, Utensils, Copy } from 'lucide-react'
 import { GROUP_NAMES, GROUPS, groupOf } from '../lib/diet.ts'
-import { money, timeText } from '../lib/format.ts'
+import { andList, money, timeText } from '../lib/format.ts'
 import { addWeeks, DAYS, DAYS_SHORT, dayDate, weekName, weekRange, type WeekId } from '../lib/weeks.ts'
 import type { MainGroup } from '../lib/types.ts'
 import type { Candidate } from '../lib/planner.ts'
@@ -36,9 +36,9 @@ function Plates({ nights, spin }: { nights: Night[]; spin: number }) {
         const r = n.recipe ?? n.from?.recipe
         return (
           <li key={n.slot} style={{ '--i': n.day } as React.CSSProperties} className={cx(n.today && 'today', n.past && 'past')}>
-            <a href={`#night-${n.slot}`} onClick={(e) => { e.preventDefault(); (document.getElementById(`night-${n.slot}`) ?? document.getElementById('gone-h'))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }) }} aria-label={`${DAYS[n.day]}: ${r ? `${n.from ? 'leftover ' : ''}${r.title}` : n.meal?.off ?? 'nothing planned'}`}>
+            <a href={`#night-${n.slot}`} onClick={(e) => { e.preventDefault(); (document.getElementById(`night-${n.slot}`) ?? document.getElementById('gone-h'))?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }) }}>
               <span className={cx('plate', !r && 'bare')}>{r && <Photo recipe={r} eager />}</span>
-              <span className="day">{DAYS_SHORT[n.day]}</span>
+              <span className="day">{DAYS_SHORT[n.day]}</span><span className="sr">{r ? `${n.from ? 'leftover ' : ''}${r.title}` : n.meal?.off ?? 'nothing planned'}</span>
             </a>
           </li>
         )
@@ -58,17 +58,17 @@ function NightCard({ n, onSwap, onMore }: { n: Night; onSwap: () => void; onMore
     return (
       <li id={`night-${n.slot}`} className={cx('night', 'plain', n.past && 'past')}>
         <span className="plate bare small-plate">{from ? <Photo recipe={from} /> : n.meal?.off ? <Moon size={22} aria-hidden /> : <Plus size={22} aria-hidden />}</span>
-        <div className="grow"><span className="when">{when}</span><h3>{from ? <To to={recipePath(n)}>Leftover {from.title.charAt(0).toLowerCase() + from.title.slice(1)}</To> : n.meal?.off ?? 'Nothing planned'}</h3>{from && <p className="meta">Made on {DAYS[n.from!.day]}</p>}</div>
+        <div className="grow"><span className="when">{when}</span><h2>{from ? <To to={recipePath(n)}>Leftover {from.title.charAt(0).toLowerCase() + from.title.slice(1)}</To> : n.meal?.off ?? 'Nothing planned'}</h2>{from && <p className="meta">Made on {DAYS[n.from!.day]}</p>}</div>
         {!n.past && (n.meal ? <IconButton icon={Ellipsis} label={`Change ${slotName(n)}`} onClick={onMore} /> : <Button look="quiet" small onClick={onSwap}>Pick</Button>)}
       </li>
     )
   }
   return (
     <li id={`night-${n.slot}`} className={cx('night', n.today && !n.second && 'big', n.past && 'past', n.second && 'second')}>
-      <To to={recipePath(n)} className="cover" label={`${slotName(n)}: ${r.title}`}><Photo recipe={r} big={n.today && !n.second} eager={n.day < 3} />{loved().has(r.id) && <span className="on-photo"><Heart size={15} fill="currentColor" aria-label="Favourite" /></span>}</To>
+      <To to={recipePath(n)} className="cover" twin><Photo recipe={r} big={n.today && !n.second} eager={n.day < 3} />{loved().has(r.id) && <span className="on-photo"><Heart size={15} fill="currentColor" aria-hidden /></span>}</To>
       <div className="night-in">
         <div className="row"><span className={cx('when', n.today && 'now')}>{when}</span>{n.meal?.lock && <Lock size={15} strokeWidth={2.4} aria-label="Stays when you shuffle" className="soft" />}</div>
-        <h3><To to={recipePath(n)}>{r.title}</To></h3>
+        <h2><To to={recipePath(n)}>{r.title}</To>{loved().has(r.id) && <span className="sr">, a favourite</span>}</h2>
         {n.today && !n.second && r.blurb && <p className="soft blurb">{r.blurb}</p>}
         <p className="meta"><span><Clock size={14} strokeWidth={2.4} aria-hidden />{timeText(r.mins)}</span>{c && <span>{money(c.perHead)} each</span>}<Heat n={r.spice} /></p>
         {n.clash && <p className="warn small-text">Has {n.clash} in it. Swap it?</p>}
@@ -177,7 +177,7 @@ function VarietyCard({ week }: { week: WeekId }) {
       <dl className="bars">
         {GROUPS.map((g) => <div key={g}><dt>{GROUP_NAMES[g]}</dt><dd><span className={`g-${g}`} style={{ width: `${(v.groups[g] / top) * 100}%` }} aria-hidden /><b>{v.groups[g]}</b></dd></div>)}
       </dl>
-      <To to="/you/variety" className="text-link">Change the mix</To>
+      <To to="/you/variety" className="text-link tall">Change the mix</To>
     </Card>
   )
 }
@@ -249,7 +249,7 @@ export function PlanPage({ week }: { week: WeekId }) {
 
       <main id="main" className="stack">
         {planNotes(week).map((t) => planned > 0 && <p key={t} className="note">{t}</p>)}
-        {thaw.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Take the {[...new Set(thaw.map((x) => x.what))].join(' and ')} out of the freezer tonight, ready for tomorrow’s {(thaw[0].night.recipe ?? thaw[0].night.from!.recipe)!.title.toLowerCase()}.</p>}
+        {thaw.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Take the {andList([...new Set(thaw.map((x) => x.what))])} out of the freezer tonight, ready for tomorrow’s {(thaw[0].night.recipe ?? thaw[0].night.from!.recipe)!.title.toLowerCase()}.</p>}
         {planned > 0 && over > budget * 0.02 && !past && <div className="note row"><span className="grow">{money(over)} over budget.</span>{dear && <Button look="quiet" small onClick={() => setSwap({ slot: dear.slot, first: 'cheap' })}>Find something cheaper</Button>}</div>}
         {gaps > 0 && planned > 0 && <div className="note row"><span className="grow">{gaps} {gaps === 1 ? 'night has' : 'nights have'} nothing planned.</span><Button look="quiet" small icon={Sparkles} onClick={() => run('fill')}>Fill {gaps === 1 ? 'it' : 'them'}</Button></div>}
         {planned === 0 && past ? <p className="soft center pad">Nothing was planned that week.</p> : (planned > 0 || nights.some((n) => n.meal)) && <div className="week-wrap" data-two={cells % 2 ? 'half' : 'full'} data-three={cells % 3 === 1 ? 'half' : 'full'}><ul className="week" role="list">{ahead.map((n) => <NightCard key={n.slot} n={n} onSwap={() => setSwap({ slot: n.slot })} onMore={() => setMore(n.slot)} />)}</ul><div className="pair"><VarietyCard week={week} /><WeekFood week={week} /></div></div>}

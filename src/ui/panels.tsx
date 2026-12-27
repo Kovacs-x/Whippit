@@ -37,9 +37,9 @@ export function ShopsPanel() {
       </div>
       {p.shops.length > 1 && (
         <Card>
-          <h3>Most supermarkets in one week</h3>
+          <h2 className="sub">Most supermarkets in one week</h2>
           <Segments label="Most supermarkets in one week" value={Math.min(p.maxShops, 3)} onChange={(maxShops) => setPrefs({ maxShops })} options={[1, 2, 3].filter((n) => n <= p.shops.length).map((n) => ({ id: n, name: n === 1 ? 'One' : n === 2 ? 'Two' : 'Three' }))} />
-          {p.maxShops > 1 && <><h3>An extra stop has to save at least</h3>
+          {p.maxShops > 1 && <><h2 className="sub">An extra stop has to save at least</h2>
             <Segments label="An extra stop has to save at least" value={p.minSaving} onChange={(minSaving) => setPrefs({ minSaving })} options={[2, 4, 7, 10].map((n) => ({ id: n, name: `£${n}` }))} /></>}
         </Card>
       )}
@@ -47,7 +47,7 @@ export function ShopsPanel() {
         <Toggle label="We eat halal" about="None of our dinners have pork or alcohol either way." on={p.halal.on} onChange={(on) => setPrefs({ halal: { ...p.halal, on } })} />
         {p.halal.on && (
           <>
-            <h3>Where do you buy halal meat?</h3>
+            <h2 className="sub">Where do you buy halal meat?</h2>
             <div className="chips">
               {(['butcher', ...p.shops] as ShopId[]).map((id) => <Chip key={id} on={p.halal.shops.includes(id)} onClick={() => setPrefs({ halal: { ...p.halal, shops: flip(p.halal.shops, id) } })}>{shopBy[id].name}</Chip>)}
             </div>
@@ -72,7 +72,7 @@ export function PeoplePanel() {
         <p className="soft small-text">We’ll cook {n} {n === 1 ? 'portion' : 'portions'} a night. You can change it for any dinner.</p>
       </Card>
       <Card><Toggle label="Keep it child-friendly" about="Leans towards familiar dinners and skips anything hot." on={p.kidFriendly} onChange={(kidFriendly) => setPrefs({ kidFriendly })} /></Card>
-      <Card><h3>How spicy can it get?</h3><Segments label="How spicy can it get?" value={p.maxSpice} onChange={(maxSpice) => setPrefs({ maxSpice })} options={SPICE.map((name, id) => ({ id: id as Prefs['maxSpice'], name }))} /></Card>
+      <Card><h2 className="sub">How spicy can it get?</h2><Segments label="How spicy can it get?" value={p.maxSpice} onChange={(maxSpice) => setPrefs({ maxSpice })} options={SPICE.map((name, id) => ({ id: id as Prefs['maxSpice'], name }))} /></Card>
     </>
   )
 }
@@ -139,7 +139,7 @@ export function VarietyPanel() {
   return (
     <>
       <Card>
-        <h3>The most you want in a week</h3>
+        <h2 className="sub">The most you want in a week</h2>
         {GROUPS.map((g) => <div key={g} className="line"><span className="grow strong"><span className={`swatch g-${g}`} aria-hidden />{GROUP_NAMES[g]}</span><Stepper label={`${GROUP_NAMES[g]} dinners a week`} value={p.most[g]} max={7} onChange={(n) => setPrefs({ most: { ...p.most, [g]: n } as Record<MainGroup, number> })} /></div>)}
         {room < nights && <p className="warn">That adds up to {room} {room === 1 ? 'dinner' : 'dinners'}, but you’re cooking {nights}. Raise one or two.</p>}
       </Card>
@@ -147,7 +147,7 @@ export function VarietyPanel() {
         <div className="line"><span className="grow"><b className="strong">Weeks before a dinner comes back</b><span className="soft small-text block">{p.repeatWeeks === 0 ? 'Repeats are fine' : `Nothing you’ve had in the last ${p.repeatWeeks === 1 ? 'week' : `${p.repeatWeeks} weeks`}`}</span></span><Stepper label="weeks before a dinner comes back" value={p.repeatWeeks} max={8} onChange={(repeatWeeks) => setPrefs({ repeatWeeks })} /></div>
       </Card>
       <Card>
-        <h3>Cuisines</h3>
+        <h2 className="sub">Cuisines</h2>
         <p className="soft small-text">Tap once for more of it, twice for never.</p>
         <div className="chips">
           {cuisines.map(([c]) => { const s = p.cuisines[c]; return <button key={c} type="button" className={cx('chip', s === 'more' && 'on', s === 'never' && 'never')} aria-label={`${c}: ${s === 'more' ? 'more often' : s === 'never' ? 'never' : s === 'less' ? 'less often' : 'as it comes'}`} onClick={() => turn(c)}>{s === 'more' && <Heart size={15} strokeWidth={2.6} fill="currentColor" aria-hidden />}{s === 'never' && <Ban size={15} strokeWidth={2.6} aria-hidden />}{c}</button> })}
@@ -176,19 +176,19 @@ export function FoodPanel() {
   return (
     <>
       <Card>
-        <h3 id="diet-h">What do you eat?</h3>
+        <h2 id="diet-h" className="sub">What do you eat?</h2>
         <div className="radio-list" role="radiogroup" aria-labelledby="diet-h">
           {DIETS.map((d) => <button key={d.id} type="button" role="radio" aria-checked={p.diet === d.id} onClick={() => setPrefs({ diet: d.id })}><span className="radio" aria-hidden /><span><b>{d.name}</b><span className="soft small-text block">{d.about}</span></span></button>)}
         </div>
         {(p.diet === 'everything' || p.diet === 'pescatarian') && <Toggle label="Do you eat prawns?" about="They’re the only shellfish in our dinners." on={p.prawns} onChange={(prawns) => setPrefs({ prawns })} />}
       </Card>
       <Card>
-        <h3>Allergies</h3>
+        <h2 className="sub">Allergies</h2>
         <div className="chips">{ALLERGENS.map((a) => <Chip key={a.id} on={p.avoid.includes(a.id)} onClick={() => setPrefs({ avoid: flip(p.avoid, a.id) })}>{a.name}</Chip>)}</div>
         <p className="soft small-text">We swap or leave out what we can and skip the rest. Always check the label too, because recipes and factories change.</p>
       </Card>
       <Card>
-        <h3><label htmlFor="dislike">Anything nobody likes?</label></h3>
+        <h2 className="sub"><label htmlFor="dislike">Anything nobody likes?</label></h2>
         <div className="search"><Search size={19} aria-hidden /><input id="dislike" type="search" placeholder="Mushrooms, olives…" value={q} autoComplete="off" onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && hits[0]) { setPrefs({ dislikes: [...p.dislikes, hits[0].id] }); setQ('') } }} /></div>
         {hits.length > 0 && <div className="chips">{hits.map((i) => <Chip key={i.id} onClick={() => { setPrefs({ dislikes: [...p.dislikes, i.id] }); setQ('') }}>{title(i.many)}</Chip>)}</div>}
         {found.length > 1 && !hits.length && <p className="soft small-text">Nothing in our dinners is called that.</p>}
@@ -228,7 +228,7 @@ export function CupboardPanel() {
     <>
       {SHELVES.map((s) => (
         <Card key={s.name}>
-          <h3>{s.name}</h3>
+          <h2 className="sub">{s.name}</h2>
           <div className="chips">{staples.filter((i) => s.aisles.includes(i.aisle)).map((i) => <Chip key={i.id} on={inCupboard(i.id)} onClick={() => store.set(`cup:${i.id}`, inCupboard(i.id) ? 'out' : 'in')}>{title(i.many.replace(/^halal /, ''))}</Chip>)}</div>
         </Card>
       ))}
@@ -239,5 +239,5 @@ export function CupboardPanel() {
 
 export function UnitsPanel() {
   const p = prefs()
-  return <Card><h3>Measurements</h3><Segments label="Measurements" value={p.units} onChange={(units) => setPrefs({ units })} options={[{ id: 'metric', name: 'Grams and ml' }, { id: 'imperial', name: 'Ounces and pints' }]} /></Card>
+  return <Card><h2 className="sub">Measurements</h2><Segments label="Measurements" value={p.units} onChange={(units) => setPrefs({ units })} options={[{ id: 'metric', name: 'Grams and ml' }, { id: 'imperial', name: 'Ounces and pints' }]} /></Card>
 }

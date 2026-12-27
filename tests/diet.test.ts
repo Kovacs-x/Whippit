@@ -50,4 +50,16 @@ describe('diets and allergies', () => {
     const salmon = RECIPES.find((r) => r.id === 'miso-salmon')!
     expect(isFit(fitRecipe(salmon, rules('salmon'), find))).toBe(false)
   })
+
+  it('names dinners after what’s in them once they’re swapped', () => {
+    const titled = (id: string, rules: DietRules) => { const f = fitRecipe(RECIPES.find((r) => r.id === id)!, rules, find); return isFit(f) ? `${f.recipe.title} (${f.recipe.main})` : `no ${f.blocked}` }
+    const vegan: DietRules = { diet: 'vegan', ...none }
+    const by = (t: string) => RECIPES.find((r) => r.title === t)!.id
+    expect(titled(by('Palak paneer'), vegan)).toBe('Palak tofu (tofu)')
+    expect(titled(by('Honey-roast carrots, lentils & feta'), vegan)).toMatch(/^Maple-roast carrots, lentils & vegan cheese /)
+    expect(titled(by('Penne puttanesca'), vegan)).toBe('Penne puttanesca (veg)')
+    expect(titled(by('Spaghetti with anchovy, chilli & greens'), vegan)).toMatch(/^no anchov/)
+    expect(titled(by('Peanut noodles with cucumber'), { diet: 'everything', avoid: ['peanuts'], dislikes: [] })).toMatch(/^Tahini noodles/)
+    expect(titled(by('Palak paneer'), { diet: 'vegetarian', ...none })).toBe('Palak paneer (cheese)')
+  })
 })

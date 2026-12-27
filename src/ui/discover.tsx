@@ -15,9 +15,10 @@ import { Button, Chip, cx, PageHead, Photo, Sheet, To, toast, useKept } from './
 export function DinnerCard({ c, wide }: { c: Candidate; wide?: boolean }) {
   const r = c.recipe
   const on = loved().has(r.id)
+  const H = wide ? 'h2' : 'h3'
   return (
     <article className={cx('dinner', wide && 'wide')}>
-      <To to={`/recipe/${r.id}`} className="dinner-link"><Photo recipe={r} /><h3>{r.title}</h3><p className="meta"><span><Clock size={14} strokeWidth={2.4} aria-hidden />{timeText(r.mins)}</span><span>{money(c.perHead)} each</span></p></To>
+      <To to={`/recipe/${r.id}`} className="dinner-link"><Photo recipe={r} /><H>{r.title}</H><p className="meta"><span><Clock size={14} strokeWidth={2.4} aria-hidden />{timeText(r.mins)}</span><span>{money(c.perHead)} each</span></p></To>
       <button type="button" className={cx('heart-btn', on && 'on')} aria-pressed={on} aria-label={`${on ? 'Remove' : 'Add'} ${r.title} ${on ? 'from' : 'to'} favourites`} onClick={() => toast(on ? 'Taken off your favourites' : 'Added to your favourites', love(r.id, !on))}><Heart size={18} strokeWidth={2.4} fill={on ? 'currentColor' : 'none'} aria-hidden /></button>
     </article>
   )

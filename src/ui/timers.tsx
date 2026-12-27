@@ -16,6 +16,7 @@ export function startTimer(label: string, secs: number) {
   set([...timers, { id: next++, label, ends: Date.now() + secs * 1000 }])
 }
 export const stopTimer = (id: number) => set(timers.filter((t) => t.id !== id))
+export const clearTimers = () => set([])
 export const useTimers = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, () => timers)
 
 function ring() {

@@ -53,5 +53,6 @@ export function openLayer(close: () => void): () => void {
   }
 }
 
+export const here = () => path
 export const usePath = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, () => path, () => path)
 export const href = (to: string) => `#${to}`
