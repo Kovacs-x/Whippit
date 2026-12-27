@@ -356,8 +356,8 @@ export function alternatives(all: Candidate[], p: PlanRules, slot: string): Alte
   const others = p.nights.filter((n) => n.slot !== slot && n.fixed).flatMap((n) => { const c = all.find((x) => x.recipe.id === n.fixed); return c ? [{ n, c }] : [] })
   const taken = new Set(p.nights.map((n) => n.fixed).filter(Boolean) as string[])
   const counts: Partial<Record<MainGroup, number>> = {}
-  const cuisines: Record<string, number> = {}
-  for (const { c } of others) { const g = groupOf(c.recipe); counts[g] = (counts[g] ?? 0) + 1; cuisines[c.recipe.cuisine] = (cuisines[c.recipe.cuisine] ?? 0) + 1 }
+  const cuisines: Record<string, number> = {}, forms: Record<string, number> = {}
+  for (const { c } of others) { const g = groupOf(c.recipe); counts[g] = (counts[g] ?? 0) + 1; cuisines[c.recipe.cuisine] = (cuisines[c.recipe.cuisine] ?? 0) + 1; forms[c.recipe.form] = (forms[c.recipe.form] ?? 0) + 1 }
   const coster = new Coster(p.basket)
   const dishes = others.map(({ n, c }) => ({ recipe: c.recipe, portions: n.portions }))
   const now = p.nights.find((n) => n.slot === slot)?.fixed
@@ -367,7 +367,7 @@ export function alternatives(all: Candidate[], p: PlanRules, slot: string): Alte
   const base = coster.total(withNow)
   const near = others.filter(({ n }) => Math.abs(n.day - night.day) === 1).map(({ c }) => c)
   const rand = rng(p.seed)
-  return all.filter(({ recipe: r }) => !taken.has(r.id) && !p.blocked.has(r.id) && canCook(r, p.kit) && r.spice <= p.maxSpice && p.cuisines[r.cuisine] !== 'never')
+  return mixed(all.filter(({ recipe: r }) => !taken.has(r.id) && !p.blocked.has(r.id) && canCook(r, p.kit) && r.spice <= p.maxSpice && p.cuisines[r.cuisine] !== 'never')
     .map((c) => {
       const r = c.recipe
       const g = groupOf(r)
@@ -380,13 +380,24 @@ export function alternatives(all: Candidate[], p: PlanRules, slot: string): Alte
       const ago = p.eaten.get(r.id)
       if (ago !== undefined && ago <= p.repeatWeeks) s -= 2.5
       if ((counts[g] ?? 0) >= p.most[g]) s -= 3
-      s -= (cuisines[r.cuisine] ?? 0) * 0.7
+      s -= (cuisines[r.cuisine] ?? 0) * 0.7 + (forms[r.form] ?? 0) * 0.35
       if (near.some((x) => groupOf(x.recipe) === g)) s -= 0.6
       if (timeOn(r, p.kit) > night.mins) s -= 2.5
       s += weatherFit(r, p.month) * 0.2 + rand() * 0.6
       const cost = coster.total([...dishes, { recipe: r, portions: night.portions }]) - base
       s -= Math.max(0, cost) * 0.12
-      return { recipe: r.id, cost: Math.round(cost * 100) / 100, score: s }
+      return { recipe: r.id, cost: Math.round(cost * 100) / 100, score: s, r }
     })
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score))
+}
+
+/** Best first, but without four soups in a row: each dinner marks down the next few that are like it. */
+function mixed(list: (Alternative & { r: Recipe })[]): Alternative[] {
+  const left = [...list], out: typeof list = []
+  while (left.length && out.length < 60) {
+    const last = out.slice(-6).map((x) => x.r)
+    const now = left.slice(0, 80).map(({ r, score }) => last.reduce((s, x) => s - (x.form === r.form ? 0.55 : 0) - (x.cuisine === r.cuisine ? 0.5 : 0) - (groupOf(x) === groupOf(r) ? 0.2 : 0), score))
+    out.push(...left.splice(now.indexOf(Math.max(...now)), 1))
+  }
+  return [...out, ...left].map(({ recipe, cost, score }) => ({ recipe, cost, score }))
 }

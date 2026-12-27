@@ -98,6 +98,15 @@ describe('swapping one dinner', () => {
     expect(list.some((x) => on.has(x.recipe))).toBe(false)
     expect(list.some((x) => x.cost < 0) && list.some((x) => x.cost > 0)).toBe(true)
   })
+  it('offers a mix, not one soup after another', () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const p = plan(all, planRules({ seed })), nights = planRules().nights.map((n) => ({ ...n, fixed: p.picks.find((x) => x.slot === n.slot)!.recipe }))
+      const top = alternatives(all, planRules({ nights, seed }), String(seed % 7)).slice(0, 8).map((x) => RECIPES.find((r) => r.id === x.recipe)!)
+      const most = (f: (r: (typeof top)[number]) => string) => Math.max(...Object.values(Object.groupBy(top, f)).map((x) => x!.length))
+      expect(most((r) => r.form), top.map((r) => r.title).join(', ')).toBeLessThanOrEqual(2)
+      expect(most((r) => r.cuisine), top.map((r) => r.cuisine).join(', ')).toBeLessThanOrEqual(2)
+    }
+  })
 })
 
 describe('kitchen kit', () => {
