@@ -38,7 +38,7 @@ const LOOK: Record<string, string> = {
 }
 
 /** Words on a packet that don't change what's in it. */
-const SAME = new Set('british english scottish scotch welsh irish northern uk spanish italian greek cypriot french dutch danish belgian turkish indian chinese japanese thai korean moroccan mexican canadian american norwegian zealand new jersey organic fresh freshly large small medium big jumbo mini baby loose bagged ripe ripened perfectly vine ready class pack packs twin value finest specially selected premium quality everyday essential essentials the best simply taste difference deluxe extra special free range lean fat less reduced low lower high no added salt salted unsalted lightly sea semi skimmed whole skinless boneless skin bone on and of a trimmed washed prepared cut sliced diced chopped grated crumbled shredded mild mature vintage strong smooth crunchy plain natural pure raw dried dry ground tinned tin can bag jar tub frozen sugar approx per kg g ml l litre pint pints ea each x style traditional classic original authentic real tender succulent juicy sweet supersweet golden fine coarse thick thin long short green red white black yellow brown gluten vegetarian aberdeen angus wild farm farmed sustainable msc responsibly sourced hand picked selection mixed multi multipack family single halal eat cook cooking oven pitted stoned drained firm super fully sheet sheets roll rolled fillet fillets pieces piece chunks strips halves leaf leaves bunch bunched pot potted growing living flat curly loch atlantic king queen pacific pasta cheese steak steaks approximately freefrom under than'.split(' ').map((w) => stem(w)))
+const SAME = new Set('british english scottish scotch welsh irish northern uk spanish italian greek cypriot french dutch danish belgian turkish indian chinese japanese thai korean moroccan mexican canadian american norwegian zealand new jersey organic fresh freshly large small medium big jumbo mini baby loose bagged all rounder ripe ripened perfectly vine ready class pack packs twin value finest specially selected premium quality everyday essential essentials the best simply taste difference deluxe extra special free range lean fat less reduced low lower high no added salt salted unsalted lightly sea semi skimmed whole skinless boneless skin bone on and of a trimmed washed prepared cut sliced diced chopped grated crumbled shredded mild mature vintage strong smooth crunchy plain natural pure raw dried dry ground tinned tin can bag jar tub frozen sugar approx per kg g ml l litre pint pints ea each x style traditional classic original authentic real tender succulent juicy sweet supersweet golden fine coarse thick thin long short green red white black yellow brown gluten vegetarian aberdeen angus wild farm farmed sustainable msc responsibly sourced hand picked selection mixed multi multipack family single halal eat cook cooking oven pitted stoned drained firm super fully sheet sheets roll rolled fillet fillets pieces piece chunks strips halves leaf leaves bunch bunched pot potted growing living flat curly loch atlantic king queen pacific pasta cheese steak steaks approximately freefrom under than'.split(' ').map((w) => stem(w)))
 /** Fine for nuts and jars, but on fresh food they mean it's already cooked. */
 const COOKED = new Set(['roasted', 'toasted', 'roast', 'chargrilled', 'grilled'].map((w) => stem(w)))
 /** What things come in. */
@@ -99,7 +99,7 @@ export function offBy(name: string, i: Wanted): number {
   for (const w of not) if (n.all.has(w)) return Infinity
   if (n.pretend && !pretend && ANIMAL.has(i.aisle)) return Infinity
   const raw = i.aisle === 'meat' || i.aisle === 'fish' || i.aisle === 'veg'
-  const odd = (w: string) => !SAME.has(w) && !/^\d/.test(w) && (raw || !COOKED.has(w))
+  const odd = (w: string) => !SAME.has(w) && !/^x?\d/.test(w) && (raw || !COOKED.has(w))
   let best = Infinity
   wants.forEach((want, k) => {
     for (const w of want) if (!n.head.includes(w)) return
@@ -125,9 +125,10 @@ export function itemsFor(list: ShopItem[], i: Wanted, o: { halal?: boolean; most
   const hits: [number, number, ShopItem][] = []
   list.forEach((x, k) => {
     if (o.halal && x.avoid) return
-    const off = offBy(x.name, i)
+    // Names from the shops have the brand in them. Ours have it separately.
+    const off = x.deal ? plainEnough(x.name, i) ?? Infinity : offBy(x.name, i)
     // People scan the popular things most, and the lists come in that order.
-    if (off < 2) hits.push([off + (near && !near.includes(x.aisle) ? 1.4 : 0) + (x.size ? 0 : 0.3) + Math.log10(1 + k / 60) * 0.5, k, x])
+    if (off < 2) hits.push([off + (near && !near.includes(x.aisle) ? 1.4 : 0) + (x.size || x.deal ? 0 : 0.3) - (x.deal ? 1 : 0) + Math.log10(1 + k / 60) * 0.5, k, x])
   })
   return hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, o.most ?? 60).map((h) => h[2])
 }

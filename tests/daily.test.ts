@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Found } from '../src/lib/live.ts'
-import { checkDaily, dayRead, livePacks } from '../src/state/live.ts'
+import { listOf, thisWeek } from '../src/state/house.ts'
+import { checkDaily, dayRead, deals, livePacks, seenAt } from '../src/state/live.ts'
 import { setPrefs } from '../src/state/prefs.ts'
 import { store } from '../src/state/store.ts'
 
@@ -16,7 +17,7 @@ const answer = async () => { asked++; const at = new Date(Date.now() - 3 * 36e5)
 const writes = () => store.all('live').map(([id]) => id).sort()
 const price = (key: string) => livePacks().get(key)?.packs[0]
 
-beforeEach(() => { vi.useFakeTimers({ now: start }); found = [onion, milk, breast]; asked = 0; vi.stubGlobal('fetch', vi.fn(answer)); store.write(Object.fromEntries([...store.all('live').map(([id]) => [`live:${id}`, null]), ['~:daily', null]])); setPrefs({ halal: { on: true, shops: ['butcher'] }, cards: ['sainsburys'] }) })
+beforeEach(() => { vi.useFakeTimers({ now: start }); found = [onion, milk, breast]; asked = 0; vi.stubGlobal('fetch', vi.fn(answer)); store.write(Object.fromEntries([...store.all('live').map(([id]) => [`live:${id}`, null]), ...store.all('extra').map(([id]) => [`extra:${id}`, null]), ['~:daily', null], ['~:day', null]])); setPrefs({ halal: { on: true, shops: ['butcher'] }, cards: ['sainsburys'] }) })
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
 describe('reading the daily list', () => {
@@ -43,6 +44,21 @@ describe('reading the daily list', () => {
     expect(price('sainsburys:onion')).not.toHaveProperty('full')
     vi.setSystemTime(start + 5 * DAY); await checkDaily()
     expect(store.get('live:milk')).not.toBe(before)
+  })
+  it('knows what everything on it costs, even what no dinner uses', async () => {
+    found.push({ shop: 'tesco', name: 'Clipper Everyday Tea 80 Bags 232g', price: 4.25, offer: 2.75, until: '2027-01-19', at: '', code: '05021991938818', day: true })
+    await checkDaily()
+    expect(seenAt('tesco').map((f) => f.name)).toContain('Clipper Everyday Tea 80 Bags 232g')
+    expect(deals().get('tesco #5021991938818')).toMatchObject({ price: 4.25, offer: 2.75 })
+  })
+  it('keeps the price of an extra up to date', async () => {
+    await checkDaily()
+    const id = seenAt('sainsburys')[0] && [...deals().values()].find((d) => /Onions/.test(d.name))!.id
+    store.write({ 'extra:a': { name: 'Onions', shop: 'sainsburys', week: thisWeek(), every: true, seen: id }, 'extra:b': { name: 'Onions', shop: 'sainsburys', week: thisWeek(), price: 2, seen: id }, 'extra:c': { name: 'Soap', shop: 'sainsburys', week: thisWeek() } })
+    const extras = () => Object.fromEntries(listOf(thisWeek()).extras.map((e) => [e.id, [e.price, e.card, !!e.checked]]))
+    expect(extras()).toEqual({ a: [0.8, true, true], b: [2, undefined, false], c: [undefined, undefined, false] })
+    vi.setSystemTime(start + DAY); found = [{ ...onion, price: 1.05, offer: undefined, until: undefined }]; await checkDaily()
+    expect(extras().a).toEqual([1.05, undefined, true])
   })
   it('gets by without a server', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('<!doctype html>', { headers: { 'content-type': 'text/html' } })))

@@ -1,4 +1,4 @@
-import type { Found } from '../src/lib/live.ts'
+import { PER_KG, type Found, type Multi } from '../src/lib/live.ts'
 import { shopBy, type ShopId } from '../src/lib/shops.ts'
 import { sizeOf } from '../src/lib/size.ts'
 
@@ -101,7 +101,7 @@ const keyed = (env: PriceKeys) => ({ headers: { authorization: `Bearer ${env.PRI
 /** The service that's been set up, if any. */
 export const sourceFor = (env: PriceKeys): Source | null => (env.PRICE_KEY ? groceryStats : null)
 
-const FIELDS = 'retailer,retailerProductId,name,packSize,price,loyaltyPrice,promotionStartsAt,promotionEndsAt,ean,url,scrapedAt,inStock'
+const FIELDS = 'retailer,retailerProductId,name,packSize,price,unitPrice,loyaltyPrice,multibuyQuantity,multibuyPrice,promotionText,promotionStartsAt,promotionEndsAt,ean,url,scrapedAt,inStock'
 const day = (v: unknown) => text(v, 10).match(/^\d{4}-\d\d-\d\d$/)?.[0]
 /** Reads the daily list, which comes newest first and goes back months. */
 export function readDaily(body: unknown): Found[] {
@@ -111,12 +111,16 @@ export function readDaily(body: unknown): Found[] {
     const shop = shopBy[text(r.retailer, 20) as ShopId], id = `${text(r.retailer, 20)} ${text(r.retailerProductId, 40)}`
     if (!shop || seen.has(id)) return []
     seen.add(id)
-    const name = text(r.name, 120), price = money(r.price), offer = money(r.loyaltyPrice), at = when(r.scrapedAt), size = text(r.packSize, 40)
+    const name = text(r.name, 120), price = money(r.price), offer = money(r.loyaltyPrice), at = when(r.scrapedAt), many = Number(r.multibuyQuantity), together = money(r.multibuyPrice)
     if (!name || !price || !at || Date.parse(at) < old || r.inStock === false) return []
     const code = text(Array.isArray(r.ean) ? r.ean[0] : '', 14)
     // The shops' sites show offers for the next delivery, which can be a day before they start.
-    const until = day(r.promotionEndsAt), on = offer > 0 && offer < price && Date.parse(day(r.promotionStartsAt) ?? '2000-01-01') < Date.now() + 1.5 * 864e5
-    return [{ shop: shop.id, name, price, ...(on ? { offer, ...(until ? { until } : {}) } : {}), ...(size ? { size } : {}), ...link(r.url), ...(/^\d{8,14}$/.test(code) ? { code } : {}), at, day: true }]
+    const until = day(r.promotionEndsAt), on = Date.parse(day(r.promotionStartsAt) ?? '2000-01-01') < Date.now() + 1.5 * 864e5
+    const less = on && offer > 0 && offer < price
+    const multi: Multi | null = on && many > 1 && many < 7 && together > 0 && together < many * price ? { n: many, price: together, ...(/clubcard|nectar|more card/i.test(text(r.promotionText, 200)) ? { card: true } : {}) } : null
+    // Loose fruit and veg has no pack, only a price by weight.
+    const per = r.unitPrice as Row | null | undefined, size = text(r.packSize, 40) || (per?.measure === 'kg' && per.value === price && !sizeOf(name) ? PER_KG : '')
+    return [{ shop: shop.id, name, price, ...(less ? { offer } : {}), ...(multi ? { multi } : {}), ...((less || multi) && until ? { until } : {}), ...(size ? { size } : {}), ...link(r.url), ...(/^\d{8,14}$/.test(code) ? { code } : {}), at, day: true }]
   })
 }
 

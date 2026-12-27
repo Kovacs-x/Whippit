@@ -5,13 +5,13 @@ import { fitRecipe, groupOf, isFit, type Fit } from '../lib/diet.ts'
 import { costPerHead, nutritionOf } from '../lib/nutrition.ts'
 import { buildBasket, compareTrips, needsOf, type Basket, type BasketItem, type BasketRules, type Dish, type Trip } from '../lib/basket.ts'
 import { alternatives, canCook, cheapest, plan, timeOn, type Alternative, type Candidate, type NightAsk, type Plan, type PlanRules } from '../lib/planner.ts'
-import { canMiss, type KnownPrice, type PriceBook, type Product } from '../lib/prices.ts'
+import { canMiss, dealPrice, type KnownPrice, type PriceBook, type Product } from '../lib/prices.ts'
 import { shopBy, type ShopId } from '../lib/shops.ts'
 import { stockAt, type StockEntry, type Use } from '../lib/stock.ts'
 import { toRecipe, unknownIngredient, wordList, type OwnRecipe } from '../lib/own.ts'
 import { HALAL_KITCHENS, inSeason } from '../lib/tastes.ts'
 import { daysBetween, addDays, addWeeks, isoDay, mondayOf, toDate, weekday, weeksBetween, type WeekId } from '../lib/weeks.ts'
-import { livePacks } from './live.ts'
+import { deals, livePacks } from './live.ts'
 import { memo, memoBy, store } from './store.ts'
 import { dietRules, portionsFor, prefs, type Prefs } from './prefs.ts'
 
@@ -54,7 +54,7 @@ export interface Night {
 }
 
 export interface Tick { /** Amount bought. */ q: number; /** What it cost. */ c: number; s: ShopId; at: string }
-export interface Extra { name: string; shop?: ShopId; price?: number; /** The price is with the shop's loyalty card. */ card?: true; every?: boolean; week: WeekId; code?: string; note?: string }
+export interface Extra { name: string; shop?: ShopId; price?: number; /** The price is with the shop's loyalty card. */ card?: true; every?: boolean; week: WeekId; code?: string; /** Finds its price among the ones that have been checked. */ seen?: string; note?: string }
 
 export const todayIso = () => isoDay(new Date())
 export const thisWeek = () => mondayOf(new Date())
@@ -84,8 +84,8 @@ const fits = memo(() => [library(), dietRules()], () => new Map(library().map((r
 /** The dinner with any swaps this household needs, or why it's not suitable. */
 export const fitOf = (id: string) => fits().get(id)
 
-export const book = memo(() => [store.rev('price'), store.rev('product'), livePacks(), prefs().halal, prefs().cards], (): PriceBook => ({
-  known: new Map(store.all<KnownPrice>('price')), products: new Map(store.all<Product>('product')), live: livePacks(), halal: prefs().halal, cards: prefs().cards,
+export const book = memo(() => [store.rev('price'), store.rev('product'), livePacks(), deals(), prefs().halal, prefs().cards], (): PriceBook => ({
+  known: new Map(store.all<KnownPrice>('price')), products: new Map(store.all<Product>('product')), live: livePacks(), deals: deals(), halal: prefs().halal, cards: prefs().cards,
 }))
 
 /** Shops the household uses, with the butcher added when that's where the meat comes from. */
@@ -198,16 +198,17 @@ export const kitchenAt = memoBy((week) => [store.rev('stock'), store.rev('tick')
 export const tripOf = (week: WeekId) => store.get<ShopId[]>(`trip:${week}`)
 const isMarket = (s: ShopId) => !shopBy[s].meatOnly
 
+/** Prices as they'll be on the day of that week's shopping, which could be as soon as the Friday before. */
+export const bookFor = memoBy((week) => [book(), todayIso(), week], (week): PriceBook => ({ ...book(), day: [todayIso(), addDays(week, -3)].sort()[1] }))
+
 function rulesFor(week: WeekId, any = false): BasketRules {
   const p = prefs()
   const trip = any ? undefined : tripOf(week)?.filter((s) => shops().includes(s))
   const pins = new Map(store.all<ShopId>('pin', `${week}:`))
   // Something already in the trolley stays with the shop it came from.
   for (const [id, t] of ticksOf(week)) if (shops().includes(t.s)) pins.set(id, t.s)
-  // People shop from the Friday before.
-  const day = [todayIso(), addDays(week, -3)].sort()[1]
   return {
-    find: findIng, book: { ...book(), day }, have: kitchenAt(week), always: cupboard(), pins: any ? new Map() : pins,
+    find: findIng, book: bookFor(week), have: kitchenAt(week), always: cupboard(), pins: any ? new Map() : pins,
     got: new Set(store.all('got', `${week}:`).map(([id]) => id)),
     shops: trip?.length ? [...trip, ...shops().filter((s) => !isMarket(s))] : shops(),
     maxShops: trip?.length ? trip.length : any ? 1 : p.maxShops, minSaving: trip?.length ? 0 : p.minSaving,
@@ -215,11 +216,13 @@ function rulesFor(week: WeekId, any = false): BasketRules {
 }
 
 export interface ListItem extends BasketItem { ing: Ingredient; tick?: Tick; /** Bought, but the plan now needs more. */ short?: number }
+/** Something the household added. `checked` is when its price was, if nobody typed one. */
+export type Added = Extra & { id: string; tick?: Tick; checked?: string }
 export interface List extends Omit<Basket, 'items'> {
   items: ListItem[]
   /** Bought this week, but no dinner uses it any more. */
   spare: { ing: Ingredient; tick: Tick }[]
-  extras: (Extra & { id: string; tick?: Tick })[]
+  extras: Added[]
   extrasTotal: number
   spent: number
   done: number
@@ -230,7 +233,8 @@ const basketDeps = (week: WeekId) => [store.rev('meal'), store.rev('tick'), stor
 
 export const listOf = memoBy(basketDeps, (week): List => {
   const needs = needsOf(dishesOf(week))
-  const b = buildBasket(needs, rulesFor(week))
+  const rules = rulesFor(week)
+  const b = buildBasket(needs, rules)
   const ticks = ticksOf(week)
   let spent = 0
   const items = b.items.map((x): ListItem => {
@@ -241,7 +245,11 @@ export const listOf = memoBy(basketDeps, (week): List => {
     return item
   })
   const spare = [...ticks].filter(([id]) => !id.startsWith('+') && !needs.has(id)).flatMap(([id, tick]) => { const ing = findIng(id); return ing ? [{ ing, tick }] : [] })
-  const extras = store.all<Extra>('extra').map(([id, e]) => ({ ...e, id, tick: ticks.get(`+${id}`) }))
+  const extras = store.all<Extra>('extra').map(([id, e]): Added => {
+      const deal = !e.price && e.seen ? deals().get(e.seen) : undefined
+      const now = deal && dealPrice(deal, rules.book.day)
+      return { ...e, ...(now ? { price: now.price, ...(now.card ? { card: now.card } : {}), checked: deal.at } : {}), id, tick: ticks.get(`+${id}`) }
+    })
     .filter((e) => e.every ? e.week <= week : e.week === week || (e.week < week && !store.get(`tick:${e.week}:+${e.id}`)))
   const extrasTotal = extras.reduce((t, e) => t + (e.tick?.c ?? e.price ?? 0), 0)
   for (const t of ticks.values()) spent += t.c

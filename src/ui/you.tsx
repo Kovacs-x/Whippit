@@ -93,7 +93,7 @@ export function PricesPage() {
           <p>Where a loyalty card makes something cheaper, that’s the price we use, with the card’s badge beside it. Tap the item to see what it is without the card, and when the offer ends.</p>
           <ul className="badge-key">{SHOPS.filter((s) => s.card).map((s) => <li key={s.id}><CardBadge shop={s.id} quiet />{s.card!.name}</li>)}</ul>
           <p>We find these at Tesco{service()?.on ? ', Sainsbury’s and Morrisons' : ' and Sainsbury’s'}. For the others, type in the price and mark it as the card’s. Asda Rewards and M&amp;S Sparks pay you back later, so they don’t change a price. <To to="/you/shops" className="text-link">Choose your cards</To></p></Card>
-        <Card><h2>Whole packs</h2><p>You can’t buy half a tin, so the total counts whole packs. The price a portion on each dinner only counts what goes in the pan. The gap between the two is food left for next time, and we take it off next week’s list if it keeps.</p></Card>
+        <Card><h2>Whole packs</h2><p>You can’t buy half a tin, so the total counts whole packs, and multi-buys when you need that many. The price a portion on each dinner only counts what goes in the pan. The gap between the two is food left for next time, and we take it off next week’s list if it keeps.</p></Card>
         <Card><h2>More than one shop</h2><p>We price the list at every mix of your shops, up to {p.maxShops} at once, and only suggest an extra stop when it saves £{p.minSaving} or more.</p></Card>
         <ServiceCard />
         <Card><h2>Making it more accurate</h2><p>Tap anything on the list, then the pencil, and type what you paid. After a few shops the prices are your own.</p></Card>

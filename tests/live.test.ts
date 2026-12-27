@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { lookAgain, mix, readFound, trim, type Found } from '../src/lib/live.ts'
+import { codeId, lookAgain, mix, readFound, trim, type Deal, type Found } from '../src/lib/live.ts'
 import { itemSize, queryFor } from '../src/lib/match.ts'
-import { cardSaves, choosePacks, needsCard, packsAt, priceKey, unsureAt } from '../src/lib/prices.ts'
+import { cardSaves, choosePacks, needsCard, packsAt, priceKey, unsureAt, withCard, type PriceBook, type Product } from '../src/lib/prices.ts'
 import { sizeOf } from '../src/lib/size.ts'
 import type { ShopId } from '../src/lib/shops.ts'
 import { readDaily, readListings } from '../worker/sources.ts'
@@ -52,22 +52,38 @@ describe('reading prices', () => {
 
 describe('using them', () => {
   const rice = find('rice')!
-  const live = new Map([['tesco:rice', { at, packs: [{ name: 'Tesco Basmati Rice 1Kg', size: 1000, label: '1kg', price: 1.95, code: '5000119014184' }] }]])
+  const live = new Map([['tesco:rice', { at, packs: [{ id: 'tesco 1', name: 'Tesco Basmati Rice 1Kg', size: 1000, label: '1kg', price: 1.95, at }] }]])
   it('beats an estimate, and says where it came from', () => {
     expect(packsAt(rice, 'tesco', book({ live }))[0]).toMatchObject({ size: 1000, price: 1.95, source: 'live', at, product: 'Tesco Basmati Rice 1Kg' })
     expect(packsAt(rice, 'aldi', book({ live }))[0].source).toBe('estimate')
+  })
+  it('still guesses at sizes that didn’t turn up', () => {
+    const milk = find('milk')!
+    const big = new Map([['tesco:milk', { at, packs: [{ id: 'tesco 2', name: 'Tesco Semi Skimmed Milk 2.272L', size: 2272, label: '2.27 litres', price: 1.75, at }] }]])
+    const packs = packsAt(milk, 'tesco', book({ live: big }))
+    expect(packs.map((p) => [p.size, p.source])).toEqual([[2272, 'live'], [568, 'estimate'], [1136, 'estimate']])
+    expect([choosePacks(packs, 150, 0)!.packs[0].pack.size, choosePacks(packs, 1500, 0)!.packs[0].pack.size]).toEqual([568, 2272])
   })
   it('gives way to a price somebody corrected', () => {
     const known = new Map([[priceKey('tesco', 'rice', 1000), { price: 1.5, at, source: 'you' as const }]])
     expect(packsAt(rice, 'tesco', book({ live, known }))[0]).toMatchObject({ price: 1.5, source: 'you' })
   })
   it('prices the exact product somebody picked', () => {
-    const products = new Map([['tesco:rice', { name: 'Tesco Basmati Rice', code: '5000119014184', size: 1000 }]])
-    expect(packsAt(rice, 'tesco', book({ live, products }))[0]).toMatchObject({ price: 1.95, source: 'live', picked: true })
+    const deal: Deal = { id: 'tesco 77', name: 'Tilda Basmati Rice 1Kg', price: 3.5, full: 4.5, until: '2026-12-31', at }
+    const deals = new Map([['tesco 77', deal], [codeId('tesco', '05000119014184'), deal]])
+    const picked = (p: Partial<Product>, over: Partial<PriceBook> = {}) => packsAt(rice, 'tesco', book({ live, deals, products: new Map([['tesco:rice', { name: 'Tilda Basmati Rice', size: 1000, at, ...p }]]), ...over }))
+    expect(picked({ code: '5000119014184' })).toHaveLength(1)
+    expect(picked({ code: '5000119014184' })[0]).toMatchObject({ price: 3.5, full: 4.5, card: true, source: 'live', picked: true })
+    expect(picked({ seen: 'tesco 77' })[0]).toMatchObject({ price: 3.5, source: 'live' })
+    expect(picked({ seen: 'tesco 77' }, { day: '2027-01-01' })[0]).toMatchObject({ price: 4.5 })
+    expect(picked({ code: '123' })[0].source).toBe('estimate')
+    // A price typed in before it was picked was for something else.
+    const typed = (when: string) => picked({ seen: 'tesco 77' }, { known: new Map([[priceKey('tesco', 'rice', 1000), { price: 1.5, at: when, source: 'you' as const }]]) })[0].price
+    expect([typed('2020-01-01T00:00:00.000Z'), typed('2099-01-01T00:00:00.000Z')]).toEqual([3.5, 1.5])
   })
   it('settles whether a small shop sells something', () => {
     const odd = find('harissa')!
-    if (unsureAt(odd, 'aldi', book())) expect(unsureAt(odd, 'aldi', book({ live: new Map([['aldi:harissa', { at, packs: [{ name: 'Harissa', size: 90, label: '90g', price: 1.29 }] }]]) }))).toBe(false)
+    if (unsureAt(odd, 'aldi', book())) expect(unsureAt(odd, 'aldi', book({ live: new Map([['aldi:harissa', { at, packs: [{ id: 'aldi 1', name: 'Harissa', size: 90, label: '90g', price: 1.29, at }] }]]) }))).toBe(false)
   })
 })
 
@@ -110,11 +126,43 @@ describe('loyalty prices', () => {
     const p = packsAt(butter, 'sainsburys', book({ live: live(seenAt()), known, cards: ['sainsburys'] }))[0]
     expect([p.price, p.source, p.card, p.full]).toEqual([2.5, 'you', undefined, undefined])
   })
+  it('says what the card would save, whichever product that is', () => {
+    const packs = packsAt(butter, 'sainsburys', book({ live: new Map([['sainsburys:butter', readFound(butter, [seenAt(), seenAt({ name: 'Sainsbury’s Salted Butter 250g', price: 1.99, offer: undefined, until: undefined })], halal, [], now).get('sainsburys')!]]) }))
+    const plain = choosePacks(packs, 200, 0)!
+    expect([plain.cost, needsCard(plain)]).toEqual([1.99, false])
+    expect(withCard(packs, plain, 200, 0)).toMatchObject({ cost: 1.6 })
+    expect(withCard(packs, plain, 240, 0)).toBeNull()
+    expect(withCard(packs.filter((p) => !p.offer), plain, 200, 0)).toBeNull()
+  })
   it('adds up what the card saves', () => {
     const c = choosePacks(packsAt(butter, 'sainsburys', book({ live: live(seenAt()), cards: ['sainsburys'] })), 400, 0)!
     expect([c.cost, needsCard(c), Math.round(cardSaves(c) * 100)]).toEqual([3.2, true, 230])
     const none = choosePacks(packsAt(butter, 'sainsburys', book()), 400, 0)
     expect([needsCard(none), cardSaves(none)]).toEqual([false, 0])
+  })
+})
+
+describe('multi-buys and loose things', () => {
+  const now = Date.parse('2026-12-27T09:00:00Z')
+  const cheddar = find('cheddar')!, onion = find('onion')!
+  const two = (o: Partial<Found> = {}): Found => ({ shop: 'asda', name: 'Extra Mature Cheddar 400g', price: 3.2, multi: { n: 2, price: 5 }, until: '2027-01-31', at: '2026-12-27T05:30:00.000Z', ...o })
+  const buy = (f: Found, qty: number, over: Partial<PriceBook> = {}) => choosePacks(packsAt(cheddar, f.shop, book({ live: new Map([...readFound(cheddar, [f], halal, over.cards ?? [], now)].map(([s, p]) => [`${s}:cheddar`, p])), ...over })), qty, 0)!
+  it('takes two when two are needed, and one when they aren’t', () => {
+    expect([buy(two(), 800).cost, buy(two(), 400).cost, buy(two(), 1200).cost]).toEqual([5, 3.2, 8.2])
+    expect(buy(two(), 800).packs[0].pack).toMatchObject({ many: 2, size: 800 })
+    expect(needsCard(buy(two(), 800))).toBe(false)
+  })
+  it('needs the card when it says so', () => {
+    const f = two({ shop: 'tesco', multi: { n: 2, price: 5, card: true } })
+    expect(buy(f, 800).cost).toBe(6.4)
+    const c = buy(f, 800, { cards: ['tesco'] })
+    expect([c.cost, needsCard(c), Math.round(cardSaves(c) * 100)]).toEqual([5, true, 140])
+  })
+  it('stops when it does', () => { expect(buy(two(), 800, { day: '2027-02-01' }).cost).toBe(6.4) })
+  it('works out one from a price per kilo', () => {
+    const p = readFound(onion, [{ shop: 'sainsburys', name: 'Onions Loose', price: 0.95, size: 'per kg', at }], halal).get('sainsburys')!.packs[0]
+    expect([p.size, p.label, p.price]).toEqual([1, 'each', Math.round(95 * onion.each! / 1000) / 100])
+    expect(readFound(find('potato')!, [{ shop: 'sainsburys', name: 'White Potatoes Loose', price: 0.95, size: 'per kg', at }], halal).get('sainsburys')!.packs[0]).toMatchObject({ size: 1000, price: 0.95 })
   })
 })
 
@@ -158,5 +206,13 @@ describe('the free daily list', () => {
     expect(readDaily([row, { ...row, price: 1.2, scrapedAt: day(1) }, { ...row, retailerProductId: '2', inStock: false }, { ...row, retailerProductId: '3', scrapedAt: day(30) }, { ...row, retailerProductId: '4', retailer: 'boots' }]).map((f) => f.price)).toEqual([0.95])
   })
   it('leaves an offer that hasn’t started', () => { expect(readDaily([{ ...row, promotionStartsAt: day(-5).slice(0, 10) }])[0]).not.toHaveProperty('offer') })
+  it('reads multi-buys, and which need a card', () => {
+    const many = (promotionText: string, more = {}) => readDaily([{ ...row, loyaltyPrice: null, multibuyQuantity: 2, multibuyPrice: 1.5, promotionText, ...more }])[0].multi
+    expect([many('Any 2 for £1.50'), many('Any 2 for £1.50 Clubcard Price'), many('Buy any 2 for £1.50 with Nectar'), many('Any 2 for £9', { multibuyPrice: 9 })]).toEqual([{ n: 2, price: 1.5 }, { n: 2, price: 1.5, card: true }, { n: 2, price: 1.5, card: true }, undefined])
+  })
+  it('spots a price by weight', () => {
+    const size = (more: object) => readDaily([{ ...row, name: 'Onions Loose', packSize: null, unitPrice: { value: 0.95, measure: 'kg' }, ...more }])[0].size
+    expect([size({}), size({ price: 0.11 }), size({ name: 'Onions 1kg' })]).toEqual(['per kg', undefined, undefined])
+  })
   it('makes nothing of nonsense', () => { expect([readDaily(null), readDaily({ error: 'x' }), readDaily([1, null, {}])]).toEqual([[], [], []]) })
 })

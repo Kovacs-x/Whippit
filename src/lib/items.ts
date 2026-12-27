@@ -1,3 +1,4 @@
+import type { Deal } from './live.ts'
 import type { ShopId } from './shops.ts'
 
 /** A real product a shop sells, from Open Food Facts. */
@@ -15,6 +16,8 @@ export interface ShopItem {
   avoid: 'pork' | 'alcohol' | null
   /** Meat, with nothing to say it's halal. */
   meat: boolean
+  /** What it costs, when that's been checked. */
+  deal?: Deal
   /** Sold in most big shops rather than being this shop's own. */
   brandwide: boolean
 }
@@ -98,7 +101,7 @@ export function searchItems(list: ShopItem[], q: string, o: { aisle?: string; /*
       if (!score) continue
       const known = Math.max(0, 8 - Math.log2(1 + k / 40) * 1.6) + (i.size ? 2 : 0)
       // Shorter names are usually the plain thing rather than something made with it.
-      hits.push([score * 10 - Math.min(20, name.length / 2.5) + known + (i.brandwide ? 0 : 5) + (o.near?.includes(i.aisle) ? 8 : 0) + (head.startsWith(words[words.length - 1]) ? 7 : 0), k, i])
+      hits.push([score * 10 - Math.min(20, name.length / 2.5) + known + (i.brandwide ? 0 : 5) + (i.deal ? 14 : 0) + (o.near?.includes(i.aisle) ? 8 : 0) + (head.startsWith(words[words.length - 1]) ? 7 : 0), k, i])
     }
     return hits
   }

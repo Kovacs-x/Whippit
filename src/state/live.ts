@@ -1,10 +1,12 @@
 import { useSyncExternalStore } from 'react'
-import { AT_ONCE, lookAgain, mix, readFound, TOO_OLD, trim, type DayList, type Found, type LivePacks, type PriceNews } from '../lib/live.ts'
+import { AT_ONCE, codeId, dealOf, lookAgain, mix, readFound, TOO_OLD, trim, type DayList, type Deal, type Found, type LivePacks, type PriceNews } from '../lib/live.ts'
+import { nearFor } from '../lib/match.ts'
+import type { Sighting } from '../lib/deals.ts'
 import { ingredientBy } from '../lib/data.ts'
 import { isMeat, type ShopId } from '../lib/shops.ts'
 import { isoDay } from '../lib/weeks.ts'
 import type { Ingredient } from '../lib/types.ts'
-import { memo, store } from './store.ts'
+import { memo, memoBy, store } from './store.ts'
 import { prefs } from './prefs.ts'
 
 const DAY = 864e5
@@ -27,6 +29,21 @@ export const livePacks = memo(() => [store.rev('live'), prefs().halal, prefs().c
     if (i && idOf(i) === id) for (const [shop, packs] of readFound(i, row.found.filter((f) => f.at > old), prefs().halal, prefs().cards)) m.set(`${shop}:${i.id}`, packs)
   }
   return m
+})
+
+/** Every product with a checked price, whatever it's for: what's been looked up, and the daily list this device read. */
+const sightings = memo(() => [store.rev('live'), store.get('~:day'), isoDay(new Date())], (): Sighting[] => {
+  const old = new Date(Date.now() - TOO_OLD * DAY).toISOString()
+  const looked = store.all<Row>('live').flatMap(([id, r]): Sighting[] => { const i = ingredientBy.get(plainId(id)); return r.found.map((f) => ({ ...f, aisle: i && nearFor(i)[0] })) })
+  return mix(store.get<DayList>('~:day')?.found ?? [], looked).filter((f) => f.at > old)
+})
+/** What a shop sells that we've a checked price for. */
+export const seenAt = memoBy((shop) => [sightings(), shop], (shop) => sightings().filter((f) => f.shop === shop))
+/** What each of them would cost us, by which product it is and by barcode. */
+export const deals = memo(() => [sightings(), prefs().cards, isoDay(new Date())], (): Map<string, Deal> => {
+  const by = new Map<string, Deal>()
+  for (const f of sightings()) { const d = dealOf(f, prefs().cards); by.set(d.id, d); if (f.code) by.set(codeId(f.shop, f.code), d) }
+  return by
 })
 
 /** Where we'd buy this that the price service knows about. Halal meat is only from shops trusted for it. */
@@ -57,9 +74,10 @@ function take(news: PriceNews) {
   store.write(Object.fromEntries(prices.flatMap(([id, at, found]) => { const i = ingredientBy.get(plainId(id)), old = store.get<Row>(`live:${id}`); return i && at > (old?.at ?? 0) ? [[`live:${id}`, { at, found: mix((old?.found ?? []).filter((f) => f.day), trim(i, found)) } satisfies Row]] : [] })))
 }
 
-const facts = (found: Found[]) => found.filter((f) => f.day).map((f) => `${f.shop} ${f.name} ${f.price} ${f.offer ?? ''} ${f.until ?? ''}`).sort().join()
+const facts = (found: Found[]) => found.filter((f) => f.day).map((f) => `${f.shop} ${f.name} ${f.price} ${f.offer ?? ''} ${f.multi ? `${f.multi.n} ${f.multi.price}` : ''} ${f.until ?? ''}`).sort().join()
 /** Adds the daily list to what we know. Only changes are written, or a new date every few days, so phones aren't forever sending each other the same prices. */
 function takeDay(list: DayList) {
+  if (list.found.length) store.set('~:day', list)
   const old = new Date(Date.now() - 10 * DAY).toISOString(), stale = new Date(Date.now() - 3 * DAY).toISOString()
   store.write(Object.fromEntries([...ingredientBy.values()].flatMap((i) => {
     // None of the meat on it is halal.

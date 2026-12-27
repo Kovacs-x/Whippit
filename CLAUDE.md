@@ -22,6 +22,7 @@ A dinner planner for one household. The README covers running, hosting and the r
 - `src/ui` is the screens, `src/styles.css` the design. Colours are variables at the top, for light and dark.
 - `worker` is the server: `household.ts` passes scrambled changes between phones, `prices.ts` looks prices up and keeps them, `sources.ts` reads what the price services send, `recipe.ts` reads a recipe from a link. Free servers get very little processing time, so phones do the heavy work.
 - `src/lib/match.ts` decides whether a product is the ingredient itself. Product search, live prices and “may not have it” all use it. If a shop calls something by another name, add it to `LOOK`.
+- `src/lib/live.ts` turns what the price sources saw into prices. `src/lib/deals.ts` puts those prices on the shops’ product lists. A `Deal` is what one product costs this household, with the cards it has.
 - `src/data/brands.json` and `ranges.json` are generated from `public/items`. Don’t edit them by hand.
 
 ## Before finishing a change

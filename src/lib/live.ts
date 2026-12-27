@@ -11,9 +11,11 @@ export interface Found {
   price: number
   /** What it costs with the shop's loyalty card, when that's less. */
   offer?: number
+  /** "Any 2 for £5." */
+  multi?: Multi
   /** The offer's last day, like 2026-12-31. */
   until?: string
-  /** As the shop writes it: "500g", "4 x 400g", "each". */
+  /** As the shop writes it: "500g", "4 x 400g", "each". Loose things can be priced "per kg". */
   size?: string
   url?: string
   /** When somebody last saw this price. */
@@ -24,21 +26,29 @@ export interface Found {
   day?: true
 }
 
-export interface LivePack {
+export interface Multi { n: number; price: number; /** It needs the shop's loyalty card. */ card?: true }
+export const PER_KG = 'per kg'
+
+/** What one product would cost this household. */
+export interface Deal {
+  /** Which product it is, so its price can be found again. */
+  id: string
   name: string
-  size: number
-  label: string
+  /** Its size, as the shop writes it. */
+  said?: string
   price: number
   /** The price is with the shop's loyalty card, and this is what it is without. */
   full?: number
   /** What it would be with a loyalty card the household hasn't got. */
   offer?: number
-  /** The last day of either. */
+  multi?: Multi
+  /** The last day of any of those. */
   until?: string
   url?: string
-  code?: string
-  day?: true
+  at: string
 }
+/** A product that will do for an ingredient, with its size in the ingredient's own unit. */
+export interface LivePack extends Deal { size: number; label: string; day?: true }
 /** What one shop sells an ingredient in, with real prices. Empty when it was looked for and not found. */
 export interface LivePacks { at: string; packs: LivePack[] }
 
@@ -78,18 +88,31 @@ export function trim(i: Ingredient, found: Found[]): Found[] {
 }
 
 /** A product's page says which one it is, however the name's written. */
-const same = (f: Found) => `${f.shop} ${f.url?.split(/[?#]/)[0].split('/').filter(Boolean).at(-1) ?? plain(f.name)}`
+export const seenId = (f: Found) => `${f.shop} ${f.url?.split(/[?#]/)[0].split('/').filter(Boolean).at(-1) ?? plain(f.name).trim()}`
+/** Barcodes are written with and without the noughts on the front. */
+export const codeId = (shop: ShopId, code: string) => `${shop} #${code.replace(/^0+/, '')}`
 /** Puts newer sightings with older ones. Where the same product's in both, the latest price wins. */
-export function mix(old: Found[], fresh: Found[]): Found[] {
-  const by = new Map<string, Found>()
-  for (const f of [...old, ...fresh]) { const k = same(f); const b = by.get(k); if (!b || f.at >= b.at) by.set(k, f) }
+export function mix<T extends Found>(old: T[], fresh: T[]): T[] {
+  const by = new Map<string, T>()
+  for (const f of [...old, ...fresh]) { const k = seenId(f); const b = by.get(k); if (!b || f.at >= b.at) by.set(k, f) }
   return [...by.values()]
 }
 
-/** Loyalty prices come and go. One with no last day counts for two weeks after it was seen. */
-const stillOn = (f: Found, now: number) => !!f.offer && f.offer < f.price && (f.until ? f.until >= isoDay(new Date(now)) : Date.parse(f.at) > now - 14 * 864e5)
+/** Offers come and go. One with no last day counts for two weeks after it was seen. */
+const stillOn = (f: Found, now: number) => (f.until ? f.until >= isoDay(new Date(now)) : Date.parse(f.at) > now - 14 * 864e5)
 
-const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosciutto|salami|pepperoni|gelatine|beer|ale|brandy|rum|sherry|wine(?! vinegar)|cider(?! vinegar))\b/i
+/** What it costs with the loyalty cards this household has. */
+export function dealOf(f: Found, cards: ShopId[], now = Date.now()): Deal {
+  const mine = cards.includes(f.shop), on = stillOn(f, now)
+  const less = on && !!f.offer && f.offer < f.price, multi = on && f.multi && f.multi.price < f.multi.n * f.price ? f.multi : undefined
+  return {
+    id: seenId(f), name: f.name, price: less && mine ? f.offer! : f.price, at: f.at,
+    ...(less ? (mine ? { full: f.price } : { offer: f.offer }) : {}), ...(multi ? { multi } : {}), ...((less || multi) && f.until ? { until: f.until } : {}),
+    ...(f.size ? { said: f.size } : {}), ...(f.url ? { url: f.url } : {}),
+  }
+}
+
+export const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosciutto|salami|pepperoni|gelatine|beer|ale|brandy|rum|sherry|wine(?! vinegar)|cider(?! vinegar))\b/i
 
 /**
  * Turns search results into packs we can shop with. It would rather miss a
@@ -98,24 +121,25 @@ const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosciutto|s
  * shops the household has a card for.
  */
 export function readFound(i: Ingredient, found: Found[], halal: HalalRules, cards: ShopId[] = [], now = Date.now()): Map<ShopId, LivePacks> {
-  const by = new Map<ShopId, { off: number; pack: LivePack; at: string }[]>()
+  const by = new Map<ShopId, { off: number; pack: LivePack }[]>()
   for (const f of found) {
     const shop = shopBy[f.shop]
     if (!shop || !(f.price > 0) || !f.name) continue
     if (halal.on && (NOT_HALAL.test(f.name) || (isMeat(i) && !(halal.shops.includes(f.shop) && /\bhalal\b/i.test(f.name))))) continue
     const off = plainEnough(f.name, i)
     if (off === null) continue
-    const s = itemSize(i, f.size ?? '', f.name)
+    // Where we count things, a price by weight becomes a price for one.
+    const share = f.size === PER_KG && i.unit === 'ea' && i.each ? i.each / 1000 : 1
+    const s = itemSize(i, f.size !== PER_KG ? f.size ?? '' : share < 1 ? '1 each' : '1kg', f.name)
     if (!s) continue
     // Ten times the usual price for the size means we've matched the wrong thing.
     const near = i.packs.length ? i.packs.reduce((a, b) => (Math.abs(Math.log(b.size / s.size)) < Math.abs(Math.log(a.size / s.size)) ? b : a)) : null
-    if (near) { const k = f.price / s.size / (estimate(i, near, shop) / near.size); if (k > 3.2 || k < 0.28) continue }
-    const offer = stillOn(f, now) ? { offer: f.offer!, ...(f.until ? { until: f.until } : {}) } : null
-    const pack: LivePack = { name: f.name, size: s.size, label: s.label, price: f.price, ...(f.url ? { url: f.url } : {}), ...(f.code ? { code: f.code } : {}), ...(f.day ? { day: f.day } : {}), ...offer }
-    if (offer && cards.includes(f.shop)) { pack.price = offer.offer; pack.full = f.price; delete pack.offer }
+    if (near) { const k = (f.price * share) / s.size / (estimate(i, near, shop) / near.size); if (k > 3.2 || k < 0.28) continue }
+    const pack: LivePack = { ...dealOf(f, cards, now), size: s.size, label: s.label, ...(f.day ? { day: f.day } : {}) }
+    if (share < 1) for (const k of ['price', 'full', 'offer'] as const) if (pack[k]) pack[k] = Math.max(0.01, Math.round(pack[k] * share * 100) / 100)
     const list = by.get(f.shop) ?? []
     if (!list.length) by.set(f.shop, list)
-    list.push({ off, pack, at: f.at })
+    list.push({ off, pack })
   }
   const out = new Map<ShopId, LivePacks>()
   for (const [shop, all] of by) {
@@ -125,7 +149,7 @@ export function readFound(i: Ingredient, found: Found[], halal: HalalRules, card
     // The sizes people usually buy first, so there's a small one and a big one to choose from.
     const far = (size: number) => Math.min(...i.packs.map((p) => Math.abs(Math.log(p.size / size))), i.packs.length ? Infinity : 0)
     const best = [...cheapest.values()].sort((a, b) => far(a.pack.size) - far(b.pack.size) || a.pack.price / a.pack.size - b.pack.price / b.pack.size).slice(0, 5)
-    out.set(shop, { at: best.map((x) => x.at).sort()[0], packs: best.map((x) => x.pack).sort((a, b) => a.size - b.size) })
+    out.set(shop, { at: best.map((x) => x.pack.at).sort()[0], packs: best.map((x) => x.pack).sort((a, b) => a.size - b.size) })
   }
   return out
 }

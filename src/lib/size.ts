@@ -10,7 +10,7 @@ export function sizeOf(text: string): string {
   let best = ''
   for (const m of t.matchAll(new RegExp(`(\\d+(?:\\.\\d+)?) ?${UNIT}\\b`, 'g'))) { const s = SCALE[m[2].replace(' ', '')]; if (!s) continue; const f = fit(Number(m[1]) * s[0], s[1]); if (f && (!best || !/oz|lb|pint|pt/.test(m[2]))) best = f; if (best && !/oz|lb|pint|pt/.test(m[2])) break }
   if (best) return best
-  const ea = t.match(/(?:^|\b)(?:pack of |x ?)?(\d{1,2}) ?(?:x\b|pack|pk|pcs?|pieces?|eggs?|rolls?|bagels?|slices?|wraps?|sausages?|burgers?|bags?|sachets?|units?|portions?|cakes?|bars?|buns?|fillets?|muffins?|$)/)
+  const ea = t.match(/(?:^|\b)(?:pack of |x ?)?(\d{1,2}) ?(?:x\b|each|pack|pk|pcs?|pieces?|eggs?|rolls?|bagels?|slices?|wraps?|sausages?|burgers?|bags?|sachets?|units?|portions?|cakes?|bars?|buns?|fillets?|muffins?|$)/)
   return ea && Number(ea[1]) >= 1 && Number(ea[1]) <= 48 && !/%/.test(t) ? `${Number(ea[1])}ea` : ''
 }
 const fit = (n: number, unit: 'g' | 'ml') => (n >= 3 && n <= 25_000 ? `${Math.round(n)}${unit}` : '')

@@ -1,4 +1,4 @@
-import type { LivePack, LivePacks } from './live.ts'
+import { codeId, type Deal, type LivePacks } from './live.ts'
 import type { Ingredient, Pack } from './types.ts'
 import { doubtful, estimate, isMeat, shopBy, sells, type HalalRules, type ShopId } from './shops.ts'
 
@@ -6,8 +6,8 @@ export type PriceSource = 'you' | 'live' | 'estimate'
 
 export interface KnownPrice { price: number; at: string; source: PriceSource; /** It was the price with the shop's loyalty card. */ card?: true }
 
-/** A real product somebody picked for an ingredient at one shop. */
-export interface Product { code?: string; name: string; brand?: string; size: number; price?: number; at?: string; card?: true }
+/** A real product somebody picked for an ingredient at one shop. `seen` finds its price among the ones that have been checked. */
+export interface Product { code?: string; seen?: string; name: string; brand?: string; size: number; price?: number; at?: string; card?: true }
 
 export interface ShopPack extends Pack {
   source: PriceSource
@@ -22,8 +22,10 @@ export interface ShopPack extends Pack {
   full?: number
   /** What it would be with a loyalty card the household hasn't got. */
   offer?: number
-  /** The last day of a loyalty price. */
+  /** The last day of an offer. */
   until?: string
+  /** It's this many of the pack together, on a multi-buy. The size is for all of them. */
+  many?: number
 }
 
 export const priceKey = (shop: ShopId, ing: string, size: number) => `${shop}:${ing}:${size}`
@@ -33,6 +35,8 @@ export interface PriceBook {
   products: ReadonlyMap<string, Product>
   /** Packs and prices looked up at each shop, under "tesco:rice". */
   live?: ReadonlyMap<string, LivePacks>
+  /** Every product with a checked price, by which product it is and by barcode. */
+  deals?: ReadonlyMap<string, Deal>
   halal: HalalRules
   /** Shops the household has a loyalty card for. */
   cards?: ShopId[]
@@ -43,9 +47,18 @@ export interface PriceBook {
 /** Stands for "however much you need" of something we have no pack sizes for. */
 export const ANY_SIZE = 1e6
 
-function livePrice(p: LivePack, book: PriceBook): Pick<ShopPack, 'price' | 'card' | 'full' | 'offer' | 'until'> {
-  if (p.until && book.day && p.until < book.day) return { price: p.full ?? p.price }
+/** What it will be on the day of the shopping. */
+export function dealPrice(p: Deal, day = ''): Pick<ShopPack, 'price' | 'card' | 'full' | 'offer' | 'until'> {
+  if (p.until && p.until < day) return { price: p.full ?? p.price }
   return { price: p.price, ...(p.full ? { card: true, full: p.full } : {}), ...(p.offer ? { offer: p.offer } : {}), ...(p.until ? { until: p.until } : {}) }
+}
+
+/** "Any 2 for £5" is as good as another, bigger pack. */
+function multiBuy(p: ShopPack, deal: Deal, shop: ShopId, book: PriceBook): ShopPack[] {
+  const m = deal.multi
+  if (!m || p.source !== 'live' || (m.card && !book.cards?.includes(shop)) || (deal.until && deal.until < (book.day ?? ''))) return []
+  const { card: _, full: __, offer: ___, ...one } = p
+  return [{ ...one, size: p.size * m.n, many: m.n, price: m.price, ...(m.card ? { card: true, full: Math.round((p.full ?? p.price) * m.n * 100) / 100 } : {}), ...(deal.until ? { until: deal.until } : {}) }]
 }
 
 /** Everything this shop sells the ingredient in, each with the best price we know. */
@@ -59,21 +72,23 @@ export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPac
   const pick = book.products.get(`${shopId}:${i.id}`)
   const live = book.live?.get(`${shopId}:${i.id}`)
   if (!pick && live?.packs.length) {
-    const seen = live.packs.map((p): ShopPack => ({ size: p.size, label: p.label, product: p.name, url: p.url, ...(told(p.size) ?? { source: 'live', at: live.at, ...livePrice(p, book) }) }))
-    // Prices you've corrected still count, even for a size the search didn't turn up.
-    return [...seen, ...i.packs.flatMap((p) => { const k = told(p.size); return k && !seen.some((s) => s.size === p.size) ? [{ ...p, ...k }] : [] })]
+    const seen = live.packs.flatMap((p) => { const one: ShopPack = { size: p.size, label: p.label, product: p.name, url: p.url, ...(told(p.size) ?? { source: 'live', at: p.at, ...dealPrice(p, book.day) }) }; return [one, ...multiBuy(one, p, shopId, book)] })
+    // Nobody lists every size. A pint of milk is still for sale when only four pints turned up, so sizes nothing came close to get a guess.
+    const near = (size: number) => live.packs.some((l) => Math.abs(Math.log(l.size / size)) < 0.25)
+    return [...seen, ...i.packs.flatMap((p): ShopPack[] => { const k = told(p.size); return seen.some((s) => s.size === p.size) ? [] : k ? [{ ...p, ...k }] : near(p.size) ? [] : [{ ...p, price: estimate(i, p, shop), source: 'estimate' }] })]
   }
   const packs: Pack[] = pick
     ? [{ size: pick.size, label: pick.name, price: guessFor(i, pick.size) }]
     : i.packs
-  return packs.map((p): ShopPack => {
+  return packs.flatMap((p): ShopPack[] => {
     const mine = pick && { product: pick.name, picked: true as const }
+    const deal = pick && ((pick.code ? book.deals?.get(codeId(shopId, pick.code)) : undefined) ?? (pick.seen ? book.deals?.get(pick.seen) : undefined))
     const known = told(p.size)
-    if (known) return { ...p, ...mine, ...known }
-    if (pick?.price != null && (!pick.card || book.cards?.includes(shopId))) return { ...p, ...mine, price: pick.price, source: 'you', at: pick.at, ...(pick.card ? { card: pick.card } : {}) }
-    const same = pick && live?.packs.find((l) => (l.code && l.code === pick.code) || l.name === pick.name)
-    if (same) return { ...p, ...mine, source: 'live', at: live!.at, url: same.url, ...livePrice(same, book) }
-    return { ...p, ...mine, price: estimate(i, p, shop), source: 'estimate' }
+    // A price typed in before this product was picked was for something else.
+    if (known && !(deal && known.at < (pick.at ?? ''))) return [{ ...p, ...mine, ...known }]
+    if (pick?.price != null && (!pick.card || book.cards?.includes(shopId))) return [{ ...p, ...mine, price: pick.price, source: 'you', at: pick.at, ...(pick.card ? { card: pick.card } : {}) }]
+    if (deal) { const one: ShopPack = { ...p, ...mine, source: 'live', at: deal.at, url: deal.url, ...dealPrice(deal, book.day) }; return [one, ...multiBuy(one, deal, shopId, book)] }
+    return [{ ...p, ...mine, price: estimate(i, p, shop), source: 'estimate' }]
   })
 }
 
@@ -122,6 +137,13 @@ export function choosePacks(packs: ShopPack[], qty: number, miss: number): PackC
   const b = best as { counts: number[]; cost: number; size: number } | null
   if (!b) return null
   return { packs: sorted.map((pack, n) => ({ pack, count: b.counts[n] })).filter((x) => x.count > 0), cost: Math.round(b.cost * 100) / 100, size: b.size }
+}
+
+/** The best buy with a loyalty card this household hasn't got, when that would be cheaper. */
+export function withCard(packs: ShopPack[], now: PackChoice, qty: number, miss: number): PackChoice | null {
+  if (!packs.some((p) => p.offer)) return null
+  const c = choosePacks(packs.map(({ offer, ...p }) => (offer ? { ...p, price: offer, full: p.price, card: true } : p)), qty, miss)
+  return c && c.cost < now.cost - 0.005 ? c : null
 }
 
 /** Cost of one gram, ml or piece, bought the way this household would buy it. */

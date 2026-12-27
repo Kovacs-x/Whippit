@@ -32,7 +32,7 @@ export function PriceNote({ list }: { list: List }) {
   return real === rows.length ? <>Every price here has been checked. </> : <>{real} of these {rows.length} prices {real === 1 ? 'has' : 'have'} been checked. The ones in grey are estimates. </>
 }
 
-const Source = () => <a href={DAY_LIST.url} target="_blank" rel="noreferrer">{DAY_LIST.name}</a>
+export const Source = () => <a href={DAY_LIST.url} target="_blank" rel="noreferrer">{DAY_LIST.name}</a>
 
 /** On one item: where its prices came from, and a way to look them up again. */
 export function LivePrices({ ing }: { ing: Ingredient }) {
