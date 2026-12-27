@@ -125,21 +125,21 @@ export const Card = ({ children, className, style }: { children: ReactNode; clas
 
 // ---- Short messages at the bottom, with Undo ----
 
-interface Toast { id: number; text: string; undo?: () => void }
+interface Toast { id: number; text: string; undo?: () => void; name: string }
 let toasts: Toast[] = []
 let next = 1
 const listeners = new Set<() => void>()
 const setToasts = (t: Toast[]) => { toasts = t; listeners.forEach((f) => f()) }
-export function toast(text: string, undo?: () => void) {
+export function toast(text: string, undo?: () => void, name = 'Undo') {
   const id = next++
-  setToasts([{ id, text, undo }])
-  setTimeout(() => setToasts(toasts.filter((t) => t.id !== id)), undo ? 7000 : 3500)
+  setToasts([{ id, text, undo, name }])
+  setTimeout(() => setToasts(toasts.filter((t) => t.id !== id)), name !== 'Undo' ? 20_000 : undo ? 7000 : 3500)
 }
 export function Toasts() {
   const list = useSyncExternalStore((f) => { listeners.add(f); return () => { listeners.delete(f) } }, () => toasts)
   return (
     <div className="toasts" role="status" aria-live="polite">
-      {list.map((t) => <div key={t.id} className="toast"><span>{t.text}</span>{t.undo && <button type="button" onClick={() => { t.undo!(); setToasts(toasts.filter((x) => x.id !== t.id)) }}>Undo</button>}</div>)}
+      {list.map((t) => <div key={t.id} className="toast"><span>{t.text}</span>{t.undo && <button type="button" onClick={() => { t.undo!(); setToasts(toasts.filter((x) => x.id !== t.id)) }}>{t.name}</button>}</div>)}
     </div>
   )
 }

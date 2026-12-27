@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "whippit",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Builds the app first, so "npx wrangler deploy" is all the hosting needs to run.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": { "bindings": [{ "name": "HOUSEHOLD", "class_name": "Household" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Household"] }]
+}

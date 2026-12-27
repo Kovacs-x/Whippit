@@ -10,7 +10,7 @@ import { go } from './nav.ts'
 /** A small sign on the plan showing whether the household is up to date. */
 export function SyncBadge() {
   const { status, people } = useSync()
-  const text = status === 'off' ? 'Share' : status === 'live' ? (people > 1 ? `${people} here` : 'Shared') : status === 'joining' ? 'Joining' : 'Offline'
+  const text = status === 'off' ? 'Share' : status === 'live' ? (people > 1 ? `${people} here` : 'Shared') : status === 'joining' ? 'Joining' : status === 'full' ? 'Full' : 'Offline'
   const Icon = status === 'off' ? Users : status === 'live' ? Check : status === 'joining' ? RefreshCw : CloudOff
   return <To to="/you/share" className={cx('badge', status)} label={status === 'off' ? 'Share with your household' : `Household: ${text}`}><Icon size={15} strokeWidth={2.6} aria-hidden />{text}</To>
 }
@@ -40,13 +40,13 @@ export function SharePage() {
               <p className="code" aria-label={`Household code ${[...code].join(' ')}`}>{showCode(code)}</p>
               <div className="row"><Button icon={Share2} onClick={() => void send(code)}>Send the link</Button><Button look="quiet" icon={Copy} onClick={() => navigator.clipboard.writeText(showCode(code)).then(() => toast('Code copied'), () => toast('Your browser wouldn’t let us copy it'))}>Copy code</Button></div>
             </Card>
-            <p className="note" role="status">{status === 'live' ? (people > 1 ? `${people} phones are connected right now.` : 'Up to date. Nobody else is connected right now.') : status === 'joining' ? 'Connecting…' : status === 'missing' ? 'This copy of the app can’t reach a sharing server, so changes are staying on this phone for now.' : 'You’re offline. Changes are saved here and will catch up later.'}</p>
+            <p className="note" role="status">{status === 'live' ? (people > 1 ? `${people} phones are connected right now.` : 'Up to date. Nobody else is connected right now.') : status === 'joining' ? 'Connecting…' : status === 'full' ? 'There’s no room left for shared changes. Taking the photos off some of your own dinners will help.' : status === 'missing' ? 'This copy of the app can’t reach a sharing server, so changes are staying on this phone for now.' : 'You’re offline. Changes are saved here and will catch up later.'}</p>
             <p className="soft small-text">Anyone with this code can see and change your plan, so only give it to your household. Everything is scrambled before it leaves your phone, so the server can’t read it.</p>
             <Button look="danger" icon={LogOut} onClick={() => setLeaving(true)}>Leave the household</Button>
           </>
         ) : (
           <>
-            <Card><h2>Share this plan</h2><p className="soft">You’ll get a code for the other phones. Ticking something off, swapping a dinner or fixing a price shows up on all of them, and it catches up later if someone has no signal.</p><Button icon={Users} wide disabled={busy} onClick={() => { setBusy(true); void startHousehold().finally(() => setBusy(false)) }}>{busy ? 'Setting it up…' : 'Start sharing'}</Button></Card>
+            <Card><h2>Share this plan</h2><p className="soft">You’ll get a code for the other phones. Ticking something off, swapping a dinner or fixing a price shows up on all of them, and it catches up later if someone has no signal.</p><Button icon={Users} wide disabled={busy} onClick={() => { setBusy(true); void startHousehold().catch(() => toast('Sharing only works at a secure address, one starting https')).finally(() => setBusy(false)) }}>{busy ? 'Setting it up…' : 'Start sharing'}</Button></Card>
             <Card><h2>Join someone else’s</h2><p className="soft">If they’ve already set Whippit up, use their code.</p><Button look="quiet" wide onClick={() => go('/join')}>I have a code</Button></Card>
           </>
         )}

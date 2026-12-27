@@ -8,10 +8,17 @@ import { store } from './state/store.ts'
 import { startSync } from './state/sync.ts'
 import { startNav } from './ui/nav.ts'
 import { applyTheme } from './ui/you.tsx'
+import { toast } from './ui/kit.tsx'
+import './ui/install.tsx'
 
 startNav()
 await connect(store)
 applyTheme()
 createRoot(document.getElementById('root')!).render(<App />)
 startSync()
-if ('serviceWorker' in navigator && import.meta.env.PROD) addEventListener('load', () => { navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}) })
+void navigator.storage?.persist?.().catch(() => {})
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  let had = !!navigator.serviceWorker.controller
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) toast('Whippit has been updated', () => location.reload(), 'Reload'); had = true })
+  navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {})
+}

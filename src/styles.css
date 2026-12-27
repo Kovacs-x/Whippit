@@ -501,6 +501,9 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .welcome h1 { font-size: 52px; line-height: .95; letter-spacing: -.035em; }
 .welcome p { font-size: 18px; color: var(--on-deep-soft); line-height: 1.42; margin-bottom: 8px; max-width: 30em; }
 
+.welcome .hint { font-size: 14.5px; margin: 2px 0 0; } .hint svg { display: inline; vertical-align: -3px; }
+.how { display: grid; gap: 10px; } .how li { display: flex; align-items: center; gap: 12px; font-weight: 600; } .how svg { color: var(--link); }
+
 /* Messages and timers */
 .float-stack { position: fixed; inset: auto 12px calc(var(--tabs) + var(--safe-b) + 14px); z-index: 30; display: grid; gap: 8px; justify-items: center; pointer-events: none; }
 .full .float-stack { bottom: calc(96px + var(--safe-b)); }

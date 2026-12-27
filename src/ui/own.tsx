@@ -24,8 +24,11 @@ async function shrink(f: File): Promise<string> {
   c.width = w; c.height = h
   const scale = Math.max(w / img.width, h / img.height)
   c.getContext('2d')!.drawImage(img, (w - img.width * scale) / 2, (h - img.height * scale) / 2, img.width * scale, img.height * scale)
-  const out = c.toDataURL('image/webp', 0.72)
-  return out.startsWith('data:image/webp') ? out : c.toDataURL('image/jpeg', 0.72)
+  const kind = c.toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg'
+  let out = ''
+  // Keep it under about 200 KB whatever the photo.
+  for (const q of [0.74, 0.6, 0.45, 0.3]) { out = c.toDataURL(kind, q); if (out.length < 270_000) break }
+  return out
 }
 
 export function OwnPage({ id }: { id: string }) {

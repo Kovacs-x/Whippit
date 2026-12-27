@@ -14,6 +14,7 @@ import { householdCode, leaveHousehold, useSync } from '../state/sync.ts'
 import { ALLERGENS, UnitsPanel } from './panels.tsx'
 import { Button, Card, Dot, PageHead, Segments, Sheet, To, toast } from './kit.tsx'
 import { STEPS } from './setup.tsx'
+import { InstallCard, installed } from './install.tsx'
 import { go } from './nav.ts'
 
 const names = (p: Prefs): Record<string, string> => ({
@@ -71,6 +72,7 @@ export function YouPage() {
           <li><To to="/you/photos"><ImageIcon aria-hidden /><span className="grow">Photo credits</span><ChevronRight size={20} aria-hidden /></To></li>
           <li><button type="button" className="red" onClick={() => setSure(true)}><RotateCcw aria-hidden /><span className="grow">Start again</span></button></li>
         </ul></Card>
+        {!installed() && <InstallCard />}
         {saving === 'unsaved' && <p className="warn">This browser isn’t letting us save, so changes will be lost when you close it. Private windows often do this.</p>}
       </main>
       {sure && <Sheet title="Start again?" onClose={() => setSure(false)} foot={<><Button look="quiet" onClick={() => setSure(false)}>Keep it</Button><Button look="danger" onClick={() => { leaveHousehold(); void wipeAll().then(() => { setSure(false); applyTheme(); go('/', true) }) }}>Delete everything</Button></>}><p>This deletes your plans, lists, prices and settings from this phone.{householdCode() ? ' The rest of the household keeps theirs.' : ' Save a backup first if you might want them.'}</p></Sheet>}

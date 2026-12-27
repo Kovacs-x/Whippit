@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from 'react'
 import { store, type Cells } from './store.ts'
+import { wipeAll } from './disk.ts'
 
 /** What this phone remembers about the household it belongs to. */
 interface Share { code: string; bits: string; since: number }
-export type Status = 'off' | 'joining' | 'live' | 'waiting' | 'missing'
+export type Status = 'off' | 'joining' | 'live' | 'waiting' | 'missing' | 'full'
 
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 export const newCode = () => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => LETTERS[b % 32]).join('')
@@ -68,6 +69,7 @@ let keys: Keys | null = null
 let tries = 0
 let timer: ReturnType<typeof setTimeout> | undefined
 let beat: ReturnType<typeof setInterval> | undefined
+let wait: ReturnType<typeof setTimeout> | undefined
 let sending: Cells | null = null
 let run = 0
 
@@ -92,6 +94,28 @@ async function send() {
   socket.send(JSON.stringify({ t: 'put', cells: out }))
 }
 
+/** Asks the server if it's still there. Phones often drop a connection without saying so. */
+function check() {
+  const ws = socket
+  if (!ws || ws.readyState !== WebSocket.OPEN) return
+  ws.send('ping')
+  clearTimeout(wait)
+  wait = setTimeout(() => { if (ws === socket) { socket = null; ws.close(); lost(true) } }, 6000)
+}
+
+function lost(opened: boolean) {
+  sending = null
+  clearInterval(beat)
+  clearTimeout(wait)
+  if (!share()) return
+  // Never opening at all usually means this copy of the app has no server behind it.
+  say(opened || navigator.onLine === false || tries < 2 ? 'waiting' : 'missing', 0)
+  clearTimeout(timer)
+  timer = setTimeout(() => void connect(), Math.min(60_000, 1000 * 2 ** tries++) * (0.7 + Math.random() * 0.6))
+}
+
+const seen = (seq?: number) => { const now = share(); if (now && seq !== undefined && seq > now.since) store.set('~:share', { ...now, since: seq }) }
+
 async function connect() {
   const s = share()
   clearTimeout(timer)
@@ -105,9 +129,9 @@ async function connect() {
   socket = ws
   let opened = false
   let work = Promise.resolve()
-  ws.onopen = () => { opened = true; tries = 0; ws.send(JSON.stringify({ t: 'hello', since: s.since })); clearInterval(beat); beat = setInterval(() => { if (ws.readyState === WebSocket.OPEN) ws.send('ping') }, 25_000) }
+  ws.onopen = () => { opened = true; tries = 0; ws.send(JSON.stringify({ t: 'hello', since: s.since })); clearInterval(beat); beat = setInterval(check, 25_000) }
   ws.onmessage = (e) => {
-    if (e.data === 'pong') return
+    if (e.data === 'pong') { clearTimeout(wait); return }
     const m = JSON.parse(e.data as string) as { t: string; cells?: Sealed[]; seq?: number; more?: boolean; n?: number }
     // One at a time, so changes land in the order they were made.
     work = work.then(async () => {
@@ -115,28 +139,22 @@ async function connect() {
       if (m.t === 'cells') {
         const got = await Promise.all((m.cells ?? []).map((c) => unseal(keys!, c)))
         store.merge(Object.fromEntries(got.filter((x) => !!x)), 'house')
-        const now = share()
-        if (now && m.seq !== undefined && m.seq > now.since) store.set('~:share', { ...now, since: m.seq })
+        seen(m.seq)
         if (!m.more) { say('live'); void send() }
-      } else if (m.t === 'ok') { if (sending) store.sent(sending); sending = null; void send() } else if (m.t === 'here') say(status, m.n ?? 0)
-      else if (m.t === 'full') { sending = null; say('waiting') }
+      } else if (m.t === 'reset') { const now = share(); if (now) store.set('~:share', { ...now, since: 0 }); store.resend() } else if (m.t === 'ok') { if (sending) store.sent(sending); sending = null; seen(m.seq); void send() } else if (m.t === 'here') say(status, m.n ?? 0)
+      else if (m.t === 'full') { sending = null; say('full') }
     })
   }
   ws.onclose = () => {
     if (ws !== socket) return
     socket = null
-    sending = null
-    clearInterval(beat)
-    if (!share()) return
-    // Never opening at all usually means this copy of the app has no server behind it.
-    say(opened || navigator.onLine === false || tries < 2 ? 'waiting' : 'missing', 0)
-    timer = setTimeout(() => void connect(), Math.min(60_000, 1000 * 2 ** tries++) * (0.7 + Math.random() * 0.6))
+    lost(opened)
   }
 }
 
 export function startSync() {
   store.onChange((_, from) => { if (from === 'here') void send() })
-  const again = () => { if (share() && !socket) { tries = 0; void connect() } }
+  const again = () => { if (!share()) return; if (socket) check(); else { tries = 0; void connect() } }
   addEventListener('online', again)
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') again() })
   void connect()
@@ -159,7 +177,6 @@ export async function joinHousehold(code: string) {
   const bits = await bitsFrom(code)
   const mine = Object.fromEntries(Object.entries(store.dump()).filter(([k]) => /^(own|fav|note):/.test(k)))
   leaveHousehold()
-  const { wipeAll } = await import('./disk.ts')
   await wipeAll()
   store.merge(mine, 'here')
   store.resend()
@@ -174,6 +191,7 @@ export function leaveHousehold() {
   store.set('~:share', null)
   clearTimeout(timer)
   clearInterval(beat)
+  clearTimeout(wait)
   const s = socket
   socket = null
   keys = null

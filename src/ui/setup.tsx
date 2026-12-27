@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, ChevronLeft, Users } from 'lucide-react'
+import { ArrowRight, ChevronLeft, Share, Users } from 'lucide-react'
 import { RECIPES } from '../lib/data.ts'
 import { firstWeek, planWeek } from '../state/house.ts'
 import { prefs, setPrefs, type Prefs } from '../state/prefs.ts'
 import { Button, IconButton, Logo } from './kit.tsx'
 import { BudgetPanel, CupboardPanel, FoodPanel, KitPanel, NightsPanel, PeoplePanel, ShopsPanel, TastesPanel, VarietyPanel } from './panels.tsx'
 import { back, go } from './nav.ts'
+import { installed, onIphone } from './install.tsx'
 import { revealNext } from './plan.tsx'
 
 interface Step { id: string; title: string; intro: string; short: string; Panel: () => ReactNode; ok?: (p: Prefs) => boolean; why?: string }
@@ -34,6 +35,7 @@ export function Welcome() {
         <p>A week of dinners that don’t repeat themselves, and one shopping list priced across your shops.</p>
         <Button icon={ArrowRight} wide onClick={() => go('/setup/shops')}>Set up our kitchen</Button>
         <Button look="line" icon={Users} wide onClick={() => go('/join')}>Join someone’s household</Button>
+        {onIphone() && !installed() && <p className="hint"><Share size={17} aria-hidden /> On an iPhone, add Whippit to your Home Screen first and set it up from there. Press Share, then Add to Home Screen.</p>}
       </div>
     </main>
   )
