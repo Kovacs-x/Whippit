@@ -1,0 +1,472 @@
+== chicken-karahi
+Chicken karahi | Pakistani | chicken | curry | 40 | hob | family batch | 2
+Fast-cooked in a hot pan with tomatoes, ginger and green chilli until the oil rises. Scoop it up with hot naan.
+800g chicken-thigh, in chunks
+4 tbsp oil
+30g ginger, half grated, half in matchsticks
+5 garlic, crushed
+6 tomato, chopped
+1 tbsp tomato-puree
+2 tsp cumin
+2 tsp ground-coriander
+1 tsp turmeric
+1 tsp chilli-powder
+2 tsp garam-masala
+100g yoghurt
+2 chilli, slit
+15g coriander, chopped
+4 naan
+--
+Fry {chicken-thigh} in {oil} over a high heat for [6 min], until browned. Add {garlic} and {ginger 15g} for [1 min].
+Stir in {tomato}, {tomato-puree}, {cumin}, {ground-coriander}, {turmeric}, {chilli-powder} and a good pinch of salt. Cover for [8 min], until the tomatoes collapse.
+Take off the lid, turn up the heat and cook for [12 min], stirring often, until thick and the oil separates. The chicken should be cooked through.
+Turn the heat low and stir in {yoghurt} a spoonful at a time, then {garam-masala} and {chilli}. Simmer for [3 min].
+Scatter with the {ginger 15g} matchsticks and {coriander} and serve with warm {naan}.
+
+== tandoori-chicken-pilau
+Tandoori chicken & pea pilau | Indian | chicken | roast | 15/55 | oven hob | family | 1
+Charred, spice-crusted chicken legs on a bed of fragrant rice and peas.
+1000g chicken-drumstick, slashed
+200g yoghurt
+3 tbsp tikka-paste
+1 tbsp paprika
+2 garlic, crushed
+1 lemon
+1 onion, finely sliced
+2 tbsp oil
+2 tsp cumin-seeds
+4 cardamom
+300g rice
+200g peas
+0.5 cucumber, grated
+--
+Heat the oven to @220. Mix {chicken-drumstick} with {yoghurt 100g}, {tikka-paste}, {paprika}, {garlic}, the juice of {lemon} and some salt.
+Roast on a rack over a lined tray for [40 min], turning once, until charred in places and the juices run clear.
+air: Air fry the chicken at 190°C for [25 min], turning once, until charred in places and the juices run clear.
+Fry {onion} in {oil} for [10 min], until golden. Add {cumin-seeds} and {cardamom} for [30 sec], then rinsed {rice} and {water 600ml}. Cover and simmer for [10 min].
+Tip {peas} over the rice, put the lid back on and leave off the heat for [8 min]. Fork through.
+Stir {cucumber} into the last {yoghurt 100g} with a pinch of salt and serve alongside.
+
+== street-chicken-rice
+Street-cart chicken & rice | American | chicken | bowl | 40 | hob | family treat | 1
+The New York halal-cart classic: spiced chicken over yellow rice with salad, white sauce and as much hot sauce as you dare.
+700g chicken-thigh
+1 lemon
+2 tsp cumin
+2 tsp ground-coriander
+2 tsp oregano
+2 tsp paprika
+3 garlic, crushed
+3 tbsp oil
+300g rice
+1 tsp turmeric
+1 chicken-stock
+100g yoghurt
+60g mayonnaise
+1 lettuce, shredded
+2 tomato, chopped
+0.5 red-onion, finely sliced
+1 tbsp sriracha
+2 flatbread
+--
+Mix {chicken-thigh} with the juice of {lemon 0.5}, {cumin 1.5tsp}, {ground-coriander}, {oregano}, {paprika}, {garlic 2} and {oil 1tbsp}. Leave for [10 min].
+Fry {turmeric} and the last {cumin 0.5tsp} in {oil 1tbsp} for [30 sec]. Stir in rinsed {rice}, then {chicken-stock} and {water 600ml}. Cover, simmer for [10 min] and stand for [8 min].
+Fry the chicken in {oil 1tbsp} over a high heat for [6 min] a side, until dark and cooked through. Chop into small pieces and toss in the pan juices.
+Whisk {yoghurt}, {mayonnaise}, the last {garlic 1}, the juice of {lemon 0.5} and a splash of water into a pourable sauce.
+Pile up rice, chicken, {lettuce}, {tomato} and {red-onion}. Drizzle with white sauce and {sriracha} and serve with warm {flatbread}, cut into triangles.
+
+== chicken-shish
+Chicken shish kebabs | Turkish | chicken | grill | 40 | grill hob | family fresh | 1
+Juicy, smoky skewers with charred peppers and onion, buttery bulgur and garlic yoghurt.
+700g chicken-breast, in large chunks
+150g yoghurt
+2 tbsp tomato-puree
+2 tsp paprika
+1 tsp cumin
+1 tsp oregano
+3 garlic, crushed
+3 tbsp olive-oil
+3 pepper, in chunks
+2 red-onion, in wedges
+250g bulgur
+1 veg-stock
+30g butter
+1 lemon, in wedges
+15g parsley, chopped
+--
+Mix {chicken-breast} with {yoghurt 50g}, {tomato-puree 1tbsp}, {paprika}, {cumin}, {oregano}, {garlic 2} and {olive-oil 2tbsp}. Leave for [15 min].
+Melt {butter} and fry the last {tomato-puree 1tbsp} for [1 min]. Stir in {bulgur}, {veg-stock} and {water 550ml}. Cover, simmer for [12 min] and stand for [5 min].
+Toss {pepper} and {red-onion} in {olive-oil 1tbsp}. Heat the grill to high and thread onto skewers with the chicken.
+Grill for [15 min], turning twice, until charred and white all the way through.
+air: Air fry the skewers at 200°C for [14 min], turning once, until charred and white all the way through.
+Stir the last {garlic 1} into the {yoghurt 100g}. Serve with the bulgur, {parsley} and {lemon}.
+
+== persian-chicken-rice
+Persian saffron-style chicken & jewelled rice | Persian | chicken | grill | 45 | grill hob | treat | 0
+Golden, lemony chicken with grilled tomatoes and rice studded with pomegranate and almonds.
+700g chicken-breast, in large chunks
+150g yoghurt
+2 lemon
+1 onion, grated
+2 tsp turmeric
+4 tomato, halved
+320g rice
+50g butter
+40g almonds, flaked or chopped
+40g sultanas
+80g pomegranate
+1 tbsp oil
+10g parsley, chopped
+--
+Mix {chicken-breast} with {yoghurt}, {onion}, {turmeric 1tsp}, the juice of {lemon} and plenty of salt. Leave for [15 min].
+Boil {rice} in plenty of salted water for [7 min] and drain. Melt {butter 30g} in the same pan, tip the rice back in, cover with a tea towel and the lid and steam on the lowest heat for [12 min].
+Heat the grill to high. Thread the chicken onto skewers, brush with {oil} and grill with {tomato} for [14 min], turning once, until golden and cooked through.
+air: Thread the chicken onto skewers, brush with {oil} and air fry with {tomato} at 200°C for [13 min], turning once, until golden and cooked through.
+Sizzle {almonds}, {sultanas} and the other {turmeric 1tsp} in {butter 20g} for [2 min]. Fold a third of the rice through it, then pile on top of the rest.
+Scatter with {pomegranate} and {parsley} and serve with the chicken and tomatoes.
+
+== pomegranate-chicken
+Sticky pomegranate chicken with lentils | Middle Eastern | chicken | stew | 15/50 | hob | onepan cosy | 0
+Chicken simmered in pomegranate molasses until the sauce turns dark and glossy, on garlicky lentils.
+1000g chicken-thigh-bone
+1 tbsp olive-oil
+2 red-onion, in wedges
+4 garlic, sliced
+80g pomegranate-molasses
+1 tbsp honey
+1 chicken-stock
+1 tsp cinnamon
+2 tin lentils-tin, drained
+200g spinach
+50g walnuts, chopped
+4 flatbread
+--
+Brown {chicken-thigh-bone} in {olive-oil} in a wide pan for [10 min], turning once. Pour off most of the fat.
+Add {red-onion}, {garlic} and {cinnamon} for [4 min]. Stir in {pomegranate-molasses}, {honey}, {chicken-stock} and {water 250ml}.
+Cover and simmer for [20 min], then take off the lid, turn up the heat and bubble for [10 min], until sticky and cooked to the bone.
+Warm {lentils-tin} with {spinach} and a splash of water for [3 min]. Serve the chicken on top with the sauce and {walnuts}, and warm {flatbread}.
+
+== baked-chicken-rice
+Baked chicken & rice | British | chicken | bake | 15/65 | oven hob | family onepan cosy | 0
+Everything goes in one dish and the oven does the work. The rice drinks up all the juices.
+1000g chicken-drumstick
+1 tbsp oil
+1 onion, finely chopped
+2 carrot, diced
+150g mushroom, sliced
+3 garlic, crushed
+2 tsp paprika
+1 tsp dried-thyme
+300g rice
+2 chicken-stock
+200g green-beans
+--
+Heat the oven to @200. Season {chicken-drumstick} with {paprika} and some salt and brown in {oil} for [8 min]. Lift out.
+Soften {onion}, {carrot} and {mushroom} in the same pan for [6 min]. Stir in {garlic}, {dried-thyme} and rinsed {rice}, then tip into a deep baking dish.
+Dissolve {chicken-stock} in {water 700ml}, just boiled, and pour over. Sit the chicken on top and cover tightly with foil.
+Bake for [30 min], then uncover for [15 min], until the rice is tender and the juices from the chicken run clear.
+Boil {green-beans} for [4 min] and serve.
+
+== chicken-meatballs-rice
+Lemony chicken meatballs & rice | Greek | chicken | rice | 45 | hob | family onepan | 0
+Light, herby meatballs cooked in one pan with rice, spinach and lots of lemon.
+500g chicken-mince
+40g breadcrumbs
+1 egg
+2 garlic, crushed
+2 tsp oregano
+2 tbsp olive-oil
+1 onion, finely chopped
+280g rice
+2 chicken-stock
+2 lemon
+200g spinach, chopped
+15g parsley, chopped
+100g feta, crumbled
+--
+Mix {chicken-mince} with {breadcrumbs}, {egg}, {garlic 1}, {oregano} and some salt and pepper. Roll into 20 small balls.
+Brown the meatballs in {olive-oil} in a wide pan for [8 min]. Lift out.
+Soften {onion} in the same pan for [6 min]. Add the other {garlic 1} and {rice}, then {chicken-stock}, {water 750ml} and the juice of {lemon 1}.
+Sit the meatballs on top, cover and simmer on low for [15 min], until the rice is tender and the meatballs are cooked through.
+Fold in {spinach} and {parsley}, cover for [3 min], then scatter with {feta}. Serve with the other {lemon 1} in wedges.
+
+== chicken-chilli
+Smoky chicken chilli with cornbread | American | chicken | stew | 25/55 | hob oven | family batch cosy | 1
+A lighter chilli with a deep, smoky sauce, plus squares of warm cornbread to dunk.
+500g chicken-mince
+1 tbsp oil
+1 onion, chopped
+2 pepper, diced
+3 garlic, crushed
+1 tbsp cumin
+1 tbsp smoked-paprika
+1 tsp chilli-powder
+2 tin chopped-tomatoes
+1 tin kidney-beans, drained
+1 chicken-stock
+120g polenta
+120g self-raising-flour
+2 egg
+200ml milk
+40g butter, melted
+80g cheddar, grated
+--
+Heat the oven to @200. Brown {chicken-mince} in {oil} for [6 min]. Add {onion} and {pepper} and cook for [8 min], then stir in {garlic}, {cumin}, {smoked-paprika} and {chilli-powder}.
+Add {chopped-tomatoes}, {kidney-beans}, {chicken-stock} and {water 100ml}. Simmer for [30 min], until thick.
+Meanwhile, mix {polenta}, {self-raising-flour} and a pinch of salt. Beat {egg}, {milk} and {butter} together, stir into the dry mix and tip into a lined 20cm tin.
+Bake the cornbread for [22 min], until golden and springy. Cut into squares and serve with the chilli, topped with {cheddar}.
+
+== sweet-sour-chicken
+Sweet & sour chicken | Chinese | chicken | stir-fry | 35 | hob | family | 0
+Crisp chicken, peppers and pineapple in a glossy, tangy sauce. Better than the takeaway, and no waiting.
+600g chicken-breast, in chunks
+60g cornflour
+1 egg, beaten
+100ml oil, for frying
+2 pepper, in chunks
+1 onion, in wedges
+1 tin pineapple
+5 tbsp ketchup
+4 tbsp cider-vinegar
+3 tbsp brown-sugar
+2 tbsp soy-sauce
+300g rice
+--
+Rinse {rice} and simmer in {water 600ml} with the lid on for [10 min], then stand for [5 min].
+Drain {pineapple}, keeping the juice. Stir the juice with {ketchup}, {cider-vinegar}, {brown-sugar}, {soy-sauce} and {cornflour 10g}.
+Dip {chicken-breast} in {egg}, then toss in the remaining {cornflour 50g}. Heat {oil} in a wok and fry in two batches for [6 min], until crisp and cooked through. Drain and pour away most of the oil.
+air: Dip {chicken-breast} in {egg}, toss in the remaining {cornflour 50g}, spray with oil and air fry at 200°C for [12 min], shaking twice, until crisp and cooked through.
+Stir-fry {pepper} and {onion} for [4 min]. Add the pineapple and sauce and bubble for [2 min], until glossy. Toss the chicken through and serve with the rice.
+
+== nasi-lemak
+Nasi lemak with chicken | Malaysian | chicken | rice | 45 | hob | treat | 2
+Coconut rice with spicy tomato sambal, turmeric chicken, a boiled egg, cucumber and peanuts.
+500g chicken-thigh, in strips
+1 tsp turmeric
+2 tsp curry-powder
+4 tbsp oil
+300g rice
+200ml coconut-milk
+20g ginger, sliced
+4 egg
+2 onion, roughly chopped
+4 garlic
+3 chilli
+2 tbsp tomato-puree
+2 tbsp tamarind
+2 tbsp brown-sugar
+0.5 cucumber, sliced
+60g peanuts
+200g green-beans
+--
+Put rinsed {rice} in a pan with {coconut-milk}, {ginger}, a pinch of salt and {water 400ml}. Bring to a simmer, cover and cook on low for [12 min], then stand for [10 min].
+Boil {egg} for [9 min], adding {green-beans} for the last [4 min]. Drain, cool and peel the eggs.
+Blend {onion}, {garlic} and {chilli} to a paste. Fry in {oil 2tbsp} for [10 min], until dark, then stir in {tomato-puree}, {tamarind}, {brown-sugar} and a splash of water for [3 min].
+Toss {chicken-thigh} in {turmeric} and {curry-powder} and fry in {oil 2tbsp} for [10 min], until crisp and cooked through.
+Serve the rice with the chicken, sambal, halved eggs, beans, {cucumber} and {peanuts}.
+
+== mie-goreng
+Mie goreng with chicken & greens | Indonesian | chicken | noodles | 25 | hob | family | 1
+Sweet, dark, smoky fried noodles with chicken, pak choi and tomato.
+400g chicken-breast, sliced
+250g egg-noodles
+3 tbsp oil
+4 garlic, crushed
+2 chilli, sliced
+4 spring-onion, sliced
+3 pak-choi, in pieces
+2 tomato, in wedges
+2 egg, beaten
+3 tbsp dark-soy
+2 tbsp soy-sauce
+2 tbsp brown-sugar
+1 tbsp ketchup
+1 lime, in wedges
+--
+Cook {egg-noodles} for [4 min], rinse and drain. Stir {dark-soy}, {soy-sauce}, {brown-sugar} and {ketchup} together.
+Scramble {egg} in {oil 1tbsp} in a hot wok and tip out. Fry {chicken-breast} in {oil 1tbsp} for [6 min], until cooked through, and add to the egg.
+Fry {garlic}, {chilli} and {spring-onion} in {oil 1tbsp} for [30 sec]. Add {pak-choi} and {tomato} for [2 min].
+Add the noodles and sauce and toss over a high heat for [3 min]. Return the chicken and egg and serve with {lime}.
+
+== chicken-kebab-salad
+Chicken kebab salad bowls | Lebanese | chicken | salad | 30 | grill | fresh | 1
+Everything good about a kebab, with a big crunchy salad, hummus and toasted pitta.
+700g chicken-breast, in chunks
+2 tsp cumin
+2 tsp paprika
+1 tsp garlic-granules
+4 tbsp olive-oil
+2 lemon
+3 lettuce, torn
+1 cucumber, sliced
+250g cherry-tomato, halved
+1 red-onion, finely sliced
+200g hummus
+4 pitta
+2 tsp sumac
+--
+Toss {chicken-breast} with {cumin}, {paprika}, {garlic-granules}, {olive-oil 2tbsp}, the juice of {lemon 1} and some salt.
+Heat the grill to high. Grill the chicken for [12 min], turning once, until charred and white all the way through.
+air: Air fry the chicken at 200°C for [11 min], shaking once, until charred and white all the way through.
+Toast {pitta} and tear into pieces. Toss {lettuce}, {cucumber}, {cherry-tomato} and {red-onion} with {olive-oil 2tbsp}, {sumac} and the juice of the other {lemon 1}.
+Divide between bowls with the chicken, pitta and a big spoonful of {hummus}.
+
+== hummus-chicken-plate
+Chicken kebab & hummus plate | Middle Eastern | chicken | grill | 40 | grill hob | family | 1
+Red-spiced chicken, soft rice, hummus and a chopped salad, all on one plate for swiping and dipping.
+600g chicken-thigh, in chunks
+2 tbsp harissa
+1 tbsp tomato-puree
+2 tbsp olive-oil
+2 garlic, crushed
+1 lemon
+260g rice
+1 tsp turmeric
+200g hummus
+3 tomato, diced
+1 cucumber, diced
+0.5 red-onion, finely sliced
+10g parsley, chopped
+2 flatbread
+--
+Mix {chicken-thigh} with {harissa}, {tomato-puree}, {olive-oil 1tbsp}, {garlic} and the juice of {lemon 0.5}. Leave for [10 min].
+Rinse {rice} and simmer with {turmeric} in {water 520ml} with the lid on for [10 min], then stand for [5 min].
+Heat the grill to high, thread the chicken onto skewers and grill for [14 min], turning twice, until charred and cooked through.
+air: Thread the chicken onto skewers and air fry at 200°C for [14 min], turning once, until charred and cooked through.
+Toss {tomato}, {cucumber}, {red-onion} and {parsley} with {olive-oil 1tbsp} and the juice of the last {lemon 0.5}. Serve with the rice, {hummus} and warm {flatbread}.
+
+== chicken-couscous-pot
+One-pot chicken couscous | Moroccan | chicken | stew | 15/50 | hob | onepan family | 1
+Tender spiced chicken cooked in one pan with sweet apricots and couscous that steams in the sauce.
+1000g chicken-thigh-bone
+1 tbsp olive-oil
+1 onion, sliced
+2 carrot, sliced
+3 garlic, crushed
+2 tsp cumin
+1 tsp cinnamon
+1 tsp turmeric
+2 chicken-stock
+80g dried-apricots, chopped
+1 tin chickpeas, drained
+200g couscous
+1 lemon
+15g coriander, chopped
+--
+Brown {chicken-thigh-bone} in {olive-oil} in a wide pan for [10 min]. Lift out and pour off most of the fat.
+Soften {onion} and {carrot} for [6 min]. Add {garlic}, {cumin}, {cinnamon} and {turmeric} for [1 min].
+Stir in {chicken-stock}, {water 750ml}, {dried-apricots} and {chickpeas}. Return the chicken, cover and simmer for [25 min], until cooked to the bone.
+Take off the heat, lift out the chicken and stir in {couscous} and the juice of {lemon}. Sit the chicken back on top, cover and leave for [6 min]. Finish with {coriander}.
+
+== chilli-chicken-bean-rice
+One-pan chilli chicken & bean rice | Mexican | chicken | rice | 40 | hob | family onepan batch | 1
+Tomatoey rice, black beans and tender chicken, all cooked in the same pan.
+600g chicken-breast, in chunks
+2 tbsp oil
+1 onion, chopped
+1 pepper, diced
+3 garlic, crushed
+2 tsp cumin
+2 tsp smoked-paprika
+1 tsp chilli-powder
+260g rice
+1 tin chopped-tomatoes
+1 tin black-beans, drained
+1 chicken-stock
+1 lime
+15g coriander
+80g soured-cream
+--
+Brown {chicken-breast} in {oil} for [5 min] and lift out. Soften {onion} and {pepper} in the same pan for [6 min].
+Add {garlic}, {cumin}, {smoked-paprika} and {chilli-powder} for [1 min]. Stir in rinsed {rice}, {chopped-tomatoes}, {black-beans}, {chicken-stock} and {water 350ml}.
+Return the chicken, cover and simmer on low for [16 min], until the rice is tender and the chicken cooked through. Stand for [5 min].
+Squeeze over {lime} and serve with {coriander} and {soured-cream}.
+
+== chicken-turmeric-rice
+Paprika chicken, turmeric rice & broccoli | British | chicken | roast | 10/50 | oven hob | family | 0
+A no-fuss family plate: crisp roast chicken, golden rice and green veg.
+1000g chicken-thigh-bone
+1 tbsp paprika
+1 tsp garlic-granules
+2 tbsp oil
+280g rice
+1 tsp turmeric
+1 chicken-stock
+100g peas
+2 broccoli, in florets
+1 lemon
+--
+Heat the oven to @200. Rub {chicken-thigh-bone} with {paprika}, {garlic-granules}, {oil 1tbsp} and plenty of salt. Roast skin-side up for [42 min], until crisp and the juices run clear.
+air: Air fry the chicken at 190°C for [25 min], turning once, until crisp and the juices run clear.
+Fry {turmeric} in {oil 1tbsp} for [20 sec]. Stir in rinsed {rice}, {chicken-stock} and {water 560ml}. Cover and simmer for [10 min], add {peas} and stand for [8 min].
+Boil or steam {broccoli} for [4 min]. Serve everything with {lemon} wedges and the pan juices.
+
+== chicken-rice-soup
+Lemon chicken & rice soup | Greek | chicken | soup | 40 | hob | family batch cosy onepan | 0
+Clear, bright and restoring, full of vegetables and shredded chicken.
+500g chicken-thigh
+1 tbsp olive-oil
+1 onion, finely chopped
+3 carrot, sliced
+3 celery, sliced
+3 garlic, crushed
+150g rice
+2 chicken-stock
+2 lemon
+100g spinach
+10g dill, chopped
+4 bread
+--
+Soften {onion}, {carrot} and {celery} in {olive-oil} for [8 min]. Add {garlic} for [1 min].
+Add {chicken-thigh}, {chicken-stock} and {water 1500ml} and simmer for [15 min]. Stir in {rice} and cook for [12 min].
+Lift out the chicken, check it's cooked through and shred. Return it to the pan with {spinach}, {dill} and the juice of {lemon}.
+Season well and serve with {bread}.
+
+== chicken-bulgogi
+Spicy chicken bulgogi | Korean | chicken | stir-fry | 30 | hob | - | 2
+Sweet, hot and caramelised at the edges, with rice, lettuce for wrapping and quick pickled carrots.
+700g chicken-thigh, thinly sliced
+3 tbsp gochujang
+2 tbsp soy-sauce
+2 tbsp honey
+4 garlic, crushed
+15g ginger, grated
+1 tbsp sesame-oil
+1 onion, sliced
+1 tbsp oil
+300g rice
+2 carrot, in matchsticks
+2 tbsp rice-vinegar
+4 spring-onion, sliced
+1 tbsp sesame-seeds
+2 lettuce, leaves separated
+--
+Mix {chicken-thigh} with {gochujang}, {soy-sauce}, {honey}, {garlic}, {ginger} and {sesame-oil}. Toss {carrot} with {rice-vinegar} and a pinch of salt.
+Rinse {rice} and simmer in {water 600ml} with the lid on for [10 min], then stand for [5 min].
+Fry {onion} in {oil} over a high heat for [3 min]. Add the chicken and its marinade and stir-fry for [10 min], until cooked through and sticky.
+Scatter with {spring-onion} and {sesame-seeds}. Serve with the rice, pickled carrots and {lettuce} to wrap everything in.
+
+== chicken-pho
+Chicken pho | Vietnamese | chicken | soup | 45 | hob | fresh | 1
+A quick, fragrant take on the noodle soup, with star anise, lime and a pile of herbs.
+600g chicken-breast
+2 onion, halved
+50g ginger, sliced
+3 star-anise
+1 tsp ground-coriander
+3 chicken-stock
+3 tbsp fish-sauce
+1 tbsp sugar
+300g rice-noodles
+200g bean-sprouts
+4 spring-onion, sliced
+15g coriander
+15g mint
+2 lime, in wedges
+1 chilli, sliced
+--
+Char {onion} and {ginger} in a dry pan for [6 min]. Add {star-anise}, {ground-coriander}, {chicken-stock} and {water 1800ml} and bring to a simmer.
+Add {chicken-breast} and poach gently for [16 min], until cooked through. Lift out and slice thinly.
+Simmer the broth for [10 min] more, then strain. Season with {fish-sauce} and {sugar}.
+Cook {rice-noodles} to the packet timing, usually [6 min], and divide between bowls with {bean-sprouts} and the chicken.
+Pour over the hot broth and top with {spring-onion}, {coriander}, {mint}, {chilli} and {lime}.

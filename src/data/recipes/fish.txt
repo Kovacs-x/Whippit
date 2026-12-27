@@ -1,0 +1,749 @@
+== miso-salmon
+Sticky miso salmon | Japanese | fish | grill | 25 | grill hob | fresh | 0
+Salmon that turns glossy and caramelised under the grill in minutes.
+520g salmon
+2 tbsp miso
+2 tbsp honey
+2 tbsp soy-sauce
+1 tbsp rice-vinegar
+15g ginger, grated
+300g rice
+3 pak-choi, halved
+1 tbsp sesame-oil
+1 tbsp sesame-seeds
+3 spring-onion, sliced
+--
+Rinse {rice} and simmer in {water 600ml} with the lid on for [10 min], then stand for [5 min].
+Mix {miso}, {honey}, {soy-sauce 1tbsp}, {rice-vinegar} and {ginger}. Spread over {salmon} on a lined tray.
+Heat the grill to high and grill for [9 min], until sticky and the fish flakes easily.
+air: Air fry the salmon at 190°C for [9 min], until sticky and the fish flakes easily.
+Stir-fry {pak-choi} in {sesame-oil} for [4 min] and season with {soy-sauce 1tbsp}. Serve everything with {sesame-seeds} and {spring-onion}.
+
+== salmon-capers
+Blackened salmon with creamed spinach | American | fish | pan | 30 | hob | treat | 1
+Crisp, spiced salmon with lemony capers and garlicky greens.
+520g salmon
+2 tbsp cajun
+1 tbsp oil
+700g new-potato
+20g butter
+2 garlic, sliced
+400g spinach
+100g creme-fraiche
+2 tbsp capers
+1 lemon
+--
+Boil {new-potato} for [18 min], until tender. Drain and toss with {butter 10g}.
+Rub {salmon} with {cajun}. Fry skin-side down in {oil} for [5 min], turn and cook for [3 min], until the fish flakes. Lift out.
+Melt {butter 10g} in the same pan with {garlic} for [1 min]. Wilt {spinach} in handfuls, bubble off any water and stir in {creme-fraiche}.
+Warm {capers} with the juice of {lemon} and spoon over the salmon. Serve with the potatoes and spinach.
+
+== fish-tacos
+Crispy fish tacos | Mexican | fish | wrap | 35 | oven hob | family fresh | 1
+Crunchy oven-baked fish with avocado, tomato and a limey mayo.
+520g white-fish, in thick strips
+40g flour
+1 egg, beaten
+80g breadcrumbs
+2 tsp smoked-paprika
+2 tbsp oil
+8 tortilla
+2 avocado, sliced
+3 tomato, diced
+0.5 red-onion, finely diced
+2 lime
+60g mayonnaise
+1 lettuce, shredded
+15g coriander
+--
+Heat the oven to @220 with a tray inside. Mix {breadcrumbs} with {smoked-paprika} and {oil}. Dip {white-fish} in {flour}, then {egg}, then the crumbs.
+Bake on the hot tray for [14 min], turning once, until crisp and the fish flakes.
+air: Air fry at 200°C for [10 min], turning once, until crisp and the fish flakes.
+Mix {tomato}, {red-onion} and {coriander} with the juice of {lime 1}. Stir the juice of the other {lime 1} into {mayonnaise}.
+Warm {tortilla} in a dry pan and fill with {lettuce}, fish, {avocado}, salsa and the mayo.
+
+== fish-chips
+Fish & chips with mushy peas | British | fish | bake | 45 | oven hob | family treat | 0
+A Friday-night favourite, with a crisp batter and proper tartare sauce.
+520g white-fish
+150g self-raising-flour
+1 tsp turmeric
+200ml oil, for frying
+800g oven-chips
+350g peas
+10g mint, chopped
+20g butter
+80g mayonnaise
+40g gherkins, chopped
+1 tbsp capers, chopped
+1 lemon
+--
+Heat the oven to @220 and cook {oven-chips} for [25 min], turning once.
+air: Air fry {oven-chips} at 200°C for [18 min], shaking twice.
+Boil {peas} for [4 min], drain and crush with {butter} and {mint}. Stir {mayonnaise}, {gherkins} and {capers} together.
+Whisk {self-raising-flour 120g} with {turmeric}, a pinch of salt and {water 180ml}, ice cold. Dust {white-fish} in the other {self-raising-flour 30g}, then dip in the batter.
+Heat {oil} in a deep frying pan until a drop of batter sizzles. Fry the fish for [4 min] a side, until golden and it flakes easily. Drain well.
+Serve with the chips, peas, tartare sauce and {lemon}.
+
+== fish-pie
+Fish pie | British | fish | pie | 30/65 | hob oven | family cosy ahead | 0
+Creamy smoked haddock and white fish under a cheesy potato top.
+300g white-fish, in chunks
+280g smoked-haddock, in chunks
+900g potato, in chunks
+60g butter
+40g flour
+500ml milk
+1 leek, sliced
+150g peas
+10g parsley, chopped
+60g cheddar, grated
+80g rocket
+--
+Boil {potato} for [15 min], until tender. Drain and mash with {butter 20g} and {milk 80ml}.
+Heat the oven to @200. Soften {leek} in {butter 40g} for [6 min]. Stir in {flour} for [1 min], then whisk in {milk 420ml} and simmer for [3 min], until thick.
+Off the heat, fold in {white-fish}, {smoked-haddock}, {peas} and {parsley}. Tip into a dish, or four small ones.
+Top with the mash and {cheddar} and bake for [28 min], until bubbling and golden. Serve with {rocket}.
+
+== prawn-linguine
+Garlic prawn linguine | Italian | seafood | pasta | 20 | hob | fresh | 1
+Garlic, chilli, lemon and butter. Dinner in the time it takes to cook the pasta.
+350g linguine
+350g prawn
+3 tbsp olive-oil
+30g butter
+5 garlic, thinly sliced
+1 chilli, finely chopped
+1 lemon
+20g parsley, chopped
+0.5 baguette
+--
+Cook {linguine} for [10 min]. Save a mugful of the water and drain.
+Warm {garlic} and {chilli} gently in {olive-oil} for [2 min]. Turn up the heat, add {prawn} and cook for [3 min], until pink all over.
+Add the pasta, {butter}, the zest and juice of {lemon} and a good splash of pasta water. Toss until glossy.
+Finish with {parsley} and serve with {baguette}.
+
+== prawn-tomato-linguine
+Spicy tomato & prawn linguine | Italian | seafood | pasta | 25 | hob | - | 2
+Sweet cherry tomatoes, a kick of chilli and juicy prawns.
+350g linguine
+350g prawn
+3 tbsp olive-oil
+4 garlic, sliced
+1 tsp chilli-flakes
+250g cherry-tomato, halved
+1 tin chopped-tomatoes
+1 tbsp tomato-puree
+15g basil
+80g rocket
+--
+Fry {garlic} and {chilli-flakes} in {olive-oil} for [1 min]. Add {cherry-tomato}, {chopped-tomatoes} and {tomato-puree} and simmer for [12 min].
+Cook {linguine} for [10 min] and drain, saving a little water.
+Stir {prawn} into the sauce for [3 min], until pink all over. Toss with the pasta and {basil}, loosening with the water.
+Serve with {rocket}.
+
+== prawn-curry
+Yellow curry prawn noodles | Malaysian | seafood | noodles | 25 | hob | - | 2
+Soft rice noodles in a golden, coconutty curry sauce with prawns and greens.
+350g prawn
+250g rice-noodles
+2 tbsp oil
+1 onion, sliced
+3 garlic, crushed
+20g ginger, grated
+2 tbsp curry-powder
+1 tsp turmeric
+1 tin coconut-milk
+1 veg-stock
+2 tbsp fish-sauce
+1 pepper, sliced
+150g mangetout
+1 lime
+--
+Soak {rice-noodles} in boiled water until just tender, about [8 min]. Drain.
+Soften {onion} in {oil} for [5 min]. Add {garlic}, {ginger}, {curry-powder} and {turmeric} for [1 min].
+Stir in {coconut-milk}, {veg-stock}, {fish-sauce} and {water 250ml}. Add {pepper} and simmer for [5 min].
+Add {prawn} and {mangetout} for [3 min], until the prawns are pink. Fold in the noodles and finish with {lime}.
+
+== prawn-fried-rice
+Prawn & egg fried rice | Chinese | seafood | rice | 25 | hob | family | 0
+A fridge-clearing favourite. Cold rice from last night works even better.
+280g rice
+300g prawn
+3 egg, beaten
+3 tbsp oil
+4 spring-onion, sliced
+2 carrot, finely diced
+150g peas
+2 garlic, crushed
+15g ginger, grated
+3 tbsp soy-sauce
+1 tbsp sesame-oil
+--
+Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min]. Spread on a tray to steam dry.
+Scramble {egg} in {oil 1tbsp} in a hot wok and tip out. Fry {prawn} in {oil 1tbsp} for [3 min], until pink, and add to the egg.
+Fry {carrot} in {oil 1tbsp} for [3 min]. Add {spring-onion}, {garlic}, {ginger} and {peas} for [2 min].
+Add the rice and toss over a high heat for [3 min]. Return the egg and prawns with {soy-sauce} and {sesame-oil}.
+
+== prawn-courgette-risotto
+Prawn & courgette risotto | Italian | seafood | rice | 40 | hob | cosy | 0
+Creamy, lemony rice with garlicky prawns on top.
+300g risotto-rice
+300g prawn
+2 courgette, diced
+40g butter
+1 onion, finely chopped
+3 garlic, crushed
+2 veg-stock
+1 lemon
+30g parmesan, grated
+1 tbsp olive-oil
+0.5 tsp chilli-flakes
+10g basil
+--
+Dissolve {veg-stock} in {water 1200ml}, just boiled, and keep warm. Soften {onion} in {butter 20g} for [6 min].
+Stir in {risotto-rice} and {garlic 1} for [2 min], then add the stock a ladleful at a time, stirring, for [18 min].
+Fry {courgette} in {olive-oil} for [5 min]. Add {prawn}, {garlic 2} and {chilli-flakes} for [3 min], until the prawns are pink.
+Off the heat, beat {parmesan}, {butter 20g} and the juice of {lemon} into the rice. Top with the prawns, courgette and {basil}.
+
+== tom-yum-rice
+Tom yum fried rice with prawns | Thai | seafood | rice | 25 | hob | - | 2
+All the hot, sour flavour of the soup, in a plate of fried rice.
+280g rice
+300g prawn
+3 tbsp oil
+50g thai-red-paste
+2 lemongrass, finely chopped
+4 spring-onion, sliced
+150g green-beans, chopped
+150g mushroom, sliced
+2 egg, beaten
+2 tbsp fish-sauce
+1 tsp sugar
+2 lime
+15g coriander
+--
+Rinse {rice} and simmer in {water 560ml} with the lid on for [10 min]. Spread on a tray to steam dry.
+Fry {thai-red-paste} and {lemongrass} in {oil} for [2 min]. Add {green-beans} and {mushroom} for [5 min], then {prawn} for [3 min], until pink.
+Push to one side and scramble {egg} in the gap. Add the rice, {fish-sauce} and {sugar} and toss for [3 min].
+Finish with {spring-onion}, {coriander} and plenty of {lime}.
+
+== tuna-pasta-bake
+Tuna pasta bake | British | fish | bake | 15/45 | hob oven | family batch ahead cosy | 0
+A store-cupboard hero with sweetcorn and a crunchy, cheesy top.
+320g penne
+3 tuna-tin, drained
+1 tin sweetcorn, drained
+50g butter
+50g flour
+600ml milk
+120g cheddar, grated
+1 tsp wholegrain-mustard
+150g peas
+30g breadcrumbs
+--
+Heat the oven to @200. Cook {penne} for [8 min], so it still has some bite, and drain.
+Melt {butter}, stir in {flour} for [1 min], then whisk in {milk}. Simmer for [3 min], until thick. Stir in {wholegrain-mustard} and {cheddar 80g}.
+Fold in the pasta, {tuna-tin}, {sweetcorn} and {peas}. Tip into a dish and top with {breadcrumbs} and {cheddar 40g}.
+Bake for [22 min], until crisp and bubbling.
+
+== tuna-nicoise
+Seared tuna niçoise | French | fish | salad | 30 | hob | fresh treat | 0
+A big, colourful salad with just-seared tuna steaks.
+4 tuna-steak
+500g new-potato, halved
+200g green-beans
+4 egg
+100g olives
+250g cherry-tomato, halved
+2 lettuce, torn
+4 tbsp olive-oil
+2 tbsp cider-vinegar
+1 tbsp wholegrain-mustard
+--
+Boil {new-potato} for [15 min], adding {green-beans} for the last [4 min]. Boil {egg} separately for [8 min]. Cool, then peel and quarter the eggs.
+Shake {olive-oil 3tbsp}, {cider-vinegar} and {wholegrain-mustard} together with some seasoning.
+Rub {tuna-steak} with {olive-oil 1tbsp}. Sear in a very hot pan for [2 min] a side, or longer if you like it cooked through. Slice.
+Toss {lettuce}, potatoes, beans, {cherry-tomato} and {olives} in the dressing and top with the eggs and tuna.
+
+== puttanesca
+Penne puttanesca | Italian | fish | pasta | 25 | hob | - | 1
+Bold, salty and fast, made almost entirely from jars and tins.
+360g penne
+3 tbsp olive-oil
+6 anchovy
+4 garlic, sliced
+1 tsp chilli-flakes
+2 tin chopped-tomatoes
+100g olives
+2 tbsp capers
+15g parsley, chopped
+40g parmesan, grated
+--
+Melt {anchovy} in {olive-oil} with {garlic} and {chilli-flakes} over a low heat for [3 min].
+Add {chopped-tomatoes}, {olives} and {capers} and simmer for [15 min], until thick.
+Cook {penne} for [10 min], drain and toss through the sauce. Finish with {parsley} and {parmesan}.
+
+== mackerel-fishcakes
+Smoked mackerel fishcakes with pea purée | British | fish | pan | 45 | hob blender | - | 0
+Crisp crumbs, smoky fish and two bright sides.
+240g smoked-mackerel, skinned and flaked
+600g potato, in chunks
+2 egg, beaten
+40g flour
+80g breadcrumbs
+4 tbsp oil
+4 spring-onion, sliced
+1 lemon
+400g peas
+20g butter
+10g mint
+200g beetroot, cooked and shredded
+--
+Boil {potato} for [15 min], drain and mash. Mix with {smoked-mackerel}, {spring-onion} and the zest of {lemon}. Shape into 8 cakes and chill for [10 min].
+Dip in {flour}, then {egg}, then {breadcrumbs}. Fry in {oil} for [5 min] a side, until deep golden and hot through.
+air: Dip in {flour}, then {egg}, then {breadcrumbs}. Spray with oil and air fry at 200°C for [14 min], turning once.
+Boil {peas} for [4 min], drain and blend with {butter} and {mint}.
+Serve the fishcakes on the pea purée, topped with {beetroot} dressed in the lemon juice.
+
+== sea-bass-salsa
+Sea bass with broad bean & tomato salsa | European | fish | pan | 30 | hob | fresh treat | 0
+Crisp-skinned fish with a warm, zingy vegetable salsa.
+4 sea-bass
+200g broad-beans
+200g cherry-tomato, quartered
+1 lemon
+4 tbsp olive-oil
+15g basil, chopped
+10g mint, chopped
+800g new-potato
+20g butter
+--
+Boil {new-potato} for [18 min], until tender. Drain and toss with {butter}.
+Boil {broad-beans} for [3 min], cool under the tap and pop out of their skins if you like. Mix with {cherry-tomato}, {basil}, {mint}, {olive-oil 3tbsp} and the juice of {lemon}.
+Season {sea-bass} and fry skin-side down in {olive-oil 1tbsp} for [4 min], pressing flat. Turn and cook for [1 min], until the flesh is white all the way through.
+Spoon over the salsa and serve with the potatoes.
+
+== fish-stew
+Mediterranean fish stew | Spanish | fish | stew | 40 | hob | onepan fresh | 1
+Chunky white fish and fennel in a saffron-coloured tomato broth.
+520g white-fish, in chunks
+3 tbsp olive-oil
+2 onion, sliced
+1 fennel, sliced
+4 garlic, sliced
+2 tsp paprika
+1 tsp turmeric
+0.5 tsp chilli-flakes
+1 tin chopped-tomatoes
+1 veg-stock
+400g potato, in small chunks
+15g parsley, chopped
+1 baguette
+--
+Soften {onion} and {fennel} in {olive-oil} for [10 min]. Add {garlic}, {paprika}, {turmeric} and {chilli-flakes} for [1 min].
+Add {chopped-tomatoes}, {veg-stock}, {potato} and {water 600ml}. Simmer for [18 min], until the potatoes are tender.
+Slip in {white-fish}, cover and cook gently for [5 min], until it flakes. Try not to stir.
+Scatter with {parsley} and serve with {baguette}.
+
+== prawn-tacos
+Chilli prawn tacos | Mexican | seafood | wrap | 25 | hob | fresh | 2
+Juicy prawns, sharp pickled onions and a cooling drizzle.
+400g prawn
+2 tsp smoked-paprika
+1 tsp cumin
+1 tsp chilli-powder
+2 garlic, crushed
+2 tbsp oil
+1 red-onion, finely sliced
+3 lime
+8 tortilla
+1 avocado, diced
+3 tomato, diced
+100g soured-cream
+0.5 red-cabbage, finely shredded
+--
+Scrunch {red-onion} with the juice of {lime 1} and a pinch of salt and leave to turn pink.
+Toss {prawn} with {smoked-paprika}, {cumin}, {chilli-powder} and {garlic}. Fry in {oil} over a high heat for [4 min], until pink all over.
+Dress {red-cabbage} with the juice of {lime 1} and some salt.
+Warm {tortilla} and fill with cabbage, prawns, {tomato}, {avocado}, onions and {soured-cream}. Serve with the last {lime 1}.
+
+== fish-tagine
+Chermoula fish with couscous | Moroccan | fish | stew | 30 | hob | onepan fresh | 1
+White fish in a garlicky herb and tomato sauce, ready in half an hour.
+520g white-fish
+3 tbsp olive-oil
+4 garlic, crushed
+2 tsp cumin
+2 tsp paprika
+1 lemon
+30g coriander, chopped
+400g cherry-tomato, halved
+2 pepper, sliced
+1 tbsp tomato-puree
+240g couscous
+--
+Mix {garlic}, {cumin}, {paprika}, the juice of {lemon}, {coriander 20g} and {olive-oil 1tbsp}. Rub half over {white-fish}.
+Fry {pepper} in {olive-oil 1tbsp} for [6 min]. Add {cherry-tomato}, {tomato-puree}, the rest of the herb paste and {water 100ml}. Simmer for [6 min].
+Sit the fish on top, cover and cook for [8 min], until it flakes easily.
+Pour {water 300ml}, just boiled, over {couscous} with {olive-oil 1tbsp} and some salt. Cover for [6 min], fluff up and serve with the fish and {coriander 10g}.
+
+== kedgeree
+Kedgeree | British | fish | rice | 35 | hob | family cosy | 1
+Gently curried rice with smoked fish, soft-boiled eggs and lots of parsley.
+420g smoked-haddock
+4 egg
+280g rice
+40g butter
+1 onion, finely chopped
+1 tbsp curry-powder
+1 tsp turmeric
+4 cardamom
+150g peas
+1 lemon
+20g parsley, chopped
+--
+Simmer {smoked-haddock} in {water 600ml} for [7 min], until it flakes. Lift out and keep the water.
+Boil {egg} for [7 min], cool under the tap and peel.
+Soften {onion} in {butter} for [8 min]. Stir in {curry-powder}, {turmeric}, {cardamom} and {rice}, then the fish water. Cover and simmer for [11 min], adding {peas} for the last [3 min].
+Flake in the fish, squeeze over {lemon} and top with the halved eggs and {parsley}.
+
+== sardine-spaghetti
+Sardine & lemon spaghetti | Italian | fish | pasta | 20 | hob | - | 1
+A clever, cheap supper that tastes of holidays.
+350g spaghetti
+3 sardines
+3 tbsp olive-oil
+4 garlic, sliced
+1 tsp chilli-flakes
+200g cherry-tomato, halved
+60g breadcrumbs
+1 lemon
+20g parsley, chopped
+--
+Fry {breadcrumbs} in {olive-oil 1tbsp} for [4 min], until golden. Tip out.
+Cook {spaghetti} for [10 min]. Save a mugful of water and drain.
+Fry {garlic} and {chilli-flakes} in {olive-oil 2tbsp} for [1 min]. Add {cherry-tomato} and {sardines} and break up for [4 min].
+Toss in the pasta, {parsley}, the juice of {lemon} and a splash of the water. Top with the crunchy crumbs.
+
+== tuna-tomato-beans
+Tuscan tuna & beans | Italian | fish | pan | 20 | hob | onepan | 0
+Tins into dinner in twenty minutes.
+3 tuna-tin, drained
+2 tin cannellini, drained
+2 tbsp olive-oil
+1 red-onion, sliced
+3 garlic, sliced
+300g cherry-tomato, halved
+1 tbsp tomato-puree
+2 tbsp capers
+20g parsley, chopped
+1 lemon
+4 bread
+--
+Soften {red-onion} in {olive-oil} for [6 min]. Add {garlic} and {cherry-tomato} for [5 min], until juicy.
+Stir in {tomato-puree}, {cannellini} and a splash of water for [4 min].
+Fold in {tuna-tin}, {capers}, {parsley} and the juice of {lemon} and warm through.
+Toast {bread} and pile the beans on top or alongside.
+
+== turmeric-fish
+Turmeric fish with herby salad | Vietnamese | fish | salad | 25 | hob | fresh | 1
+Golden strips of fish over dressed leaves and noodles, after the Hanoi classic.
+520g white-fish, in strips
+50g cornflour
+2 tsp turmeric
+4 tbsp oil
+200g rice-noodles
+150g spinach
+20g dill
+4 spring-onion, sliced
+40g peanuts, chopped
+2 lime
+2 tbsp fish-sauce
+1 tbsp sugar
+1 chilli, chopped
+--
+Soak {rice-noodles} in boiled water until tender, about [8 min]. Rinse and drain.
+Stir the juice of {lime} with {fish-sauce}, {sugar}, {chilli} and {water 60ml}.
+Toss {white-fish} in {cornflour}, {turmeric} and some salt. Fry in {oil} for [6 min], turning, until golden and it flakes.
+Toss the noodles, {spinach}, {dill} and {spring-onion} in the dressing. Top with the fish and {peanuts}.
+
+== smoked-salmon-chickpeas
+Smoked salmon, chickpea & spinach bowls | European | fish | salad | 15 | - | fresh | 0
+A no-cook dinner for the evenings when it's too hot, or you've had enough.
+200g smoked-salmon
+2 tin chickpeas, drained
+200g spinach
+1 cucumber, diced
+15g dill, chopped
+150g yoghurt
+1 tbsp wholegrain-mustard
+1 lemon
+3 tbsp olive-oil
+4 bread
+--
+Toss {chickpeas}, {spinach} and {cucumber} with {olive-oil}, {dill} and the juice of {lemon 0.5}.
+Stir {yoghurt}, {wholegrain-mustard} and the juice of {lemon 0.5} together.
+Drape {smoked-salmon} over the top, spoon on the dressing and serve with {bread}.
+
+== trout-thai-slaw
+Trout with crunchy Thai slaw | Thai | fish | salad | 25 | hob | fresh | 1
+Crisp, colourful and light, with a sweet-sour dressing.
+480g trout
+0.5 red-cabbage, finely shredded
+3 carrot, grated
+4 spring-onion, sliced
+20g coriander
+2 lime
+2 tbsp fish-sauce
+2 tbsp sweet-chilli
+1 tbsp oil
+50g peanuts, chopped
+200g rice
+--
+Rinse {rice} and simmer in {water 400ml} with the lid on for [10 min], then stand for [5 min].
+Mix the juice of {lime} with {fish-sauce} and {sweet-chilli}. Toss with {red-cabbage}, {carrot}, {spring-onion} and {coriander}.
+Fry {trout} skin-side down in {oil} for [5 min]. Turn and cook for [2 min], until it flakes.
+Flake over the slaw, scatter with {peanuts} and serve with the rice.
+
+== anchovy-greens-spaghetti
+Spaghetti with anchovy, chilli & greens | Italian | fish | pasta | 20 | hob | - | 2
+Anchovies melt away and leave a deep, savoury flavour behind.
+350g spaghetti
+200g longstem
+200g kale
+4 tbsp olive-oil
+8 anchovy
+5 garlic, sliced
+2 chilli, sliced
+1 lemon
+40g parmesan, grated
+--
+Cook {spaghetti} for [10 min], adding {longstem} and {kale} for the last [4 min]. Save a mugful of the water and drain.
+Gently melt {anchovy} with {garlic} and {chilli} in {olive-oil} for [3 min].
+Toss with the pasta, greens, the juice of {lemon} and enough water to make it glossy. Finish with {parmesan}.
+
+== sea-bass-tomatoes
+Baked sea bass with tomatoes & courgette | European | fish | traybake | 10/35 | oven | onepan fresh | 0
+Fish roasted on a bed of sweet vegetables, with potatoes to soak up the juices.
+4 sea-bass
+600g new-potato, thickly sliced
+400g cherry-tomato
+2 courgette, in chunks
+1 red-onion, in wedges
+4 garlic, sliced
+4 tbsp olive-oil
+5g thyme
+1 lemon
+--
+Heat the oven to @210. Toss {new-potato} and {red-onion} with {olive-oil 2tbsp} and some salt and roast for [15 min].
+Add {courgette}, {cherry-tomato} and {garlic} with {olive-oil 1tbsp} and roast for [10 min].
+Lay {sea-bass} on top, skin up. Brush with {olive-oil 1tbsp} and add {thyme}. Roast for [9 min], until the fish flakes.
+Squeeze over {lemon} and serve from the tray.
+
+== salmon-tabbouleh
+Spiced salmon with tabbouleh | Lebanese | fish | bowl | 30 | hob | fresh | 1
+Peppery salmon on a pile of lemony, herby grains.
+520g salmon
+1 tbsp cumin-seeds, crushed
+1 tsp ground-coriander
+200g bulgur
+4 tomato, diced
+1 cucumber, diced
+0.5 red-onion, finely diced
+40g parsley, chopped
+15g mint, chopped
+2 lemon
+4 tbsp olive-oil
+100g yoghurt
+--
+Simmer {bulgur} in {water 420ml} for [12 min], covered, then spread out to cool.
+Press {cumin-seeds}, {ground-coriander} and some salt and pepper onto {salmon}. Fry in {olive-oil 1tbsp} for [4 min] a side, until it flakes.
+air: Press {cumin-seeds}, {ground-coriander} and some salt and pepper onto {salmon} and air fry at 190°C for [9 min], until it flakes.
+Toss the bulgur with {tomato}, {cucumber}, {red-onion}, {parsley}, {mint}, {olive-oil 3tbsp} and the juice of {lemon}.
+Serve with the salmon and {yoghurt}.
+
+== salmon-fennel-potatoes
+Roast salmon, fennel & new potatoes | British | fish | traybake | 10/45 | oven | onepan fresh | 0
+One tray, very little effort, and it looks like you tried.
+520g salmon
+700g new-potato, halved
+2 fennel, in wedges
+3 tbsp olive-oil
+1 lemon
+15g dill, chopped
+100g creme-fraiche
+1 tbsp wholegrain-mustard
+200g green-beans
+--
+Heat the oven to @200. Toss {new-potato} and {fennel} with {olive-oil} and some salt and roast for [28 min].
+Nestle in {salmon} with half of {lemon 0.5}, sliced, and roast for [13 min], until the fish flakes easily.
+Boil {green-beans} for [4 min]. Stir {creme-fraiche}, {wholegrain-mustard}, {dill} and the juice of the other {lemon 0.5} together.
+Serve the salmon and vegetables with the dill sauce.
+
+== prawn-stir-fry-noodles
+Prawn & broccoli noodles | Chinese | seafood | noodles | 20 | hob | family | 0
+A ten-minute sauce, crisp veg and bouncy prawns.
+350g prawn
+250g egg-noodles
+1 broccoli, in small florets
+2 carrot, in matchsticks
+1 onion, sliced
+3 garlic, sliced
+2 tbsp oil
+3 tbsp soy-sauce
+2 tbsp mushroom-sauce
+1 tbsp honey
+1 tbsp cornflour
+1 tbsp sesame-oil
+--
+Cook {egg-noodles} for [4 min], rinse and drain. Mix {soy-sauce}, {mushroom-sauce}, {honey} and {cornflour} with {water 150ml}.
+Stir-fry {broccoli}, {carrot} and {onion} in {oil} for [5 min]. Add {garlic} and {prawn} for [3 min], until the prawns are pink.
+Pour in the sauce and bubble for [1 min]. Toss through the noodles and finish with {sesame-oil}.
+
+== prawn-yakisoba
+Prawn yakisoba | Japanese | seafood | noodles | 25 | hob | - | 0
+Savoury-sweet fried noodles with cabbage and pickled ginger.
+300g prawn
+300g egg-noodles
+2 tbsp oil
+1 onion, sliced
+0.5 cabbage, shredded
+2 carrot, in matchsticks
+3 tbsp worcestershire
+2 tbsp ketchup
+2 tbsp soy-sauce
+1 tbsp sugar
+30g ginger, in matchsticks
+2 tbsp rice-vinegar
+3 spring-onion, sliced
+--
+Toss {ginger} with {rice-vinegar} and a pinch of salt. Mix {worcestershire}, {ketchup}, {soy-sauce} and {sugar}.
+Cook {egg-noodles} for [4 min], rinse and drain.
+Stir-fry {onion}, {cabbage} and {carrot} in {oil} for [6 min]. Add {prawn} for [3 min], until pink.
+Add the noodles and sauce and toss for [2 min]. Top with the pickled ginger and {spring-onion}.
+
+== haddock-chowder
+Smoky haddock & sweetcorn chowder | British | fish | soup | 35 | hob | family cosy onepan | 0
+Thick, sweet and smoky, with potatoes and chunky fish.
+420g smoked-haddock, in chunks
+40g butter
+1 leek, sliced
+2 carrot, finely diced
+500g potato, diced
+30g flour
+600ml milk
+1 veg-stock
+1 tin sweetcorn, drained
+10g chives, chopped
+4 bread
+--
+Soften {leek} and {carrot} in {butter} for [8 min]. Stir in {flour} for [1 min].
+Whisk in {milk}, then add {veg-stock}, {potato} and {water 400ml}. Simmer for [14 min], until the potatoes are tender.
+Add {smoked-haddock} and {sweetcorn} and cook gently for [6 min], until the fish flakes.
+Season with pepper, scatter with {chives} and serve with {bread}.
+
+== baked-fish-tagliatelle
+Crispy baked fish with herby tagliatelle | Italian | fish | bake | 35 | oven hob | family | 0
+Cheesy crumb-topped fish on buttery ribbons of pasta.
+520g white-fish
+50g breadcrumbs
+40g parmesan, grated
+1 lemon
+2 tbsp olive-oil
+280g tagliatelle
+40g butter
+3 garlic, crushed
+20g parsley, chopped
+2 lettuce, torn
+150g cherry-tomato, halved
+--
+Heat the oven to @200. Mix {breadcrumbs}, {parmesan 25g}, the zest of {lemon} and {olive-oil 1tbsp}. Press onto {white-fish} on a lined tray.
+Bake for [16 min], until golden and the fish flakes easily.
+air: Air fry the fish at 190°C for [11 min], until golden and it flakes easily.
+Cook {tagliatelle} for [8 min]. Save some water and drain. Melt {butter} with {garlic} for [1 min], then toss in the pasta, {parsley}, {parmesan 15g} and a splash of water.
+Dress {lettuce} and {cherry-tomato} with {olive-oil 1tbsp} and the lemon juice and serve alongside.
+
+== prawn-paella
+Prawn paella | Spanish | seafood | rice | 45 | hob | family onepan treat | 0
+Golden, smoky rice with peppers and prawns, and a crisp layer at the bottom to fight over.
+350g prawn
+3 tbsp olive-oil
+1 onion, finely chopped
+2 pepper, sliced
+4 garlic, crushed
+2 tsp smoked-paprika
+1 tsp turmeric
+2 tbsp tomato-puree
+300g risotto-rice
+2 chicken-stock
+150g green-beans, chopped
+150g peas
+1 lemon
+15g parsley, chopped
+--
+Soften {onion} and {pepper} in {olive-oil} in a wide pan for [8 min]. Add {garlic}, {smoked-paprika}, {turmeric} and {tomato-puree} for [1 min].
+Stir in {risotto-rice}, then {chicken-stock} and {water 1000ml}. Shake flat and simmer for [12 min] without stirring.
+Tuck in {green-beans} and {peas} and cook for [5 min]. Lay {prawn} on top and cook for [4 min], turning once, until pink.
+Cover off the heat for [5 min]. Finish with {parsley} and {lemon}.
+
+== prawn-kebabs-rice
+Prawn & pepper skewers | Middle Eastern | seafood | grill | 30 | grill | fresh | 1
+Lemony, garlicky prawns charred on skewers over fluffy couscous.
+400g prawn
+3 pepper, in chunks
+1 red-onion, in wedges
+3 garlic, crushed
+2 tsp paprika
+1 tsp cumin
+4 tbsp olive-oil
+2 lemon
+240g couscous
+1 veg-stock
+20g parsley, chopped
+150g yoghurt
+--
+Mix {prawn} with {garlic}, {paprika}, {cumin}, {olive-oil 2tbsp} and the juice of {lemon 1}. Leave for [10 min].
+Heat the grill to high. Thread the prawns, {pepper} and {red-onion} onto skewers and grill for [8 min], turning once, until the prawns are pink all over.
+air: Thread the prawns, {pepper} and {red-onion} onto skewers and air fry at 200°C for [8 min], turning once.
+Dissolve {veg-stock} in {water 300ml}, just boiled, and pour over {couscous}. Cover for [6 min], then fork through {olive-oil 2tbsp} and {parsley}.
+Serve with {yoghurt} and the other {lemon 1}.
+
+== piri-piri-prawns
+Piri-piri prawns with crushed potatoes | Portuguese | seafood | pan | 35 | hob | treat | 3
+Hot, garlicky, buttery prawns. You'll want something to mop up with.
+400g prawn
+800g new-potato
+3 tbsp olive-oil
+30g butter
+5 garlic, crushed
+2 chilli, finely chopped
+1 tbsp smoked-paprika
+1 tbsp tomato-puree
+1 lemon
+15g coriander, chopped
+200g green-beans
+--
+Boil {new-potato} for [18 min], adding {green-beans} for the last [4 min]. Drain, lift out the beans and crush the potatoes with {olive-oil 2tbsp} and some salt.
+Fry {garlic} and {chilli} in {olive-oil 1tbsp} and {butter} for [1 min]. Stir in {smoked-paprika} and {tomato-puree}.
+Add {prawn} and cook for [4 min], until pink all over. Squeeze in {lemon} and stir in {coriander}.
+Serve over the potatoes with the beans.
+
+== fish-couscous
+Pan-fried sea bass with harissa couscous | North African | fish | pan | 25 | hob | fresh | 1
+Crisp-skinned fillets, spicy couscous and a fresh tomato salsa.
+4 sea-bass
+240g couscous
+2 tbsp harissa
+1 veg-stock
+3 tbsp olive-oil
+4 tomato, finely diced
+0.5 red-onion, finely diced
+15g coriander, chopped
+2 lemon
+1 tin chickpeas, drained
+--
+Dissolve {veg-stock} and {harissa} in {water 320ml}, just boiled. Pour over {couscous} and {chickpeas}, cover for [6 min] and fluff up with {olive-oil 1tbsp}.
+Mix {tomato}, {red-onion}, {coriander}, {olive-oil 1tbsp} and the juice of {lemon 1}.
+Season {sea-bass} and fry skin-side down in {olive-oil 1tbsp} for [4 min]. Turn and cook for [1 min], until white all the way through.
+Serve on the couscous with the salsa and the other {lemon 1} in wedges.

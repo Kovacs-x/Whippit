@@ -1,0 +1,279 @@
+# id | one | many | aisle | unit | each (g, or "400 tin") | g per tsp | packs size=label:price | kcal,protein,carbs,sugars,fat,fibre per 100 | allergens | kind | keeps (days) | flags
+# flags: s cupboard staple, m usually price-matched, r not in smaller ranges, f freezes well, rice/pasta/noodle/potato/bread/grain = the filling part of a meal
+onion|onion|onions|veg|ea|150|-|1=loose:.17,3=3 pack:.80,8=1kg bag:.99|38,1,8,6.2,.1,2.2|-|plant|28|m
+red-onion|red onion|red onions|veg|ea|140|-|1=loose:.22,3=3 pack:.89|38,1,8,6,.1,2|-|plant|28|m
+shallot|shallot|shallots|veg|ea|30|-|12=400g bag:1.15|40,1.5,7.5,6,.1,2|-|plant|28|
+spring-onion|spring onion|spring onions|veg|ea|12|-|8=bunch:.59|25,1.9,3,2.8,.4,1.5|-|plant|8|m
+garlic|garlic clove|garlic cloves|veg|ea|5|5|10=bulb:.24,40=4 bulbs:.95|98,7.9,16.3,1.6,.6,4.1|-|plant|30|m
+ginger|fresh ginger|fresh ginger|veg|g|-|5|100=piece:.32|60,1.7,12,1.7,.7,2|-|plant|21|f
+leek|leek|leeks|veg|ea|200|-|1=loose:.62,3=3 pack:1.50|25,1.6,3,2.2,.4,2.3|-|plant|8|
+carrot|carrot|carrots|veg|ea|90|-|1=loose:.09,11=1kg bag:.69|36,.5,7.7,7,.4,3.2|-|plant|14|m
+celery|celery stick|celery sticks|veg|ea|45|-|9=head:.75|10,.5,.9,.9,.2,1.5|celery|plant|12|
+potato|potatoes|potatoes|veg|g|180|-|1000=1kg bag:1.05,2000=2kg bag:1.80|77,1.9,17.2,.7,.1,1.8|-|plant|14|potato
+new-potato|new potatoes|new potatoes|veg|g|45|-|1000=1kg bag:1.25|70,1.7,15.5,1.3,.2,1.5|-|plant|10|m potato
+sweet-potato|sweet potato|sweet potatoes|veg|ea|220|-|1=loose:.33,4=1kg bag:1.15|87,1.2,20,5.7,.3,3|-|plant|14|m potato
+squash|butternut squash|butternut squash|veg|ea|900|-|1=each:1.35|40,1.1,8.3,4.5,.1,1.9|-|plant|21|
+cauliflower|cauliflower|cauliflowers|veg|ea|650|-|1=each:1.10|30,2.5,4.4,2.5,.4,1.8|-|plant|7|m
+broccoli|broccoli head|broccoli heads|veg|ea|350|-|1=each:.82|34,4.3,3.2,1.9,.6,3.8|-|plant|6|m
+longstem|long-stem broccoli|long-stem broccoli|veg|g|-|-|200=pack:1.65|35,3.6,3.5,1.7,.6,3.2|-|plant|5|
+cabbage|green cabbage|green cabbages|veg|ea|650|-|1=each:.80|27,1.7,4.1,4,.4,3.2|-|plant|14|
+red-cabbage|red cabbage|red cabbages|veg|ea|850|-|1=each:.95|26,1.1,3.7,3.3,.3,3|-|plant|21|
+white-cabbage|white cabbage|white cabbages|veg|ea|800|-|1=each:.89|27,1.4,5,4.9,.2,2.4|-|plant|21|
+kale|kale|kale|veg|g|-|-|200=bag:1.05|33,3.4,1.4,1.3,1.6,3.1|-|plant|5|f
+spinach|spinach|spinach|veg|g|-|-|200=bag:1.25|22,2.8,1.6,1.5,.8,2.1|-|plant|4|m f
+salad-leaves|mixed salad leaves|mixed salad leaves|veg|g|-|-|120=bag:1.10|17,1.5,1.7,1.5,.4,1.5|-|plant|4|
+rocket|rocket|rocket|veg|g|-|-|60=bag:.95|20,2.6,1.6,1.5,.7,1.6|-|plant|4|
+lettuce|little gem lettuce|little gem lettuces|veg|ea|110|-|2=2 pack:.95|15,1,1.7,1.7,.5,1.3|-|plant|6|m
+cucumber|cucumber|cucumbers|veg|ea|330|-|1=each:.89|14,1,1.2,1.2,.1,.7|-|plant|6|m
+tomato|tomato|tomatoes|veg|ea|85|-|6=6 pack:.95|19,.7,3,3,.3,1.2|-|plant|7|m
+cherry-tomato|cherry tomatoes|cherry tomatoes|veg|g|12|-|250=punnet:.89|20,1.1,3,3,.5,1.2|-|plant|7|
+pepper|pepper|peppers|veg|ea|160|-|1=loose:.60,3=3 pack:1.65|28,1,4.6,4.4,.4,1.8|-|plant|10|m
+courgette|courgette|courgettes|veg|ea|200|-|1=loose:.52,3=3 pack:1.35|18,1.8,1.8,1.7,.4,1.2|-|plant|8|
+aubergine|aubergine|aubergines|veg|ea|300|-|1=each:.89|20,.9,2.2,2,.4,2.5|-|plant|7|
+mushroom|mushrooms|mushrooms|veg|g|18|-|250=punnet:1.05|16,1.8,.4,.2,.5,1.2|-|plant|6|m
+portobello|portobello mushroom|portobello mushrooms|veg|ea|70|-|4=4 pack:1.50|18,2,1,.5,.5,1.3|-|plant|5|
+corn-cob|corn cob|corn cobs|veg|ea|130|-|2=2 pack:1.25|90,3.2,14,3,1.5,2.5|-|plant|5|
+mangetout|mangetout|mangetout|veg|g|-|-|150=pack:1.20|36,3.2,5,3.6,.2,2.5|-|plant|5|
+green-beans|green beans|green beans|veg|g|-|-|220=pack:1.05|26,1.9,3.2,2.3,.5,3.4|-|plant|6|f
+asparagus|asparagus|asparagus|veg|g|-|-|230=bundle:2.10|26,2.9,2,1.9,.6,1.7|-|plant|4|
+bean-sprouts|bean sprouts|bean sprouts|veg|g|-|-|300=bag:.70|32,2.9,4,2.2,.5,1.5|-|plant|3|
+pak-choi|pak choi|pak choi|veg|ea|120|-|2=2 pack:.95|14,1.5,1.2,1.2,.2,1|-|plant|5|
+fennel|fennel bulb|fennel bulbs|veg|ea|250|-|1=each:.95|14,.9,1.8,1.7,.2,2.4|-|plant|8|
+beetroot|cooked beetroot|cooked beetroot|veg|g|60|-|250=vac pack:.80|45,1.7,8.5,8,.1,2.5|-|plant|21|
+avocado|avocado|avocados|veg|ea|140|-|1=each:.85,2=2 pack:1.55|190,1.9,1.9,.5,19.5,3.4|-|plant|4|
+radish|radishes|radishes|veg|g|-|-|200=bag:.65|12,.7,1.9,1.9,.2,.9|-|plant|7|
+chilli|fresh chilli|fresh chillies|veg|ea|12|-|3=pack:.62|26,1.8,4,3,.3,1.5|-|plant|14|f
+coriander|fresh coriander|fresh coriander|veg|g|-|1|30=pack:.55|35,3,3,1,.7,3|-|plant|6|f
+parsley|fresh parsley|fresh parsley|veg|g|-|1|30=pack:.55|35,3,3,2,.8,4|-|plant|6|f
+basil|fresh basil|fresh basil|veg|g|-|1|30=pack:.62|35,3,3,1,.8,3|-|plant|5|
+mint|fresh mint|fresh mint|veg|g|-|1|30=pack:.55|40,3.5,5,1,.7,4|-|plant|6|
+dill|fresh dill|fresh dill|veg|g|-|1|20=pack:.60|35,3,1,1,1,2|-|plant|5|f
+chives|fresh chives|fresh chives|veg|g|-|1|20=pack:.60|30,3,2,1.8,.7,2.5|-|plant|6|f
+thyme|fresh thyme|fresh thyme|veg|g|-|1|20=pack:.60|100,5,14,1,1.7,12|-|plant|8|f
+rosemary|fresh rosemary|fresh rosemary|veg|g|-|1|20=pack:.60|120,3,14,1,5,12|-|plant|10|f
+lemongrass|lemongrass stalk|lemongrass stalks|veg|ea|15|-|3=pack:.90|90,1.8,20,1,.5,2|-|plant|14|r f
+lemon|lemon|lemons|veg|ea|50|-|1=each:.30,4=4 pack:1.00|20,.5,3,1.6,.2,.5|-|plant|21|m
+lime|lime|limes|veg|ea|35|-|1=each:.28,5=5 pack:1.15|20,.5,3,1.6,.2,.5|-|plant|21|
+orange|orange|oranges|veg|ea|140|-|1=each:.42,5=5 pack:1.60|40,.9,8.2,8.2,.2,1.5|-|plant|14|
+apple|apple|apples|veg|ea|130|-|1=each:.36,6=6 pack:1.55|51,.4,11.6,11.6,.1,1.8|-|plant|21|m
+mango|mango|mangoes|veg|ea|230|-|1=each:1.10|60,.7,14,13.7,.2,2.3|-|plant|6|
+pomegranate|pomegranate seeds|pomegranate seeds|veg|g|-|3|80=pot:1.50|75,1.5,14,13,.6,3.5|-|plant|3|r
+chicken-breast|chicken breasts|chicken breasts|meat|g|165|-|500=500g pack:4.60,1000=1kg pack:8.80|106,24,0,0,1.1,0|-|poultry|2|f
+chicken-thigh|chicken thigh fillets|chicken thigh fillets|meat|g|85|-|500=500g pack:4.10,1000=1kg pack:7.80|125,19.5,0,0,5.2,0|-|poultry|2|f
+chicken-thigh-bone|chicken thighs, bone in|chicken thighs, bone in|meat|g|140|-|1000=1kg pack:4.20|148,12.5,0,0,10.8,0|-|poultry|2|f
+chicken-drumstick|chicken drumsticks|chicken drumsticks|meat|g|110|-|1000=1kg pack:3.30|110,12,0,0,6.8,0|-|poultry|2|f
+whole-chicken|whole chicken|whole chickens|meat|ea|1400|-|1=1.4kg bird:5.90|120,11,0,0,8.4,0|-|poultry|2|f
+beef-mince|beef mince|beef mince|meat|g|-|-|500=500g pack:5.20,1000=1kg pack:10.00|170,19.6,0,0,10.2,0|-|beef|2|f
+stewing-beef|diced beef|diced beef|meat|g|-|-|500=500g pack:6.10,1000=1kg pack:11.80|135,22,0,0,5,0|-|beef|2|f
+beef-steak|rump steak|rump steaks|meat|g|225|-|225=1 steak:4.80,450=2 steaks:9.20|155,22,0,0,7.5,0|-|beef|2|f
+beef-strips|beef stir-fry strips|beef stir-fry strips|meat|g|-|-|400=pack:5.40|125,22,0,0,4,0|-|beef|2|f
+chicken-mince|chicken mince|chicken mince|meat|g|-|-|500=500g pack:4.20|140,19,0,0,7,0|-|poultry|2|f
+lamb-shoulder|lamb shoulder, bone in|lamb shoulder, bone in|meat|g|-|-|1200=half shoulder:14.50|165,12.5,0,0,13,0|-|lamb|3|f
+beef-sausage|beef sausage|beef sausages|meat|ea|57|-|8=8 pack:3.30|235,14.5,8,1.5,16,1.5|gluten,sulphites|beef|4|f
+merguez|merguez sausage|merguez sausages|meat|ea|50|-|8=8 pack:4.20|285,15,3,1,23.5,1|-|lamb|4|f
+beef-pepperoni|beef pepperoni slices|beef pepperoni slices|meat|g|-|-|100=pack:2.10|400,20,2,1,35,0|-|beef|14|f
+lamb-mince|lamb mince|lamb mince|meat|g|-|-|500=500g pack:5.80,1000=1kg pack:11.20|225,18.5,0,0,17,0|-|lamb|2|f
+lamb-diced|diced lamb|diced lamb|meat|g|-|-|500=500g pack:7.20,1000=1kg pack:14.00|165,20,0,0,9.4,0|-|lamb|2|f
+lamb-chop|lamb chop|lamb chops|meat|ea|110|-|4=4 pack:7.40|175,12.5,0,0,14,0|-|lamb|2|f
+lamb-shank|lamb shank|lamb shanks|meat|ea|400|-|2=2 pack:9.80|120,12,0,0,8,0|-|lamb|3|f
+salmon|salmon fillets|salmon fillets|fish|g|130|-|260=2 fillets:4.60,520=4 fillets:8.40|217,20.4,0,0,15,0|fish|fish|2|f
+white-fish|white fish fillets|white fish fillets|fish|g|130|-|280=2 fresh fillets:4.00,520=frozen 4 pack:4.40|78,17.9,0,0,.6,0|fish|fish|2|f
+smoked-haddock|smoked haddock|smoked haddock|fish|g|140|-|280=2 fillets:4.20|82,19,0,0,.6,0|fish|fish|3|f
+sea-bass|sea bass fillet|sea bass fillets|fish|ea|90|-|2=2 pack:4.20|150,19.5,0,0,8,0|fish|fish|2|f
+smoked-mackerel|smoked mackerel|smoked mackerel|fish|g|80|-|240=pack:3.00|330,19,.3,.3,28,0|fish|fish|7|f
+trout|trout fillets|trout fillets|fish|g|120|-|240=2 fillets:4.50|155,20,0,0,8.3,0|fish|fish|2|f
+smoked-salmon|smoked salmon|smoked salmon|fish|g|-|-|100=pack:2.70|184,22.8,.5,.5,10,0|fish|fish|5|f
+prawn|raw king prawns|raw king prawns|fish|g|10|-|150=pack:3.10,300=frozen bag:5.40|70,15.8,.2,.2,.7,0|crustaceans|shell|2|f
+tuna-steak|tuna steak|tuna steaks|fish|ea|110|-|2=2 pack:4.40|110,25,0,0,1,0|fish|fish|2|f
+fish-fingers|fish finger|fish fingers|frozen|ea|28|-|10=10 pack:1.65|200,13,17,1,8.5,1.2|fish,gluten|fish|180|
+egg|egg|eggs|dairy|ea|52|-|6=6 pack:1.50,12=12 pack:2.75|131,12.6,0,0,9,0|eggs|egg|21|
+milk|milk|milk|dairy|ml|-|5|568=1 pint:.85,1136=2 pints:1.25,2272=4 pints:1.65|47,3.6,4.8,4.8,1.6,0|milk|dairy|7|m
+butter|butter|butter|dairy|g|-|5|250=pack:1.95|744,.6,.6,.6,82,0|milk|dairy|45|s m f
+cheddar|cheddar|cheddar|dairy|g|-|3|400=block:3.10|416,25.4,.1,.1,34.9,0|milk|dairy|28|m f
+mozzarella|mozzarella|mozzarella|dairy|g|125 ball|-|125=ball:.85|255,18,1.5,1,20,0|milk|dairy|7|m
+parmesan|Italian-style hard cheese|Italian-style hard cheese|dairy|g|-|3|200=wedge:2.70|400,33,0,0,29.5,0|milk|dairy|45|f
+feta|feta|feta|dairy|g|-|-|200=pack:1.60|276,16.5,.7,.7,23,0|milk|dairy|14|m
+halloumi|halloumi|halloumi|dairy|g|-|-|225=block:2.35|320,22,1.5,1.5,25,0|milk|dairy|30|m f
+paneer|paneer|paneer|dairy|g|-|-|225=block:2.15|320,20,3,3,25,0|milk|dairy|14|f
+goats-cheese|soft goat's cheese|soft goat's cheese|dairy|g|-|-|125=log:1.90|300,18.5,1,1,24.5,0|milk|dairy|14|
+cream-cheese|soft cheese|soft cheese|dairy|g|-|5|200=tub:1.15|225,5.5,4,4,20.5,0|milk|dairy|10|m
+ricotta|ricotta|ricotta|dairy|g|-|5|250=tub:1.35|140,8,3,3,10.5,0|milk|dairy|5|
+double-cream|double cream|double cream|dairy|ml|-|5|150=small pot:.95,300=pot:1.60|467,1.6,1.6,1.6,50.5,0|milk|dairy|6|m
+creme-fraiche|half-fat crème fraîche|half-fat crème fraîche|dairy|g|-|5|300=tub:1.25|165,3,6,4.5,14.5,0|milk|dairy|8|m
+soured-cream|soured cream|soured cream|dairy|g|-|5|300=tub:1.15|190,2.9,4,4,18,0|milk|dairy|8|
+yoghurt|Greek-style yoghurt|Greek-style yoghurt|dairy|g|-|5|500=tub:1.15|115,4.8,5.4,5,8.4,0|milk|dairy|10|m
+tofu|firm tofu|firm tofu|chilled|g|-|-|280=block:1.85|125,12.6,1.5,.6,7.5,1|soya|plant|21|f
+silken-tofu|silken tofu|silken tofu|chilled|g|-|-|300=block:1.45|55,5.5,1.5,1,3,.2|soya|plant|60|r
+gnocchi|gnocchi|gnocchi|chilled|g|-|-|500=pack:1.15|160,4,34,.8,.6,1.7|gluten|plant|30|potato
+puff-pastry|ready-rolled puff pastry|ready-rolled puff pastry sheets|chilled|ea|320 sheet|-|1=320g sheet:1.45|395,5.8,38,1.5,24,2|gluten|plant|14|bread f
+shortcrust|ready-rolled shortcrust pastry|ready-rolled shortcrust pastry sheets|chilled|ea|320 sheet|-|1=320g sheet:1.45|445,5.5,43,1.5,28,2|gluten|plant|14|bread f
+filo|filo pastry|filo pastry|chilled|g|-|-|270=pack:1.75|300,8.5,60,1.8,2.8,2.5|gluten|plant|14|bread f
+hummus|hummus|hummus|chilled|g|-|5|200=tub:1.05|280,7,10,1,23,5|sesame|plant|7|m
+kimchi|kimchi|kimchi|world|g|-|5|300=jar:2.90|25,1.5,2.5,2,.4,2|soya|plant|60|r
+bread|crusty bread slice|crusty bread slices|bakery|ea|50|-|10=loaf:1.60|240,9,45,3,2,3|gluten|plant|4|f bread
+baguette|part-baked baguette|part-baked baguettes|bakery|ea|150|-|2=2 pack:.85|255,8.5,51,2.5,1.5,2.8|gluten|plant|21|m f bread
+burger-bun|burger bun|burger buns|bakery|ea|62|-|4=4 pack:1.25|290,9,47,9,7,2.5|gluten,milk,eggs|dairy|5|f bread
+sub-roll|soft white roll|soft white rolls|bakery|ea|70|-|4=4 pack:1.00|265,9,48,4,3.5,2.6|gluten|plant|5|f bread
+tortilla|flour tortilla|flour tortillas|bakery|ea|62|-|8=8 pack:1.30|300,8,49,2,7,2.7|gluten|plant|21|m f bread
+corn-tortilla|corn tortilla|corn tortillas|world|ea|25|-|12=12 pack:1.95|215,5,43,1,2.3,5|-|plant|30|r f bread
+pitta|pitta bread|pitta breads|bakery|ea|60|-|6=6 pack:.65|255,9,51,3,1.3,3|gluten|plant|7|m f bread
+naan|naan bread|naan breads|bakery|ea|130|-|2=2 pack:1.20|280,8.5,47,4,5.5,2.5|gluten,milk|dairy|7|f bread
+flatbread|flatbread|flatbreads|bakery|ea|80|-|4=4 pack:1.45|270,8,45,3,5.5,2.5|gluten|plant|7|f bread
+breadcrumbs|panko breadcrumbs|panko breadcrumbs|world|g|-|1.5|180=pack:1.30|360,11,72,4,2.3,3.5|gluten|plant|300|
+taco-shells|taco shell|taco shells|world|ea|12|-|12=12 pack:1.35|480,6,58,1,24,5|-|plant|200|bread
+tortilla-chips|plain tortilla chips|plain tortilla chips|world|g|-|-|200=bag:1.00|490,7,60,1.5,24,5|-|plant|60|m bread
+chopped-tomatoes|chopped tomatoes|chopped tomatoes|tins|g|400 tin|5|400=tin:.47,1600=4 tins:1.75|22,1.2,3.8,3.6,.1,.9|-|plant|700|m
+passata|passata|passata|tins|g|500 carton|5|500=carton:.60|28,1.4,4.8,4.4,.2,1.3|-|plant|400|m
+tomato-puree|tomato purée|tomato purée|tins|g|-|5|200=tube:.65|95,4.6,16.5,15,.3,3.5|-|plant|90|s m
+coconut-milk|coconut milk|coconut milk|world|ml|400 tin|5|400=tin:.95|170,1.3,2.6,2,17,.3|-|plant|700|m
+chickpeas|chickpeas|chickpeas|tins|g|400 tin|-|400=tin:.49|72,4.3,9.6,.3,1.5,3.5|-|plant|700|m
+butter-beans|butter beans|butter beans|tins|g|400 tin|-|400=tin:.55|50,3.5,7.2,.5,.3,3.2|-|plant|700|m
+cannellini|cannellini beans|cannellini beans|tins|g|400 tin|-|400=tin:.55|55,4.1,8,.4,.3,3.8|-|plant|700|
+kidney-beans|kidney beans|kidney beans|tins|g|400 tin|-|400=tin:.49|60,4.6,8,1.5,.4,4|-|plant|700|m
+black-beans|black beans|black beans|tins|g|400 tin|-|400=tin:.60|62,4.5,8.4,.4,.5,4.2|-|plant|700|
+lentils-tin|green lentils in water|green lentils in water|tins|g|400 tin|-|400=tin:.68|55,4.2,7.5,.4,.3,2.8|-|plant|700|
+refried-beans|refried beans|refried beans|world|g|435 tin|-|435=tin:1.30|90,5,12.5,.8,1,5|-|plant|700|
+sweetcorn|sweetcorn|sweetcorn|tins|g|260 tin|-|260=tin:.75|78,2.7,14,7,1.1,2|-|plant|700|m
+jalapenos|sliced jalapeños|sliced jalapeños|world|g|-|3|215=jar:1.15|20,1,2,1.5,.3,2|-|plant|60|
+capers|capers|capers|tins|g|-|3|100=jar:1.15|25,2.2,2,.4,.6,3|-|plant|60|
+sun-dried-tomatoes|sun-dried tomatoes|sun-dried tomatoes|tins|g|-|-|150=jar:1.85|180,3.5,11,10,12.5,5|sulphites|plant|30|
+roasted-peppers|roasted red peppers from a jar|roasted red peppers from a jar|tins|g|-|-|350=jar:1.65|28,1,4.5,4,.4,1.5|-|plant|10|
+artichokes|artichoke hearts in oil|artichoke hearts in oil|tins|g|-|-|170=jar:2.10|120,2,3.5,1,10,3.5|sulphites|plant|14|
+gherkins|gherkins|gherkins|tins|g|-|-|340=jar:1.10|25,.7,4.5,4,.2,1|mustard|plant|60|
+olives|black olives|black olives|tins|g|-|-|160=jar:1.15|160,1.2,.5,.2,16.5,3|-|plant|21|
+pesto|green pesto|green pesto|tins|g|-|5|190=jar:1.35|390,4.5,6,3,38,2|milk,nuts|dairy|14|m
+peanut-butter|peanut butter|peanut butter|tins|g|-|5.5|340=jar:1.65|600,26,12,6,49,7|peanuts|plant|120|s
+tahini|tahini|tahini|world|g|-|5|300=jar:2.60|620,20,8,1,56,8.5|sesame|plant|150|
+harissa|harissa paste|harissa paste|world|g|-|5|90=jar:1.65|130,3,11,8,7,5|-|plant|42|
+thai-green-paste|Thai green curry paste|Thai green curry paste|world|g|-|5|180=jar:1.65|130,2,11,7,7.5,4|crustaceans,fish|shell|42|f
+thai-red-paste|Thai red curry paste|Thai red curry paste|world|g|-|5|180=jar:1.65|130,2,11,7,7.5,4|crustaceans,fish|shell|42|f
+vegan-thai-red-paste|vegan Thai red curry paste|vegan Thai red curry paste|world|g|-|5|180=jar:2.20|130,2,11,7,7.5,4|-|plant|42|r f
+vegan-thai-green-paste|vegan Thai green curry paste|vegan Thai green curry paste|world|g|-|5|180=jar:2.20|130,2,11,7,7.5,4|-|plant|42|r f
+massaman-paste|massaman curry paste|massaman curry paste|world|g|-|5|180=jar:1.95|180,3,15,8,11,4|crustaceans,fish|shell|42|r f
+laksa-paste|laksa paste|laksa paste|world|g|-|5|180=jar:2.10|180,3,12,7,13,4|crustaceans,fish|shell|42|r f
+tikka-paste|tikka curry paste|tikka curry paste|world|g|-|5|280=jar:1.75|170,3.5,12,5,11,5|mustard|plant|42|f
+preserved-lemon|preserved lemon|preserved lemons|world|ea|40|-|5=jar:2.10|25,.7,3,1,.3,3|-|plant|120|r
+cranberry-sauce|cranberry sauce|cranberry sauce|sauces|g|-|6|200=jar:1.00|160,.2,39,37,.1,1|-|plant|42|
+mango-chutney|mango chutney|mango chutney|world|g|-|6|320=jar:1.35|240,.4,58,55,.1,1|-|plant|120|m
+pineapple|pineapple chunks in juice|pineapple chunks in juice|tins|g|260 tin|-|260=tin:.85|52,.4,12.5,12.5,0,.7|-|plant|700|m
+spaghetti|spaghetti|spaghetti|dry|g|-|-|500=pack:.75,1000=1kg pack:1.40|355,12.5,71,3.3,1.6,3|gluten|plant|500|m pasta
+penne|penne|penne|dry|g|-|-|500=pack:.75,1000=1kg pack:1.40|355,12.5,71,3.3,1.6,3|gluten|plant|500|m pasta
+macaroni|macaroni|macaroni|dry|g|-|-|500=pack:.80|355,12.5,71,3.3,1.6,3|gluten|plant|500|pasta
+linguine|linguine|linguine|dry|g|-|-|500=pack:.95|355,12.5,71,3.3,1.6,3|gluten|plant|500|pasta
+tagliatelle|tagliatelle|tagliatelle|dry|g|-|-|500=pack:1.25|360,13,70,3,2.5,3|gluten,eggs|egg|500|pasta
+farfalle|farfalle|farfalle|dry|g|-|-|500=pack:.85|355,12.5,71,3.3,1.6,3|gluten|plant|500|pasta
+orzo|orzo|orzo|dry|g|-|-|500=pack:.95|355,12.5,71,3.3,1.6,3|gluten|plant|500|pasta
+lasagne|dried lasagne sheets|dried lasagne sheets|dry|g|-|-|500=pack:.90|355,12.5,71,3.3,1.6,3|gluten|plant|500|pasta
+cannelloni|cannelloni tubes|cannelloni tubes|dry|g|-|-|250=pack:.95|355,12.5,71,3.3,1.6,3|gluten|plant|500|pasta
+rice|basmati rice|basmati rice|dry|g|-|-|500=500g bag:1.10,1000=1kg bag:1.85|350,8.3,77,.2,.9,1.1|-|plant|500|s m rice
+risotto-rice|risotto rice|risotto rice|dry|g|-|-|500=pack:1.25|350,7,78,.3,.7,1|-|plant|500|rice
+couscous|couscous|couscous|dry|g|-|-|500=pack:.85|360,12.5,71,2.2,1.8,4.5|gluten|plant|400|m grain
+bulgur|bulgur wheat|bulgur wheat|dry|g|-|-|500=pack:1.35|345,11,68,1,1.5,9|gluten|plant|400|grain
+quinoa|quinoa|quinoa|dry|g|-|-|300=pack:1.90|368,14,59,5,6,7|-|plant|400|grain
+pearl-barley|pearl barley|pearl barley|dry|g|-|-|500=pack:.85|345,9.5,70,1,1.6,8|gluten|plant|400|grain
+polenta|quick-cook polenta|quick-cook polenta|dry|g|-|-|500=pack:1.45|355,7.5,76,1,1.5,3|-|plant|400|r grain
+red-lentils|red lentils|red lentils|dry|g|-|-|500=pack:1.15|335,24,53,2,1.6,9|-|plant|500|
+green-lentils|dried green lentils|dried green lentils|dry|g|-|-|500=pack:1.30|310,23.5,48,1.5,1.8,11|-|plant|500|
+cooked-lentils|ready-to-eat puy lentils|ready-to-eat puy lentils|dry|g|250 pouch|-|250=pouch:1.40|145,10.5,20,1,1.8,6.5|-|plant|300|
+split-peas|green split peas|green split peas|dry|g|-|-|500=pack:.85|330,22,56,2,1.6,8|-|plant|500|
+egg-noodles|egg noodles|egg noodles|world|g|60 nest|-|250=pack:.85|350,12.5,69,2.5,2.2,3|gluten,eggs|egg|400|m noodle
+rice-noodles|flat rice noodles|flat rice noodles|world|g|-|-|250=pack:1.35|360,6.5,81,.2,.8,1.2|-|plant|400|noodle
+vermicelli|rice vermicelli|rice vermicelli|world|g|-|-|250=pack:1.25|360,6.5,81,.2,.8,1.2|-|plant|400|noodle
+udon|straight-to-wok udon noodles|straight-to-wok udon noodles|world|g|150 pouch|-|300=2 pouches:1.30|140,4,29,.5,.6,1.3|gluten|plant|120|noodle
+soba|soba noodles|soba noodles|world|g|-|-|250=pack:1.95|345,13,70,2,2,3.5|gluten|plant|400|r noodle
+glass-noodles|glass noodles|glass noodles|world|g|-|-|250=pack:1.90|345,.2,85,0,.1,1|-|plant|400|r noodle
+flour|plain flour|plain flour|baking|g|-|3|1500=1.5kg bag:.85|350,10,73,1,1.4,3.3|gluten|plant|240|s m
+self-raising-flour|self-raising flour|self-raising flour|baking|g|-|3|1500=1.5kg bag:.85|345,10,72,1,1.4,3.2|gluten|plant|200|m bread
+bread-flour|strong white bread flour|strong white bread flour|baking|g|-|3|1500=1.5kg bag:1.35|350,12.5,70,1,1.5,3.3|gluten|plant|240|bread
+cornflour|cornflour|cornflour|baking|g|-|3|250=tub:1.10|350,.5,87,0,.6,.5|-|plant|400|s
+yeast|fast-action yeast sachet|fast-action yeast sachets|baking|ea|7|-|8=box:1.10|320,40,20,0,5,20|-|plant|300|
+sugar|sugar|sugar|baking|g|-|4|1000=1kg bag:1.15|400,0,100,100,0,0|-|plant|700|s m
+brown-sugar|light brown sugar|light brown sugar|baking|g|-|4|500=bag:1.25|395,0,98,98,0,0|-|plant|700|s
+honey|honey|honey|sauces|g|-|7|340=jar:1.45|329,.4,81,81,0,0|-|honey|700|s m
+maple-syrup|maple syrup|maple syrup|sauces|g|-|6.5|250=bottle:2.90|265,0,67,60,0,0|-|plant|200|
+desiccated-coconut|desiccated coconut|desiccated coconut|baking|g|-|2|200=bag:1.15|640,6,7,7,62,15|-|plant|300|
+almonds|almonds|almonds|baking|g|-|3|150=bag:1.75|610,21,7,4.5,53,11|nuts|plant|120|
+cashews|cashew nuts|cashew nuts|baking|g|-|3|150=bag:1.85|585,18,19,5.5,48,3.5|nuts|plant|120|
+peanuts|roasted peanuts|roasted peanuts|baking|g|-|3|200=bag:1.00|590,26,10,5,49,8|peanuts|plant|120|
+pine-nuts|pine nuts|pine nuts|baking|g|-|3|100=bag:2.95|690,14,4,3.9,68,2.5|nuts|plant|90|
+walnuts|walnuts|walnuts|baking|g|-|3|150=bag:1.65|690,15,3.3,2.6,68,4|nuts|plant|90|
+sesame-seeds|sesame seeds|sesame seeds|baking|g|-|3|150=bag:1.20|600,18,1,.4,55,8.5|sesame|plant|180|
+pumpkin-seeds|pumpkin seeds|pumpkin seeds|baking|g|-|3|150=bag:1.50|570,28,10,1.5,46,6|-|plant|180|
+sultanas|sultanas|sultanas|baking|g|-|3|500=bag:1.55|290,2.7,69,69,.4,3|-|plant|240|
+dried-apricots|dried apricots|dried apricots|baking|g|8|-|250=bag:1.85|190,3.5,40,38,.5,7|sulphites|plant|200|
+veg-stock|vegetable stock cube|vegetable stock cubes|sauces|ea|10|-|10=10 cubes:.80|250,10,25,8,12,2|celery,gluten|plant|400|s
+chicken-stock|halal chicken stock cube|halal chicken stock cubes|sauces|ea|10|-|10=10 cubes:1.10|250,12,25,8,11,1|celery,gluten|poultry|400|s
+beef-stock|halal beef stock cube|halal beef stock cubes|sauces|ea|10|-|10=10 cubes:1.10|250,12,25,8,11,1|celery,gluten|beef|400|s
+gravy|gravy granules|gravy granules|sauces|g|-|3|200=tub:1.10|320,4,58,8,8,1|gluten,soya|plant|300|s
+oil|vegetable oil|vegetable oil|sauces|ml|-|5|1000=1 litre:1.95|828,0,0,0,92,0|-|plant|300|s m
+olive-oil|olive oil|olive oil|sauces|ml|-|5|500=500ml:4.20|823,0,0,0,91.4,0|-|plant|300|s
+sesame-oil|sesame oil|sesame oil|world|ml|-|5|250=bottle:2.20|828,0,0,0,92,0|sesame|plant|200|s
+soy-sauce|soy sauce|soy sauce|world|ml|-|5|150=bottle:.80|60,6,6,2,0,0|soya,gluten|plant|300|s m
+dark-soy|dark soy sauce|dark soy sauce|world|ml|-|5|150=bottle:.90|95,5,18,14,0,0|soya,gluten|plant|300|
+fish-sauce|fish sauce|fish sauce|world|ml|-|5|200=bottle:1.90|45,8,3,3,0,0|fish|fish|300|
+mushroom-sauce|vegetarian oyster sauce|vegetarian oyster sauce|world|ml|-|5|150=bottle:1.80|110,2,25,20,.1,0|soya,gluten|plant|120|
+hoisin|hoisin sauce|hoisin sauce|world|g|-|6|200=jar:1.45|200,3,43,38,1.5,1|soya,gluten,sesame|plant|60|
+sweet-chilli|sweet chilli sauce|sweet chilli sauce|world|g|-|6|300=bottle:1.25|230,.3,56,54,.2,.6|-|plant|120|m
+sriracha|sriracha|sriracha|world|g|-|5|250=bottle:2.30|100,1.5,20,17,.7,1.5|-|plant|200|
+gochujang|gochujang|gochujang|world|g|-|6|200=tub:2.85|220,4.5,45,25,1.5,4|soya,gluten|plant|180|r
+miso|white miso paste|white miso paste|world|g|-|6|200=pack:2.70|200,11,22,8,6,5|soya|plant|180|r
+rice-vinegar|rice vinegar|rice vinegar|world|ml|-|5|150=bottle:1.40|25,0,5,4,0,0|-|plant|400|
+cider-vinegar|cider vinegar|cider vinegar|sauces|ml|-|5|350=bottle:1.00|20,0,.5,.3,0,0|-|plant|400|s
+mayonnaise|mayonnaise|mayonnaise|sauces|g|-|5|500=jar:1.35|690,.9,1.5,1.4,75,0|eggs,mustard|egg|90|s m
+ketchup|tomato ketchup|tomato ketchup|sauces|g|-|5|460=bottle:1.05|105,1.2,23,22,.1,.9|-|plant|90|s m
+wholegrain-mustard|wholegrain mustard|wholegrain mustard|sauces|g|-|5|185=jar:1.00|160,8,8,5,10,5|mustard|plant|180|s
+bbq-sauce|BBQ sauce|BBQ sauce|sauces|g|-|6|440=bottle:1.10|150,.8,35,31,.2,.7|mustard|plant|90|m
+worcestershire|Worcestershire sauce|Worcestershire sauce|sauces|ml|-|5|150=bottle:1.35|90,1,21,18,0,0|fish,gluten|fish|400|s
+pomegranate-molasses|pomegranate molasses|pomegranate molasses|world|g|-|6|200=bottle:2.60|290,.5,71,60,0,0|-|plant|300|r
+tamarind|tamarind paste|tamarind paste|world|g|-|5|180=jar:1.70|130,1,31,28,.2,2|-|plant|120|r
+anchovy|anchovy fillet|anchovy fillets|tins|ea|3|-|14=tin:1.10|190,25,0,0,10,0|fish|fish|14|
+tuna-tin|tuna|tuna|tins|g|110 tin|-|110=tin:.90,440=4 tins:3.00|110,25,0,0,.9,0|fish|fish|700|m
+sardines|sardines in oil|sardines in oil|tins|g|90 tin|-|90=tin:.65|200,22,.5,.5,12.5,0|fish|fish|700|
+cumin|ground cumin|ground cumin|spices|g|-|2.5|45=jar:.95|375,18,34,2,22,11|-|plant|500|s
+cumin-seeds|cumin seeds|cumin seeds|spices|g|-|2.5|45=jar:.95|375,18,34,2,22,11|-|plant|500|
+ground-coriander|ground coriander|ground coriander|spices|g|-|2|40=jar:.95|300,12,13,1,18,42|-|plant|500|s
+turmeric|ground turmeric|ground turmeric|spices|g|-|2.5|45=jar:.95|310,9,44,3,3,22|-|plant|500|s
+paprika|paprika|paprika|spices|g|-|2.5|45=jar:.95|290,14,19,10,13,35|-|plant|500|s
+smoked-paprika|smoked paprika|smoked paprika|spices|g|-|2.5|45=jar:1.10|290,14,19,10,13,35|-|plant|500|s
+chilli-flakes|chilli flakes|chilli flakes|spices|g|-|2|35=jar:.95|315,12,29,10,17,27|-|plant|500|s
+chilli-powder|mild chilli powder|mild chilli powder|spices|g|-|2.5|45=jar:.95|290,13,20,7,14,34|-|plant|500|s
+garam-masala|garam masala|garam masala|spices|g|-|2.5|45=jar:.95|340,14,32,3,15,25|-|plant|500|s
+curry-powder|mild curry powder|mild curry powder|spices|g|-|2.5|45=jar:.95|325,14,26,3,14,33|mustard|plant|500|s
+cinnamon|ground cinnamon|ground cinnamon|spices|g|-|2.5|40=jar:.95|250,4,27,2,1.2,53|-|plant|500|s
+cardamom|cardamom pod|cardamom pods|spices|ea|.2|-|120=jar:1.60|310,11,40,1,7,28|-|plant|700|
+bay-leaf|dried bay leaf|dried bay leaves|spices|ea|.3|-|20=jar:.95|310,8,49,1,8,26|-|plant|700|s
+star-anise|star anise|star anise|spices|ea|1.5|-|10=jar:1.30|340,18,36,1,16,15|-|plant|700|r
+oregano|dried oregano|dried oregano|spices|g|-|1|15=jar:.95|265,9,26,4,4,42|-|plant|500|s
+dried-thyme|dried thyme|dried thyme|spices|g|-|1|16=jar:.95|275,9,27,2,7,37|-|plant|500|s
+mixed-herbs|dried mixed herbs|dried mixed herbs|spices|g|-|1|16=jar:.95|270,10,27,2,7,38|-|plant|500|s
+cajun|Cajun seasoning|Cajun seasoning|spices|g|-|2.5|45=jar:1.10|250,9,30,5,6,20|-|plant|500|
+jerk|jerk seasoning|jerk seasoning|spices|g|-|2.5|45=jar:1.30|260,8,35,12,6,18|-|plant|500|r
+five-spice|Chinese five-spice|Chinese five-spice|spices|g|-|2|40=jar:1.05|300,11,33,2,9,28|-|plant|500|
+ras-el-hanout|ras el hanout|ras el hanout|spices|g|-|2.5|45=jar:1.60|300,11,32,4,10,28|-|plant|500|r
+allspice|ground allspice|ground allspice|spices|g|-|2|38=jar:1.05|265,6,50,2,9,22|-|plant|500|
+nutmeg|ground nutmeg|ground nutmeg|spices|g|-|2|40=jar:1.20|525,6,28,3,36,21|-|plant|500|
+fennel-seeds|fennel seeds|fennel seeds|spices|g|-|2|38=jar:1.05|345,16,12,1,15,40|-|plant|500|
+mustard-seeds|black mustard seeds|black mustard seeds|spices|g|-|3|60=jar:1.10|508,26,16,7,36,12|mustard|plant|500|
+garlic-granules|garlic granules|garlic granules|spices|g|-|3|60=jar:.95|330,17,64,2,.7,9|-|plant|500|s
+sumac|sumac|sumac|spices|g|-|2.5|45=jar:1.60|290,5,40,1,12,25|-|plant|500|r
+sichuan-pepper|Sichuan peppercorns|Sichuan peppercorns|spices|g|-|1.5|30=jar:1.95|320,11,38,1,9,28|-|plant|500|r
+peas|frozen peas|frozen peas|frozen|g|-|-|900=900g bag:1.40|70,5.5,9,4.5,.9,5.3|-|plant|300|s m
+edamame|frozen edamame beans|frozen edamame beans|frozen|g|-|-|500=bag:2.10|130,11.5,6,2,5.8,5|soya|plant|300|r
+broad-beans|frozen broad beans|frozen broad beans|frozen|g|-|-|750=bag:1.90|60,5.5,6,1.3,.6,6|-|plant|300|
+oven-chips|oven chips|oven chips|frozen|g|-|-|900=bag:1.55|150,2.5,25,.6,4,2.5|-|plant|300|m potato
+tamari|tamari|tamari|world|ml|-|5|150=bottle:2.40|60,8,4,1,0,0|soya|plant|300|r
+gf-spaghetti|gluten-free spaghetti|gluten-free spaghetti|dry|g|-|-|500=pack:1.50|355,6.5,78,.5,1.5,2|-|plant|500|pasta
+gf-penne|gluten-free penne|gluten-free penne|dry|g|-|-|500=pack:1.50|355,6.5,78,.5,1.5,2|-|plant|500|pasta
+gf-flour|gluten-free flour|gluten-free flour|baking|g|-|3|1000=1kg bag:2.00|350,5,78,.5,1,2|-|plant|240|
+gf-breadcrumbs|gluten-free breadcrumbs|gluten-free breadcrumbs|baking|g|-|1.5|175=pack:2.00|365,5,80,2,2,3|-|plant|300|r
+gf-wraps|gluten-free wrap|gluten-free wraps|bakery|ea|55|-|6=6 pack:3.00|280,5,46,2,7,6|eggs|egg|14|r bread
+gf-rolls|gluten-free roll|gluten-free rolls|bakery|ea|75|-|4=4 pack:2.80|260,5,42,4,7,6|eggs|egg|14|bread
+gf-bread|gluten-free bread slice|gluten-free bread slices|bakery|ea|35|-|12=loaf:3.00|245,5,40,3,6,7|eggs|egg|7|f bread
+gf-stock|gluten-free vegetable stock cube|gluten-free vegetable stock cubes|sauces|ea|10|-|6=6 cubes:1.70|250,8,25,6,12,2|celery|plant|400|r
+oat-milk|oat milk|oat milk|dairy|ml|-|5|1000=1 litre:1.40|45,1,6.5,3.5,1.5,.8|gluten|plant|60|
+soya-milk|soya milk|soya milk|dairy|ml|-|5|1000=1 litre:1.20|33,3.3,.5,.3,1.9,.5|soya|plant|60|m
+soya-yoghurt|plain soya yoghurt|plain soya yoghurt|dairy|g|-|5|500=tub:1.65|50,4,2.1,2,2.3,1|soya|plant|7|
+dairy-free-cream|dairy-free cream|dairy-free cream|dairy|ml|-|5|250=carton:1.20|150,1.5,4,2.5,14,.8|soya|plant|60|
+dairy-free-spread|dairy-free spread|dairy-free spread|dairy|g|-|5|500=tub:1.65|530,.3,.5,.3,59,0|-|plant|60|
+vegan-cheese|dairy-free grated cheese|dairy-free grated cheese|dairy|g|-|3|200=pack:2.40|290,.5,21,0,23,1|-|plant|14|r
+vegan-mayo|vegan mayonnaise|vegan mayonnaise|sauces|g|-|5|270=jar:2.20|330,.7,8,3,33,0|mustard|plant|90|
