@@ -135,6 +135,15 @@ export function toast(text: string, undo?: () => void, name = 'Undo') {
   setToasts([{ id, text, undo, name, path: here() }])
   setTimeout(() => setToasts(toasts.filter((t) => t.id !== id)), name !== 'Undo' ? 20_000 : undo ? 7000 : 3500)
 }
+/** Copies something, and says so. */
+export async function copy(text: string, done: string) {
+  try { await navigator.clipboard.writeText(text); toast(done) } catch { toast('Your browser wouldn’t let us copy it') }
+}
+/** Offers the phone's own way to send something, or copies it where there isn't one. */
+export async function send(what: { title: string; text?: string; url?: string }, copied: string) {
+  if (navigator.share) try { return await navigator.share(what) } catch (e) { if ((e as Error).name === 'AbortError') return }
+  await copy(what.url ?? what.text ?? '', copied)
+}
 export function Toasts() {
   const list = useSyncExternalStore((f) => { listeners.add(f); return () => { listeners.delete(f) } }, () => toasts)
   const path = usePath()

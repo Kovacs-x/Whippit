@@ -4,7 +4,7 @@ import qrcode from 'qrcode-generator'
 import { goodCode, householdCode, joinHousehold, leaveHousehold, showCode, startHousehold, useSync } from '../state/sync.ts'
 import { prefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
-import { Button, Card, cx, PageHead, Sheet, To, toast } from './kit.tsx'
+import { Button, Card, copy, cx, PageHead, send, Sheet, To, toast } from './kit.tsx'
 import { go } from './nav.ts'
 
 /** A small sign on the plan showing whether the household is up to date. */
@@ -27,7 +27,6 @@ export function SharePage() {
   const code = householdCode()
   const [busy, setBusy] = useState(false)
   const [leaving, setLeaving] = useState(false)
-  const send = async (c: string) => { const url = joinLink(c); try { if (navigator.share) await navigator.share({ title: 'Join our Whippit household', url }); else { await navigator.clipboard.writeText(url); toast('Link copied') } } catch { /* They changed their mind. */ } }
   return (
     <div>
       <PageHead title="Your household" sub={code ? 'Everyone sees the same plan and list' : 'One plan and one list, on everyone’s phone'} up="/you" />
@@ -38,7 +37,7 @@ export function SharePage() {
               <Qr text={joinLink(code)} />
               <p>Scan this with another phone’s camera, or type the code in:</p>
               <p className="code" aria-label={`Household code ${[...code].join(' ')}`}>{showCode(code)}</p>
-              <div className="row"><Button icon={Share2} onClick={() => void send(code)}>Send the link</Button><Button look="quiet" icon={Copy} onClick={() => navigator.clipboard.writeText(showCode(code)).then(() => toast('Code copied'), () => toast('Your browser wouldn’t let us copy it'))}>Copy code</Button></div>
+              <div className="row"><Button icon={Share2} onClick={() => void send({ title: 'Join our Whippit household', url: joinLink(code) }, 'Link copied')}>Send the link</Button><Button look="quiet" icon={Copy} onClick={() => void copy(showCode(code), 'Code copied')}>Copy code</Button></div>
             </Card>
             <p className="note" role="status">{status === 'live' ? (people > 1 ? `${people} phones are connected right now.` : 'Up to date. Nobody else is connected right now.') : status === 'joining' ? 'Connecting…' : status === 'full' ? 'There’s no room left for shared changes. Taking the photos off some of your own dinners will help.' : status === 'missing' ? 'This copy of the app can’t reach a sharing server, so changes are staying on this phone for now.' : 'You’re offline. Changes are saved here and will catch up later.'}</p>
             <p className="soft small-text">Anyone with this code can see and change your plan, so only give it to your household. Everything is scrambled before it leaves your phone, so the server can’t read it.</p>

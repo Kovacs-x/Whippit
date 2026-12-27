@@ -11,7 +11,7 @@ import { addWeeks, DAYS, DAYS_SHORT, daysBetween, longDate, weekName, weekRange,
 import { book, dishesOf, findIng, listOf, shopsOf, thisWeek, todayIso, toFreeze, tripOf, tripsOf, weekBudget, type Extra, type List, type ListItem, type Tick } from '../state/house.ts'
 import { addExtra, alreadyGot, buyFrom, cupboard, editExtra, setPrice, setProduct, setStock, setTrip, tick, tickExtra } from '../state/actions.ts'
 import { prefs } from '../state/prefs.ts'
-import { Button, Card, Chip, cx, Dot, Empty, IconButton, Meter, PageHead, Price, Sheet, ShopName, To, toast, Toggle, useKept } from './kit.tsx'
+import { Button, Card, Chip, copy, cx, Dot, Empty, IconButton, Meter, PageHead, Price, send, Sheet, ShopName, To, toast, Toggle, useKept } from './kit.tsx'
 import { go } from './nav.ts'
 import { LivePrices, PriceNote, usePrices } from './live.tsx'
 
@@ -296,11 +296,11 @@ export function ShoppingPage({ week }: { week: WeekId }) {
   usePrices(list)
   const ended = useRef(false)
   useEffect(() => { if (list.count > 0 && list.done === list.count && !ended.current) { ended.current = true; toast('That’s everything. Well shopped.') } else if (list.done < list.count) ended.current = false }, [list.count, list.done])
-  const share = async (how: 'share' | 'copy' | 'print') => {
+  const share = (how: 'share' | 'copy' | 'print') => {
     setSharing(false)
     if (how === 'print') return setTimeout(() => print(), 50)
-    const t = listText(list, week)
-    try { if (how === 'share' && navigator.share) await navigator.share({ title: 'Shopping list', text: t }); else { await navigator.clipboard.writeText(t); toast('List copied') } } catch { /* They changed their mind. */ }
+    const text = listText(list, week)
+    return how === 'share' ? send({ title: 'Shopping list', text }, 'List copied') : copy(text, 'List copied')
   }
   return (
     <div className="shopping">

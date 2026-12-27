@@ -32,7 +32,9 @@ const names = (p: Prefs): Record<string, string> => ({
 })
 
 export const theme = () => store.get<string>('~:theme') ?? 'auto'
-export function applyTheme() { const t = theme(); const r = document.documentElement; if (t === 'auto') delete r.dataset.theme; else r.dataset.theme = t }
+let set = false
+/** On "Auto" the page is left as it was, in case whatever's showing it has a theme of its own. */
+export function applyTheme() { const t = theme(); const r = document.documentElement; if (t !== 'auto') { r.dataset.theme = t; set = true } else if (set) { delete r.dataset.theme; set = false } }
 
 function Backup() {
   const file = useRef<HTMLInputElement>(null)

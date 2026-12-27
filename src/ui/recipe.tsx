@@ -12,7 +12,7 @@ import { detailsOf, findIng, fitOf, hidden, loved, nightsOf, recipeAsWritten, th
 import { choose, deleteOwn, hide, love, note, portions } from '../state/actions.ts'
 import { portionsFor, prefs, setPrefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
-import { Button, Card, cx, Empty, IconButton, Photo, Price, Segments, Sheet, Stepper, To, toast, useKept } from './kit.tsx'
+import { Button, Card, cx, Empty, IconButton, Photo, Price, Segments, send, Sheet, Stepper, To, toast, useKept } from './kit.tsx'
 import { back, go } from './nav.ts'
 import { startTimer } from './timers.tsx'
 import { currentWeek } from './plan.tsx'
@@ -84,10 +84,10 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
   const isLoved = loved().has(id)
   const checks = p.halal.on ? r.lines.filter((l) => CHECK[l.id]).map((l) => l.id) : []
   const haram = p.halal.on && r.own && notHalal([r.title, ...r.lines.map((l) => l.label ?? ''), ...r.steps.map((s) => s.text)].join(' '))
-  const share = async () => {
+  const share = () => {
     const lines = r.lines.map((l) => { const a = say(l); return `- ${a.amount} ${a.name}${l.note ? `, ${l.note}` : ''}` })
     const words = `${r.title}\nFor ${n}\n\n${lines.join('\n')}\n\n${r.steps.map((s, i) => `${i + 1}. ${sayPlainly(sayStep(s, way, r, written, k, p.units, findIng))}`).join('\n')}`
-    try { if (navigator.share) await navigator.share({ title: r.title, text: words }); else { await navigator.clipboard.writeText(words); toast('Recipe copied') } } catch { /* They changed their mind. */ }
+    void send({ title: r.title, text: words }, 'Recipe copied')
   }
   const say = (l: Recipe['lines'][number]) => { const i = findIng(l.id); const a = i ? amountOf(i, l.qty * k, l.as, p.units) : { amount: '', name: l.label ?? l.id }; const mine = l.label && ![i?.one, i?.many].includes(l.label.toLowerCase()) ? l.label : undefined; return { amount: a.amount, name: mine ?? (p.halal.on && i && isMeat(i) ? `halal ${a.name}` : a.name) } }
   const cook = `/cook/${id}${week && slot ? `/${week}/${slot}` : ''}`
