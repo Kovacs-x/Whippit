@@ -4,7 +4,7 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   // Builds the app first, so "npx wrangler deploy" is all the hosting needs to run.
-  "build": { "command": "npm run build" },
+  "build": { "command": "npm run build", "watch_dir": "worker" },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "none",

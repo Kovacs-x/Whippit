@@ -1,0 +1,1871 @@
+# iceland, from Open Food Facts (openfoodfacts.org), Open Database Licence. Built 2026-12-27.
+5010482954727|Salt & pepper chicken with rice|Myprotein||r|m
+5010084103332|Puff pastry block||500g|b|
+5010482349332|Chips|Slimming World||z|
+5010482373627|Sticky honey, ginger & sesame chicken with rice|Myprotein||r|m
+5010482409906|Hot honey chicken mac & cheese with pepperoni|Myprotein||r|p
+5010482342302|Natural Greek style yogurt||450g|d|
+5010482836733|4 golden savoury rice steam bags||600g|c|
+5010482677244|Salted butter||250g|d|
+5010482482213|Chip shop chicken curry with rice|Myprotein||r|m
+5010482927127|Wild pink salmon fillets||330g|z|
+5010482922313|BBQ chicken skewers||340g|m|m
+5010482952327|Chicken Balti biryani|Slimming World||r|m
+5010482579968|Chicken tikka masala|Slimming World|500g|z|m
+5010482796761|Greek style natural yogurt||500g|d|
+5010482318932|Pork sausages|Slimming World||m|p
+5010482505547|4 maple pancakes|Slimming World|260g|b|
+5010482493721|Tandoori chicken biryani|Myprotein|500g|z|m
+5010482949587|Hunters BBQ chicken pasta|Myprotein|550g|z|p
+5010482925697|Katsu chicken with rice|Myprotein||r|m
+5010482376703|Teriyaki noodles|Slimming World||w|
+5010482187620|High protein cheese slices|Myprotein||d|
+5010482564643|Chicken|Myprotein||m|m
+5010482278748|Korean BBQ chicken with rice|Myprotein||m|m
+5010482856960|Blueberries||350g|v|
+5010482609054|Serving suggestion i’m sunshine in a bowl favourit|||r|
+5010482925765|Beef pasta Bolognese|Myprotein|350g|z|m
+5010482245382|Mixed size eggs|||d|
+5010482514907|Chinese BBQ chicken noodles|Myprotein||w|m
+5060053601086|Roast chicken fillets||395g|m|m
+5010482378202|5 wholemeal wraps|Slimming World|330g|b|
+5010482797812|Tortilla wraps||496g|b|
+5010482839505|Perfect mash|||r|
+5060123602128|Tea Bags One Cup|Typhoo||k|
+5010482374181|Indian banquet|Myprotein||z|m
+5010482139285|Vegetable pizza imp|||z|
+5010482695996|Beef lasagne|Slimming World||r|m
+5010482946012|Yorkshire pudding|||z|
+5010482197452|Italian-style salmon|||r|
+5010482175252|Croissants|||b|
+5010482864422|Raspberries|Del Monte||c|
+5010482908225|Chicken breast skewers|||m|m
+5010482719579|Hoisting shredded duck noodles stirfry|||w|a
+5010482789343|Chicken carbonara|Slimming World|550g|z|p
+5010482792350|King prawn linguine|||c|
+5010482923785|Salt & pepper chicken skewers|Myprotein||m|m
+5010482903145|Crunchy coated chicken strips||500g|m|m
+5010482126032|New BBQ coated fridays peanuts for before see ba e|TGI Fridays||n|
+5010482503994|Fat free Greek style yogurt||1000g|d|
+5010482925130|Chicken tikka with rice|Myprotein|350g|r|m
+5010482482039|Sweet & sour chicken noodles|Myprotein|500g|z|m
+5010482177416|Orange juice drink||1000ml|k|
+5010482738792|Fish pie mix|||z|
+5010482207991|Lamb chump chops||800g|z|m
+5010482925727|Meat feast pasta|Myprotein|550g|z|p
+5010482481612|Creamy chicken alfredo|Myprotein|550g|z|m
+5010482949563|Cajun chicken pasta|Myprotein|550g|z|m
+5010482403195|Peanut free satay chicken with noodles|Myprotein|350g|z|m
+5010482195731|Tikka||90g|o|m
+5010482125455|Burger pasta|Slimming World||r|m
+5010482260545|Piri piri chicken with rice|Myprotein||r|m
+5010482414597|Spaghetti Bolognese|||r|
+5010482833879|Sweet and sour chicken noodles|||w|m
+5010482685799|Whitefish fillets skinless boneless||750g|z|
+5010482415082|Mixed weight eggs||10ea|d|
+5010482558413|10 large eggs||10ea|d|
+5010482368524|Chicken pesto pasta|Slimming World||r|m
+5010482338299|Hunters chicken risotto|Slimming World||r|p
+5010482237431|Thin crust cheese and tomato pizza|||r|
+5010482895365|Our cheese gratins|Cathedral City|480g|r|
+5010482912635|Sausage patties|Slimming World|3ea|m|p
+5010482400644|Meat feast pizza|Myprotein||r|p
+5010482881474|Kell corn honey nut flakes sliced bread doorstep q|||b|
+5010482686543|Cheese subs||270g|z|
+5010482662141|Crinckle cut chips|||z|
+5010482793319|Wholemeal thick sliced bread||800g|b|
+5010482870812|Egg fried rice|||r|
+5010482187552|Soy&ginger beef with nroccoli|||m|m
+5010482814205|Wedges|Slimming World||z|
+5010482952099|Hash brown||800g|o|
+5010482753665|Braised steak root mash|||z|m
+5010482240219|Aromatic duck noodles|Slimming World||r|m
+5010482194871|British whole milk|||d|
+5010482772444|Baked new york cheesecake||400g|b|
+5010482205287|Skin on French fries||1440g|z|
+5010482948474|Piri my protein chicken|Myprotein||m|m
+5010482188566|Mini hash brown bites|||n|
+5010482187613|High protein cheese|Myprotein|250g|d|
+5010482922306|Ready cooked Teriyaki chicken skewers|||m|m
+5010482168735|2 Italian mozzarella melts|||z|
+5010482626273|Ready cooked roast chicken breast fillets|||m|m
+5010482870782|Takeaway chicken korma||375g|r|m
+5010482837969|Sweet & sour chicken with rice||400g|m|m
+5010482229191|Semi skimmed milk||2272ml|d|
+5010482645694|100% pure squeezed orange juice||1000ml|k|
+5010482453480|6 mince pies|||b|
+5010482564575|Chicken breast fillets||1150g|m|m
+5010482598358|Salmon, king prawn & smoked haddock fish pie||460g|f|
+5010482668013|Oriental chicken noodles stir fry|||w|a
+5010482797096|Bacon||500g|m|p
+5010482685249|Wholemeal deli rolls|||b|
+5010482754945|Cooked ham||100g|m|p
+5010482892296|Smoked basa fillets|||f|
+5010482797188|Lean beef steak mince|||m|m
+5010482686536|Pizza sub pepperoni||264g|z|p
+5010482797195|Tropical juice drink|||k|
+5010482817060|Boneless chicken wings|TGI Fridays|400g|z|m
+5010482540869|4 vegetable burgers||320g|m|
+5010482668075|Chicken breast fillet strips||600g|m|m
+5010482645717|Apple juice|||k|
+5010482792367|Beef tagliatelle|Slimming World||r|m
+5010482786632|Vegan sausage rolls|Greggs|404g|r|
+5010482648688|Wafer thin roast chicken||160g|m|m
+5010482793302|Thick sliced|||b|
+5010482633790|6 wholemeal pitta breads|||b|
+5010482786274|Pasta Bolognese|Slimming World||r|
+5010482279387|Wholemeal tortilla wraps|||b|
+5010482358082|Spinach|||v|
+5010482511128|40 crispy chicken nuggets (big value pack)||840g|z|m
+5010482194895|Whole milk|||d|
+5010482400651|BBQ chicken & ham pizza|Myprotein||r|p
+5010482564773|Pollo|||o|m
+5010482497491|Tuna steak|||f|
+5010482801243|Chicken jalfrezi|Slimming World||r|m
+5010482903077|Sweet chilli crunchy coated chicken strips|||m|m
+5010482499839|Vegetable samosa|||r|
+5010482945794|Ready cooked 4 satay chicken skewers|Myprotein||z|m
+5010482485849|Crispy chicken fillet burgers|||m|m
+5010482797287|£124 4 slices thick cut reduced security p||454g|m|m
+5010482460662|Chargrilled buttery Cajun chicken burger|Myprotein||m|m
+5010482410131|Chilli chicken & rice|Myprotein||c|m
+5010482414337|Southern fried chicken popsters|||m|m
+5010482483159|Hunter’s chicken pasta|Slimming World||c|p
+5010482677220|Lighter sweetened dairy cream|||d|
+5010482460785|Flame grilled BBQ chicken mini fillets|||m|m
+5010482452353|Tikka sliced chicken breast||500g|z|m
+5010482415631|Wild red shrimp||200g|z|
+5010482633608|2 naan breads|||b|
+5010482409982|Bang bang Thai chicken with rice|Myprotein||r|m
+5010482267803|Minced beef hotpot|Slimming World||r|m
+5010482842864|Tenderstem broccoli||170g|v|
+5010482499372|6 caramelised onion sausages|Slimming World||m|p
+5010482950200|Ostrich steak my protein|Myprotein||m|m
+5010482908096|Crispy chicken breast fillet chunks|||m|m
+0712166793114|Tuna steaks||400g|z|
+5010482400859|Tiger sub roll|||r|
+5010482482206|Naked cheesy chicken fajita with rice|Myprotein||m|m
+5010482339838|Our cheesy lasagne|Cathedral City||r|a
+5010482282110|10 mozzarella balls|||d|
+5010482415105|Air fry meatballs|||m|p
+5010482596460|Chicken makhani masala|Luxury||m|m
+5010482485566|Layered ice cream bar 3 salted caramel|Myprotein||n|
+5010482557652|Chinese chicken stir fry|||v|m
+5010482373573|Spicy doner kebab meat||350g|m|m
+5010482568375|All butter mince pies|||b|a
+5010482938420|Jerk chicken|||r|m
+5010482368487|Chinese chicken fried rice|Slimming World||r|a
+5010482306595|Beef burger|||m|m
+5010482436551|Sweet chilli chicken woodfired pizza|||r|m
+5010482414498|Marry me chicken pasta|Slimming World||r|m
+5010482189587|Straight cut fry chips|||n|
+5010482948801|Cook from frozen pork leg crackling joint|||z|p
+5010482564551|Gh protein low fat re dicer gked sliced ch|||o|m
+5010482903084|Salt & pepper crunchy coated chicken strips|||m|m
+5010482946203|Pork lunch tongue|||m|p
+5010482925673|Singapore style noodles|||w|p
+5010482240004|12 potato waffles toast from frozen for be|||b|
+5010482124045|2 kebab breads||200g|b|m
+5010482184766|New ridiculously crispy! 2 plate sized hash brown|||o|
+5026084204672|Welsh Brew 80 Tea Bags|Murroughs|250g|k|
+5010482400828|Lamb grillsteaks|||m|m
+5010482870829|Takeaway pilau rice serving sugg||350g|c|
+5010482767686|Chocolate sponge cake|||b|
+5010482836719|Carrot & swede mash||450g|z|
+5010482953768|Petits pois||800g|z|
+5010482391188|Soft scoop ice cream Neapolitan|||z|
+5010482392932|Extra mature Cheddar|||d|
+5010482912727|Chicken and bacon pasta||250g|c|p
+5010482392246|King prawn alfredo|Slimming World||f|
+5010482262549|Salt and pepper chicken noodles|||w|m
+5010482916176|Salt and pepper chicken wings|||m|m
+5010482870799|Creamy butter chicken||375g|m|m
+5010482948573|Haddock and salmon fish pie|||r|
+5010482170318|Stonebaked four cheese pizza||360g|r|
+5032543001393|Hazelnut Chocolate Spread|Impress|400g|c|
+5010482951931|Minced beef hot pot||400g|z|m
+5010482144432|Sub rolls|||b|
+5010482812775|S/b garlic chicken pizza||338g|r|m
+5010482374174|Salt & pepper meat feast noodles|Myprotein||w|p
+5010482188351|Lamb and mint pie|||r|m
+5010482755102|Cheese rolls|||b|
+5010482174286|Boneless salmon fillet lightly smoked|||f|
+5010482148218|Cauliflower mac ’n’ cheese|Slimming World||d|
+5010482168711|Cauliflower cheese crips bakes|||r|
+5010482002107|Broccoli florets|||v|
+5010482212490|Boneless chicken thigh fillets||100g|m|m
+5010482203740|Chicken breast fillets||6ea|m|m
+5010482197179|Veggie pasta bolognase|Myprotein||c|
+5010482176846|Mixed peppers|||s|
+5010482874490|Extra hot chicken tikka masala|||r|m
+5010482870638|Lunch bowls - Cajun chicken pasta|Slimming World||c|m
+5010482909840|Butter chicken curry||400g|m|m
+5010482831608|Cheese and tomato pizza|||r|a
+5010482665968|4 mackerel fillets|||f|
+5010482797065|Unsmoked back bacon||150g|m|p
+5010482199609|Garlic and herb chicken sizzle steaks|||m|m
+5010482948597|Salt n pepper chicken|||m|m
+5010482856984|Pineapple chunks|Del Monte||v|
+5010482875282|Cod fillet fish fingers|||z|
+5010482903183|Hot chicken chunks|||m|m
+5010482835903|Cooked peeled king prawns||250g|f|
+5010482915704|King prawn bhuna|Slimming World||r|
+5010482908157|Chicken skewers|||m|m
+5010482636791|Spicy nacho bean burgers||270g|m|
+5010482416607|Toad in the hole|||r|m
+5010482910860|Duck spring rolls||270g|r|m
+5010482578640|Hash browns|||z|
+5010482910914|8 sticky chicken skewers|||m|m
+5010482916091|Chicken breast fillet strips - hot & spicy|||z|m
+5010482044770|Southern fried wedges|||z|
+5010482906313|Lightly salted tortilla chips|||n|
+5010482738822|Boneless 2 large sea bass fillets|||z|
+5010482857530|Jumbo battered haddock fishcakes|||b|
+5010482795573|Lemon meringue pie||475g|r|
+5010482924706|Beef lasagna|Myprotein||m|m
+5010482607029|Tikka masala sauce|||s|
+5010482903107|Hot & spicy crunchy coated chicken strips|||m|m
+5010482859459|Chip shop chips|||z|
+5010482925147|My protein mac & cheese|||r|
+5010482890544|Garlic & chilli breaded calamari|||z|
+5010482908218|Sliced chicken breast|||m|m
+5010482911652|26 onion baji|||v|
+5010482891220|Carrots, broccoli & peas mix|||v|
+5010482856106|Medjoul dates|||v|
+5010482838287|Chicken breast filleets|||m|m
+5010482910068|Filo prawns|||f|
+5010482857066|Strawberry and banana smoothie mix|Del Monte|500g|z|
+5010482912413|Garlic baguettes||338g|b|
+5010482922214|Chicken breast dippers|||z|m
+5010482891237|Carrots sugar snaps and baby corn mix|||v|
+5010482729295|Medium sliced tiger bloomer||800g|b|
+5010482888183|Italiano triple choc ice cream||900ml|z|
+5010482659370|Sliced tiger bloomer thick||800g|b|
+5010482558741|British beef quarter pounder||4ea|m|m
+5010482687694|Rainbow trout gillets|||f|
+5010482701956|British raspberries|||v|
+5010482665470|Corned beef|||c|m
+5010482897925|Sausage jambalaya|||r|p
+5010482578626|Criss cross fries||700g|z|
+5010482772796|Diced chicken breast|||m|m
+5010482616427|Southern fried chicken posters|||m|m
+5010478847125|Rhubarb & Custard|Squashies|160g|n|p
+5010482843427|Chinese-style chicken curry|Slimming World||r|m
+5010482688837|Steak and chianti casserole with Cheddar mash|||r|a
+7622201440930|Creme egg Twisted|Cadbury|83g|n|
+5010482419783|Lem parsley sole fillets||250g|f|
+5010482197377|Fresh strawberry|||v|
+5010482876135|Lasagne||525g|r|
+5010482797348|Chicken breads mini fillets||500g|m|m
+5010482522766|Chicken burgers|||m|m
+5010482833763|Crispy shredded chicken|||m|m
+5010482812768|Stonebaked margherita pizza||298g|z|
+5010478721616|Spring Mix|Swizzels|500g|n|p
+5010482663360|Gregg chicken bake|Greggs|306g|z|m
+5010482662165|Thin & crispy French fries||1250g|z|
+5010482633431|Vegetable bakes|||b|
+5010482793043|Stuffed crust double pepperoni pizza||445g|z|p
+5010482775049|2 Atlantic salmon fillets|||f|
+5010482817077|Chilli beef fries|TGI Fridays||z|m
+5010482591892|4 beef quarter pounders|Slimming World||m|m
+5010482738839|Cooked seafood mix|||z|
+5010482809683|White chocolate cheesecake||450g|b|
+5010482738846|Whole shell-on raw king prown|||o|
+5010482680046|Choc nut cones||372g|z|
+5010482729288|Sliced malted bloomer medium|||b|
+5010482558406|15 mixed sized eggs||807g|d|
+5010482689056|Thick white sliced bread|||b|
+5010482738594|Cajun style prawns|||f|
+5010482121570|Sweet chilli chicken skewers|||z|m
+5010482598341|Beouf bourguignon & mash|||z|p
+5010482773311|BBQ chicken & bacon cheese filled crust|||d|p
+5010482562878|Chicken tikka makhani|Myprotein|600g|z|m
+5010482954468|Doner kebab meat sliced|||m|m
+5010482473655|Cheese & ham 2 omelettes|Myprotein||m|p
+5010482378196|White tortilla wrap|Slimming World||b|
+10103816|Mac & cheese bites|||r|
+5010482188009|Majestic almond ice cream|||z|
+5010482562885|Chicken fajita mac & cheese|Myprotein|600g|z|m
+5010482562854|Chicken arrabbiata|Myprotein|600g|z|m
+5010482566999|Special fried rice|Myprotein||r|
+5010482784492|Beef and pancetta spaghetti Bolognese|||c|p
+5010482184063|Chicken breast skewers with peppers and onions|||m|m
+5010482880842|Mac n cheese|||d|
+5010482945923|Chicken tikka|||m|m
+5010482567019|Chicken sausages|Myprotein||m|m
+5010482548407|Chicken korma with rice|Myprotein||r|m
+5010482482183|Chicken & chorizo paella|Myprotein||r|p
+5010482548391|Chicken carbonara|Myprotein||r|m
+5010482566982|Char siu honey chicken|Myprotein|375g|z|m
+5010482415280|Cauliflower|||v|
+5010482517816|Parmesan chicken pasta bake with truffle|||r|m
+5010482289881|Salted caramel cheesecakes|Myprotein|190g|d|
+5010482925000|Yakitori chicken and rice|Slimming World||z|m
+5010482565152|Hot chicken tikka|Myprotein||m|m
+5010482460631|Flaming hot crunchy coated chicken strips||500g|m|m
+5010482513474|Chicken tandoori skewers|Myprotein||m|m
+5010482774158|Garlic herb kievs||320g|m|m
+5010482916084|Made with chicken breast fillet strips pakora valu|||r|m
+5010482868918|Chip shop currysauce|||s|
+5010482721442|Korean-style beef noodles|Slimming World|550g|z|m
+5010482420055|Two minute slice hawaiian pizza|||r|
+5010482414603|Milk choc ices||560ml|z|
+5010482392796|Stonebaked pizza double pepperoni|||m|p
+5010482392833|Vegetable stonebaked pizza|||r|
+5010482361105|Battered whole onion rings|||z|
+5010482515744|Spicy slow cooked pulled beef ragu|Luxury||m|p
+5010482289263|Chicken & beef naked burrito|Myprotein||r|m
+5010482516253|Beef patties|||m|m
+5010482400286|French fry corn dogs|TGI Fridays|400g|z|m
+5010482520670|Mango, lime & chilli fish kebab|||v|m
+5010482951962|Penne carbonara|||r|p
+5010482168810|Garlic & cheese pizza bread|||b|
+5010482196448|Bubblegum swirl lollies||300ml|z|
+5010482145293|Ciabatta rolls|||b|
+5010482498085|Large smoked whitefish fillets|||m|
+5010482188344|Jumbo sausage rolls||280g|r|p
+5010482514457|Pork belly slices|||m|p
+5010482419912|Two minute slice cheese pizza||150g|r|
+5010482843311|Cheese coleslaw|||r|
+0020059185084|Crispy pancakes - minced beef and onion|||z|m
+5010482379599|Get cosy! serve me with your favourite veg slimmin|Slimming World||r|p
+5010482119379|Cumberland sausages|||m|p
+5010482338305|Thin cut French fries|||z|
+5010482400682|Beef grillsteaks|||m|m
+5010482491017|4 garlic & herb chicken skewers|||m|m
+5010482476397|Chicken bites|||m|m
+5010482506339|Vegetable spring rolls|||r|
+5010482927110|Battered scampi|||f|
+5010482493257|Korean chicken|||m|m
+5010482497484|Smoked haddock fillets|||f|
+5010482514273|Our chicken Kiev mac & cheese|Cathedral City||r|m
+5010482945916|Sweet chilli chicken breast slices||160g|m|m
+5010482556570|Chicken tikka biryani||750g|z|m
+5010482557973|Ridiculously crispy! cheesy hash browns|||z|
+5010482506520|Hot honey sauce chicken wings 2 days fridg|||m|m
+5010482949907|Cathedral|Cathedral City||o|p
+5010482492274|Chicken tenders Chinese pepper crunch|||n|m
+5010482699710|Mixed stir fry|||z|
+5010482912406|How from frozen the followin instructions are guid|||b|
+5010482556594|Cod does crispy pancakes from 91 far best|||b|
+5010482291983|Chocolate & caramelised biscuit dome||650g|z|p
+5010482870805|Takeaway chicken jalfrezi|||r|m
+5010482482411|Cauliflower cheese|Slimming World||r|
+5010482504045|Firecracker chicken koftas|Myprotein|480g|z|m
+5010482494896|Katsu cirry tendedn|||o|
+5010482368494|Tikka in two ticks serve me with your favour slimm|Slimming World||o|m
+5010482806750|We’re silly for chilli! servome favourite veg slim|||v|m
+5010482498405|Raw seafood medley|||z|
+5010482486587|4 chicken fillet burgers spicy|||m|m
+5010482260590|Tgi ribs|TGI Fridays|210g|m|
+5010482207892|Fridays slow cooked bbq rib rack|TGI Fridays||s|p
+5010482751081|Lamb mince||450g|z|m
+5010482482701|Hot cross bun|||b|
+5010482415112|N ireland 4 breaded whitefish MSC air fry from fro|||o|
+5010482915650|Cheesy cottage pie|Cathedral City|400g|r|a
+5010482488147|XL chicken fillet burger hot honey|||c|m
+5010482399276|Chinese pork sizzle steaks|||m|p
+5010482274948|16 onion bhajis||240g|n|
+5010482922207|50 crispy chicken dippers 100% chicken bre|||m|m
+5010482208172|Brioche hot dog rolls|||b|
+5010482482404|Meatball marinara|Myprotein|500g|z|p
+5010482950132|Potato wedges|||z|
+5010482455705|Chinese sliced chicken breast|||m|m
+5010482401108|Tikka chicken breast chunks|||m|m
+5010482306601|BBQ pork ribsteaks|||m|p
+5010482186524|2 Aberdeen Angus XL cheeseburgers|Luxury||o|
+5010482647483|Ready cooked sliced chicken breast|||m|m
+5010482414542|Serving suggestion any 3 £5 tikka your tastebuds s|||o|
+5010482267247|Chicken ribs|||m|m
+5010482458799|Sweet chilli chicken breadsteaks|||m|m
+5010482403072|15 chocolate chip cookies||15ea|n|
+5010482450885|How to co guidelines only. for best results cook f|||o|
+5010482315504|Creamy chicken bakes|||m|m
+5010482121617|Ready cooked Teriyaki glazed chicken skewers|||m|m
+5010482677442|Haddock|||f|
+5010482482190|Mexican chilli beef with rice|Myprotein||r|m
+5010482874599|Takeaway chicken Balti|||r|m
+5010482482718|Bang bang chicken & rice|Slimming World||c|m
+5010482472771|Hot and spicy skewers|||m|m
+5010482493370|Chicken and peppercorn sauce|Myprotein||s|m
+5010482877569|Cumberland pork sausages|||m|p
+5010482494193|Buffalo chicken pasta|Myprotein||c|m
+5010482125356|Lamb shanks with mint and rosemary gravy|||m|m
+5010482838096|Sticky chicken skewers|||m|m
+5010482797232|5% fat lean diced beef|||m|m
+5010482953911|Supersweet sweetcorn|||z|
+5010482481605|Singapore noodles|Myprotein||w|
+5010482906962|Battered potato slices|||v|
+5010482373504|Meat feast pasts|Slimming World|550g|c|p
+5010482194376|Corned beef (6 slices)||6ea|c|m
+5010482726515|3 slices (approx) corned beef £1 keep refu||3ea|c|m
+5099556026263|Mini Beef Burger|Rustlers|89g|m|m
+5010482400293|Mozzarella corndog|TGI Fridays|320g|d|
+5056192413284|Eezy sauce blue raspberry|||s|
+5010482567279|4 steak pies||568g|r|m
+5010482951986|Curry chicken rice|||c|m
+5010482121600|Glazed sweet & sour chicken skewers|||r|m
+5010482934132|Hoisin chicken skewers|||m|m
+5010482429850|12 any 3 £5 jalapeño cream cheese bites co|||d|
+5010482263478|Meals in minutes ok from frozes salt & pepper chic|||v|m
+5010482380427|Garlic butter hash brown bites|||d|
+5010482374228|Chinese banquet|Myprotein|500g|w|p
+5010482177126|Chicken and mushroom risotto|||z|p
+5010482953492|Grill house bic chicken kebar wea grill house chi|||m|m
+5010482177386|Fridays boneless chicken wings crispy coated chick|TGI Fridays||m|m
+5010482772390|Lean beef steak mince 5% fat||400g|m|m
+5010482751050|Beef steak mince 12% fat||550g|m|m
+5010482402655|4 chicken cordon blue|||m|m
+5010482625955|Salmon broccoli & pea risotto|||r|a
+5010482954475|Done kebab meat|||m|m
+5010482415891|Potato croquettes||908g|n|
+5010482945947|Cooked chicken breast slices|||m|m
+5010482382537|Crispy chicken tenders|||m|m
+5010482124076|Living tgi lini ash brown dogs|||o|p
+5010482335557|Thin crust cheese and onion pizza|||r|
+5010482404055|Classic chilli beef burrito bowl|||r|m
+5010482403300|Sticky Korean BBQ pork|||m|p
+5010482374648|Chicken & beef burrito bowl|Myprotein||z|m
+5010482869960|Sesame chicken strips|TGI Fridays|480g|z|m
+5010482400569|Pizza bagel|TGI Fridays||b|
+5010482373511|Brazilian black bean rice|Slimming World||r|
+5010482403928|Chilli beef burrito|||r|m
+5010482888749|Chicken thighs southern fried|||m|m
+5010482874582|Chicken biryani||375g|r|m
+5010482660611|Easy peelers|||v|
+5010482877583|Caramelised onion & red sausage pork|||m|p
+5010482633752|4 all butter croissants|||b|
+5010482400101|Honey BBQ pork thin sizzlers|||m|p
+5010482918071|Chicken dopiaza|||m|m
+5010482662158|Straight cut chips|||z|
+5010482414535|Chicken tikka Balti|Slimming World||r|m
+5010482270971|15 vegetable spring rolls cooks at 180°c a|||r|
+5010482633691|Part baked baguettes||2ea|b|
+5010482373542|Glazed satay chicken skewers|||m|m
+5010482350062|Chicken tenders buttermilk|||m|m
+5010482374716|Chicken strips - tandori|||m|m
+5010482379810|Serving suggestion quick sticks fre|Slimming World||n|m
+5010482916053|Chicken breas 100% fille big value paci זר|||z|m
+5010482401764|Korean-style chicken & rice|Slimming World||r|m
+5010482185084|Crispy pancake beef|||m|m
+5010482188528|Potato pops air fryer 8 minutes 50|||v|
+5010482859213|8 wholemeal tortilla wrap|||b|
+5010482185107|Crispy pancakes - cheese and mushroom|||z|
+5010482938482|Crispy chicken nuggets|||z|m
+5010482343170|Sweetened chocolate dairy cream||250g|d|
+5010482392260|Mozzarella sticks|TGI Fridays||d|
+5010482379070|Lightly salted zig zag fries|||z|
+5010482891923|Our chesse & ham toastie|Cathedral City||b|p
+5010482950323|Naked chicken katsu and rice|Slimming World||c|m
+5010482170301|Stone baked BBQ meat feast pizza|||r|p
+5010482802202|4 cauliflower rice steam bags||600g|c|
+5010482950743|8 salt pepper chicken spring rolls|||r|m
+5010482200015|Sweet chilli chicken sizzle steaks|||m|m
+5010482953775|Frozen button sprouts|||v|
+5010482324421|Nashville hash brown chicken fries|||z|m
+5010482400941|Cumberland mini savory egg|||d|
+5010482391942|Slow cooked sticky beef rib lasagne|||r|m
+5010482880651|Peppered beef grill steaks|||m|m
+5010482903190|Battered chicken balls||490g|m|m
+5010482245443|Graces ice cream|||z|
+5010482680039|Strawberry & vanilla cones|||z|
+5010482245405|Hash brown bites|||n|
+5010482240202|Grated Cheddar and mozzarella|||d|
+5010482223670|Carbonara pasta|||c|
+5010482376284|Chorizo style sausage & orzo|Slimming World||c|p
+5060125543825|Value pork sausages|||m|p
+5010482579722|Sliced hot dog rolls||12ea|b|
+5010482327903|Cream prawn linguine|Myprotein|550g|f|a
+5010482950736|Prawn toast|||b|
+5010482237424|Thin crust pepperoni pizza|||r|p
+5010482124052|Mini tortillas|||b|
+5010482188382|Chicken and bacon pie||284g|r|p
+5010482928698|Breaded chunky cod|Luxury||f|
+5010482874605|Sweet and sour chicken|||m|m
+5010482864453|Summer fruits|Del Monte||v|
+5010482187514|Chicken breast fillet chunks zing|||m|m
+5010482350086|Hot & spicy chicken tenders|||m|m
+5010482948818|Gammon with honey glaze|||m|p
+5000382108092|Irn Bru|Barr|2000ml|k|
+5010482876722|12 Cajun prawns||264g|s|
+5010482392765|Sweet chilli chicken pizza|||r|m
+5010482369286|Smoked brunswick ham|||m|p
+5010482317560|2 XXL breaded escalopes||2ea|m|
+5010482277611|Breaded satay sticky chicken skewers|||m|m
+5010482642570|12 large free range eggs||12ea|d|
+5010482319465|Chicken goujons|||m|m
+5010482934859|Ham hock gratin|Luxury||r|p
+5010482657833|4 panini rolls||4ea|b|
+5010482697518|Butternut squash||500g|v|
+5010482770822|Carrots||1000g|v|
+5010482125462|Breaded chicken burgers|||m|m
+5010482797157|Mango juice drink||1000ml|k|
+5010482333072|Chicken strips salt and pepper shake||500g|m|m
+5010482188474|Free food jumbo currywurst sausages|Slimming World||m|p
+5010482386108|Authentic doner kebab meat|Myprotein||m|m
+5010482197223|Close cup mushroom||300g|v|
+5010482194925|Semi skimmed milk||2000ml|d|
+5010482349363|Bbq chicken skewers|Myprotein||m|m
+5010482200176|Sticky sweet chilli crispy shredded chicken||400g|z|m
+5010482368500|Chicken & prawn orzo|Slimming World|550g|r|m
+8720182427557|Avocado & Lime Flavour Sauce|Hellmann’s|255g|s|
+5010482274955|Samosa||240g|n|
+5010482951030|Cheese bomb flatbread|TGI Fridays||b|
+5010482373597|Loaded breakfast wrap|Myprotein||b|
+5010482382322|Housing beef|Myprotein||m|m
+5010482378653|Chicken arrabiata with penne pasta|Myprotein||r|m
+5010482289867|Chicken tikka skewers|Slimming World||m|m
+11171831|Plastic bag||1ea|o|
+5010482283865|All butter croissants|||b|
+5010482169886|Stone baked double pepperoni pizza|||r|p
+5010482158828|Houmous with chilli jam|Luxury||s|
+5010482126056|Chili peanuts|TGI Fridays||n|
+5010482194888|10 pork sassuages|||m|p
+5010482105662|12 chicken nuggets|||z|m
+5010482239398|Red Leicester slices|||d|
+5010482263508|Piccolino vegetable lasagna|||o|
+5010482177423|Apple juice drink|||k|
+5010482951054|Hoisin duck pizza|||r|m
+5010482318560|2 XXL breaded pork escalopes||2ea|m|p
+5010482953881|Frozen mixed vegetables||1200g|z|
+5010482187521|Chicken wings zing||600g|m|m
+5010482169794|Breaded fish finger fries||200g|z|
+5010482910891|20 chicken tikka bites||200g|m|m
+5010482922177|66 chicken breast nuggets||924g|m|m
+5010482321079|Crispy duck nuggets|||m|m
+5010482879877|6 lamb and mint koftas||300g|m|m
+5063089639580|Three cheese beef ladagne|||m|m
+5010482168803|Garlic pizza|||r|
+5010482953737|Mini corn cobs|||v|
+5010482184193|Breaded fishcakes|||f|
+5010482235659|BBQ meat feast pizza|||r|p
+5010482188313|Cheese and onion bake||280g|r|
+5010482950170|Large north Atlantic prawns|||f|
+5010482232337|Cottage pie||700g|r|a
+5010482277635|Glazed bbq skewers|||m|
+5010482935221|Bangers and mash|||r|p
+5010482173319|Char siu pork & noodles|||w|p
+5010482195366|Mediterranean veg pasta bake|||r|
+5010482833800|Crispy shredded chicken southern fired|||m|m
+5010482927592|Breaded garlic and chilli prawns|||f|
+5010482020460|Grill house chicken swarma kebab meat|||m|m
+5010482751173|Beef meetballs|||m|m
+5010482814458|Teriyaki salmon|Slimming World||f|
+5010482934378|Thin pepperoni pizza||314g|z|p
+5010482208059|Seeded brioche rolls|||b|
+5010482910020|Basa fillets|||f|
+5010482000172|Whole green beans|||v|
+7014380320668|Frozen chicken wings|||m|m
+5010482207823|Crispy potatoes|||v|
+5010482948641|Spinach and ricotta cannelloni|||d|
+5010482195557|Cheesy beans, hit dof sausage and hash brown bake|||c|p
+5010482918095|Chicken arrabbiata||410g|m|m
+5010482954628|Southern fried chicken tenders|Luxury||m|m
+5010482953751|Garden peas|||z|
+5010482950668|Slow cooked beef rib cheesy bake|||r|m
+5010482195564|Soy, ginger & honey chicken stir fry|||v|m
+5010482222642|Mini hash brown|||o|
+5010482187910|Majestics viennas triple chocolate|||n|
+5010482164614|Salmon fillets|Myprotein||f|
+5010482125424|Saucy chicken bites sweet chilli|||s|m
+5010482286842|Takeaway chicken and mushroom|||v|m
+5010482945909|Hot & spicy chicken breast slices|||m|m
+5010482242947|Frozen broccoli florets|||z|
+5010482844332|Cheese & onion crispbakes|||v|
+5010482944049|No chick sesame strips|TGI Fridays|480g|m|
+5010482650025|Honey roast ham||300g|m|p
+5010482934903|Chicken and chorizo pasta|||c|p
+5010482924614|18 chicken breast doughnuts||18ea|z|m
+5010482951979|Tomato chicken pasta|||c|m
+5010482132811|Protein power|||d|
+5010482126612|Our Cheddar cheese flavoured cheese balls|Cathedral City|120g|n|
+5010482171407|Stone baked vegetable pizza|||r|
+5010482187965|Strawberry lemonade ice lollies|||z|
+5010482943202|Cooked chicken breast chunks|||m|m
+5010482132903|Wheyhey protein power|||o|
+5010482945824|Roasted chicken breast fillets|Myprotein||m|m
+5010482200022|Salt and pepper chicken sizzle steaks|||m|m
+5010482106317|American waffles|Myprotein|240g|b|
+0014487947741|Chips with curry sauce||400g|s|
+5010482195717|Cooked chicken||90g|m|m
+5010482860943|Cheesy chicken and broccoli pasta|||c|m
+5010482222659|Jalapeño & cheese hash brown nuggets|||z|
+5010482188139|Fruitella ic|||z|
+5010482859220|Prawns|||f|
+5010482954710|Chicken kebab meat|Myprotein|450g|m|m
+5010482187958|XL supreme hot dogs|Myprotein|500g|r|p
+5010482173746|Tandori mixed grill|Myprotein||m|
+5010482782412|Crusty white bread rolls||6ea|b|
+5010482926250|BBQ 3 bean wrap|||b|
+5010482952358|4 large corn dogs with ketchup & honey mustard sauce|TGI Fridays||z|p
+5010482870614|Frozen chicken|||z|m
+5010482890988|Chicken wings bbq|||m|m
+5010482953829|Country mix|||c|
+5010482211790|Seasoned potato wedges|||z|
+5010482195335|Chorizo mac & nacho cheese|TGI Fridays||d|p
+5010482132125|Protein powder||22g|s|
+5010482952006|Buttermilk chicken strips|Luxury||m|m
+5010482185091|Crispy pancakes four cheese|||z|
+5010482175207|4 beef quarter pounders with bacon||454g|m|p
+5010482538507|Cheese and onion bakes||282g|r|
+5010482900243|18 chocolate chip cookies||18ea|n|
+5010482167561|Big tasty burger|||m|m
+5010482173692|Chicken Teriyaki|Myprotein||m|m
+5010482888268|Double Gloucester||220g|d|
+5010482951825|Lightly dusted cod fillet|||f|
+5010482903176|Breaded chicken chunk|||m|m
+5010482926267|Chicken tikka wrap|Myprotein||b|m
+5010482951870|Smokey tomato ketchup|TGI Fridays|260ml|s|
+5010482138424|Thin and crisp cheese and ham|||m|p
+5010482922238|Chicken breast breasteaks|||m|m
+5010482944551|Chicken wings péri péri|||m|m
+5010482941574|Salted caramel ice cream|Myprotein||z|
+5010482925468|Cajun king prawn pasta|Slimming World||c|
+5010482862169|Harry ramsden mushy peas||300g|c|
+5010482949594|Sweet chilli chicken and noodles|Myprotein||w|m
+5010482187637|High protein grated cheese|Myprotein||d|
+5010482925741|Halloumi breakfast|||d|
+5010482942885|Chocolate icecream|Myprotein||z|
+5010482538545|Bacon &cheese wrap|Greggs||b|p
+5010482883119|Cheesy mash|Cathedral City||r|
+5010482946432|British mild Cheddar||450g|d|
+5010482648107|Cooked chicken slices|||m|m
+5010482925758|Chicken curry pizza|||r|m
+5010482767174|Sweet potato chis|Slimming World|750g|z|
+5010482949570|Fire cracker chilli and meatballs|||m|p
+5010482950712|Peri peri chicken wrap|Myprotein||b|m
+5010482761332|Sausage rolls|Greggs|8ea|r|p
+5010482549695|Curly fries||750g|z|
+5010482922221|Hot and spicy chicken breast|||m|m
+5010482771270|Mediterranean style vegetables in basil seasoning|||z|
+5010482924690|Jeremy chicken with rice|||r|m
+5010482786328|Naked beef burrito|Slimming World||r|m
+5010482938406|6 beef koftas|Slimming World|360g|m|
+5010482837273|Chicken korma|Luxury||r|m
+5010482895259|Jumbo battered cod fillet fish fingers|||f|
+5010482908171|Ready to eat sliced chicken breast|||m|m
+5010482888145|Vanilla ice cream||900ml|z|
+5010482583545|Jumbo pork sausages||8ea|m|p
+5010482946074|Cheese and onion sandwich filler|||r|
+5010482642655|Fish & seafood casserole|||r|
+5010482870874|Chicken fried rice|||r|m
+5010482656409|Greek feta cheese||200g|d|
+5010482934927|Chicken savoury rice stir fry|||v|m
+5010482893002|Sour cherry|||v|
+5010482946562|14 Edam slices|||d|
+5010482911416|Sweet chilli chicken noodles|||w|m
+5010482927684|Deep pan cheese melt pizza||382g|r|
+5010482837938|Peri peri chicken stir fry|||v|m
+5010482935238|Chili concarne|||o|m
+5010482896003|Ham|||m|p
+5010482903091|Pakora crunchy coated chicken strips|||m|m
+5010482838164|Chicken breast fillets crispy|||m|m
+5010482926274|Breakfast wrap|||b|
+5010482913571|Zoo animal potato shapes|||v|
+5010482909109|Garlic and cheese bites|||d|
+5010482874506|Beef black bean|||m|m
+5010482904807|Country bakery sausage rolls|||r|p
+5010482684310|Double cheese burgers|||m|m
+5010482812782|S/b triple pepperoni pizza||357g|z|p
+5010482841065|Hash brown waffles|||z|
+5010482924638|Strawberry gâteau|||b|
+5010482312879|Red seedless grapes|||v|
+5010482769789|Jumbo chicken popsters||1450g|m|m
+5010482867966|Saucy chicken bites||560g|m|m
+5010482908843|Harry ramsdens ultimate crispy cod fillets|||f|
+5010482666705|Large free range eggs|||d|
+5010482583101|White rice steam bags||1200g|c|
+5010482840617|Perfect mash potato||1850g|z|
+5010482926243|6 veggie bangers|||m|
+5010482842468|Cola bottles|||k|
+5010482856465|Hot & spicy burgers|||m|m
+5010482902711|S/bake four cheese pizza||360g|r|
+5010482921989|Pearl barley and root veg|||v|
+5010482595647|Salt & pepper chicken wings|||m|m
+5010482911096|Cannelloni with salmon & broccoli|||c|
+5010482633448|Scotch pies|Greggs||r|
+5010482859497|Chicken thigh bites sweet chilli sauce|||w|m
+5010482537241|Grated mature white Cheddar||250g|d|
+5010482768737|Ridiculously crispy straight cut chips|||z|
+5010482679910|Formaggio a fette|||o|
+5010482794033|Chicken breast|||m|m
+5010482874551|Chicken curry noodles|||r|m
+2000000145374|Crinkle cut chips||1ea|z|
+5010482922948|Pineapple juice 100% juicy|||k|
+5010482913564|Hash brown onion rings|||z|
+5010482836825|Floret carrot mix|||v|
+5010482909864|Beef in blackbean|||m|m
+5010482918088|Tuna pasta bake|||r|
+5010482884000|Pure orange juice|Del Monte||k|
+5010482903138|Chicken breast fillet strips barbecue|||m|m
+5010482911393|Spicy chicken Balti|||r|m
+5010482871208|Roast turkey slices|||m|m
+5010482909826|Chicken, mushroom & bacon pasta|||r|p
+5010482693091|Battered fillets|||f|
+5010482856113|Jolly eggs|||d|
+5010482626440|Turkey wrapped in bacon|||m|p
+5010482836740|Zesty bean quinoa steam bags||500g|c|
+5010482857011|Strawberries|Del Monte||v|
+5010482368319|Sweet peppers|||v|
+5010482836948|Very fine whole green beans|||v|
+5010482774127|Lemon&herb tempura basa|||f|
+5010482689155|Hunter’s chicken breasts|||m|p
+5010482916190|Chicken wings southern fried||200g|m|m
+5010482663308|Steak bake|Greggs|280g|r|m
+5010482895990|Wafer thin cooked ham|||m|p
+5010482782443|Mature Cheddar|||d|
+5010482912758|Coleslaw|||r|
+5010482570811|Syrup sponge pudding|||b|
+5010482838409|Spaghetti and meatballs|||m|m
+5010482786052|Beef and pork meatballs|||m|p
+5010482838058|Mozzarella|||d|
+5010482761486|Millionaires cheesecake|||z|
+5010482918101|Bolognese pasta bake|||r|
+5010482859510|Raspberry|||v|
+5060329692664|No chick kievs|No Meat|250g|z|
+5010482648398|Peppered ham|||m|p
+5010482859626|Butterscotch sponge pudding||100g|b|
+5010482642952|Brioche hotdogs rolls|||b|
+5010482837495|Majestics white chocolate|||z|
+5010482874223|Cauliflower chickpea dhal|||r|
+5010482836795|Florets mix|||c|
+5010482907839|BBQ chicken pasta|||r|m
+5010482890568|Stir in king prawns garlic herb|||f|
+5010482888756|Chicken drumsticks|||m|m
+5010482234539|Skimmed milk|||d|
+5060736490914|Chicken dippers|||z|m
+5010482552640|100% beef quarter pounders|||z|m
+5000242451542|Holland’s Steak And Kidney Pies|Holland||c|m
+5010482596200|Brussels pâté|||m|p
+5010482858209|Jumbo batterd Atlantic cod fillets|||z|
+5010482843724|Salt pepper chips|||z|
+5010482234508|Milk||1136ml|d|
+5010482885724|White finger roll|||o|
+5010482172701|Lemons|||v|
+5010482905989|Beef sizzle steaks|||m|m
+5010482712105|Tikka chicken breast slices|||m|m
+5010482879693|Tgi bacon cheese skins|||d|p
+5010482508142|Beef curry with rice|||r|m
+5010482793067|Ultimate garlic & cheese|||r|
+5010482874216|Chiken tikka rogan john|||r|m
+5010482617943|Mild Cheddar|||d|
+5010482883348|Colcannon mash||500g|r|
+5010482838850|Rainbow lollies|||z|
+5050665047150|Smokey Barbeque one pan sauce|Chicken Tonight|500g|s|
+5010482881009|Cream chicken pies|||r|m
+5010482668037|Chiken breast fillet crispy||600g|m|m
+5010482857967|Hula hoops bbq beef potato rings||650g|z|m
+5010482567231|4 breaded chunky cod fillets|||f|
+5010482820404|Halloumi burgers|||m|
+5010482858186|Atlantic salmon fillets|||f|
+5010482197018|Salad tomatoes|||v|
+5010482796778|Fat free Greek style yoghurt|||d|
+5010482820121|Pork loin steaks|||m|p
+5010482835088|Vegan steak bakes|Greggs||m|
+5010482662004|Mash|||r|
+5060202390625|Chicken satay|||m|m
+5020322000538|No bull pasties|The No Meat|400g|r|
+5010482838768|Milk lollies|||z|
+5010482789541|Carolina reaper wings|||m|
+5010482688868|Steak in ale with cheese cobblers|||m|a
+5010482858247|BBQ meat feast sharing pizza|TGI Fridays|540g|r|p
+5010482716226|6 hot cross buns|||b|
+5010482677213|Sweetened dairy cream|||d|
+5010482856458|Boneless chicken thigh burgers southern fried||2ea|m|m
+5010482871796|Chicken kievs|||m|m
+5010482879594|Tikka chicken breast|||m|m
+5010482657116|Back bacon|||m|p
+5010482838454|10 garlic slices|||b|
+3289470013117|No bull steak burgers||226g|m|
+5010482537265|Grated mozzarella||250g|d|
+5010482797201|Beef rump steak|||m|m
+5010482872267|Hog roast pork||420g|m|p
+5010482732844|Chocolate gateau|||n|
+5010482197056|Lettuce|||v|
+5010482843731|Fully loaded fried chicken & waffle fries||510g|z|p
+5010482629434|Tomatoes|||v|
+5010482884055|Pressed pineapple juice|||k|
+5010482660772|Boneless pink salmon fillets|||f|
+5010482754952|Chicken and stuffing|||c|m
+5010482539597|6 large free range eggs||6ea|d|
+5010482537227|Grated mild cheese|||d|
+5010482668044|Strips breaded chicken|||m|m
+5010482578596|Southern fried chips||850g|z|
+5010482872977|Bbq rib|||s|p
+5010482792312|Gammon|||m|p
+5010482545192|Corned beef bakes|Greggs||c|m
+5010482859404|Roast chicken breast fillets|||m|m
+5010482557690|Chicken stew and dumplings|||w|m
+5010482758806|Scotch morning rolls||79g|b|
+5010482596453|Lasaña|||r|
+5010482812737|S/b chicken bacon pizza||389g|z|p
+5010482858193|2 jumbo battered Atlantic haddock fillets|||z|
+5010482757762|4 tiger rolls|||b|
+5010482584634|Italy mint chocolate chip ice cream|||z|
+5010482817879|Crispy chicken breaded||450g|z|m
+5010482759391|Southern fired breaded chicken breast fillet strips|||m|m
+5010482565091|Basted chicken breast joint||525g|m|m
+5010482482459|Chicken breast 2 kievs|||m|m
+5010482789725|British beef burgers||454g|m|m
+5010482596415|Steak chianti ragu|||m|a
+5010482087791|Scotch eggs|||r|p
+7613287012449|Milkybar Mini Eggs|Nestlé|80g|n|
+5010482533052|Baby carrots|||v|
+5010482773175|Frozen sliced carrots|||z|
+5010482270926|Still lemonade|||k|
+5010482786335|Moroccan-style couscous|||c|
+5010482786311|Coronation chicken|||m|m
+5010482833862|Chicken tikka & rice|||c|m
+5010482617967|Mature whte Cheddar||400g|d|
+5010482797133|2 unsmoked gammon steaks|||m|p
+5010482229184|British fresh pasteurised whole milk||2272ml|d|
+5010482799700|Chicken breast fillet strips Hoisin||550g|m|m
+5010482633660|Scotch pancakes|||b|
+5010482812423|Woodfired stonebaked BBQ meat feast pizza||380g|z|p
+5010482789572|Breaded katsu chicken breast fillets|||m|m
+5010482677251|Unsalted butter|||d|
+5016346515943|White Chocolate Bunny Egg|Thorntons|151g|n|
+5010482817084|Wings|TGI Fridays|600g|m|a
+5010482793838|2 chicken & beechwood smoked ham pies||440g|z|p
+5010482787813|2 no bull mushroom steaks|||m|m
+5010482817114|Fridays BBQ ribs|TGI Fridays|560g|m|p
+5010482559175|Festive bakes|Greggs|316g|z|p
+5010482669348|4 ultimate Aberdeen Angus quarter pounders||454g|z|m
+5010482507664|Double pepperoni deep pan pizza||346g|r|p
+5010482567262|4 creamy chicken pies|||r|m
+5010482663384|Sausage rolls|Greggs|4ea|r|p
+5010482383640|Garlic baguette||338g|b|
+5010482717872|Koftas lamb and mint|||v|m
+5010482797829|Strawberry yogurt|||d|
+5010482830779|Sausage and bean melts|||m|p
+5010482797669|Houmous||200g|r|
+5010482507589|Four cheese thin & crispy|||d|
+5010482792329|Pork leg|||m|p
+5010482379582|Sliced beef in gravy|||m|m
+5010482797850|Vanilla yogurt|||d|
+5010482747381|4 white ciabatta rolls|||b|
+5010482688691|Breaded cod fishcakes|||f|
+5010482796785|Natural yogurt|||d|
+5010482813048|Crispy calamari rings||300g|z|
+5010482797126|Pure orange juice||1000ml|k|
+5010482626075|Cook in a bag sea bass fillets|||f|
+5010482761103|Meat feast pasta|Slimming World|550g|z|p
+5010482705756|Chinese-style banquet rice|Slimming World|550g|z|p
+5010482797034|Smoked rindless back bacon rashers with added water||330g|m|p
+5010482738761|Ultra thin margherita||374g|r|
+5010482706272|Chopped chilli||75g|v|
+5010482667849|Sri Lankan chicken curry and rice|||c|m
+5010482549879|5 tropical tornados|||o|
+5010482797263|Cranberry juive drink|||k|
+5010482548896|Mini sausage rolls|Greggs||r|p
+5010482761493|Sticky tofffe cheesecake||1ea|b|
+5010482543488|Smoked cheese|||d|
+5010482791438|Tornados||350ml|o|
+5010482797324|4 lean beef burgers|||m|m
+5010482626433|Butter based chicken||1150g|m|m
+5010482510862|Sweet chilli chiken pizza|||r|m
+8720165425990|No bull steak|Delichamp|160g|m|
+5010482756710|Ice cream rool|||z|
+5010482642662|Frutti di mare|||o|
+5010482687083|Stuffed crusted|||o|
+5010482677237|Fresh double cream|||d|
+5010482469597|Orange juice|||k|
+5010482762339|Cajun chicken bake|||r|m
+5016778196048|Hot Mustard Pork Crackling|The Real Pork Crackling|75g|m|p
+5010482720759|British mature Cheddar strength 4||4ea|d|
+5010482685188|Mild Cheddar 10 slices||10ea|d|
+5010482523732|Cheese feast stuffed cheese||453g|d|
+5010482508135|Chicken curry|||r|m
+5010482683177|5 plain bagels|||b|
+5010482657161|Smoked bacon lardons||200g|m|p
+5010482570873|Christmas pudding||454g|d|a
+5060202391356|Chilled chicken satay skewers|||m|m
+5010482534936|Stuffed chicken breast joint|||m|m
+5010482522629|Smoked ham|||m|p
+5010482548360|16 pigs in blankets|||m|p
+9010419903114|Southern fried crunchy coated chicken strips|||m|m
+5010482482619|British chicken|||m|m
+5010482583514|Penguin|||o|
+5010482530624|The deli sausage rolls|||r|p
+5010482571641|Ridiculously crispy hash browns|||z|
+5010482545642|Chilli & lime chicken|||m|m
+5010482561796|Tandoori butter chicken biryani|||r|m
+5010482548254|Maple chilli|||v|
+5010482549916|Bbq chicken bites|||m|m
+5010482536725|BBQ chicken chunks|||m|m
+5010482583507|Rudy the reindeer|||n|
+5010482555733|Lean diced beef steak|||m|m
+5010482406745|Turkey breast joint topped with bacon|||m|p
+5010482409449|Roast chicken thighs|||m|m
+5010482555603|Satay chicken skewers|||m|m
+5010482566944|Dripping chips - cooked weight|||z|m
+5010482565992|Cheesy potato|Cathedral City||v|
+5010482530280|Hash brown dippers|||z|
+5010482514303|Cannelloni|||o|
+5010482537364|Strawberry desserts||6ea|d|
+5010482512804|Beef macaroni|TGI Fridays||c|m
+5010482497293|Shawarma strips|||m|m
+5010482566838|Woodfired chocolate dessert pizza|||r|
+5010482946098|Egg mayo|||r|
+5010482522698|Creamy garlic chicken dauphinose|||m|m
+5060202391165|Tikka satay|||o|
+5010482568191|All day breakfast loaded yorkie|||r|
+5010482568832|Ridiculously crispy Cajun fries|||z|
+5010482534875|Carolina gold BBQ rib rack|TGI Fridays||s|
+5010482492250|Ready cooked flame grilled 4 tandoori chicken skewers|||m|m
+5010482583460|Woodfired triple pack spicy pepperoni pizza|||r|p
+5010482571634|Waffle fries|||z|
+5010482565510|Mac & cheese|Cathedral City||r|
+5010482392963|British Red Leicester|||d|
+5010482543280|Katsu curry battered chicken balls|||m|m
+2207973402932|Mini chicken breast fillets|||m|m
+5010482579906|Garlic & herbs 8 cheese bites|||d|
+5010482579869|Sirloin steaks|||m|m
+5010482559298|Boneless chicken bites|||m|m
+5010482474416|Four cheese 2 omelettes|Myprotein||d|
+5010482496609|Sticky chicken bites hot honey|||c|m
+5010482582241|Battered pigs in blankets|||m|p
+5010482457907|Pepper x spicy pepperoni slice|||r|p
+5010482566975|Cheese & ham egg bites|Myprotein||d|p
+5010482528980|Fish pie|||r|
+5010482566906|S’mores brownies|TGI Fridays||b|
+5010482553012|Hake fillets|||f|
+5010482187507|Chicken breast fillet zing|||m|m
+5010482548346|Thousand layer chips|TGI Fridays|430g|z|
+5010482517823|Chorizo mac & cheese|||r|p
+5010482566692|Vimto ice lollies high protein|Myprotein||z|
+5010482534950|Sweet & spicy pork belly slices|||m|p
+5010482932381|Casserole vegetables|||v|
+5010482568320|Death by chocolate brownies|||b|
+5010482523084|Cooked battered chicken breast|||m|m
+5010482515294|Bubblegum rocket lollies|||z|
+5010482579791|Chicken nuggets|||z|m
+5010482514228|Chicken kickers|||m|m
+5010482338985|Unsmoked gammon steaks|||m|p
+5010482564711|Butter chicken|Myprotein||r|m
+5010482542382|Battered chilli cheese nuggets|||z|
+5010482521288|Pork leg crackling joint|||m|p
+5010482504038|Smashed beef burgers|Myprotein||m|m
+0681088150483|Frozen hard shell fruit ice cream|||z|
+5010482543167|Duck spring roll|||m|m
+5010482522582|Doughball twists||200g|n|
+5010482567002|Keema rice with chicken mince|Myprotein||c|m
+5010482549787|Slow-roasted tomato and mozzarella pasta|Slimming World||c|
+5010482514211|Chicken shawarma fillets|||m|m
+5010482565183|Pulled chicken with cheesy spinach mash|Myprotein||m|m
+5010482512798|Southern chicken nest & Cheddar cheese bake|TGI Fridays||r|m
+5060453900369|Air fryer kebab meat with chips & sriracha sauce|||m|m
+5010482772246|Frozen strawberries|||z|
+5010482496661|2 trout fillets with lemon & pepper butter|||f|
+5010482504588|Herby baby potatoes|||v|
+5010482338992|Smoked gammon steaks||2ea|m|p
+5010482514341|Indian butter chicken|||r|m
+5010482522728|Takeaway Punjabi samosas|||r|
+5010482462543|Cheddar cheese mash|||r|
+5022240016639|Crumbed lean ham|||m|p
+5010482414412|Meatball & chicken pasta|||c|m
+5010482494360|Chicken tikka Balti bowl|Myprotein||r|m
+5010482339005|Unsmoked gammon joint|||m|p
+6010320491017|Garlic & herb chicken skewers|||m|m
+05010482|Prime cuts gammon|||m|p
+5010482195304|3 majestics coconut|||v|
+5010482402587|Chicken and mushroom slices|||v|m
+5010482520687|Garlic & lemon shrimp skewers|||v|
+5010482402457|Nachos chicken toppets|||m|m
+5010482843304|Reduced fat coleslaw|||r|
+5010482942953|Chinese chicken wings|||m|m
+5010482536749|Golden rice salad|||v|
+5010482503758|Hot & spicy thigh burger|||m|m
+5010482717223|Summer punch fruit mix|||c|
+5010482168834|Stuffed crust American hottest pizza|||r|
+5010482496647|Teryaki chicken|||m|m
+5010482532536|Smokey BBQ chicken balls|||m|m
+5010482400866|Strawberry pavlova|||d|
+5010482525521|Tripple cones soft whipped ice cream|||z|
+5010482382865|Sweet and sour chicken thigh bites|||r|m
+5010482536701|Flame grilled chicken fillets|||m|m
+5010482952129|Cheesy mozzarella sticks|Myprotein||d|
+5010482410155|Swedish meatballs & mash|||r|m
+5010482454111|Sweet chilli sliced chicken|||m|m
+5010482400781|Cook from frozen 4 chicken & chorizo kebab|||z|p
+5010482483333|Caramel tear and share|TGI Fridays||n|
+5010482415198|Chinese pork stir fry strips|||v|p
+5010482684068|Fresh food white potatoes|||v|
+5010482506353|Indian butter curry chicken wings|||m|m
+5010482529864|Chicken tikka mini pasties|||r|m
+5010482477721|Crispy shredded duck Hoisin|||m|m
+5010482881702|Beef sirloin steak|||m|m
+5010482195632|Pork & egg roll|||d|p
+5019475619377|Sliced shiitake mushrooms|||v|
+5010482494957|Sweet BBQ tenders|||m|
+5010482517847|Hot honey king kebabd|||c|
+5010482392772|Stonebaked pizza BBQ meat feast|||r|p
+5010482496654|Tangy n cheesy chicken|||m|m
+5000168014395|Brussels sprouts|||v|
+5010482342319|Fat free Greek style yogurt||450g|d|
+5010482942854|Sesame chicken popcorn in a tennessee style glaze|TGI Fridays||n|m
+5010482454180|Hot & spicy sliced chicken breast|||m|m
+5010482493363|Chicken tenders hot honey crunch|||c|m
+5010482521325|Chicken kebabs|||m|m
+5010482440565|Chicken tikka pizza|||r|m
+5010482520939|Keema rice|||c|
+5010482660093|Chicken in black bean sauce|Slimming World||m|m
+5010482506346|Mini prawn toasts|||n|
+5010482519469|Chicken vindaloo|Slimming World||m|m
+5010482489571|8 minced be crispy pancakes ry zen te for|||b|m
+5010482393052|Cheese|||d|
+5010482402624|Cheese and onion rolls|||b|
+5010482401047|Italian sub meat|||r|
+5010482522674|Have a honey roast ham|||m|p
+5010482529826|Cheese and bacon filler|||m|p
+5010482529635|Chicken and stuffing filler|||c|m
+5010482529802|All day breakfast filler|||r|
+5010482497316|Cod fillets|||f|
+5010482514402|Sticky BBQ pork belly slice|||r|p
+5010482506469|Garlic butter chicken wings|||m|m
+5010482494926|Fiery piri piri chicken tenders|||m|m
+5010482486723|Cajun fried chicken burgers|||m|m
+5010482182649|Sweet chilli chicken thighs|||m|m
+5010482886950|Sweet chilli salmon|||f|
+5010482513634|Tikka fillets|||m|
+5010482527518|Lemon pepper chicken wings|||m|m
+5010482514495|Smokey Cheddar & jalapeño sausages|Luxury||m|p
+5010482503055|Chicken thigh burger|||m|m
+5010482277918|Peri peri chicken & rice|Slimming World||c|m
+5010482187903|Vienna|||o|
+5010482946111|Chicken and sweetcorn deli filler|||c|m
+5010482946289|Sour cream & chive dip|||r|
+5010482402808|Cheese and onion quiche|||r|
+5010482458676|Barbecue chicken breasteak|||m|m
+5010482504557|Grill house authentic tandoori kebab meat|||m|m
+5010482490256|Pork sausage|||m|p
+5010482564384|Chicken wings|||m|m
+5010482516048|Italian style sausage pasta ragu|||c|p
+5010482497446|Haddock fillets|||f|
+5010482481599|Chicken balls|||m|m
+5010482514310|Cajun crunchy coated chicken strips|||m|m
+5010482494919|Citrus pepper chicken tenders|||m|m
+5010482463113|Caramel flavoured squirty cream|||d|
+5010482514174|Chargrilled piri piri chicken fillets|||m|m
+5010482519711|Pepperoni party|||m|p
+5010482502997|Takeaway boneless chicken thighs|||m|m
+5010482515898|Chilli chicken ’nduja pasta|Luxury||c|p
+5010482392239|4 caramelized onion beef quarter pounders|||m|m
+5010482459246|Cordon blue|||o|
+5010482504908|Apple and toffee sauce|||s|
+5010482512934|4 Korean BBQ chicken skewers|Myprotein||m|m
+5010482391959|Indian banquet for one|||o|
+5010482442934|Raw lobster tails and butter with Cornish s|||d|
+5010482518752|Peperoni mozzarella sticks|||d|
+5010482401276|Blueberry muffins|||b|
+5010482409807|Mac no cheese bites|Cathedral City||d|
+5010482400316|Mature cheeder cheese|||d|
+5010482506483|Chicken wings hot honey|||c|m
+5010482401054|Monterey jack chilli cheese|||d|
+5010482482343|Free food plus dauphinoise potatoes|Slimming World||v|
+5010482452315|2 beef triple cheese burger|||m|m
+5010482401016|Cumberland cocktail sausages|||m|p
+5010482400354|Tornado potato skwewrs|TGI Fridays||v|
+5010482506308|Slow cooked salt & chilli mini pork ribs|||m|p
+5010482481582|Shredded satay chicken|||m|m
+5010482935269|Luxary beef stroganoff|||r|a
+5010482410346|Double chocolate brownie cake|||b|
+5010482194383|Honey roast hame|||c|
+5010482494902|Chicken tenders masala|||m|m
+5010482488161|XL chicken fillet burger buttermilk|||d|m
+5010482580902|Thin & crispy coated French fries|||z|
+5017221360771|Cinnamon buns|||b|
+5010482496678|Boneless salmon fillets with garlic and lemon butter|||f|
+5010482415457|Beef topside joint|||m|m
+5010482168827|Takeaway stuffed crust pizza - chilli dog|||r|
+5010482874414|Takeaway chicken Madras e serving sug||375g|r|m
+5010482492267|Chicken tenders|||m|m
+5010482439651|Spicy pepperoni|||m|p
+5010482401184|Tandoori chicken drumsticks|||m|m
+5010482458324|BBQ pork rib rack with BBQ sauce|||m|p
+5010482252427|Roast chicken fine slices|||m|m
+5010482461270|Tandoori mini fillets|||m|
+5010482195816|6 southern fried mozzarella XL dippers gormes the|||z|
+5010482392994|British mature Cheddar|||d|
+5010482386801|Mozzarella dippers|TGI Fridays||d|
+5010482426583|Doner kebab meat|||m|m
+5010482328887|Sticky toffee sponge pudding|||b|
+5010482482695|Beef rangdang|Slimming World||m|m
+5010482506292|Lean turkey mince|Myprotein||m|m
+5010482483142|Double garlic crusty baguette|||b|
+5010482337780|Chinese sticky shredded chicken|||m|m
+5010482444358|Pot skins|TGI Fridays||d|p
+5010482489588|Ham & cheese crispy pancakes|||b|p
+5010482451837|Skin on seasoned fries|||z|
+5010482469634|Spinach & ricotta ravioli|Slimming World||c|
+5010482440589|Stonebaked pizza garlic & cheese|||r|
+5010482460624|Thai sweet chilli crunchy coated chicken strips|||m|m
+5010482495855|Noodle coated chicken|||m|m
+5010482350000|Hit and spicy chicken fillet|||m|m
+5010482414382|Tandoori chicken|||m|m
+5010482473211|Salt & chilli chicken skewers|||m|m
+5010482401153|Nacho cheese pasta|||c|
+5010482830731|Tomato & basil pasta|||c|
+5010482506551|Woodfire pizza - carbonara|||r|
+5010482451714|6 cheese & bacon rolls|||b|p
+5099839576713|Corriander leaf|||v|
+5010251410683|Chopped red chillies|||v|
+5010482402112|Chocolate and caramel dipped cookie|||n|m
+5010482188405|Sweet and sticky pork belly slices|||m|p
+5010482233716|8 tempura prawns with sweet chilli sauce|||f|
+0630128635121|Breaded salmon chunks|||f|
+5010482506568|Chicken and chorizo pizza|||r|p
+5010482482893|Fruity hot cross buns|||b|
+5010482506810|Apple snack pack|||v|
+5022825002408|4 school cakes|||b|
+5010482949136|Garlic & mushroom chicken breasts|||m|m
+5010482624064|British beef steak mince|||m|m
+5010482188511|7 slice prime cut breaded hsm||7ea|r|
+5010482499815|Peppered beef grillsteak|||m|m
+5010482928742|Mac n cheese bites|Cathedral City||d|
+5010482354008|Hot and spicy chicken tenders|||m|m
+5010482403584|Cheesy garlic chicken enchilada|||m|m
+5010482164591|Cheesy hashbrowns|Cathedral City||o|
+5010482414856|Iced yule log|||b|
+5010482341558|E takeaway garlic & herb dip. for best||100g|r|
+5010482416416|Cathedral sity our mini cheesy hash brown pockets|||o|
+5010482490980|Lamb doner grillsteak|||m|m
+5010482449957|Sticky toffee pudding|||n|
+5010482442040|Potato skins|TGI Fridays||z|
+5063089862766|Double pepperoni pizzq|||m|p
+5010482414665|Prawn cracker costed prawns|Luxury||f|
+5010482462680|Vanilla custard|||c|
+5010482414955|Mince pie|||r|
+5010482415327|Te institute ed 2025 approved £21 பப d.b 30 icelan|||o|
+5010482391164|Belgian white chocolat majestics mastics 100 icela|||o|
+5010482474201|Bubblegum icecream|||z|
+5022825002828|9 mini Christmas fairy cakes|||b|
+5010482403805|Maple glazed chantenay carrots|||v|
+5010482194918|British semi skimmed milk า||1000ml|d|
+5010482400415|Air fry 2 pizza slices|||r|
+5010482420604|Chicken and veg pie|||r|m
+5010482415365|Maple glazed pigs in blankets|||m|p
+5010482339456|Chinese peel belly slices|||m|
+5010482373634|Salt & pepper chicken ribs|||m|m
+5010482877873|Perfect beef Wellington|||r|m
+5010482392277|Toffee pecan roulade|Luxury||n|
+5010482899677|Smoky BBQ beef sizzle steaks|||m|m
+5010482432270|Woodfire pizza BBQ meat feast|||r|p
+5010482948672|Cellmar galaxy 12 caramel profiteroles a serv plea|||d|
+5010482402365|Thai green chicken curry|Slimming World||r|m
+5010482420253|Turkey fillet tenders|||m|m
+5010482922894|Our cheesy potato croquettes|||z|
+5010482657246|Mix & match any 3 £5 unsmoked back ba||300g|c|p
+0016489660772|Boneless wild pink salmon fillets|||f|
+5010482195359|Our chicken & bacon pasta bake|Cathedral City|464g|r|p
+5010482417468|Ca oral c ces m cathed not ng. re not we will refu|||o|p
+5010482409876|Cheesy fries|||z|
+5010482414726|Crispy BBQ mini chicken bites|||m|m
+5010482910198|Cheesy bites|Cathedral City||n|
+5010482379902|2 crispy chicken burgers|||m|m
+5010482403447|Mexican chorizo & bacon mac & cheese|||r|p
+5010482256319|Mac and cheese with southern fried chicken|||r|m
+5010482419936|Cheese and ham pizza slice|||r|p
+5010482879600|Cook from frozen meat feast loaded chicken|||z|p
+5010482430160|Mini party sausage rolls|||r|p
+5010482403461|Las iguanas cheesy chilli beef nacho topper top yo|||m|m
+5010482232399|Cathedral since city 1966 our cheesy Bolognese pas|Cathedral City||r|a
+5010482339500|Beef meatballs|||m|m
+5010482934910|Slow cooked cottage pie|||r|
+5010482434717|Nduja hot honey woodfired pizza|||r|p
+5010482430436|Cheeseburger deep pan pizza|||r|
+5010482449964|12 Jaffa profiteroles|||d|
+5010482414801|8 mini raspberry & white chocolate tarts|||b|
+5010482350048|Any 3 £10 £4 save lach hot&spicy dicken la|||o|m
+5010482414948|Slow cooked gammon shanks|||m|p
+5010482420192|Cheee pizza|||r|
+5010482139841|Air fryer oven 4 minutes 33 minutes ready cooked i|||o|
+5010482464998|Cookie dough ice cream|||z|
+5010482649043|Chicken tikka bites|||m|m
+5010482288358|New takeaway fajita chicken may contain|||m|m
+5010482402150|Tikka chicken skewers|||m|m
+5010482382056|Small frozen jacket potato|||z|
+5010482125349|BBQ pulled pork|||m|p
+5010482400736|Jaffa cakes triple dipped sticks|||n|
+00078534|Deep pan pizza pepperoni|||r|p
+5010482928230|Cajun chicken and chorizo pasta|TGI Fridays||c|p
+5010482402952|2 mature Cheddar & ham quiches|||m|p
+5010482836894|Frozen butternut squash|||z|
+5010482391133|Air fry from frozen ninja 6-8 minutes||12g|z|
+5010482432621|Chicken Kiev pizza|||r|m
+5010482414443|Hot honey halloumi bites|||d|
+5010482949877|Cheese & jalapeño hash brown pockets|TGI Fridays||d|
+5010482258535|Surimi tails|||f|
+5010482124083|Bbq slow cooked mini ribs|||m|p
+5010482358419|Onion rings|||z|
+5010482176372|New cook from frozen BBQ chicken drumstic|||z|m
+5010482402358|Pea & asparagus risotto|Slimming World||r|
+5010482402617|Pastry pantry cocktail sausage rolls|||r|p
+5010482400743|Digestives gold vanilla & caramel ice cream bars|||n|
+5010482261399|Hash brown beef bake|||r|m
+5010482402143|Cocktail prawns|||f|
+5010482430399|Deep pan pepperoni pizza|||r|p
+5010482419929|Two minute slice pepperoni pizza|||r|p
+5010482368944|Carrot, peas, sweetcorn|||v|
+5010482392857|Butchers market 40 value sausages|||m|p
+5010482404062|Smoky BBQ chicken burrito bowl|||r|m
+5010482403898|Nacho cheese chicken bites|||m|m
+5010482213831|Stuffed turkey breast joint|||m|m
+5010482430566|Deep oan BBQ meat feast pizza|||r|p
+5010482912857|Han cathedral since city our cheesy potato & bacon|Cathedral City||m|p
+5010482662134|Steak cut chips|||z|
+5010482583163|Midnight bloom 4 creamy cheese & potato gr|||v|
+5010482400958|All day breakfast Scotch eggs|||r|p
+5010482401818|Cheese tang chicken strips|||m|m
+5010482374709|Chicken & chorizo lasagne|Myprotein||r|p
+5010482402327|Butter basted chicken breast joint|||m|m
+5010482369002|Broccoli, peas & green beans steam bags|||v|
+5010482342647|British medium Cheddar|||d|
+5010482763671|Sliced chicken breast ready cooked|||m|m
+5010482400767|Gammon & pineapple kebab|||m|p
+5010482921118|Cajun chicken skewers|||m|m
+5010482391034|Garlic & herb chicken thighs|||m|m
+5010482368951|Carrot, broccoli, cauliflower|||v|
+5010482403089|Belgian chocolate brownie|||b|
+5010482385316|XL pork crackling joint with salt and pepper|||m|p
+5036601333228|Cheezy bacon rings|||m|p
+5010482797171|Smoked back bacon|||m|p
+5010482396176|Cook from frozen -8 tandoori lamb- koftas|||z|m
+5010482378677|Spanish chicken|||m|m
+5010482245214|Breaded garlic mushrooms|||v|
+5010482262839|Chicken pasanda|||m|m
+5010482391157|Che sau gravy pots 2 chip shop harry ramsden’s wor||300g|d|
+5010482401641|Hobnobs ice cream|||z|
+5010482934750|Majestics billionaire ice cream imp|||z|
+5010482401481|Chicken mince (3% fat)|||m|m
+5010482401672|Digestives ice cream|||z|
+5010482392802|Stone baked pizza 4 cheese|||r|
+5010482400910|Thin chicken sizzle steaks|||m|m
+5010482171711|Spicy sweet & sour chicken|||r|m
+5010482384937|Chic biscuit dipped banoffee|||n|
+5010482593919|Chicken breast fillets||1700g|m|m
+5010482358266|Southern fried chicken fillets|TGI Fridays||m|m
+5010482225285|Mediterranean style chicken risotto|Slimming World||r|m
+46546920|Quarter pounder beef burgers|||m|m
+5010482381219|2 French fries to go|||z|
+5010482391195|Raspberry ripple ice cream|||z|
+5010482954017|Creamy whitefish steak|||m|m
+5010482392215|Slow cooked BBQ rib rack|||s|
+5010482946081|Coronation chicken deli filler|||m|m
+5010482184155|1 battered fish fillet|||z|
+5010482400576|2 cheeseburger stuffed bagels|TGI Fridays|210g|b|
+5010482391911|Jumbo sausages|||m|p
+5010482182779|Cheeseburger|Cathedral City||o|
+5010482392901|Chilli & nacho cheese loaded fries|||z|
+5010482235925|Ultimate crust double pepperoni|||m|p
+5010482317980|Beef koftas|||m|m
+5010482335465|Thin crust hot dog|||r|p
+5010482292348|Cones|||z|
+5010482392222|Garlic donner kebab|||m|m
+5010482400699|Burger quarter pounder|||m|m
+5010482400521|Cottage pie|Slimming World||r|m
+5010482391119|Garlic mozzarella bites|||d|
+5010482400385|Pizza pocket pepperoni|||m|p
+5010482399320|Garlic and herb pork sizzle steaks|||m|p
+5010482389178|Tandoori chicken kebab|||m|m
+5010482119409|Grilled sausage|||m|p
+5052449527261|Beef all beef beef all lean diced casserole steak|||m|m
+5010482793883|21% fat pork mince|||m|p
+5010482392291|Southern fried chicken breast & waffle fries|||z|m
+5010482392253|Extra tasty chicken wings|||m|m
+5010482175139|Cheese & bacon loaded skins|Cathedral City||m|p
+5010482270162|Cheesecake|||d|
+5010482665982|Sausage|||m|p
+5010482357801|Southern fried popcorn shrimp|||n|
+5010482700621|Mealting chocolate snowflake|||n|
+5010482195618|Mango & passion fruit cheesecake|||d|
+5010482684051|Jacket potatoes|||v|
+5010482400668|Corn dog|||o|
+5010482391423|Chocolate cookie sandwich|TGI Fridays||r|
+5010482391928|Smashed browns|||o|
+0007104006943|Mozzarella balls|||d|
+0501482797263|Cranberry juice drink|||k|
+5010482238414|Grated Red Leicester|||d|
+5010482276379|Chicken satay wings|||m|m
+5010482378646|Popcorn coated shrimp|TGI Fridays||n|
+5010482236298|Take away ultimate crust meat feast pizzaa|||r|p
+5010482394172|Peanut butter and jelly ice cream stick|TGI Fridays||z|
+5010482400170|Cookies and cream bars|||n|
+5010482394028|Spicy double pepperoni woodfired pizza|||r|p
+5010482260521|Raspberry cheesecake gelato|||z|
+5010482368852|Carrot broccoli & sweetcorn steam bag|||c|
+5010482378660|Crispy potato slices|||v|
+5010482394783|BBQ beef koftas smokey & sweet|||m|m
+5010482400798|Chicken & vegetable kebabs|||m|m
+5010482233433|Mini egg cake|||b|
+5010482339548|Cheesy pancetta & red onion mash|Cathedral City||r|p
+5010482252571|Tuna & sweetcorn deli filler|||c|
+5010482123833|Chicken drumstick fillets|||m|m
+5010482358006|Garlic & herb chicken wings|||m|m
+5010482876326|Tiramisu|||d|
+5010482337803|Sticky shredded chicken barbeque|||m|m
+5010482123024|Breaded Teriyaki sticky chicken skewers|||m|m
+5010482944438|Potato shapes|||v|
+5010482289874|Chilli heatwave chicken strips|||m|m
+5010482953973|Breaded whitefish fillets|||m|
+5010482383312|Sticky toffee hot cross bun|Luxury||n|
+5010482350055|Salt & pepper chicken tenders|||m|m
+5010482880866|Perfect easy carve stuffed goose|||m|m
+5010482267827|Chilli prawn linguine|||c|
+5010482373535|Garlic and herb chicken breadsteaks|||m|m
+0054429771270|Mediterranean style vegetables|||v|
+5010482923822|Bacon topped turkey joint|||m|p
+5010482306564|Ultimate chicken tikka chunks|||m|m
+5010482349615|Paprika chicken tenders|||m|m
+5010482140618|Southern fried chicken skewers|||m|m
+5010482306083|Ultimate tandoori chicken chunks|||m|m
+5010482211844|6 quarter pounder Aberdeen Angus|||m|
+5010482312473|Ultimate loaded philly cheese steak|TGI Fridays||m|m
+5010482368517|Fragrant pork noodles|Slimming World||w|p
+5010482200169|Blue dragon sriracha chicken thigh balls|||m|m
+29440566|Italian style beef ragu|||m|m
+5010482245412|Caramel icecream|||z|
+5010482311667|Mini cheese and bacon quiche|Cathedral City||r|p
+5010482263256|Katsu chicken stir fry|||v|m
+8015673032823|Italpizza meat feast with hot honey|||c|p
+8015673033721|Ultimate stuffed crust pizza - double pepperoni|||r|p
+5010482647162|Baby potatoes|||v|
+5010482314071|Salt & pepper sweet chilli chicken pizza|||r|m
+5010482106867|23% fat mince|||m|m
+5010482625900|Maple bbq pork loin steaks|||m|p
+5010482914059|Cheese & pepperoni potato skins|TGI Fridays||z|p
+5010482373566|Lean 5% meatballs|||m|m
+5010482875718|Milk choc ices 6||6ea|z|
+5010482343972|Sides cripsy coated chicken skewers|||m|m
+5010482896393|Low fat straight cut chips|||z|
+5010482187880|Majestics bourbon sandwiches|||r|a
+5010482783549|Marinated king prawns sweet chilli|||s|
+5010482922818|Hash brown quarter pounders|||m|
+5010482323707|Snickers sticky toffee pudding|||n|
+5010482938116|Raw seafood mix|||f|
+5010482235666|Fish and chips|||z|
+5010482240592|Sides|||o|
+5010482832865|Pigs in blankets|||m|p
+5010482318888|Honey & mustard XL cocktail sausages|||m|p
+5010482948733|Home style hashbrowns|||o|
+5010482326418|Chicken tandoori cocktail koftas|||m|m
+5010482949549|Hoisin duck noodles|||w|m
+5010482292355|Mini orange choc ices|||z|
+5010482373603|Chicken tikka loaded wrap|Myprotein||b|m
+5010482171414|Woodfired stonebake pizza hot honey pepperoni|||r|p
+5010482381394|Strawberry trifle cheesecake|||d|
+5010482378684|Katsu chicken|Myprotein||m|m
+5010482363765|4 caramel mince pies|||b|
+5010482379315|Tandoori chicken jalfrezi|Myprotein||r|m
+5010482321086|Chicken tikka spring rolls|||r|m
+5010482182786|Thick Irish recipe pork sausages|||m|p
+5010482306663|Garlic & herb meatballs|||m|m
+5010482379506|Wellness Thai green chicken|Myprotein||m|m
+5010482313234|Mini deep dish garlic & cheese pizza|||r|
+5010482250164|Tempura king prawns|||f|
+5010482361112|Beef dripping roast totties|||m|m
+5010482731076|Sticky marmalade glazed gammon joint|||m|p
+5010482326159|Cheesy caramelised onion bites|Cathedral City||v|
+5010482185596|Cheese & chilli dogs|Luxury||v|
+5010482881344|Brilliant banoffee ice cream|TGI Fridays||z|
+5010482363758|Chocolate caramel mince pies|||b|
+5010482363734|Cheddar and chutney mince pies|Cathedral City||b|
+5010482289270|Scarily spicy skewers|||m|
+5010482212384|Double cheese breakfast patties|||d|
+5010482314101|Garlic & cheese flatbread|||b|
+5010482239497|10 mozzarella slices|||d|
+5010482171391|Storm baked sweet chilli chicken pizza|||r|m
+5010482184698|Paprika chicken breast fillet strips|||m|m
+5010482292294|Mini orawn toast|||b|
+5010482242930|Whole leaf spinach|||v|
+5010482942939|Ready to eat BBQ chicken drumsticks|||m|m
+5010482341756|Frozen sliced chicken breast|||z|m
+5010482100032|Sun rolls|||b|
+5010482814229|Turkey crown|||m|p
+5010482344276|8 pizza bites|||r|
+5010482176709|Wheyhey protein ice cream sticks|||z|
+5010482949211|Cheese broccoli|||v|
+5010482746087|Chinese style pork mini ribs|||m|p
+5010482168728|Mushroom risotto crispbakes|||r|
+5010482277840|Crispy shredded duck|||m|m
+5010482252533|Chicken breast fillet strips - carolina reaper chilki|||m|m
+5010482941055|Salt and pepper rib|||v|
+5010482213862|5 garlic cheese melt in the middle koftas|||d|m
+5010482930516|Mushy pea topped battered cod fillets|||z|
+5010482188252|Sausage & bean bake|||r|p
+5010482256364|Chicken and Bombay potatoes|Luxury||r|m
+5010482245467|Crispy tempura prawns|||f|
+5010482260842|Macaroni cheese Bolognese|||r|
+5010482804411|Southern fried chicken breast fillet chunks|||m|m
+5010482267810|Crispy shredded chicken zing|||m|m
+5010482922511|Saucy chicken bites sweet and sour|||m|m
+5010482195021|Scottish semi skimmed milk|||d|
+5010482283896|Cinnamon swirls|||b|
+5010482188559|Chicken & mushroom with rice|||v|m
+5010482944957|Chicken tilka and lamb biryani|Luxury||r|m
+5010482283889|Maple pecan plait|||o|
+5010482260514|Salted caramel gelato|||z|
+5010482314361|Chip shop chicken curry bakes|||r|m
+5010482277642|Crispy shredded duck salt and pepper|||v|m
+5010482283766|Sausage pasta|||c|p
+5010482237417|Takeaway ultimate crust BBQ chicken & bacon pizza|||r|p
+5010482915445|Pork ribs|||m|p
+5010482953959|Battered whitefish fillets|||m|
+5010482943219|Mature Cheddar and ham quiche|||r|p
+5010482242831|Southern fired chicken tenders|Myprotein||m|m
+5010482327088|Halloumi fries|||z|
+5010482314095|Meat feast calzone|||r|p
+5010482240318|Breaded chicken strips|Myprotein||m|m
+5010482252397|Chicken and stuffing roll|||c|m
+5010482933982|XXL pigs in blankets|||m|p
+5010482910662|Battered chicken balls salt & chilli|||v|m
+6010320797287|4 quarter pounder beef burgers|||m|m
+5010482140601|Crispy salt & chilli chicken skewers|||m|m
+5010482831684|Chinese style|||o|
+5010482540197|Whitefish fillets|||m|
+5010482192327|Mixed vegetables|||v|
+5010482323875|Hash brown cheeseburger|TGI Fridays||o|
+5010482914646|Crispy sweet and sour chicken|||r|m
+5010482522797|Breaded chicken nuggets|||z|m
+5010482140168|Crispy chicken skewer|||m|m
+5010482948825|Meatza|Myprotein||o|
+5010482200190|Seriously crispy thin cut French fries|||z|
+5010482167615|Ready to fill potato skins|||v|
+5010482836856|Sliced mushrooms|||v|
+5010482910839|Chicken satay skewers|||m|m
+5010482084066|Creamy chicken and pesto pasta|||c|m
+5010482949150|Salt & pepper mini chicken fillets with sweet chilli sauce|||m|m
+5010482187651|Strawberry cheesecake ice cream sticks|TGI Fridays||z|
+5010482937881|Prime cuts roast beef|||m|m
+5904966089626|Cookies & cream filled doughnut|||b|
+5060202391264|Chicken satay mini bites|||m|m
+5010482195328|White chocolate cone|||n|
+5010482221799|10 authentic Greek flatbreads|||b|
+5010482178802|Frozen chicken breast - frozen chicken breast|||z|m
+5010482222376|Meet sheesh kebab|||m|m
+5010482528591|Sausage roll|Greggs||r|p
+0260966704583|Chicken thighs skinless boneless|||m|m
+5010482648770|Beef||100g|m|m
+5010482922863|Sliced red onions|||v|
+5010482953904|Sliced green beans|||z|
+5010482211769|Nacho cheese coleslaw|||r|
+5010482221911|Chilli cheese nuggets|||z|
+5010482195793|Southern fried onion rings|TGI Fridays||z|
+5010482200183|Tgis nacho cheese & jalapeño loaded potato skins|||z|
+5010482943721|Tgis sesame chicken breast fillet|||m|m
+5010482122812|Bread s&s chicken skewers|||m|m
+5010482240462|Sweet ’n’ salty chicken bites|||m|m
+5010482221928|Cheddar cheese nuggets|||z|
+5010482240325|Nashville coated hot & spicy XL chicken ribs|||m|m
+5010482171612|Ultimate bbq loaded cheese feast|TGI Fridays||d|
+5010482187644|Ice cream cookie|||n|
+5010482928247|Bbq pulled pork mac & cheese|TGI Fridays||r|p
+5010482949679|Mini sausage roll|||r|p
+5010482904098|Crispy shredded sweet chilli.chicken|||v|m
+5010482732257|Golden savoury rice steam bag|||c|
+5010482199678|Chicken sizzle steaks|||m|m
+5010482204532|Sweet potato fries||600g|z|
+5010482197520|Cheesy breaded chicken popsters|||m|m
+5010482188702|Potato pops|||n|
+5010482188627|Smashed hash brown rosti|||z|
+5010482167578|Instant cook streaky bacon|||m|p
+5010482187668|Ice cream|||z|
+5010482165499|Salt and pepper fish fillet xl strips|||f|
+5010482165512|Southern fried fish fillet xl strips|||f|
+5010482186845|XL supreme cheeseburger|Myprotein||o|
+5010482165505|Scampi and lemon fish fillet xl strips|||f|
+5010482948498|Sweet chilli chicken breast|Myprotein||m|m
+5010482948832|Xl chicken breast fillet|||m|m
+5010482538514|Chicken bakes|Greggs||m|m
+5010482128913|Ham & cheese flavour hand cooked chipa|Cathedral City||d|p
+5010482197537|Cinnamon bun cheesecake|TGI Fridays||d|
+5010482184421|Chicken breast fillet strips crunchy garlic|||v|m
+5010482184704|Chicken mince|||m|m
+8015673031512|Pepperoni pizza|||r|p
+5010482184605|Bbq rib chicken strips|||m|m
+5010482949853|Cheesy broccoli bake|Cathedral City||r|
+5010482945800|Chicken breast fries|||z|m
+5010482137366|Yoghurt - wheyhey|||d|
+5010482857004|Mango chunks|Del Monte||v|
+5010482185053|Pulled beef|||m|a
+5010482941482|Vanilla ice cream|Myprotein||z|
+5010482884680|Roast potatoes|||z|m
+5010482915605|Beef gravy|||s|m
+5010482196165|Thick cut gammon steaks|||m|p
+5036601644140|Buffalo chicken wings|||m|m
+5010482933128|Lemon meringue cheesecake|||d|
+5010482792541|Chicken breast steaks|||m|m
+5010482936709|Vegetable lasagna|Slimming World||o|
+5010482895297|Dauphinoise||500g|r|
+5010482797072|Bacon medallion|||m|p
+5010482954734|Housing no duck wrap|||b|
+5010482946487|Red Leicester|||d|
+5010482914523|Chicken goojons|||m|m
+5010482925710|Spicy chicken pizza|Myprotein||r|m
+5010482913557|Salt vinegar chips||900g|z|
+5010482789732|Half pounder burgers||2ea|m|m
+5010482951993|Thai green chicken curry|Myprotein||r|m
+6009712300259|2 Plant-Based Katsu Chicken-Style Fillets|Fry’s|300g|m|
+5010482952389|Cottage pie meal kit|||r|
+5010482871215|Roast gammon ham||100g|m|p
+5010482044619|Eggs||10ea|d|
+5010482948504|Balti pies|||r|
+5010482380281|Thin and crispy French fries|||z|
+5010482946531|British mild Cheddar||350g|d|
+5010482949112|2xl chicken kebabs|||m|m
+5010482927097|Tgi BBQ fries|||z|p
+5010482925949|Mixed spicy stir fry|||v|
+05241798|My protein jerk chicken|||m|m
+5010482893064|Galaxy ice lollies|||z|
+5010482870690|Southern fried chicken sticks|||m|m
+5010482833831|Shredded chicken hot n spicy|||m|m
+5010482920005|Nachos|||o|
+5010482934057|4 peri peri chicken breast|||r|m
+5010482550912|Majestic mini ice cream cones|||z|
+5010482001018|Cauliflower florets|||v|
+5010482617769|Kiwi fruit|||v|
+5010482934767|Majestics|||z|
+5010482895792|Twists|||z|
+5010482892999|Wham rocket lollies|||z|
+5010482842499|Barrett nougat lollies|||z|
+5010482841775|8 rocket lollies|||z|
+5010482843571|6 rocket lollies|||z|
+5010482928209|Cumberland sausage||8ea|m|p
+5010482909871|King prawn tikka masala|||r|
+5010482842482|Strawberry milkshakes|||v|
+5010482923655|Thai style noodles|Slimming World||w|
+5010482902698|S/bake BBQ meat feast pizza||408g|r|p
+5010482934064|Lemon and herb chicken breasts|||m|m
+5010482631215|Large vine tomatoes|||v|
+5010482934729|Majestics orange & chocolate triple dipped sticks|||z|
+5010482899639|Chinese style pork belly sliced|||m|p
+5010482933852|4 brioche burger buns|||b|
+5010482914363|Vegetable spring rools|||o|
+5010482932282|Fajita chicken strips|||m|m
+5010482877552|Sausages|||m|p
+5010482644307|Ripe & ready avocado|||v|
+5010482875886|Margherita pizza|||r|
+5010482879587|Creamy garlic chicken breasts|||m|m
+5010482887834|Spicy chicken enchiladas|||r|m
+5010482916770|Starburst macarons|||n|
+5010482908362|Jumbo chip shop sausage|||m|p
+5010482812973|Big daddy sirloin steak|||m|m
+5010482927189|Little fish and veg breaded shapes|||v|
+5010482768331|Battered onion rings|||z|
+5010482842055|Fish|||f|
+5010482887490|Crisy shredded chicken|||m|m
+5010482792336|Meat feast pasta bake|||r|p
+5010482916398|Cheese and branston toastie|||b|
+5010482837983|Chicken hotpot|||r|m
+5010482874643|Festive roast|||m|
+5010482912482|Chicken tikka lasagne|||r|m
+5010482912642|Cheesy broccoli & peas|||z|
+5010482880996|Steak pie|Greggs||r|m
+5010482816988|Mozzerlla sticks|||n|
+5010482922153|Chicken breast nuggets|||m|m
+5010482912598|Cod loins in smoky bacon|||f|p
+5010482913236|Cheesy soufflettes|||o|
+5010482896744|Pork & Cheddar sausage rolls|Cathedral City||r|p
+5010482877576|Smoked haddock gratin|||r|
+5010482516239|Diced pork|||m|p
+5010482856779|Deep pan four cheese|||d|
+5010482813468|D/d mini pepperoni pizza||9ea|r|p
+5010482697112|Lean beef mince|||m|m
+5010482234546|Fresh pasteurised whole milk|||d|
+5010482624057|Beef mince||700g|m|m
+5010482911126|Pizza|||r|
+5010482836757|Garlic breaded mushrooms|||v|
+5010482896294|Spicy salsa flatbread with nacho cheese|||b|
+5010482913199|Apple & salted caramel crumble tart|||b|
+5010482913991|The perfect profiterole gateau|||b|
+5010482841478|Turkey gravy|||s|m
+5010482918170|Minced beef and onion pie|||r|m
+5010482885069|Salt and chilli chicken breast chunks|||m|m
+4016492896010|Wafer thin smoked ham||130g|m|p
+5010482904784|6 sausage rolls||360g|r|p
+5010482895976|Roast chicken slices||300g|m|m
+5010482878184|The perect turkey joint|||m|m
+5010482754501|Chicken wings barbecue|||m|m
+5010482927196|Chickens|||o|m
+5010482813420|Mini deep dish cheese pizzas|||r|
+5010482922160|115 chicken breast nuggets|||m|m
+5010482813710|King prawn ring|||f|
+5010482915896|Chicken quesadilla|||m|m
+5010482838461|Shepherd’s pie|||r|
+5010482891282|The green one smoothie|Del Monte||k|
+5000116127511|10 Fish fingers value|Birds Eye|250g|z|
+5010482898144|Tgi slow cooked pulled pork|||m|p
+5010482909833|Red Thai style king orawn curry|||r|
+5010482837242|Garlic bread stonebaked pizza|||r|
+5010482891947|Chicken cheese toastie|Cathedral City||b|m
+5010482512187|Stonebaked pizza cheeseburger|||r|
+5010482719838|Irish sausages|||m|p
+5010482839291|Southern fried chicken breast fillets|||m|m
+5010482914196|Melting cheese puffs|||n|
+5010482891565|Piri piri skin on fries|||z|
+5010482883096|Fully loaded carolina reaper fries|||z|
+5010482876319|Aubergine parmigiana|||r|
+5010482706289|Chopped garlic|||v|
+5010482907341|Salt & pepper crunchies|||v|
+5010482892333|Minestrone soup|||c|
+5010482759377|Southend fried chicken strips|||m|m
+5010482876593|Chewits cherry|||v|
+5010482839413|Chicken strips salt and pepper|||v|m
+5010482839314|Chicken breast fillet hot and spicy|||m|m
+5010482841782|Triple layer chocolate ice cream|||z|
+5010482561833|Family box American style|||r|
+5010482842017|Cod fillet strips|||f|
+5010482839284|Chicken breast fillet|||m|m
+5010482689179|Cheese and bacon chicken|||m|p
+5010482913151|6 Italian style sausage|||m|p
+5010482911560|Turkey roast dinner|||m|m
+5010482876258|Cannelloni with spinach and rocotta|||c|
+5010482879716|Crispy nashville style chicken wings|||m|m
+5010482902438|Bacon mac ’n’ cheese|Cathedral City||d|p
+5010482586966|Button mushrooms||125g|v|
+5010482197063|Spring onions|||v|
+5010482896799|Streaky bacon|||m|p
+5010482910044|Beans filled hash browns|||z|
+5010482899738|Bacon and cheese burger|||m|p
+5010482910983|Chicken gravy|||s|m
+5010482896843|Tuna and sweetcorn sandwich filler|||r|
+5010482508333|Cheesy beans and sausage|||m|p
+5010482866044|6 Cumberland sausages|||m|p
+5010482839345|Chicken breast fillet chunks|||m|m
+5010482912741|Tomato and basil pasta|||c|
+2000000139761|Cheesy Fritters|spam|250g|r|p
+2000000139590|Orange Juice|Princes|200ml|k|
+5010482875879|Garlic and cheese flatbread|||b|
+5010482885601|Hot and spicy chicken breast nuggets|||m|m
+5010482839277|Crispy chicken breast fillet strips|||m|m
+5010482856472|Boneless chicken thighs - salt & pepper|||v|m
+5010482870706|Breaded chicken poppers|||m|m
+5010482893071|Poppets|||n|
+5010482838294|Chicken breat fillet strips pakora|||r|m
+5010482594565|Mini breast fillets|||m|
+5010482858230|Cheese feast sharing pizza|||r|
+5010482583965|Skinless boneless tuna steaks|||f|
+5010482714611|Tuna and sweet corn pasta|||c|
+5010482905682|Country bakery|||o|
+5010482810900|Chicken breast smileys|||m|m
+5010482895983|Wafer thin southern fried chicken|||m|m
+5010482773571|Pakora chicken strips|||m|m
+5010482689100|Chicken dhansak|||m|m
+5010482902278|Pasta lentilognese|||c|
+5010482856755|Deep pan meat feast pizza|||r|p
+5010482759421|Fat free Greek style natural yogurt|||d|
+5010482658632|Fruited teacakes|||b|
+5010482892845|Chiquito|||o|
+5010482830823|Chicken breast fillets hot and spicy|||m|m
+5010482888732|Churros|||b|
+5010482904029|Chicken breast strips Hoisin|||m|m
+5010482887872|Pulled pork bowl|||r|p
+5010482567224|4 battered chunky cod fillets|||z|
+5010482859527|Toffee cheesecake|||b|
+5010482794644|Grated mild Cheddar|||d|
+6009689030685|Pinkids|||o|
+5010482904838|Coronation chicken snack rolls|||b|m
+5010482891763|Pizza chicken|||r|m
+5010482877514|Fully loaded all day breakfast||520g|r|
+5010482692919|Beans|||c|
+5010482796983|2 smoked gammon steaks|||m|p
+5010482693107|Skinless& boneless 4 breaded whitefish fillets|||m|
+5010482843069|Mixed seedless grapes|||v|
+5010482582500|Sweet chicken|||m|m
+5010482885588|Chickem breast XL nuggets|||m|m
+5010482856847|Thin and crispy double pepperoni|||r|p
+5010482832612|Carrot batons|||v|
+5010482893026|Dolly mix ice lollies|||z|
+5010482897642|4 cheese and balsamic onion focaccia|||b|
+5010482789985|Fish fillet strips hot and spicey|||f|
+5010482738785|Skinless boneless 6 basa fillets|||f|
+5010482884062|Pressed apple & mango juice|||k|
+5010482876289|Macaroni cheese with spicy sausage|||r|p
+5010482508258|Onion|||v|p
+5010482668136|Chicken steaks|||m|m
+5010482793265|Plums||500g|v|
+5010482875275|15 breaded cod fillet fish fingers|||z|
+5010482890551|Salt pepper squid fried||325g|f|
+5010482753481|Chicken breast chunks crispy|||m|m
+5010482903930|Skin on fries|||z|
+5010482882969|Family chicken & bacon pie|||r|p
+5010482879846|Lamb|||m|m
+5010482843755|BBQ bacon waffle fries|||z|p
+5010482628116|Grilled vegetable couscous|||c|
+5010482833916|Moroccan-style chicken soup|||c|m
+5010482875145|Chicken breast doughnuts|||b|m
+5010482842031|Fush fillet strips|||m|
+5010482627171|Maris Piper chunky oven chips|||z|
+5010482616366|Scottish fresh pasturised skimmed milk|||d|
+5010482902261|Beef moussaka|||r|m
+5010482285364|British strawberries|||v|
+5010482891466|Crispy and crunchy chicken bites|||m|m
+5010482836702|Cauliflower florets (frozen)|||z|
+5010482789305|100% fish fillet strips|||f|
+5010482838805|Strawberry splits|||b|
+5010482888770|Chicken popsters|||m|m
+5010482619206|Stuffed crust cheese and tomato pizza|||r|
+5010482781224|Choken breast fillet chunks|||m|
+5010482888275|Red leciester cheese|||d|
+5010482905972|Bbq beef sizzle steaks|||m|m
+5010482897659|Cheese and tomato focaccia|Cathedral City||b|
+5010482891268|Tomato cheese risotto|||r|
+5010482838508|Pilau rice|||c|
+5010482838843|Sour cherry and raspberry tornados||350ml|z|
+5010482891824|Tortilla chips|||n|
+5010482896508|Free food lunch bowls|||o|
+5010482789978|Tandoori fish fillets|||f|
+5010482831356|Spaghetti with meatballs|||r|m
+5010482875152|Cheese & tomato stonebaked pizza|||r|
+5010482706258|Chopped ginger|||v|
+5010482881368|Cheesy flatbread|||b|
+5010482889234|Large plain tortillas|||b|
+5010482876586|Blue raspberry chewits|||z|
+5010482838775|Berry burst lollies|||z|
+5010482891251|Thai green chicken stir fry|||v|m
+5010482583361|Chucken breast breasteaks|||o|
+5010482842109|Fish fillet popsters|||f|
+5010482891275|Chicken and bacon risotto|||r|p
+5010482892869|Bbq meatballs|||m|m
+5010482877880|Mini brownie obsession|TGI Fridays||b|
+5010482582739|Triple chocolate ice cream|||z|
+5010482876227|Spicy meatballs|||m|m
+5010482888725|Cookies ‘n’ cream|||n|
+5010482882341|Chunky roasting vegetables|||v|
+5010482890162|Pizza cheesburger|||r|
+5010482789817|Pork and caramelised onion sausages|||m|p
+5010482836689|Multi green|||o|
+5010482890223|Hershey’s cookies ‘n’ cream supcakes|||n|
+5010482394776|Mint cones|||z|
+5010482891435|Thai inspired veg burgers|||m|
+5010482880613|Turkey mince|||m|m
+5010482876302|Spicy lasagne|||r|
+5010482571931|Broccoli|||v|
+5010482874636|Cheese bites|||d|
+5010482794620|Mature cheese|||d|
+5010482859664|Vegetable samosas|||r|
+5010482731540|Strips|||m|
+5010482388232|Curry|||r|m
+5010482789107|Sesame peking chicken|||m|m
+5010482856854|Thin and crispy cheese and tomatoe pizza|||r|
+5010482862657|Shredded crispy chicken|||m|m
+5010482686956|Mini pizzas cheese and tomato|||r|
+5010482888534|6 large sweet chili torlillas|||o|
+5010482881528|White & wholemeal 50/50|||b|
+5010482871604|Cheesy chicken fries|||z|m
+5010482857196|Mac and cheese bites|||r|
+5010482797652|Soured cream chive dip|||r|
+5010482781200|Chicken breast fillets chunks|||m|m
+5010482856809|Thin & crispy spicy chicken|||r|m
+5010482788964|Salt and pepper|||v|
+5010482835897|Teriyaki chicken breast strips|||m|m
+5010482884048|Pressed apple juice|||k|
+5010482884338|Pork cocktail sausages||250g|m|p
+5010482792510|Chicken breast nuggets hot and spicy|||m|m
+5010482833817|Shredded chicken Hoisin|||m|m
+5010482874698|Cauliflower popcorn|||n|
+5010482807634|Caramel biscuit cheesecake|||b|
+5010482843335|12 mixed sized eggs||12ea|d|
+5010482781521|Cocktail sausages|||m|p
+5010482880347|Giant mozzarella sticks|||d|
+5010482839628|British parsnips||660g|v|
+5014369289360|Basted Whole Turkey with Added Water and Giblets|Bernard Matthews|3460g|m|m
+5010482431884|British brussels sprouts||500g|v|
+5010482693084|Crackers|||n|
+5010482832445|4 chicken breats fillets|||m|m
+5010482656140|Chicken tikka breast strips|||m|m
+5010482802141|Garlic bread|||b|
+5010482789091|Takeaway chicken biryani|||r|m
+5010482783655|Fish fillet strips|||f|
+5010482874568|Takeaway Hoisin duck noodles|||w|m
+5010482815417|Raspberry & lemon meringqe stack|||v|
+5010482843786|American hot pasta|||c|
+5010482797676|Red pepper houmous|||r|
+5010482858520|Chicken fingers with chilly mayo|||m|m
+5010482561802|Boneless chicken|||m|m
+5010482875909|Spicy meat pizza|||r|
+5010482579012|Takeaway egg fried rice|||c|
+5010482862688|Salt and chilli shredded chicken|||m|m
+5010482876333|Mccoy’s flaming grilled|||o|
+5010482810986|Chinese style rice|Slimming World||c|
+5010482551292|Chicken Madras||375g|r|m
+5010482872410|Sour cream and chive dip|||r|
+5010482876296|Salmon & broccoli pasta|||c|
+5010482732882|Parsnips|||v|
+5010482860509|Piri piri chicken breast mini fillets|||m|m
+5010482739775|Hash brown fries|||z|
+5010482653118|Honey roast parsnips|||v|
+5010482812980|Big daddy rump steak||454g|m|m
+5010482836917|Mixed veg|||v|
+5010482864538|Unsmocked gammon steaks|||m|p
+5010482583156|Broccoli and cauliflower gratin|||r|
+5010482756925|8 neopolotan wafer sandwiches|||z|
+5010482797225|Apple and raspberry juice|||k|
+5010482837501|Majestica Belgian milk chocolate|||z|
+5010482839192|Chicken breast burger|||m|m
+5010482541767|Soft scoop ice cream raspberry ripple|||z|
+5010482857981|Hula hoops frozen|||z|
+5010482857998|Pickled onion flavour potato shapes|||v|
+5010482773281|Stonebaked micro-pizza pepperoni|||r|p
+5010482855727|Fully loaded chicken & chorizo pasta|||m|p
+5010482633677|4 white part baked|||o|
+5010482725884|Chillie chese bakes|||b|
+5010482579265|Takeaway pilau rice|||c|
+5010482838584|Popsters|||o|
+5010482783723|Fish fillets|||f|
+5010482786304|Mushroom risotto|||r|
+5010482781316|Diet cola chicken|||m|m
+5010482811006|Beef stroganoff|||r|m
+5010482843649|Pop lollies|||z|
+5010482843625|Lemon & lime tornados|||v|
+5010482840266|Breaded ham|||m|p
+5010482856823|Thin & crispy cheese&ham|||r|p
+5010482856762|Deep pan pizza|||r|
+5010482843359|Potato salad|||r|
+5010482772055|Summer fruits mix|||c|
+5010482783679|100% fish fillet chunks|||f|
+5010482843878|Ice cream cake|||b|
+5010482839307|Chicken breast fillet strips barbicue|||m|m
+5010482841829|Bananas|||v|
+5010482842475|Milk bottles|||d|
+5010482843342|Eggs||12ea|d|
+5010482775810|Cod fillet|||f|
+5010482856830|Bbq chicken pizza|||r|m
+5010482838881|Pizza stuffed crust|||r|
+5010482837808|Cheese & chive dip|||r|
+5010482625962|Takeaway Chinese style chicken curry|||r|m
+5010482808990|Scarily spicy fish strips|||f|
+24484442|Chicken breast filet chunks hot & spicy|||m|m
+5010482660765|4 Atlantic cod fillets|||f|
+5010482836290|Four-bean chilli & rice|||c|
+5010482843762|Mac&cheeseburger pasta|||c|
+5010482533076|Green beans|||v|
+5010482838577|Still lemonade juice|||k|
+5010482508845|Pure apple juice|||k|
+5010482831479|Beef mac ‘n’ cheese|||m|m
+5010482797874|Low fat cheery yogurt|||d|
+5010482712082|Chicken breast slices|||m|m
+5010482789473|Battered haddock|||z|
+5010482783709|Southern fried fish burgers|||m|
+5010482738679|Ultra thin chicken mozzerella pizza|||r|m
+5010482839222|Boneless box American style|||r|
+5010482738631|Peppercorn|||s|
+5010482817367|Beef Madras|||r|m
+5010482786298|Chorizo style meatball pasta|||c|m
+5010482676636|Ham& mushroom tagliatelle|||c|p
+5010482797706|Reduced fat houmous|||r|
+5010482536107|Chicken in black bean takeaway|||m|m
+5010482839888|Finely sliced cooked ham|||m|p
+5010482839901|Roast chicken|||m|m
+5010482598365|Cottage|||o|m
+5010482817008|Loaded bacon and cheese skins|TGI Fridays||d|p
+5010482796082|Thin & crispy chesse & onion pizza|||r|
+5010482510886|12 garlic doughballs|||b|
+5010482589752|Irish pork sausage||14ea|m|p
+5010482688547|Multi greens rice|||c|
+5010482794828|Crispy prawns|||f|
+5010482793791|Taste of italy pasta carbonara|||r|
+5010482717391|Lollies|||z|
+5010482670474|Rocket lollies|||z|
+5010482645748|Lemonade|||k|
+5010482388157|Chicken chow mein|||r|m

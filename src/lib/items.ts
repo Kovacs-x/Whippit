@@ -20,7 +20,7 @@ export interface ShopItem {
 }
 
 export const ITEM_AISLES: Record<string, string> = {
-  v: 'Fruit and veg', m: 'Meat', f: 'Fish', d: 'Dairy and eggs', b: 'Bakery', c: 'Cupboard', w: 'World food', s: 'Sauces and spices', z: 'Frozen', r: 'Ready meals', n: 'Snacks and sweets', k: 'Drinks', o: 'Everything else',
+  v: 'Fruit and veg', m: 'Meat', f: 'Fish', d: 'Dairy, eggs and desserts', b: 'Bread and cakes', c: 'Cupboard', w: 'World food', s: 'Sauces and spices', z: 'Frozen', r: 'Ready meals and deli', n: 'Snacks and sweets', k: 'Drinks', o: 'Everything else',
 }
 
 /** One product to a line: code|name|brand|size|aisle|flags */
@@ -47,39 +47,62 @@ const fetchList = (name: string, brandwide: boolean) => {
 }
 
 export const hasItems = (shop: ShopId) => shop !== 'butcher'
+/** Aldi, Lidl and M&S mostly sell their own, so the big brands aren't assumed there. */
+const FEW_BRANDS: ShopId[] = ['aldi', 'lidl', 'mands']
 
 /** Everything we know a shop sells: its own products first, then the brands most shops carry. */
 export async function loadItems(shop: ShopId): Promise<ShopItem[]> {
-  const [own, brands] = await Promise.all([fetchList(shop, false), fetchList('brands', true)])
+  const [own, brands] = await Promise.all([fetchList(shop, false), FEW_BRANDS.includes(shop) ? [] : fetchList('brands', true)])
   const seen = new Set(own.map((i) => i.code))
   return [...own, ...brands.filter((i) => !seen.has(i.code))]
 }
 
-const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '')
+/** Shops spell things their own way, so "chillies" should find "chilli" and "yoghurt" should find "yogurt". */
+const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[-/&,]+/g, ' ').replace(/yoghurt/g, 'yogurt').replace(/ho?umm?ous|humm?ous|humous/g, 'hummus').replace(/chill?i(es|s)?\b/g, 'chilli')
+/** Words shops often leave off. */
+const MINOR = /^(fresh|dried|ground|whole|large|medium|small|baby|style|plain|firm|raw|cooked|boneless|skinless|bone|in|ready|rolled|light|dark|reduced|fat|low|salt|mild|hot|toasted|roasted|halal|chopped|sliced|grated|organic|free|range|and|of|the)$/
+const stem = (w: string) => (w.length > 4 ? w.replace(/(oes|ies|es|s)$/, (e) => (e === 'oes' ? 'o' : '')) : w)
 
-/** Finds products whose names have every word that was typed, best matches first. */
-export function searchItems(list: ShopItem[], q: string, o: { aisle?: string; halal?: boolean; halalOnly?: boolean; most?: number } = {}): ShopItem[] {
-  const words = plain(q).split(/\s+/).filter(Boolean)
-  const hits: [number, number, ShopItem][] = []
-  for (let k = 0; k < list.length; k++) {
-    const i = list[k]
-    if (o.halal && i.avoid) continue
-    if (o.halalOnly && !i.halal) continue
-    if (o.aisle && i.aisle !== o.aisle) continue
+/** Each product's name ready for searching. `head` is the word that says what it is: "tomatoes" in "Chopped tomatoes in juice". */
+const keys = new WeakMap<ShopItem, { name: string; all: string; head: string }>()
+function keyed(i: ShopItem) {
+  let k = keys.get(i)
+  if (!k) {
     const name = ` ${plain(i.name)}`
-    const all = `${name} ${plain(i.brand)}`
-    let score = 0
-    let ok = true
-    for (const w of words) {
-      const stem = w.length > 4 ? w.replace(/(es|s)$/, '') : w
-      if (name.includes(` ${stem}`)) score += 3
-      else if (all.includes(stem)) score += 1
-      else { ok = false; break }
-    }
-    if (!ok) continue
-    // Shorter names are usually the plain thing rather than something made with it.
-    hits.push([score * 10 - Math.min(20, name.length / 3) + (i.brandwide ? 0 : 6), k, i])
+    keys.set(i, (k = { name, all: `${name} ${plain(i.brand)}`, head: name.split(/ (?:in|with|for|from) /)[0].trim().split(/\s+/).at(-1) ?? '' }))
   }
+  return k
+}
+
+/** Finds products whose names have every word that was typed, best matches first. The lists come most-scanned first, so that settles ties. */
+export function searchItems(list: ShopItem[], q: string, o: { aisle?: string; /** Aisles it's most likely to be in. */ near?: string; halal?: boolean; halalOnly?: boolean; most?: number } = {}): ShopItem[] {
+  const typed = plain(q).split(/\s+/).filter(Boolean)
+  const look = (words: string[]) => {
+    const hits: [number, number, ShopItem][] = []
+    for (let k = 0; k < list.length; k++) {
+      const i = list[k]
+      if (o.halal && i.avoid) continue
+      if (o.halalOnly && !i.halal) continue
+      if (o.aisle && i.aisle !== o.aisle) continue
+      if (!words.length) { hits.push([-k, k, i]); continue }
+      const { name, all, head } = keyed(i)
+      let score = 0
+      for (const w of words) {
+        if (name.includes(` ${w}`)) score += 3
+        else if (all.includes(w)) score += 1
+        else { score = 0; break }
+      }
+      if (!score) continue
+      const known = Math.max(0, 8 - Math.log2(1 + k / 40) * 1.6) + (i.size ? 2 : 0)
+      // Shorter names are usually the plain thing rather than something made with it.
+      hits.push([score * 10 - Math.min(20, name.length / 2.5) + known + (i.brandwide ? 0 : 5) + (o.near?.includes(i.aisle) ? 8 : 0) + (head.startsWith(words[words.length - 1]) ? 7 : 0), k, i])
+    }
+    return hits
+  }
+  let hits = look(typed.map(stem))
+  // Nothing called "fresh red chillies"? "Red chilli" will do.
+  const plainer = typed.filter((w) => !MINOR.test(w))
+  if (!hits.length && plainer.length && plainer.length < typed.length) hits = look(plainer.map(stem))
   hits.sort((a, b) => b[0] - a[0] || a[1] - b[1])
   return hits.slice(0, o.most ?? 60).map((h) => h[2])
 }

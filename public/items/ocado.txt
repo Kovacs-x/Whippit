@@ -1,0 +1,484 @@
+# ocado, from Open Food Facts (openfoodfacts.org), Open Database Licence. Built 2026-12-27.
+5060719920667|Milk Chocolate Buttons 38%|Montezuma|180g|n|
+5010142008685|Self Raising Flour|Homepride|1000g|c|
+5055540039442|Houmous||300g|r|
+5060719550000|Smoked Sriracha|Eaten Alive|150ml|w|
+5055540054841|White sourdough|||b|
+5060384262949|Sweet Raspberry & Guava|Candy Kittens|140g|n|
+5056053305949|Vegan chicken roast|Linda McCartney|400g|m|
+5055540071565|Whole meal sourdough||31g|b|
+5060034483182|Italian passata||680g|c|
+5055540023311|Italian chopped tomatoes in rich tomato juice||400g|c|
+5055540022307|Cannellini beans||400g|c|
+5031102001249|Organic Nut Roast|Clive’s|280g|r|
+5055540043555|Salted butter||250g|d|
+5055540050546|Sultanas||1000g|c|
+5055540059921|Whole brown long grain rice||1000g|c|
+5011766991261|Double Chocolate Cookies|Freee||n|
+5055540021959|Italian original breadsticks||125g|n|
+5055540030210|Olive oil|||c|
+5060678710156|Isn’t Pork Cocktail Sausages|This|150g|m|
+5053827209113|No added sugar simply granola|Kellogg’s|570g|c|h
+5032674000494|Smoked British Boneless Mackerel|Sound Seafood||f|
+5060678710262|Isn’t Pork Sausages|This|230g|m|
+5060524150259|Chicken Stock|Bay’s Kitchen||s|m
+5055540059884|Whole wheat fusilli pasta||500g|c|
+5060034485599|Tzatziki||200g|r|
+5055540022321|Chickpeas in water||400g|c|
+5060430290445|Creamy Thai Green Curry|BOL|345g|r|a
+5055540023595|Sauce pasta|||c|
+5060034484387|Runny honey|||c|
+5055540023977|Mixed leaf salad||150g|v|
+5060034483298|Mature Cheddar||480g|d|
+5055540030166|Red kidney beans||24g|c|
+5051873003570|Classic Quattro Formaggi|Pizza Express|258g|r|
+3092718623166|0% Sugar Fruit De La Passion (Passion Fruit Syrup)|Teisseire|600ml|c|
+5055540030180|Organic chickpeas in water|||c|
+5060034483083|Large free range eggs||6ea|d|
+5000224009853|Cheese Slices|Dairylea|200g|d|
+5055540019246|Dried mango||100g|n|
+5055540023908|Sliced spicy pepperoni||130g|m|p
+5053827204590|Special K protein clusters &seeds|Kellogg’s|320g|c|h
+5055540030227|Extra virgin olive oil||500ml|c|
+5055540056333|Gem lettuce|||v|
+5060034489016|Baby plum tomatoes|||v|
+5055540074498|Butter beans|||c|
+5055540059877|Whole wheat penne pasta|||c|
+5055540065182|Orange juice smooth|||k|
+5060042941674|Garlic Puree|The Garlic Farm|110g|s|
+5060234310516|Snaking cheese with truffle|Serious Pig|24g|n|
+5055540008363|Garlic|||k|
+5055540031675|Mixed bean salad|||c|
+5055540031798|Raisins||500g|c|
+5055540072135|Mature Cheddar||400g|d|
+5060319171223|Peanut Dark Chocolate|Perkier|111g|n|
+5060034481676|Strawberries||227g|v|
+5055540070681|Guacamole|||r|
+5055540071688|Potatoes||2000g|v|
+5055540022581|4 British beef quarter pounders|||m|m
+1230000037044|Tikka Masala|Loma Linda|284g|r|
+5055540044682|Black forest fruits|||v|
+5055540021515|Full fat goats cheese||150g|d|
+5055540054858|Wheat & rye sourdough|||b|
+5060358030147|Organic Cinnamon Maple Popcorn|Nom||n|
+5055540059938|Basmati rice||1000g|c|
+5055540053165|British strong white bread flour||1500g|c|
+5060719550017|Scotch Bonnet - Fermented Hot Sauce|Eaten Alive|150ml|s|
+5055540057118|Lightly salted spreadable||500g|d|
+5055540061306|Salted mixed nuts||200g|n|
+5055540043562|Unsalted British butter||250g|d|
+5055540031668|Green lentils||252g|c|
+5055540025100|Sundried tomatoes|||c|
+5055540024622|British chicken flamegrilled breast pieces||150g|m|m
+5060034483175|Italian tomato púree||200g|c|
+5055540029924|Frozen edamame soya beans||600g|z|
+5055540057507|Seafood sticks|||f|
+5055540008141|Potatoes||1000g|v|
+5055540059945|Spaghetti||500g|c|
+5055540007540|British wafer thin honey roast ham|||m|p
+5055540039909|Organic meatballs|||m|m
+5060034483267|Parmigiano Reggiano||200g|d|
+5055540017495|Pomegranate seeds||250g|v|
+5055540027487|Pumpkin seeds|||c|
+5060034489337|Cypriot halloumi||250g|d|
+5060391880136|Organic free range eggs|Duncan’s eggs|6ea|d|
+5010171005204|Unsalted Butter|Country Life|250g|d|
+5055540008950|Prosciutto||120g|m|p
+5000205047942|Fish bakes|Young’s|2ea|f|
+5060198644153|Pizzeria Bosco mushrooms with truffle & garlic cream sauce|Crosta & Mollica|1ea|z|
+5055540022468|Italian ricotta|||d|
+5055540023625|Mixed weight organic free range eggs|||d|
+5055540007465|British honey roast ham||125g|m|p
+5060034486510|Bake at home white baguettes||2ea|b|
+5060034488552|Royal Gala apples||125g|v|
+5060034484943|Greek feta||200g|d|
+5055540022338|Read kidney beans|||c|
+5055540001593|Parmigiano reggino||100g|d|
+5060120283665|Porridge 5 Grain 5 Seed|Rude health|500g|c|
+5055540067865|Smoked haddock fillets||280g|f|
+96215395|Brown onions|||v|
+5055540090733|Lean beef steak mince 5%|||m|m
+5055540057316|Spinach|||v|
+5055540019253|Whole almonds|||n|
+5055540055930|British pork belly slices||500g|m|p
+5055540059242|Hot cross buns|||b|
+5055540088235|French fries|||z|
+5060034484028|Blueberries|||v|
+5055540039206|Oak smoked salmon|||f|
+5055540084787|Cheese and onion crisps||150g|n|
+5055540063263|Peri peri chicken grills||345g|m|m
+5055540084299|Tinned tuna chunks||580g|c|
+5060034487753|Braeburn apples|||v|
+2089235003886|British chicken thigh fillets|||m|m
+5060169982185|Mint chocolate flavour instant coffee|Beanies|50g|k|
+5055540038407|Lemon, waxed||2ea|v|
+5055540002385|Quarter pounder beef burgers|||m|m
+5055540030845|Organic avocado|||v|
+5055540061320|Roasted and salted cashew nuts|||n|
+5055540024639|British chicken tikka breast pieces||150g|m|m
+5055540020327|Cocado British chicken crown with salt & pepper 70|||m|m
+5055540076355|Baked beans in a rich tomato sauce|||c|
+5055540070841|Organic carrots|||v|
+5055540062174|Jazz apples|||v|
+5060034487784|Bubble wrap|||b|
+5055540022314|Red kidney beans in chilli sauce||400g|c|
+5055540000411|Fairtrade banana|||v|
+5055540072180|Organic cherry tomatoes||200g|v|
+5060034484486|Scallops||150g|f|
+5055540027517|Dried apricot||250g|c|
+5055540063195|British pork sausages|||m|p
+5060225920908|Butter|All Things Butter|250g|d|
+5060225920960|Garlic Butter|All Things Butter|125g|d|
+5055540064598|Cooked king prawns|||f|
+5055540022956|British pork mince||500g|m|p
+5055540050584|Shelled pistachios||100g|n|
+5055540015460|Button mushrooms|||v|
+5055540030975|Organic alouette potatoes|||v|
+5055540059914|Easy cook long grain rice|||c|
+5055540024202|Organic fairtrade bananas|||v|
+5055540058627|British double cream|||d|
+5055540080260|Rocket|||v|
+5060034485605|Taramosalata||200g|r|
+5055540059174|Large soft wholemeal bap|||b|
+5055540006710|Bacon|||m|p
+5055540022598|British smoked gammon joint||750g|m|p
+5055540028330|Red pesto|||s|
+5060034482789|Sour cream and chive dip||200g|r|
+5055540066431|Crumpets|||b|
+5055540058634|British single cream|||d|
+2089240003758|British pork fillet|||m|p
+5055540004419|12 medium free range eggs|||d|
+5055540062136|Raspberries||300g|z|
+5055540072432|Extra mature Cheddar cheese|||d|
+5055540016863|British turkey breast mince||500g|m|m
+5055540057125|Lightly salted reduced fat spreadable||500g|d|
+5060034482932|British chicken breast fillets||650g|m|m
+5055540059907|Wholegrain brown basmati rice|||c|
+5055540039893|Lean beef mince|||m|m
+5055540071572|White sourdough bread|||b|
+5037166006831|Organic vegan sweet potato brioche buns|Celtic Bakers|240g|b|
+5060016803557|Mango, Lime & Chilli Dressing|Mary Berry’s|235ml|s|
+5060016803519|Honey & Balsamic Vinaigrette|Mary Berry’s|235ml|s|
+5055540063201|Reduced fat quarter pounder beef burgers|||m|m
+5060034482772|Tomato salsa dip||200g|r|
+5055540053110|Plain flour|||c|
+5055540055831|Lean steak mince 5% fat|||m|m
+5055540059853|Macaroni pasta||500g|c|
+5055540059846|Fusilli pasta||500g|c|
+5055540021966|Original mini breadsticks||100g|n|
+5055540071657|Sweet chilli houmous|||r|
+5055540062129|Frozen blackberries|||z|
+5055540018607|Garden peas|||v|
+5055540029139|Black beans in water||400g|c|
+5055540059723|Greek style yoghurt|||d|
+5055540022208|Frozen mixed vegetables||1000g|z|
+5070000122212|Apple Crisps|Scrapples||n|
+5055540028842|Summer fruits||500g|z|
+5055540022635|Classic green pesto|||s|
+5060034894711|Maris Piper potatoes|||v|
+5055540024011|Wild rocket||70g|v|
+5055540054872|Malt & seeded sourdough|||b|p
+5055540044729|Red split lentils||500g|c|
+5055540054599|Set honey||454g|c|
+5055540061221|Plum tomatoes|||c|
+5060034483830|Salmon fillets|||f|
+5060042940950|Sea Salt with Garlic & Black Pepper|The Garlic Farm|60g|s|
+5055540013558|Rye loaf||900g|b|
+5055540007496|British honey roast ham thick cut||180g|m|p
+5055540014166|Red seedless grapes||500g|v|
+5055540059730|Natural yoghurt|||d|
+5060678710422|Isn’t Chicken Tenders|This|240g|m|
+5055540024028|Family babyleaf salad||140g|v|
+5055540018638|Supersweet sweetcorn|||c|
+5055540023458|Organic oranges|||v|
+5055540028835|Frozen blueberries||400g|z|
+5055540027500|Flaked almonds|||n|
+5055540004426|Mixed weight free range eggs|||d|
+5055540050591|Mixed nuts|||n|
+5055540054582|Clear honey|||c|
+5055540018843|Quarter pounder Aberdeen Angus burgers||454g|m|m
+5060034487173|Smoked back bacon||300g|m|p
+5055540027470|Prunes||250g|c|
+5055540025193|Rump steak|||m|m
+5055540024646|Sliced chicken||166g|m|m
+5055540018621|Frozen broccoli|||z|
+5055540039886|Organic beef mince|||m|m
+5055540001609|Parmigianino Reggiano|||d|
+5031102000044|Saag Aloo Pie|Clive’s|235g|r|
+5055540056807|Seabass fillets|||f|
+5055540058993|Chopped garlic||100g|v|
+5055540004327|Semi skimmed milk|||d|
+5055540008356|Organic blueberries||200g|v|
+5021991942594|Organic decaf green tea|Clipper|80g|k|
+5055540027524|Chia seeds|||c|
+5055540054391|Medium ripe & ready avocado|||v|
+5055540020600|Organic smoked salmon|||f|
+5060034484523|Long sliced smoked salmon|||f|
+5060034483106|Spanish chorizo||100g|m|p
+5055540028866|Mango chunks||500g|v|
+5055540000695|Citrus|||o|
+5055540002200|Mango|||v|
+5060034482963|British chicken breast chunks||450g|m|m
+5055540004341|Milk|||d|
+5055540004358|British whole milk|||d|
+5055540054612|Organic clear honey||340g|c|
+5055540056548|Basil|||s|
+5060537380018|Plantain Chips, Nice & Spicy|Purely|75g|c|
+5055540001371|Unsmoked streaky bacon||300g|m|p
+5055540020204|2 British chicken breast fillets||350g|m|m
+5060115721776|White potatoes||2500g|v|
+5055540022901|Seeded burger buns|||b|
+5055540017778|Cucumber||1ea|v|
+5055540002149|Ripe and ready avocados|||v|
+5055958701788|Orange Superfood Bites with Cacao Nibs and Whole Oats|Graze|120g|v|
+5060678710002|Isn’t Chicken Plant-based Pieces|This|190g|m|
+5055540018591|Extra large avocado||2ea|c|
+5055540039411|Cheeae and chive dip|||r|
+5050469002270|Organic Blueberries|Berryworld|150g|v|
+5055540004334|British semi skimmed milk||2272ml|d|
+5060088704547|Protein Flapjack COCOA COCONUT|Trek|40g|v|
+5055540014319|Large plain wraps||8ea|b|
+77730817|Granola Passion Fruit & Pistachio|Lizi’s|400g|c|
+5036589204596|Mango & Vanilla Yogurt|Yeo Valley|450g|d|
+16965515|Hot dogs|Moving Mountains|240g|r|
+5055540021591|British pork loin medallions||400g|m|p
+5055540019291|Brazil nuts|||n|
+5060034489566|Cauliflower|||v|
+5055540022451|Marscapone||250g|d|
+17258728|Twiglets|Jacob’s|24g|n|
+5060034488439|Baby aubergines||350g|v|
+5022313228945|Cold Brew|Lavazza|250ml|k|
+5050469005370|Citrus|Orchard world|5ea|v|
+5055540008707|Ready to eat plums||4ea|v|
+5055540007458|British cooked ham||125g|m|p
+5055540005164|Medjool dates|||v|
+5055540008417|Washed spinach||400g|v|
+5060584300052|Pure organic canadian maple syrup grade A amber|St Lawrence Gold|1000ml|c|
+5060034488453|Mixed chillies|||v|
+5000205047959|Gastro fish bakes|Young’s|2ea|f|
+5055540020686|Whole milk|||d|
+5060034489139|4 mixed peppers|||v|
+5055540014944|Chestnut mushrooms|||v|
+5055540030203|Skipjack tuna chunks in spring water||160g|c|
+5055540030630|Garlic baguettes||340g|b|
+5055540013787|Mozzarella||150g|d|
+5060034483274|Grana Padano|||d|
+5055540005171|Dates|||v|
+0207962006341|Cod lions||2ea|f|
+5055540016788|Black seedless grapes|||v|
+5055540026510|Dried parsley|||c|
+5055540026466|Dried basil|||s|
+5055540019284|Dried goji berries|||v|
+5060081113025|Jude’s vanilla clotted cream ice cream|Jude’s|100ml|z|
+5055540030340|Coconut milk|||w|
+5060678710026|Isn’t Chicken Plant-based Tikka Pieces|This|140g|m|
+5055540030173|Cannelli beans||255g|c|
+5024255000962|Kefir vanilla|The Collective|450g|d|
+5060034482901|Parma ham prosciutto di Parma||120g|m|p
+5055540023618|Organic free range eggs|||d|
+2089234002255|British chicken legs|||m|m
+5055540095790|Garden salad|||v|
+5055540097268|Organic large free range eggs|||d|
+5055540053158|Strong wholemeal bread flour||1500g|c|
+2089246004636|Chicken thighs|||m|m
+5055540049878|Red onions||1000g|v|
+5055540028491|British chicken mini breast fillets|||m|m
+5055540074504|Parsnips|||v|
+2089235003534|Chicken thigh fillets|||m|m
+5055540099460|Pepperoni pizza|||r|p
+5055540097909|British ruby vine ripened tomatoes|||v|
+5055540098586|Organic eggs|||d|
+5055540082622|Iced cake|||b|
+5055540064161|Garlic & herb chicken Kiev|||m|m
+5055540095820|Baby leaf & rocket salad|||v|
+2089223510266|Chicken|||m|m
+2089223610720|British chicken|||m|m
+2089240003925|Pork fillet|||m|p
+5060034482970|British chicken thighs|||m|m
+5055540095387|Cheddar cheese|||d|
+5055540091006|Organic baby potatoes|||v|
+5055540098722|Flapjack slices|||n|
+5055540099453|Pizza|||r|
+5055540096148|Small extra lean steak|||m|m
+0060034482727|British turkey thigh mince|||m|m
+5055540095806|Classic salad|||v|
+5055540059150|Soft white rolls|||b|
+5070004053611|Cookies and cream cake|||b|
+5055540055695|Beef sirloin steak|||m|m
+5055540705491|Truffles|||n|
+5055540055688|Beef rump steak|||m|m
+0505469005158|Ripe & ready Conference pears|||v|
+5055540095394|Grated Cheddar cheese|||d|
+2096925012790|Organic beef rump steak|||m|m
+5055540058597|Organic semi-skimmed milk|||d|
+5055540026763|Strawberries||600g|v|
+5055540073118|Basmati rice (dry)|||c|
+5055540067766|Scotch pancakes|||b|
+2089223511096|Chicken fillet|||m|m
+2096923004698|British pork back|||m|p
+5055540007243|Italian macaroni (dry)|||c|
+5055540094861|Three mixed peppers|||v|
+5055540084923|Bacon flavour rice and maze snacks|||m|
+5055540086767|Lamb mince|||m|m
+5055540050515|Mixed dried fruit|||c|
+2085542013747|Beef rolled brisket slow roasting joint|||m|m
+2089235003992|Chicken thighs skinless boneless|||m|m
+5055540059013|Frozen chopped red chilli|||z|
+2096924015259|Organic beef sirloin steak|||m|m
+5055540039404|Onion & garlic dip|||r|
+5060034482949|Chicken breast||1000g|m|m
+5055540072159|Mild Cheddar|||d|
+5055540070179|Diced lamb leg|||m|m
+2085542015000|Beef rolled brisket|||m|m
+5055540092898|White toastie bread|||b|
+5060034489467|Red potatoes|||v|
+5055540059037|Frozen coriander|||z|
+5055540060095|Free range British chicken breast mini fillets|||m|m
+5060115721790|Raw white potato|||v|
+5055540059167|Hot dog rolls|||b|
+2096925012325|Steak|||m|m
+5055540016900|Fairtrade bananas|||v|
+5055540739649|Coated fudge|||n|
+2089245107963|Free range British chicken breast fillet|||m|m
+5055540064178|Breaded chicken nuggets|||z|m
+5060034482710|Turkey breast steaks|||m|m
+2089235004029|Chicken fillet thighs|||m|m
+5055540022833|Shallots|||v|
+2085542013846|Beef rolled brisket joint|||m|m
+5055540007557|British wafer thin cooked ham no added water|||k|p
+5055540073101|Penne pasta|||c|
+5055540064604|Raw king prawns (frozen)|||z|
+5055540082318|Garlic & herb chicken grills|||m|m
+5065015012313|Mini Sweet Beetroot Protein Crackers|Foodhak|25g|d|
+5065015012856|Mini Ashawagandha Choco chip cookies|Foodhak|50g|d|
+5065015012870|Pumpkin Spiced Granola|Foodhak|300g|c|
+5060034487838|Conference pears|||v|
+5055540057859|Pitted green and black olives|||c|
+5055540705125|Salted caramel chocolate|||n|
+1085854000504|Chicken flame-grilled breast pieces|||m|m
+5055540050621|Chopped dates|||v|
+5055540054384|Small ripe & ready avocado|||v|
+02627281|Plain Bagels|Sola|30g|b|
+5055540016719|Pork chops|||m|p
+5055540062044|Ripe&ready peaches|||v|
+5055540059006|Frozen chopped ginger|||z|
+0055540000411|Banana|||v|
+5055540024813|Organic pear|||v|
+5055540062068|Plums|||v|
+5055540026244|Lamb chops|||m|m
+2089235003978|Chicken thigh|||m|m
+5055540040998|Raw king prawns||165g|f|
+5055540026220|Lamb leg steaks|||m|m
+5055540019260|Cranberries|||c|
+5055540065205|Apple juice|||k|
+5055540080581|British chicken livers|||m|m
+5052319993776|Bacon smoked back rashers thick cut|||m|p
+0065015012016|Sweet Chilli Beetroot Protein Crackers|Foodhak|100g|d|
+0065105012948|Sweet Beetroot Protein Crackers|Foodhak|100g|d|
+0065015012108|Rosemary Garlic Protein Crackers|Foodhak|100g|d|
+5055540058580|Organic whole milk|||d|
+5055540085876|Thai style chicken kebabs|||m|m
+5055540062037|Ripe and ready white flesh nectarines|||v|
+5055540084718|Smoked bacon lardons|||m|p
+5055540084732|Unsmoked rindless bacon lardons|||m|p
+5055540082301|BBQ chicken grills|||m|m
+5055540019543|Ground cumin|||s|
+5055540053134|British self raising flour|||c|
+5055540072128|Medium Cheddar|||d|
+2085543017461|Beef roasting joint|||m|m
+5055540074610|Mangetout|||v|
+2089235003664|Free range British chicken thighs|||m|m
+5055540060989|Fajita vegetable mix|||c|
+5055540072357|Parma ham|||m|p
+5055540071695|King Edward potatoes||2000g|v|
+5055540038131|Organic Pink Lady apple|||v|
+5055540050539|Ground almonds|||c|
+2092417506037|British while chicken|||m|m
+2096937106593|British whole chicken|||m|m
+2096939213367|Chicken breast fillets|||m|m
+5055540080253|Baby leaf salad|||v|
+5055540044712|Diced white onions|||v|
+5055540058610|Double cream|||d|
+5055540059464|Cooked & peeled prawns|||f|
+5055540060934|Chicken breast stir fry|||v|m
+2096923004889|British pork rib rack|||m|p
+5055540004662|Diced beef|||m|m
+2089223410368|Organic British chicken breast fillets|||m|m
+5055540058986|Ripe and ready mangos|||v|
+5055540059785|Whole British chicken roast in the bag garlic & herb|||m|m
+2079692006629|Beef fillet steak|||m|m
+2096927013603|Organic beef ribeye steak|||m|m
+5055540007168|Garlic & coriander naan|||b|
+5055540055817|Beef ribeye steak|||m|m
+2089246207211|4 free range chicken thighs|||m|m
+2096938815661|Organic British while chicken|||m|m
+2096927013290|Organic beef ribeye steaks|||m|m
+5055540014128|British lamb mince 10% fat|||m|m
+6920111021432|Pickled radish half slices|||v|
+5055540055664|2 salmon fillets|||f|
+5055540072142|Reduced fat Cheddar cheese (lighter mature Cheddar)|||d|
+2089276608132|Skin on & boneless sea bass fillets|||f|
+5055540070780|Haddock fillets|||f|
+2000000151203|Caesar Dressing|Mary Berry’s|235ml|s|
+5055540016474|Romano pepper|||v|
+5055540023991|Baby spinach|||v|
+5060034486855|Carrots||1000g|v|
+5055540050485|Pitted dates|||v|
+5055540002392|Beef steak mince|||m|m
+5055540059143|Large soft white baps|||b|
+5055540001982|Cherries|||v|
+5055540055824|Extra lean beef steak mince 3% fat|||m|m
+5055540028859|Frozen strawberries|||z|
+5055540070797|Smoked basa grilled|||f|
+5055540008189|Baby potatoes|||v|
+5055540053226|Salmon fillet|||f|
+5055540029948|Sliced mixed peppers||750g|v|
+2079622034418|Whole leg of lamb|||m|m
+2089225306881|Organic chicken thigh fillet|||m|m
+2089223609380|Organic chicken breast fillets|||m|m
+2096926016261|Organic beef fillet steak|||m|m
+5055540039879|Beef quarter pounder|||m|m
+5055540060996|Stir fry vegetable mix||650g|v|
+5055540055954|British pork loin steaks|||m|p
+5055540028873|Frozen pineapple|||z|
+5055540059433|Grated mature Cheddar cheese|||d|
+5055540007564|Smoked ham|||m|p
+5055540061009|Butternut squash chunks||500g|z|
+5055540029740|Leaf spinach||900g|v|
+5055540029931|Pea, sweetcorn, broccoli and spinach|||v|
+5055540008936|Spanish cooking chorizo|||m|p
+5055540054445|White, black & red quinoa||300g|c|
+5055540050836|Soft scoop vanilla icecream|||z|
+5055540054469|Diced sweet potato||350g|v|
+5055540038964|Hash browns||800g|z|
+5055540041513|Mini pizza flavoured breadsticks|||r|
+5055540735115|Rainbow candies|||o|
+5055540029733|Cauliflower rice|||c|
+5055540730080|Salted caramel fudge|||n|
+5055540059426|Sliced mature Cheddar|||d|
+5060678710514|Isn’t Pork Cocktail Sausages|This|90g|m|
+5055540059259|Butternut squash noodles|||w|
+5055540050782|Breadsticks||100g|n|
+5055540732541|Fudge sunday|||n|
+5055540022482|Pecorino Romano||170g|d|
+5055540026237|British lamb rump steak|||m|m
+5000168023144|Fruit and fibre|Go Ahead|5ea|v|
+5060678710255|Isn’t Pork Meatballs|This|254g|m|
+00001719|Spiced Chai Latte|Drink Me Chai|600g|k|
+5055540001388|Smoked streaky bacon|||m|p
+5073203001186|Fruit & Nut bar, fibre packed, dark chocolate and sea salt|Eat Natural|135g|n|
+5073203000080|Maple syrup pecans & peanuts bar|Eat Natural|135g|n|
+5055540705309|Iron brew||150g|k|
+5055540727530|Cookie dough rock||40g|n|
+5055540022567|Vegetarian Italian hard cheese||200g|d|
+5060524150020|Jalfrezi curry sauce|Bay’s Kitchen|260g|s|
+7622210993151|Bournville giant buttons|Cadbury|110g|n|
+5424127109036|2 Fish Chargrills lemon & thyme|Birds Eye|2ea|f|p
+5000328514376|Snaps|Smiths|104g|n|
+5032674000128|British mackerel fillets|||f|
+5055540030326|Lime juice||250ml|s|
+5055540028583|Self raising flour|||c|
+5055540022925|Cheese topped rolls|||b|
+5055540028811|Rum & raisin dairy ice cream|||z|a
+00361576|Caramel cream eclairs|||b|
+5055540032566|Carbonated natural mineral water|||k|

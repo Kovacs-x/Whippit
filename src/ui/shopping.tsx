@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeftRight, Check, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Info, ListChecks, Pencil, Plus, Printer, Repeat, Search, Share2, ShoppingBasket, Snowflake, Store, Trash2 } from 'lucide-react'
+import { Amphora, ArrowLeftRight, Beef, Carrot, Check, ChevronDown, ChevronLeft, ChevronRight, Cookie, Croissant, CupSoda, ExternalLink, Fish, Info, ListChecks, Milk, Pencil, Pizza, Plus, Printer, Repeat, Search, Share2, ShoppingBasket, Snowflake, Soup, Store, Trash2, Wheat, type LucideIcon } from 'lucide-react'
 import type { Aisle, Ingredient, Pack } from '../lib/types.ts'
 import { amountOf, money, title, weight } from '../lib/format.ts'
 import { CHECK } from '../lib/method.ts'
@@ -23,8 +23,10 @@ const plural = (w: string) => (/(x|ch)$/.test(w) ? `${w}es` : w === 'loaf' ? 'lo
 export function packText(c: PackChoice): string {
   return c.packs.map(({ pack, count }) => (pack.label === 'loose' || pack.label === 'each' ? String(count * pack.size) : sayPack(pack, count))).filter(Boolean).join(' and ')
 }
-function sayPack(pack: Pack, count = 1): string {
+function sayPack(pack: Pack & { product?: string }, count = 1): string {
   if (pack.size >= ANY_SIZE) return ''
+  // The exact product's name already says its size.
+  if (pack.product && pack.label === pack.product) return count > 1 ? `${count} of these` : ''
   const of = pack.label.match(/^(\d+) pack$/)
   if (of) return count > 1 ? `${count} packs of ${of[1]}` : `pack of ${of[1]}`
   if (/^\d/.test(pack.label)) return count > 1 ? `${count} × ${pack.label}` : pack.label
@@ -36,6 +38,8 @@ const ON_SHELF: Record<string, string> = {
   'chicken-thigh-bone': 'bone-in chicken thighs', 'lamb-shoulder': 'lamb shoulder', 'puff-pastry': 'ready-rolled puff pastry', shortcrust: 'ready-rolled shortcrust pastry', anchovy: 'anchovies', 'squash': 'butternut squash', lettuce: 'little gem lettuce',
 }
 export const itemName = (i: Ingredient, halal: boolean) => { const n = ON_SHELF[i.id] ?? i.many; return title(halal && isMeat(i) && !/halal/.test(n) ? `halal ${n}` : n) }
+/** The exact product if you've picked one, otherwise what to look for. */
+const rowName = (x: ListItem, halal: boolean) => { const p = x.choice?.packs[0].pack.product; return p ? title(p) : itemName(x.ing, halal) }
 const sourceText = (p: Pick<ShopPack, 'source' | 'at'>) => (p.source === 'you' ? `Your price${p.at ? `, ${longDate(p.at)}` : ''}` : p.source === 'live' ? `Checked ${p.at ? longDate(p.at) : 'online'}` : 'Our estimate')
 const needText = (i: Ingredient, qty: number) => { const a = amountOf(i, qty, i.unit === 'ea' ? 'ea' : i.unit, prefs().units); return i.unit === 'ea' && !i.packs.length ? '' : a.amount }
 
@@ -46,7 +50,7 @@ function Row({ x, onOpen, onTick }: { x: ListItem; onOpen: () => void; onTick: (
     <li className={cx('buy', x.tick && 'done')}>
       <button type="button" className="tick-btn" role="checkbox" aria-checked={!!x.tick} aria-label={`${x.ing.many}: ${x.tick ? 'bought' : 'not bought yet'}`} onClick={onTick}><span className="tick" aria-hidden>{x.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
       <button type="button" className="buy-body" onClick={onOpen}>
-        <span className="grow"><b>{x.choice?.packs[0].pack.product ? title(x.choice.packs[0].pack.product) : itemName(x.ing, p.halal.on)}</b><span className="soft small-text block">{[x.short ? `${needText(x.ing, x.short)} more` : x.choice && packText(x.choice), days.length < 5 ? days.map((d) => DAYS_SHORT[d]).join(', ') : 'most nights'].filter(Boolean).join(' · ')}</span></span>
+        <span className="grow"><b>{rowName(x, p.halal.on)}</b><span className="soft small-text block">{[x.short ? `${needText(x.ing, x.short)} more` : x.choice && packText(x.choice), days.length < 5 ? days.map((d) => DAYS_SHORT[d]).join(', ') : 'most nights'].filter(Boolean).join(' · ')}</span></span>
         {x.cost > 0 ? <Price n={x.cost} className={x.choice?.packs[0].pack.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft small-text">No price</span>}
       </button>
     </li>
@@ -106,6 +110,9 @@ function AddSheet({ week, shop, edit, onClose }: { week: WeekId; shop: ShopId; e
 const fullName = (i: ShopItem) => `${i.name}${sizeText(i) ? ` ${sizeText(i)}` : ''}`
 export const ItemFlags = ({ i }: { i: ShopItem }) => i.halal ? <span className="tag good">Halal</span> : i.avoid ? <span className="tag bad">{i.avoid === 'pork' ? 'Pork or gelatine' : 'Has alcohol'}</span> : i.meat && prefs().halal.on ? <span className="tag">Check it’s halal</span> : null
 
+/** Where each of our aisles is likely to be in a shop's own list. */
+const NEAR: Partial<Record<Ingredient['aisle'], string>> = { veg: 'v', meat: 'm', fish: 'f', dairy: 'd', chilled: 'rdc', bakery: 'b', tins: 'c', dry: 'cw', world: 'wsc', sauces: 'scw', spices: 's', baking: 'cn', frozen: 'z' }
+
 /** Picks the exact product a household buys for an ingredient. */
 function ProductSheet({ ing, shop, onClose }: { ing: Ingredient; shop: ShopId; onClose: () => void }) {
   const { items, loading, bad } = useItems(shop)
@@ -115,7 +122,8 @@ function ProductSheet({ ing, shop, onClose }: { ing: Ingredient; shop: ShopId; o
   const [size, setSize] = useState('')
   const p = prefs()
   const found = useDeferredValue(q)
-  const hits = useMemo(() => (found.trim() ? searchItems(items, found, { halal: p.halal.on, most: 60 }) : []), [items, found, p.halal.on])
+  const near = NEAR[ing.aisle]
+  const hits = useMemo(() => (found.trim() ? searchItems(items, found, { halal: p.halal.on, near, most: 60 }) : []), [items, found, near, p.halal.on])
   const unit = ing.unit === 'ea' ? 'ea' : ing.unit
   const choose = (i: ShopItem) => { setPick(i); setSize(i.size && (i.unit === unit || (unit === 'g' && i.unit === 'ml') || (unit === 'ml' && i.unit === 'g')) ? String(i.size) : unit === 'ea' && i.size && i.unit === 'g' && ing.each ? String(Math.max(1, Math.round(i.size / ing.each))) : '') }
   const save = () => {
@@ -168,7 +176,7 @@ function ItemSheet({ x, week, onClose }: { x: ListItem; week: WeekId; onClose: (
         <ul className="offers">
           {x.options.map((o) => { const s = o.choice.packs[0].pack; const here = o.shop === x.shop; return (
             <li key={o.shop} className={cx(here && 'here')}>
-              <button type="button" className="offer" disabled={!pinned} aria-pressed={here} onClick={() => { const undo = buyFrom(week, i.id, o.shop); toast(`Moved to ${shopBy[o.shop].name}`, undo) }}><span className="radio" aria-hidden /><span className="grow"><ShopName shop={o.shop} /><span className="soft small-text block">{[s.product ?? packText(o.choice), sourceText(s)].filter(Boolean).join(' · ')}</span></span>{o.choice.cost > 0 ? <Price n={o.choice.cost} className={s.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft">No price</span>}</button>
+              <button type="button" className="offer" disabled={!pinned} aria-pressed={here} onClick={() => { const undo = buyFrom(week, i.id, o.shop); toast(`Moved to ${shopBy[o.shop].name}`, undo) }}><span className="radio" aria-hidden /><span className="grow"><ShopName shop={o.shop} /><span className="soft small-text block">{[s.product, packText(o.choice), sourceText(s)].filter(Boolean).join(' · ')}</span></span>{o.choice.cost > 0 ? <Price n={o.choice.cost} className={s.source === 'estimate' ? 'guess' : undefined} /> : <span className="soft">No price</span>}</button>
               <IconButton icon={Pencil} size={18} label={`Correct the price at ${shopBy[o.shop].name}`} onClick={() => setFix(fix === o.shop ? null : o.shop)} />
               {fix === o.shop && <FixPrice ing={i} shop={o.shop} onDone={() => setFix(null)} />}
             </li>
@@ -231,7 +239,7 @@ export function listText(list: List, week: WeekId): string {
   const out: string[] = [`Shopping for ${weekRange(week)}`]
   for (const s of list.shops) {
     out.push('', shopBy[s.shop].name.toUpperCase())
-    for (const x of list.items) if (x.shop === s.shop && x.status === 'buy' && !x.tick) out.push(`- ${itemName(x.ing, p.halal.on)}${x.choice && packText(x.choice) ? `, ${packText(x.choice)}` : ''}`)
+    for (const x of list.items) if (x.shop === s.shop && x.status === 'buy' && !x.tick) out.push(`- ${rowName(x, p.halal.on)}${x.choice && packText(x.choice) ? `, ${packText(x.choice)}` : ''}`)
     for (const e of list.extras) if (e.shop === s.shop && !e.tick) out.push(`- ${e.name}`)
   }
   return out.join('\n')
@@ -306,27 +314,35 @@ const both = (a: () => void, b: () => void) => () => { b(); a() }
 const weightOrCount = (i: Ingredient, q: number) => (i.unit === 'ea' ? `${Math.round(q)} ${q > 1 ? i.many : i.one}` : weight(q, i.unit, prefs().units))
 
 /** Everything a shop sells, to search or browse. */
+const AISLE_ICONS: Record<string, LucideIcon> = { v: Carrot, m: Beef, f: Fish, d: Milk, b: Croissant, c: Wheat, w: Soup, s: Amphora, z: Snowflake, r: Pizza, n: Cookie, k: CupSoda, o: ShoppingBasket }
+
+/** Everything we know a shop sells, by aisle or by searching. */
 export function ShopPage({ shop }: { shop: ShopId }) {
   const s = shopBy[shop] ?? shopBy.tesco
   const { items, loading, bad } = useItems(s.id)
   const [q, setQ] = useKept(`shop-q:${s.id}`, '')
   const [aisle, setAisle] = useKept<string>(`shop-a:${s.id}`, '')
-  const [only, setOnly] = useKept('halal-only', false)
+  const [only, setOnly] = useKept(`shop-h:${s.id}`, false)
   const [most, setMost] = useState(60)
   const p = prefs()
   const found = useDeferredValue(q)
-  const hits = useMemo(() => searchItems(items, found, { aisle: aisle || undefined, halal: p.halal.on, halalOnly: only, most: 4000 }), [items, found, aisle, only, p.halal.on])
+  const hits = useMemo(() => searchItems(items, found, { aisle: aisle || undefined, halal: p.halal.on, halalOnly: only, most: 1e6 }), [items, found, aisle, only, p.halal.on])
+  const counts = useMemo(() => { const n: Record<string, number> = {}; for (const i of items) if (!(p.halal.on && i.avoid)) n[i.aisle] = (n[i.aisle] ?? 0) + 1; return n }, [items, p.halal.on])
+  const browsing = !found.trim() && !aisle && !only
   const week = thisWeek()
+  const pick = (id: string) => { setAisle(id); setMost(60); scrollTo({ top: 0 }) }
   return (
     <div>
-      <PageHead title={s.name} sub={items.length ? `${hits.length.toLocaleString('en-GB')} products` : 'What they sell'} up="/shopping" />
+      <PageHead title={s.name} sub={items.length ? `${hits.length.toLocaleString('en-GB')} ${hits.length === 1 ? 'product' : 'products'}` : 'What they sell'} up="/shopping" />
       <main id="main" className="stack">
         <div className="search big"><Search size={20} aria-hidden /><input type="search" aria-label={`Search ${s.name}`} placeholder={`Search ${s.name}`} value={q} onChange={(e) => { setQ(e.target.value); setMost(60) }} /></div>
-        <div className="chips scroll" role="group" aria-label="Aisle">{p.halal.on && <Chip on={only} onClick={() => setOnly(!only)}>Labelled halal</Chip>}{Object.entries(ITEM_AISLES).map(([id, name]) => <Chip key={id} on={aisle === id} onClick={() => { setAisle(aisle === id ? '' : id); setMost(60) }}>{name}</Chip>)}</div>
+        <div className="chips scroll" role="group" aria-label="Show">{p.halal.on && <Chip on={only} onClick={() => { setOnly(!only); setMost(60) }}>Labelled halal</Chip>}{Object.entries(ITEM_AISLES).filter(([id]) => (browsing ? false : counts[id] || aisle === id)).map(([id, name]) => <Chip key={id} on={aisle === id} onClick={() => pick(aisle === id ? '' : id)}>{name}</Chip>)}</div>
         {loading && <p className="soft center" role="status">Fetching the list…</p>}
         {bad && <p className="warn">We couldn’t fetch the list. Check you’re online and try again.</p>}
-        <ul className="products card">{hits.slice(0, most).map((i) => <li key={i.code}><div className="product"><span className="grow"><b>{i.name}</b><span className="soft small-text block">{[i.brand, sizeText(i)].filter(Boolean).join(' · ')}</span><ItemFlags i={i} /></span><IconButton icon={Plus} label={`Add ${i.name} to the list`} onClick={() => { const undo = addExtra({ name: fullName(i), shop: s.id, week, code: i.code }); toast(`${i.name} added`, undo) }} /></div></li>)}</ul>
-        {hits.length > most && <Button look="quiet" wide onClick={() => setMost(most + 100)}>Show more</Button>}
+        {browsing && items.length > 0 && <ul className="tiles-aisle">{Object.entries(ITEM_AISLES).filter(([id]) => counts[id]).map(([id, name]) => { const Icon = AISLE_ICONS[id]; return <li key={id}><button type="button" onClick={() => pick(id)}><Icon size={24} strokeWidth={1.9} aria-hidden /><b>{name}</b><span className="soft small-text">{counts[id].toLocaleString('en-GB')}</span></button></li> })}</ul>}
+        {only && <p className="note">These carry a halal label or come from a halal brand. Not every {s.name} stocks them all, and labels change, so check the pack.</p>}
+        {hits.length > 0 && <section>{browsing && <h2 className="over">Popular at {s.name}</h2>}<ul className="products card">{hits.slice(0, browsing ? 20 : most).map((i) => <li key={i.code}><div className="product"><span className="grow"><b>{i.name}</b><span className="soft small-text block">{[i.brand, sizeText(i)].filter(Boolean).join(' · ')}</span><ItemFlags i={i} /></span><IconButton icon={Plus} label={`Add ${i.name} to the list`} onClick={() => { const undo = addExtra({ name: fullName(i), shop: s.id, week, code: i.code }); toast(`${i.name} added`, undo) }} /></div></li>)}</ul></section>}
+        {!browsing && hits.length > most && <Button look="quiet" wide onClick={() => setMost(most + 100)}>Show more</Button>}
         {!loading && !bad && !hits.length && <p className="soft center">Nothing matches that.</p>}
         <p className="soft small-text">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, where shoppers scan what’s on the shelves, so some things will be missing or out of date.{p.halal.on && ' Anything listing pork, gelatine or alcohol is hidden. Always check the label.'}</p>
       </main>
