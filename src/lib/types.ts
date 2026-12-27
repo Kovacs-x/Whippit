@@ -58,6 +58,8 @@ export type RecipeTag = 'family' | 'batch' | 'onepan' | 'cosy' | 'fresh' | 'trea
 
 export interface Line {
   id: string
+  /** Set when this stands in for the ingredient the recipe was written with. */
+  from?: string
   /** Amount in the ingredient's own unit, for the recipe's base servings. */
   qty: number
   /** How the recipe wrote it, so "2 tbsp" stays "2 tbsp". */

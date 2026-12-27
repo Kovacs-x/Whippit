@@ -1,0 +1,86 @@
+import type { Ingredient, Pack } from './types.ts'
+import { estimate, shopBy, sells, type HalalRules, type ShopId } from './shops.ts'
+
+export type PriceSource = 'you' | 'live' | 'estimate'
+
+export interface KnownPrice { price: number; at: string; source: PriceSource; name?: string }
+
+/** A real product somebody picked for an ingredient at one shop. */
+export interface Product { code?: string; name: string; brand?: string; size: number; price?: number; at?: string }
+
+export interface ShopPack extends Pack { source: PriceSource; at?: string; product?: string }
+
+export const priceKey = (shop: ShopId, ing: string, size: number) => `${shop}:${ing}:${size}`
+
+export interface PriceBook {
+  known: ReadonlyMap<string, KnownPrice>
+  products: ReadonlyMap<string, Product>
+  halal: HalalRules
+}
+
+/** Everything this shop sells the ingredient in, each with the best price we know. */
+export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPack[] {
+  const shop = shopBy[shopId]
+  if (!shop || !sells(shop, i, book.halal)) return []
+  const pick = book.products.get(`${shopId}:${i.id}`)
+  const packs: Pack[] = pick
+    ? [{ size: pick.size, label: pick.name, price: guessFor(i, pick.size) }]
+    : i.packs
+  return packs.map((p) => {
+    const known = book.known.get(priceKey(shopId, i.id, p.size))
+    if (known) return { ...p, price: known.price, source: known.source, at: known.at, product: pick?.name ?? known.name }
+    if (pick?.price != null) return { ...p, price: pick.price, source: 'you', at: pick.at, product: pick.name }
+    return { ...p, price: estimate(i, p, shop), source: 'estimate', product: pick?.name }
+  })
+}
+
+/** A fair guess for a pack size we have no figure for: the nearest pack's price per gram, with a small discount for bigger packs. */
+function guessFor(i: Ingredient, size: number): number {
+  const near = [...i.packs].sort((a, b) => Math.abs(Math.log(a.size / size)) - Math.abs(Math.log(b.size / size)))[0]
+  if (!near) return 0
+  return near.price * (size / near.size) ** 0.9
+}
+
+export interface PackChoice { packs: { pack: ShopPack; count: number }[]; cost: number; size: number }
+
+/** The cheapest way to get at least this much. Half a cube short of a pack is close enough. */
+export function choosePacks(packs: ShopPack[], qty: number, countable: boolean): PackChoice | null {
+  if (!packs.length) return null
+  const want = countable ? qty - 0.05 : qty * 0.93
+  const sorted = [...packs].sort((a, b) => b.size - a.size)
+  let best: { counts: number[]; cost: number; size: number } | null = null
+  const counts = sorted.map(() => 0)
+  const go = (k: number, left: number, cost: number, size: number) => {
+    if (best && cost > best.cost + 1e-9) return
+    if (left <= 1e-9) {
+      if (!best || cost < best.cost - 1e-9 || size < best.size) best = { counts: [...counts], cost, size }
+      return
+    }
+    if (k === sorted.length) return
+    const p = sorted[k]
+    const most = Math.ceil(left / p.size - 1e-9)
+    for (let n = k === sorted.length - 1 ? most : 0; n <= most; n++) {
+      counts[k] = n
+      go(k + 1, left - n * p.size, cost + n * p.price, size + n * p.size)
+    }
+    counts[k] = 0
+  }
+  go(0, Math.max(want, 0.0001), 0, 0)
+  const b = best as { counts: number[]; cost: number; size: number } | null
+  if (!b) return null
+  return { packs: sorted.map((pack, n) => ({ pack, count: b.counts[n] })).filter((x) => x.count > 0), cost: Math.round(b.cost * 100) / 100, size: b.size }
+}
+
+/** Cost of one gram, ml or piece, bought the way this household would buy it. */
+export function unitCost(i: Ingredient, qty: number, shops: ShopId[], book: PriceBook): number | null {
+  let best: number | null = null
+  for (const s of shops) {
+    const packs = packsAt(i, s, book)
+    if (!packs.length) continue
+    // Judge by the pack you'd really pick up, not a bulk bag for one spoonful.
+    const sensible = packs.filter((p) => p.size <= qty * 4)
+    const use = sensible.length ? sensible : [packs.reduce((a, b) => (b.size < a.size ? b : a))]
+    for (const p of use) { const u = p.price / p.size; if (best === null || u < best) best = u }
+  }
+  return best
+}
