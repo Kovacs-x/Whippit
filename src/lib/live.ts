@@ -104,7 +104,7 @@ const stillOn = (f: Found, now: number) => (f.until ? f.until >= isoDay(new Date
 /** What it costs with the loyalty cards this household has. */
 export function dealOf(f: Found, cards: ShopId[], now = Date.now()): Deal {
   const mine = cards.includes(f.shop), on = stillOn(f, now)
-  const less = on && !!f.offer && f.offer < f.price, multi = on && f.multi && f.multi.price < f.multi.n * f.price ? f.multi : undefined
+  const less = on && !!f.offer && f.offer < f.price, multi = on && f.multi && f.size !== PER_KG && f.multi.price < f.multi.n * f.price ? f.multi : undefined
   return {
     id: seenId(f), name: f.name, price: less && mine ? f.offer! : f.price, at: f.at,
     ...(less ? (mine ? { full: f.price } : { offer: f.offer }) : {}), ...(multi ? { multi } : {}), ...((less || multi) && f.until ? { until: f.until } : {}),

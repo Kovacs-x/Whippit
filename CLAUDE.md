@@ -7,7 +7,7 @@ A dinner planner for one household. The README covers running, hosting and the r
 - **Halal comes first.** Halal is on by default. No built-in dinner has pork, gelatine or alcohol, and the tests enforce it. Prawns are the only shellfish, and setup asks about them. Meat is only bought at shops the household has marked for halal, which starts as the butcher. Stock, vinegar, sauces and similar carry a “check the label” note (`CHECK` in `src/lib/method.ts`).
 - **Variety is the point.** Weekly limits for each main ingredient, no repeats for four weeks, and a spread of cuisines. Beef is limited to one a week unless the household changes it.
 - **Several shops at once.** An extra stop has to save real money (`pickShops`). The butcher doesn’t count towards the limit.
-- **Whole packs.** Totals count what you’d really pay. Leftovers that keep come off next week’s list.
+- **Whole packs.** Totals count what you’d really pay, multi-buys included. Leftovers that keep come off next week’s list.
 - **Nothing costs money.** Free hosting, open data, and a price service held to its free allowance. Never read prices off the shops’ own websites, because their terms don’t allow it.
 - **Prices say where they came from:** your correction, then a checked price, then an estimate in grey.
 - **Loyalty prices wear their card’s badge.** They count only when the household has the card and the offer lasts until that week’s shop, and the item always says what it costs without. Asda Rewards and M&S Sparks pay back later, so they have no badge. The badges in `src/ui/badges.tsx` are our own drawings. Don’t copy the shops’ files in.

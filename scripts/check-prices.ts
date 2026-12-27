@@ -9,7 +9,7 @@ const KEY = 'not-a-real-key'
 let bad = 0
 const ok = (what: string, yes: boolean, more: unknown = '') => { console.log(`${yes ? 'ok  ' : 'FAIL'} ${what}`, yes ? '' : JSON.stringify(more).slice(0, 400)); if (!yes) bad++ }
 
-interface Found { shop: string; name: string; price: number; offer?: number; until?: string; day?: true }
+interface Found { shop: string; name: string; price: number; size?: string; offer?: number; multi?: { n: number; price: number; card?: true }; until?: string; day?: true }
 interface News { on: boolean; left: number; of: number; why?: string; prices: [string, number, Found[]][] }
 /** What the pretend service has left, and anything it should do wrong. */
 interface Pretend { credits: number; listings: number; wrong?: (q: string) => [number, unknown] | null; daily?: () => [number, unknown] }
@@ -113,13 +113,17 @@ async function trouble() {
 }
 
 async function daily() {
-  const rows = [staple('sainsburys', '1', 'Sainsbury’s Onions 1kg', 0.95, { loyaltyPrice: 0.8, promotionStartsAt: today.slice(0, 10), promotionEndsAt: '2099-01-01' }), staple('sainsburys', '1', 'Sainsbury’s Onions 1kg', 2), staple('aldi', '2', 'Onions 1kg', 0.9, { inStock: false }), staple('tesco', '3', 'Tesco Onions 1kg', 1)]
+  const rows = [staple('sainsburys', '1', 'Sainsbury’s Onions 1kg', 0.95, { loyaltyPrice: 0.8, promotionStartsAt: today.slice(0, 10), promotionEndsAt: '2099-01-01' }), staple('sainsburys', '1', 'Sainsbury’s Onions 1kg', 2), staple('aldi', '2', 'Onions 1kg', 0.9, { inStock: false }), staple('tesco', '3', 'Tesco Onions 1kg', 1),
+    staple('tesco', '4', 'Cravendale Milk 2L', 2.65, { multibuyQuantity: 2, multibuyPrice: 4, promotionText: 'Any 2 for £4 Clubcard Price', promotionEndsAt: '2099-01-01' }), staple('sainsburys', '5', 'Sainsbury’s Onions Loose', 0.95, { packSize: null, unitPrice: { value: 0.95, measure: 'kg' } })]
   const s = await start(8806, { credits: 0, listings: 0, daily: () => [200, rows] }, { PRICE_KEY: '' })
   try {
     ok('works with no key', !(await s.news()).on)
     const a = await s.daily()
-    ok('reads the daily list', a.list.found?.length === 2 && a.list.found.every((f) => f.day), a)
+    ok('reads the daily list', a.list.found?.length === 4 && a.list.found.every((f) => f.day), a)
     ok('with its loyalty prices and when they end', a.list.found?.[0].price === 0.95 && a.list.found[0].offer === 0.8 && a.list.found[0].until === '2099-01-01', a.list.found?.[0])
+    const milk = a.list.found?.find((f) => f.name.includes('Milk')), loose = a.list.found?.find((f) => f.name.includes('Loose'))
+    ok('with multi-buys, and which card they need', milk?.multi?.n === 2 && milk.multi.price === 4 && milk.multi.card === true && milk.until === '2099-01-01', milk)
+    ok('and prices by the kilo', loose?.size === 'per kg', loose)
     await Promise.all([s.daily(), s.daily()])
     ok('once for everybody', s.dailies() === 1, s.dailies())
   } finally { s.stop() }

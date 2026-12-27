@@ -26,7 +26,7 @@ The files also work on any plain web host, without sharing, live prices or readi
 
 ## Prices
 
-Real prices for about 20 everyday things, such as milk, eggs, onions and rice, arrive each morning from Tesco, Sainsbury’s, Asda and Aldi, loyalty prices included. That needs no setting up. They show on the shopping list and on each shop’s own page. Everything else is an estimate, shown in grey. Correct one and the app remembers it.
+Real prices for about 20 everyday things, such as milk, eggs, onions and rice, arrive each morning from Tesco, Sainsbury’s, Asda and Aldi, loyalty prices included. That needs no setting up. They show on the shopping list and on each shop’s own page, and multi-buys count when you need that many. Everything else is an estimate, shown in grey. Correct one and the app remembers it.
 
 To look up most of the rest, at Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Waitrose and Ocado:
 

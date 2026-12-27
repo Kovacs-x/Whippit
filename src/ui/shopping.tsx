@@ -75,7 +75,7 @@ function ExtraRow({ e, week, shop, say, onEdit }: { e: Added; week: WeekId; shop
   return (
     <li className={cx('buy', e.tick && 'done')}>
       <button type="button" className="tick-btn" role="checkbox" aria-checked={!!e.tick} aria-label={`${e.name}: ${e.tick ? 'bought' : 'not bought yet'}`} onClick={(ev) => { keepPlace(ev); tickExtra(week, e, shop) }}><span className="tick" aria-hidden>{e.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
-      <button type="button" className="buy-body" onClick={onEdit}><span className="grow"><b>{e.name}</b><span className="soft small-text block">{say && <span className="at-shop"><Dot shop={shop} />{shopBy[shop].name} · </span>}{[e.note, e.every ? 'every week' : 'you added this', e.checked && `checked ${nearDate(e.checked)}`].filter(Boolean).join(' · ')}</span></span>{e.price ? <ShopPrice n={e.price} shop={shop} card={e.card} /> : <span className="soft small-text">No price</span>}</button>
+      <button type="button" className="buy-body" onClick={onEdit}><span className="grow"><b>{e.name}</b><span className="soft small-text block">{say && <span className="at-shop"><Dot shop={shop} />{shopBy[shop].name} · </span>}{[e.note, e.kilo && 'price for a kilo', e.every ? 'every week' : 'you added this', e.checked && `checked ${nearDate(e.checked)}`].filter(Boolean).join(' · ')}</span></span>{e.price ? <ShopPrice n={e.price} shop={shop} card={e.card} /> : <span className="soft small-text">No price</span>}</button>
     </li>
   )
 }
@@ -127,7 +127,7 @@ function AddSheet({ week, shop, edit, onClose }: { week: WeekId; shop: ShopId; e
       <div className="field"><label htmlFor="x-name">What do you need?</label><input id="x-name" value={name} autoComplete="off" placeholder="Washing-up liquid, milk, bananas…" maxLength={90} onChange={(e) => { setName(e.target.value); forget() }} onKeyDown={(e) => { if (e.key === 'Enter') save() }} /></div>
       {hits.length > 0 && <ul className="products" aria-label={`Sold at ${shopBy[at].name}`}>{hits.map((i) => <li key={i.code}><button type="button" onClick={() => choose(i)}><ProductText i={i} shop={at} /></button></li>)}</ul>}
       <div className="row"><div className="field grow"><label htmlFor="x-price">Price, if you know it</label><div className="pound"><span aria-hidden>£</span><input id="x-price" inputMode="decimal" value={price} placeholder="0.00" onChange={(e) => setP(e.target.value.replace(/[^\d.]/g, ''))} /></div></div></div>
-      {asChecked ? <p className="soft small-text">Checked {nearDate(deal!.at)}. We’ll keep it up to date.<DealLine d={deal!} shop={at} /></p> : Number(price) > 0 && <CardToggle shop={at} on={card} onChange={setCard} />}
+      {asChecked ? <p className="soft small-text">Checked {nearDate(deal!.at)}{deal!.said === PER_KG && ', for a kilo'}. We’ll keep it up to date.<DealLine d={deal!} shop={at} /></p> : Number(price) > 0 && <CardToggle shop={at} on={card} onChange={setCard} />}
       <Toggle label="We buy this every week" on={every} onChange={setEvery} />
     </Sheet>
   )

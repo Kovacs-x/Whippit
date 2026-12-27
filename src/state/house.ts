@@ -5,6 +5,7 @@ import { fitRecipe, groupOf, isFit, type Fit } from '../lib/diet.ts'
 import { costPerHead, nutritionOf } from '../lib/nutrition.ts'
 import { buildBasket, compareTrips, needsOf, type Basket, type BasketItem, type BasketRules, type Dish, type Trip } from '../lib/basket.ts'
 import { alternatives, canCook, cheapest, plan, timeOn, type Alternative, type Candidate, type NightAsk, type Plan, type PlanRules } from '../lib/planner.ts'
+import { PER_KG } from '../lib/live.ts'
 import { canMiss, dealPrice, type KnownPrice, type PriceBook, type Product } from '../lib/prices.ts'
 import { shopBy, type ShopId } from '../lib/shops.ts'
 import { stockAt, type StockEntry, type Use } from '../lib/stock.ts'
@@ -216,8 +217,8 @@ function rulesFor(week: WeekId, any = false): BasketRules {
 }
 
 export interface ListItem extends BasketItem { ing: Ingredient; tick?: Tick; /** Bought, but the plan now needs more. */ short?: number }
-/** Something the household added. `checked` is when its price was, if nobody typed one. */
-export type Added = Extra & { id: string; tick?: Tick; checked?: string }
+/** Something the household added. If nobody typed a price, `checked` is when the one we have was read, and `kilo` means it's for a kilo. */
+export type Added = Extra & { id: string; tick?: Tick; checked?: string; kilo?: true }
 export interface List extends Omit<Basket, 'items'> {
   items: ListItem[]
   /** Bought this week, but no dinner uses it any more. */
@@ -248,7 +249,7 @@ export const listOf = memoBy(basketDeps, (week): List => {
   const extras = store.all<Extra>('extra').map(([id, e]): Added => {
       const deal = !e.price && e.seen ? deals().get(e.seen) : undefined
       const now = deal && dealPrice(deal, rules.book.day)
-      return { ...e, ...(now ? { price: now.price, ...(now.card ? { card: now.card } : {}), checked: deal.at } : {}), id, tick: ticks.get(`+${id}`) }
+      return { ...e, ...(now ? { price: now.price, ...(now.card ? { card: now.card } : {}), ...(deal.said === PER_KG ? { kilo: true as const } : {}), checked: deal.at } : {}), id, tick: ticks.get(`+${id}`) }
     })
     .filter((e) => e.every ? e.week <= week : e.week === week || (e.week < week && !store.get(`tick:${e.week}:+${e.id}`)))
   const extrasTotal = extras.reduce((t, e) => t + (e.tick?.c ?? e.price ?? 0), 0)

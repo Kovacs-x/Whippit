@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { codeId, lookAgain, mix, readFound, trim, type Deal, type Found } from '../src/lib/live.ts'
+import { codeId, dealOf, lookAgain, mix, PER_KG, readFound, trim, type Deal, type Found } from '../src/lib/live.ts'
 import { itemSize, queryFor } from '../src/lib/match.ts'
 import { cardSaves, choosePacks, needsCard, packsAt, priceKey, unsureAt, withCard, type PriceBook, type Product } from '../src/lib/prices.ts'
 import { sizeOf } from '../src/lib/size.ts'
@@ -133,6 +133,11 @@ describe('loyalty prices', () => {
     expect(withCard(packs, plain, 200, 0)).toMatchObject({ cost: 1.6 })
     expect(withCard(packs, plain, 240, 0)).toBeNull()
     expect(withCard(packs.filter((p) => !p.offer), plain, 200, 0)).toBeNull()
+  })
+  it('ignores a multi-buy on something sold by weight', () => {
+    const loose = seenAt({ name: 'Sainsbury’s Onions Loose', price: 0.95, size: PER_KG, offer: undefined, until: undefined, multi: { n: 2, price: 1.5 } })
+    expect(dealOf(loose, [], now).multi).toBeUndefined()
+    expect(dealOf({ ...loose, size: '1kg' }, [], now).multi).toEqual({ n: 2, price: 1.5 })
   })
   it('adds up what the card saves', () => {
     const c = choosePacks(packsAt(butter, 'sainsburys', book({ live: live(seenAt()), cards: ['sainsburys'] })), 400, 0)!

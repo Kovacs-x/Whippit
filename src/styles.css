@@ -604,7 +604,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
   .hero .photo, .hero .photo.blank { width: 340px; height: 340px; border-radius: 50%; padding: 26px; background: #fdfdf8; box-shadow: inset 0 0 0 1px rgb(20 36 27 / .12), inset 0 0 0 19px #fdfdf8, inset 0 0 0 20.500px rgb(20 36 27 / .1), 0 10px 28px rgb(0 0 0 / .4); }
   .hero .photo.blank { color: var(--deep); font-size: 90px; }
   .hero-tools { inset: 36px calc(var(--gut) + 18px) auto; z-index: 2; }
-  .recipe-top { grid-area: top; position: relative; padding: 84px 0 34px 34px; gap: 14px; color: var(--on-deep); } .recipe-top h1 { font-size: 46px; }
+  .recipe-top { grid-area: top; position: relative; padding: 84px 0 34px 34px; gap: 14px; color: var(--on-deep); background: var(--deep); border-radius: 28px 0 0 28px; } .recipe-top h1 { font-size: 46px; }
   .recipe-top .kicker { color: var(--lime); } .recipe-top .lede, .recipe-top .stats li > span:last-child { color: var(--on-deep-soft); }
   .recipe-top .stats { border-color: rgb(255 255 255 / .17); } .recipe-top .heat { color: #ff9b80; }
   .recipe-top .btn.quiet { background: none; color: var(--on-deep); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .38); }
