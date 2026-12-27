@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-01",
   // Builds the app first, so "npx wrangler deploy" is all the hosting needs to run.
   "build": { "command": "npm run build", "watch_dir": "worker" },
+  // Keeps settings added on Cloudflare's website, such as the price key, when the app updates.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "none",
