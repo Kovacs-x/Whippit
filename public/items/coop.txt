@@ -49,7 +49,6 @@
 5000129298024|Chicken and vegetables soup|||c|m
 5000129341874|White sourdough bloomer with green and Kalamata olives|||b|
 5000128708425|Crunchy veg burgers|GRO|280g|m|
-5000128631822|195 k’s kitchena medium gg noodles v saturates 628||250g|w|
 5000129348088|Cheddar||400g|d|
 5000128794275|Milk chocolate chunk cookies||215g|n|
 5000128756327|2 white baguettes||300g|b|
@@ -128,7 +127,6 @@
 5000129362169|Bakery Greek style folded flatbread|||b|
 5000129389722|Pumpkin sunflower and oat sourdough loaf|||b|
 5000128884549|Smooth peanut butter||340g|c|
-5000129362695|Gluten free ve 00 vibrant & aromatic|||c|
 5000128279840|6 salad tomatoes|||v|
 5000129362824|Creamy chunky vegetable soup|||c|
 5000129361858|Digestive||400g|n|
@@ -179,7 +177,6 @@
 5000128629157|Luxury lasagne al forno||400g|r|a
 5902160702051|Sliced chorizo||520g|m|p
 5000129362459|West country Cheddar & spring onion crisps|Irresistible||n|
-5000129378337|Limited edition 00 Mexican style burrito tortilla|||n|
 5000128592338|Ginger nut|||n|
 5000128591393|Tuna chunks||145g|c|
 5000129343267|Quick cook basmati rice|||c|
@@ -341,14 +338,12 @@
 8001120698353|Riccioli di mais|||o|
 5000129355758|Whipped feta and mint dip|||r|
 5000129398502|Tex mex style chicken||286g|b|m
-5000128792509|Tilda egy frick rice cele pypical values per||140g|f|
 5000129350456|Whole chicken|||m|m
 5000128584364|Delightfully dunkable custard creams||300g|n|
 5000128598040|King prawns cooked & peeled||150g|f|
 5000128996006|4 chocolate chunk shortbreads|||n|
 5000129356250|Ploughman’s saussage rolls|||b|p
 5000128180917|Wild Pacific pink salmon||213g|c|
-5000128752213|880 crisp & fluffy thick cut chunky c|||n|
 5000129340051|Ancient grains sourdough bloomer||360g|b|
 5000129328752|Root mash with butter & seasoning|||r|
 5000129381016|No added sugar cranberry juice drink|||k|
@@ -533,7 +528,6 @@
 5000129354683|Cheese & jalapeño sourdough bloomer|||b|
 5000128802055|5 white chocolate chunk cookies||215g|n|
 5000128687911|British beef rump steak 21 day matured||227g|m|m
-5000129328837|British sudable for potatoes th per peck tog 4% 55|||v|
 5000128946865|Pointed peppers|||v|
 5000129386912|Chicken tikka biryani|||r|m
 5000129395211|Sticky jasmine rice||350g|c|
@@ -564,7 +558,7 @@
 5000129338683|Ready to share garlic bread|||b|
 5000129372649|Chipotle & Parmigiano reggiamo chicken ceaser salad|||v|m
 5000128929257|2 Scotch eggs||227g|r|p
-5000129363173|00 pickled cornichons in sweet vinegar with dill r||340g|v|
+5000129363173|00 pickled cornichons in sweet vinegar with dill||340g|v|
 5000128789769|Grated parmesan|||d|
 5000129372335|Middle Eastern style chicken & tabbouleh salad|||c|a
 5000128782579|Op a pinch of Cajun seasoning serving|||s|
@@ -932,7 +926,6 @@
 5000129363111|Sliced green jalapeño|||o|
 5000129398052|Plant based Mexican style falafel|||r|
 5000129391091|Classic corned beef||200g|c|m
-5000128984065|880 Spanish sliced chorizo 32 slices 150ge Spanish||32ea|m|p
 5000129393736|Chargrilled Mediterranean vegetables||500g|z|
 5000129380705|Thai green curry|||r|
 5000128830263|Vegetarian smoky tomato cheese sandwich|||r|
@@ -976,11 +969,10 @@
 5000128710992|Vanilla ice cream|||z|
 5000129364590|Camembert & black garlic crisps|||n|
 5000129395617|Slow cooked Teriyaki pulled beef|||m|m
-5000129353419|Co free from a flapjacks 4k egg ・ree free jkee old|||d|
 5000129395501|Sweet and spicy Korean style chicken|||m|m
 5000128652773|Ice cream cones|||z|
 5000128739719|12-month matured Christmas pudding|Irresistible||b|
-5000129381207|Hand cooked Thai style green curry crisps soned wi|Irresistible||n|
+5000129381207|Hand cooked Thai style green curry crisps soned|Irresistible||n|
 5000129373974|Pomegranate seeds|||c|
 5000129343373|Veg rice|||c|
 5000129329155|Vannilla custard|||d|
@@ -1007,7 +999,6 @@
 5000129389616|Slow cooked hog roast pulled pork|||m|p
 5000129389654|Sliced white tiger bread bloomer|||b|
 5000129356458|Scotch eggs||240g|r|p
-5000128649261|Per stick lopprox 690 batk 203 % af as adults refe||300ml|z|
 5000129388947|Triple chocolate cookies||150g|n|
 5000129383331|Chocolate iced doughnuts topped with coloured sugar strands|||b|
 5000129387049|BBQ chicken pasta pot|||r|m
@@ -1021,19 +1012,16 @@
 5000128766586|Scottish fresh milk||2272ml|d|
 5000128956130|Lentil and veg soup|||c|
 5000129389234|Slow cooked BBQ pulled pork|||m|p
-5000129384482|Im edition 00 ruby & emerald raspberry & apple fla|||v|
 5000129328165|6 assorted jam tarts|||n|
 5000129379679|Orzo|Irresistible||c|
 5000129315011|Wensleydale and apricot cheese|||d|
-5000129353907|00 serving suggestion on the side salad cream per|||s|
-5000129359022|E 8880 rich & flavourful beef gr||200g|m|m
+5000129353907|00 on the side salad cream|||s|
 50129034|Fruity blueberry & blackcurrant yogurt bowl with granola|||c|
-5000128789783|Per jar pal valves 880 tomato & basil||440g|v|
 5000128648578|2 kiln roasted salmon fillets||180g|f|
 5000128599832|Basmati rice||2000g|c|
 5000128954839|Parmigiano Reggiano 18-month matured (parmasan cheese)||170g|d|
 5000128668781|Tuna pasta bake||400g|r|
-5000128966481|88 space to thrive British tempura chicken mini fi|||m|m
+5000128966481|88 space to thrive British tempura chicken mini|||m|m
 5000129316063|Grated mild Cheddar|||d|
 5000128890687|Frozen whole leaf spinach||750g|z|
 5000129357066|Victoria sponge cake|||b|
@@ -1054,7 +1042,7 @@
 5000129376043|Feta & honey parcels|||c|
 5000129366211|British smoked gammon steaks|||m|p
 5000129353129|Free from millionaire bites|||n|
-5000129353389|98 free from oat cookies gluten free milk eg|||d|
+5000129353389|98 free from oat cookies gluten free milk|||d|
 5000128822510|Golden breadcrumbs||175g|b|
 5000128587471|Hot & fiery salsa||295g|r|
 5000128754057|Mint humbugs||175g|n|
@@ -1952,7 +1940,6 @@
 5000129380699|Thai red curry sauce|||s|
 5000129368970|Slow cooked beef in red wine gravy|||m|a
 5000129398045|2 large Yorkshire puddings|||z|
-5000129384017|Bocell kurichal source of protein source of|||o|
 5000128618229|British beef sirloin steaks|||m|m
 39611673|Ploughman’s sausage roll|||r|p
 5000129394566|Chicken tikka masala pizza|||r|m
@@ -1966,7 +1953,6 @@
 5000129392432|Giant hot cross brioch|||o|
 39705112|Chicken breast|||m|m
 5000129392197|Peach melba cake|||b|
-5000128587563|Mexican o menu o sour cream topping made with doub||280g|s|
 5000129373240|Aberdeen Angus ultimate Scottish beef burger|||m|m
 5033786008958|Portuguese custard tart|||b|
 5000129366631|Pickled pink onions|||v|
@@ -1974,7 +1960,6 @@
 5000129391831|Sprinkle donuts|||b|
 5000169185339|Jumbo king prawns|||f|
 5000129395365|Coconut rice|||c|
-5000129356342|91till adong suga added sugar 00 naturally fruity|||c|
 5000129393408|Chicken & courgette pasta alfredo|||c|m
 0296718004816|British pork belly slices|||m|p
 5000129392364|American hot style wrap|||b|
@@ -2028,7 +2013,6 @@
 5000129347111|King prawns in tempura batter with a sweet chilli dipping sauce|||f|
 5000129386622|Vegetable bao buns|||w|
 5000129389197|Mozzarella & tomato turnover|||d|
-5000129384673|880 Belgian chocolate milk chocolate|||n|
 5000129361919|Christmas cheer cupcake s|||b|
 39259059|Ham hock Cheddar croquettes|||z|p
 5000129384543|Wood-fired pizza - Brie, truffle & honey|Irresistible||d|
@@ -2042,7 +2026,7 @@
 5000129358155|Pineapple banana & coconut smoothe|||v|
 5000129390575|Roast chicken and stuffing|||c|m
 0257066006679|Lamb leg steak|||m|m
-5000129376562|60 tex mex style dip selection nacho cheese made w||360g|d|
+5000129376562|60 tex mex style dip selection nacho cheese||360g|d|
 5000156062575|Greek style yogurt 0%|||d|
 5000129376531|Free range egg 2 chocolate sponges|||n|
 5000129377538|Chocolate and hazelnut cake|||b|
@@ -2085,12 +2069,10 @@
 5000129389296|Beef ragu|||m|a
 5000129374568|Louisiana hot style chicken fillet burger|||m|m
 5000129385083|Salami and hot honey ravioli|||c|p
-5010525407098|Rn eo miton sweetener morrisons the best hand cook|||c|
 5000129387551|Beer battered cod|||z|a
 5000128923774|Breakfast bacon bap|||m|p
 5000129383379|Spooky doughnut|||b|
 5000129348354|Extra mature cheese|||d|
-5000129381979|Scream quences freaky orange fudge es 80 freaky|||n|
 39330420|Salmon|||f|
 5063089610169|Apple and blackcurrant crumble cake|||b|
 7004827812238|Incredible burger|||m|m
@@ -2111,9 +2093,7 @@
 5000129376876|Hot honey pork belly slices|||m|p
 5000129373936|Rotisserie chicken|||m|m
 5000129350128|Piri piri garlic chicken sandwich|||r|m
-5000129378429|Pina colada 88 smooth & creamy textured with sweet|||o|a
 5000129366709|Carrot broccoli & baby corn|||v|
-5000129372403|Op pepper, roasted reded red garlic aion full fat|||v|m
 5000129370409|Fruity creamy strawberry & cream ice lollies|||z|
 5000129360448|Sage and onion stuffing mox|||c|
 5060140143109|Chicken fajita wrap|||b|m
@@ -2409,7 +2389,6 @@
 5000128800426|Strawberry and vanilla cones||260g|z|
 5000128627658|6 lemon Bakewell tarts|||b|
 5000129314960|Cheddar with sweet fire chilli slices||150g|d|
-5000128820851|Free from 6 month matured Christmas pudding||100g|d|a
 5000128681292|Carbonate sauce||430g|s|
 5000128619080|3d gingerbread pumpkin kit||155g|w|
 5000128613897|Ginger paste||80g|s|

@@ -27,12 +27,12 @@ const TYPOS: [RegExp, string][] = [
   [/\bgr[ao]nola\b/gi, 'granola'], [/\bspinash\b/gi, 'spinach'], [/\bblueberryies\b|\bbluberries\b/gi, 'blueberries'], [/\bfoccacia\b/gi, 'focaccia'], [/\bavacado(e?s)?\b/gi, 'avocado'], [/\bcous ?cous\b/gi, 'couscous'], [/\bmozz?arell?a\b/gi, 'mozzarella'], [/\bstrawberrys\b/gi, 'strawberries'], [/\bbiscuts\b/gi, 'biscuits'], [/\bvegtables?\b|\bvegatables?\b/gi, 'vegetables'],
 ]
 export function cleanName(raw: string, drop: RegExp[], own: boolean): string {
-  let s = decode(decode(raw)).replace(/[|\n\t]+/g, ' ').replace(/[®™©*_"“”•]+/g, '').replace(/[`´']/g, '’')
+  let s = decode(decode(raw)).replace(/[|\n\t]+|-food-/gi, ' ').replace(/[®™©*_"“”•]+/g, '').replace(/[`´']/g, '’')
   for (const d of drop) s = s.replace(new RegExp(d.source, 'gi'), ' ')
-  s = s.replace(new RegExp(`\\(? ?(\\d+ ?[x×] ?)?\\d+(?:[.,]\\d+)? ?${UNIT}\\b\\.? ?℮?\\)?`, 'gi'), ' ')
-    .replace(/\b(\d+ ?(pack|pk|pcs)|pack of \d+|x ?\d+|\d+ ?x)\b/gi, ' ')
+  s = s.replace(new RegExp(`\\(? ?(\\d+ ?[x×] ?)?\\d+(?:[.,]\\d+)? ?${UNIT}(?:\\b\\.? ?℮?|e\\b)\\)?`, 'gi'), ' ')
+    .replace(/\b(\d+ ?(pack|pk|pcs)|pack of \d+|\d+ ?[x×] ?\d+|x ?\d+|\d+ ?x)\b/gi, ' ')
     .replace(/\((\s|by|and|&|,)*\)/gi, ' ').replace(/\b(by|from)\s*$/i, '')
-    .replace(/\s+/g, ' ').replace(/^[\s,.:;&’–-]+|[\s,.:;&–(-]+$/g, '').replace(/^(and|by|’s|s)\s+/i, '').replace(/ ,/g, ',').trim()
+    .replace(/\s+/g, ' ').replace(/^[\s,.:;&’+/~=–-]+|[\s,.:;&/~=–(-]+$/g, '').replace(/^(and|by|’s|s)\s+[&–-]*\s*/i, '').replace(/ ,/g, ',').trim()
   for (const [wrong, right] of TYPOS) s = s.replace(wrong, (m) => (m[0] === m[0].toUpperCase() ? right[0].toUpperCase() + right.slice(1) : right))
   if (!s) return ''
   return sentence(s, !own)
@@ -45,4 +45,34 @@ const IMPORTED = /\b(nature|noix|eau|minerale|minérale|naturelle?|p[eé]pites|n
 export const english = (s: string, own = true) => !FOREIGN.test(s) && (own || !IMPORTED.test(s)) && /[a-z]{3}/i.test(s)
 
 /** Skips lines a phone read off the wrong part of the pack. */
-export const junk = (s: string) => /ingredients|www|recycl|peel here|best before|use by|store in|allergy|contains|produced (in|by)|barcode|unknown|test product|\.com|:/i.test(s) || /\d{5,}/.test(s) || (s.match(/(?:^|\s)[a-z0-9.](?=\s|$)/gi) ?? []).length > 2
+export const junk = (s: string) => /ingredients|www|recycl|peel here|best before|use by|store in|allergy|contains|produced (in|by)|barcode|unknown|test product|\.com|:|£|\?\?|(?!\p{Script=Latin})\p{L}/iu.test(s) || /\d{5,}/.test(s) || (s.match(/(?:^|\s)[a-z0-9.](?=\s|$)/gi) ?? []).length > 2
+
+/** A scanning app reads names off photos of the pack and stops at 50 letters, so its names are cut short or worse. */
+export const photographed = (raw: string) => raw.length === 49 || raw.length === 50
+
+const plainWord = (w: string) => w.toLowerCase().normalize('NFD').replace(/[’']s?$|[^a-z]/g, '')
+/** Which words other people use in names, so a cut or misread one stands out. */
+export function vocabulary(names: Iterable<string>) {
+  const count = new Map<string, number>()
+  for (const n of names) for (const w of new Set(n.split(/[\s/-]+/).map(plainWord))) if (w) count.set(w, (count.get(w) ?? 0) + 1)
+  const of = (w: string) => Math.max(count.get(w) ?? 0, count.get(w.replace(/s$/, '')) ?? 0)
+  const all = [...count]
+  return {
+    known: (w: string) => w.split('-').map(plainWord).every((x) => !x || (x.length > 1 || x === 'a' ? of(x) >= 4 : false)),
+    /** The start of a much more common word, as "chees" is of "cheese". */
+    cut: (w: string) => { const x = plainWord(w); return x.length < 3 || all.some(([y, n]) => y.length > x.length && y.startsWith(x) && !/^e?s$/.test(y.slice(x.length)) && n > 5 * of(x)) },
+  }
+}
+
+const DANGLING = /^(and|&|with|in|of|on|the|a|an|for|from|by|to|or|our|your|made|served|topped|packed|ready|filled|covered|coated|low|high|rich|new|no|per|-|–|\d+%?)$/i
+/** Finishes a photographed name at its last whole word. Nothing comes back if it's gibberish. */
+export function mend(name: string, words: ReturnType<typeof vocabulary>): string {
+  if (/%.*%|\benergy\b|\bkcals?\b|\bper bar\b|\bprivacy\b/i.test(name)) return ''
+  const w = name.replace(/\bserving suggestion\b/gi, ' ').trim().replace(/^[b-z] (?=\S)/i, '').split(/\s+/)
+  if (w.length > 1 && (!words.known(w.at(-1)!) || words.cut(w.at(-1)!))) w.pop()
+  while (w.length && DANGLING.test(w.at(-1)!)) w.pop()
+  const odd = w.filter((x) => !words.known(x)), numbers = w.filter((x, k) => /^\d+$/.test(x) && !/^(seed|grain|cheese|bean|fruit|pepper)s?$/i.test(w[k + 1] ?? '')).length
+  if (w.length < 2 || odd.length > 1 || odd.some((x) => plainWord(x).length < 5) || numbers > 1 || (numbers && !/^\d{1,2}$/.test(w[0]))) return ''
+  const s = w.join(' ').replace(/^[^\p{L}\d(‘]+|[\s,.;&–-]+$/gu, '')
+  return s[0].toUpperCase() + s.slice(1)
+}

@@ -116,7 +116,7 @@
 5055540030845|Organic avocado|||v|
 5055540061320|Roasted and salted cashew nuts|||n|
 5055540024639|British chicken tikka breast pieces||150g|m|m
-5055540020327|Cocado British chicken crown with salt & pepper 70|||m|m
+5055540020327|Cocado British chicken crown with salt & pepper|||m|m
 5055540076355|Baked beans in a rich tomato sauce|||c|
 5055540070841|Organic carrots|||v|
 5055540062174|Jazz apples|||v|

@@ -18,14 +18,14 @@ const byCode = new Map(Object.entries(CODES).flatMap(([s, list]) => list!.split(
 
 /** How people type each shop's name, slips and all. */
 const NAMES: Partial<Record<ShopId, RegExp>> = {
-  tesco: /\btescos?\b|\bte[a-z]co\b/,
-  sainsburys: /\bs\w{0,3}insb\w*r\w*/,
+  tesco: /\btescos?\b|\bte[a-z]co\b|\btesc\b/,
+  sainsburys: /\bs\w{0,3}insb\w*r\w*|\bsa(?!lis)[a-z]{1,4}bu[ry]\w*/,
   asda: /\basda\b|\basds\b/,
   morrisons: /\bmor+is+ons?\b/,
   aldi: /\baldi\b/,
   lidl: /\blidls?\b/,
   waitrose: /\bwaitrose( & partners)?\b/,
-  mands: /marks? ?(&|and|'n') ?spencers?|\bm ?& ?s( food)?\b|\bm and s\b/,
+  mands: /marks? ?(&|and|et|'n') ?spencers?|\bm ?& ?s( food)?\b|\bm and s\b/,
   coop: /\bco[- ]?op\b|co-?operative/,
   iceland: /\bicelands?\b/,
   ocado: /\bocado\b/,

@@ -23,7 +23,7 @@
 5010482564643|Chicken|Myprotein||m|m
 5010482278748|Korean BBQ chicken with rice|Myprotein||m|m
 5010482856960|Blueberries||350g|v|
-5010482609054|Serving suggestion i’m sunshine in a bowl favourit|||r|
+5010482609054|I’m sunshine in a bowl|||r|
 5010482925765|Beef pasta Bolognese|Myprotein|350g|z|m
 5010482245382|Mixed size eggs|||d|
 5010482514907|Chinese BBQ chicken noodles|Myprotein||w|m
@@ -45,7 +45,6 @@
 5010482792350|King prawn linguine|||c|
 5010482923785|Salt & pepper chicken skewers|Myprotein||m|m
 5010482903145|Crunchy coated chicken strips||500g|m|m
-5010482126032|New BBQ coated fridays peanuts for before see ba e|TGI Fridays||n|
 5010482503994|Fat free Greek style yogurt||1000g|d|
 5010482925130|Chicken tikka with rice|Myprotein|350g|r|m
 5010482482039|Sweet & sour chicken noodles|Myprotein|500g|z|m
@@ -70,7 +69,6 @@
 5010482895365|Our cheese gratins|Cathedral City|480g|r|
 5010482912635|Sausage patties|Slimming World|3ea|m|p
 5010482400644|Meat feast pizza|Myprotein||r|p
-5010482881474|Kell corn honey nut flakes sliced bread doorstep q|||b|
 5010482686543|Cheese subs||270g|z|
 5010482662141|Crinckle cut chips|||z|
 5010482793319|Wholemeal thick sliced bread||800g|b|
@@ -126,7 +124,6 @@
 5010482499839|Vegetable samosa|||r|
 5010482945794|Ready cooked 4 satay chicken skewers|Myprotein||z|m
 5010482485849|Crispy chicken fillet burgers|||m|m
-5010482797287|£124 4 slices thick cut reduced security p||454g|m|m
 5010482460662|Chargrilled buttery Cajun chicken burger|Myprotein||m|m
 5010482410131|Chilli chicken & rice|Myprotein||c|m
 5010482414337|Southern fried chicken popsters|||m|m
@@ -160,13 +157,11 @@
 5010482414498|Marry me chicken pasta|Slimming World||r|m
 5010482189587|Straight cut fry chips|||n|
 5010482948801|Cook from frozen pork leg crackling joint|||z|p
-5010482564551|Gh protein low fat re dicer gked sliced ch|||o|m
 5010482903084|Salt & pepper crunchy coated chicken strips|||m|m
 5010482946203|Pork lunch tongue|||m|p
 5010482925673|Singapore style noodles|||w|p
-5010482240004|12 potato waffles toast from frozen for be|||b|
+5010482240004|12 potato waffles toast from frozen|||b|
 5010482124045|2 kebab breads||200g|b|m
-5010482184766|New ridiculously crispy! 2 plate sized hash brown|||o|
 5026084204672|Welsh Brew 80 Tea Bags|Murroughs|250g|k|
 5010482400828|Lamb grillsteaks|||m|m
 5010482870829|Takeaway pilau rice serving sugg||350g|c|
@@ -305,7 +300,7 @@
 5010482460631|Flaming hot crunchy coated chicken strips||500g|m|m
 5010482513474|Chicken tandoori skewers|Myprotein||m|m
 5010482774158|Garlic herb kievs||320g|m|m
-5010482916084|Made with chicken breast fillet strips pakora valu|||r|m
+5010482916084|Made with chicken breast fillet strips pakora|||r|m
 5010482868918|Chip shop currysauce|||s|
 5010482721442|Korean-style beef noodles|Slimming World|550g|z|m
 5010482420055|Two minute slice hawaiian pizza|||r|
@@ -328,7 +323,6 @@
 5010482419912|Two minute slice cheese pizza||150g|r|
 5010482843311|Cheese coleslaw|||r|
 0020059185084|Crispy pancakes - minced beef and onion|||z|m
-5010482379599|Get cosy! serve me with your favourite veg slimmin|Slimming World||r|p
 5010482119379|Cumberland sausages|||m|p
 5010482338305|Thin cut French fries|||z|
 5010482400682|Beef grillsteaks|||m|m
@@ -342,31 +336,25 @@
 5010482945916|Sweet chilli chicken breast slices||160g|m|m
 5010482556570|Chicken tikka biryani||750g|z|m
 5010482557973|Ridiculously crispy! cheesy hash browns|||z|
-5010482506520|Hot honey sauce chicken wings 2 days fridg|||m|m
 5010482949907|Cathedral|Cathedral City||o|p
 5010482492274|Chicken tenders Chinese pepper crunch|||n|m
 5010482699710|Mixed stir fry|||z|
-5010482912406|How from frozen the followin instructions are guid|||b|
-5010482556594|Cod does crispy pancakes from 91 far best|||b|
 5010482291983|Chocolate & caramelised biscuit dome||650g|z|p
 5010482870805|Takeaway chicken jalfrezi|||r|m
 5010482482411|Cauliflower cheese|Slimming World||r|
 5010482504045|Firecracker chicken koftas|Myprotein|480g|z|m
 5010482494896|Katsu cirry tendedn|||o|
-5010482368494|Tikka in two ticks serve me with your favour slimm|Slimming World||o|m
-5010482806750|We’re silly for chilli! servome favourite veg slim|||v|m
 5010482498405|Raw seafood medley|||z|
 5010482486587|4 chicken fillet burgers spicy|||m|m
 5010482260590|Tgi ribs|TGI Fridays|210g|m|
 5010482207892|Fridays slow cooked bbq rib rack|TGI Fridays||s|p
 5010482751081|Lamb mince||450g|z|m
 5010482482701|Hot cross bun|||b|
-5010482415112|N ireland 4 breaded whitefish MSC air fry from fro|||o|
 5010482915650|Cheesy cottage pie|Cathedral City|400g|r|a
 5010482488147|XL chicken fillet burger hot honey|||c|m
 5010482399276|Chinese pork sizzle steaks|||m|p
 5010482274948|16 onion bhajis||240g|n|
-5010482922207|50 crispy chicken dippers 100% chicken bre|||m|m
+5010482922207|50 crispy chicken dippers 100% chicken|||m|m
 5010482208172|Brioche hot dog rolls|||b|
 5010482482404|Meatball marinara|Myprotein|500g|z|p
 5010482950132|Potato wedges|||z|
@@ -375,11 +363,9 @@
 5010482306601|BBQ pork ribsteaks|||m|p
 5010482186524|2 Aberdeen Angus XL cheeseburgers|Luxury||o|
 5010482647483|Ready cooked sliced chicken breast|||m|m
-5010482414542|Serving suggestion any 3 £5 tikka your tastebuds s|||o|
 5010482267247|Chicken ribs|||m|m
 5010482458799|Sweet chilli chicken breadsteaks|||m|m
 5010482403072|15 chocolate chip cookies||15ea|n|
-5010482450885|How to co guidelines only. for best results cook f|||o|
 5010482315504|Creamy chicken bakes|||m|m
 5010482121617|Ready cooked Teriyaki glazed chicken skewers|||m|m
 5010482677442|Haddock|||f|
@@ -398,7 +384,6 @@
 5010482906962|Battered potato slices|||v|
 5010482373504|Meat feast pasts|Slimming World|550g|c|p
 5010482194376|Corned beef (6 slices)||6ea|c|m
-5010482726515|3 slices (approx) corned beef £1 keep refu||3ea|c|m
 5099556026263|Mini Beef Burger|Rustlers|89g|m|m
 5010482400293|Mozzarella corndog|TGI Fridays|320g|d|
 5056192413284|Eezy sauce blue raspberry|||s|
@@ -406,13 +391,10 @@
 5010482951986|Curry chicken rice|||c|m
 5010482121600|Glazed sweet & sour chicken skewers|||r|m
 5010482934132|Hoisin chicken skewers|||m|m
-5010482429850|12 any 3 £5 jalapeño cream cheese bites co|||d|
-5010482263478|Meals in minutes ok from frozes salt & pepper chic|||v|m
 5010482380427|Garlic butter hash brown bites|||d|
 5010482374228|Chinese banquet|Myprotein|500g|w|p
 5010482177126|Chicken and mushroom risotto|||z|p
-5010482953492|Grill house bic chicken kebar wea grill house chi|||m|m
-5010482177386|Fridays boneless chicken wings crispy coated chick|TGI Fridays||m|m
+5010482177386|Fridays boneless chicken wings crispy|TGI Fridays||m|m
 5010482772390|Lean beef steak mince 5% fat||400g|m|m
 5010482751050|Beef steak mince 12% fat||550g|m|m
 5010482402655|4 chicken cordon blue|||m|m
@@ -439,13 +421,11 @@
 5010482918071|Chicken dopiaza|||m|m
 5010482662158|Straight cut chips|||z|
 5010482414535|Chicken tikka Balti|Slimming World||r|m
-5010482270971|15 vegetable spring rolls cooks at 180°c a|||r|
 5010482633691|Part baked baguettes||2ea|b|
 5010482373542|Glazed satay chicken skewers|||m|m
 5010482350062|Chicken tenders buttermilk|||m|m
 5010482374716|Chicken strips - tandori|||m|m
-5010482379810|Serving suggestion quick sticks fre|Slimming World||n|m
-5010482916053|Chicken breas 100% fille big value paci זר|||z|m
+5010482379810|Quick sticks|Slimming World||n|m
 5010482401764|Korean-style chicken & rice|Slimming World||r|m
 5010482185084|Crispy pancake beef|||m|m
 5010482188528|Potato pops air fryer 8 minutes 50|||v|
@@ -558,7 +538,6 @@
 7014380320668|Frozen chicken wings|||m|m
 5010482207823|Crispy potatoes|||v|
 5010482948641|Spinach and ricotta cannelloni|||d|
-5010482195557|Cheesy beans, hit dof sausage and hash brown bake|||c|p
 5010482918095|Chicken arrabbiata||410g|m|m
 5010482954628|Southern fried chicken tenders|Luxury||m|m
 5010482953751|Garden peas|||z|
@@ -987,7 +966,6 @@
 5010482952129|Cheesy mozzarella sticks|Myprotein||d|
 5010482410155|Swedish meatballs & mash|||r|m
 5010482454111|Sweet chilli sliced chicken|||m|m
-5010482400781|Cook from frozen 4 chicken & chorizo kebab|||z|p
 5010482483333|Caramel tear and share|TGI Fridays||n|
 5010482415198|Chinese pork stir fry strips|||v|p
 5010482684068|Fresh food white potatoes|||v|
@@ -1012,7 +990,6 @@
 5010482660093|Chicken in black bean sauce|Slimming World||m|m
 5010482506346|Mini prawn toasts|||n|
 5010482519469|Chicken vindaloo|Slimming World||m|m
-5010482489571|8 minced be crispy pancakes ry zen te for|||b|m
 5010482393052|Cheese|||d|
 5010482402624|Cheese and onion rolls|||b|
 5010482401047|Italian sub meat|||r|
@@ -1055,7 +1032,7 @@
 5010482504908|Apple and toffee sauce|||s|
 5010482512934|4 Korean BBQ chicken skewers|Myprotein||m|m
 5010482391959|Indian banquet for one|||o|
-5010482442934|Raw lobster tails and butter with Cornish s|||d|
+5010482442934|Raw lobster tails and butter with Cornish|||d|
 5010482518752|Peperoni mozzarella sticks|||d|
 5010482401276|Blueberry muffins|||b|
 5010482409807|Mac no cheese bites|Cathedral City||d|
@@ -1078,14 +1055,13 @@
 5010482496678|Boneless salmon fillets with garlic and lemon butter|||f|
 5010482415457|Beef topside joint|||m|m
 5010482168827|Takeaway stuffed crust pizza - chilli dog|||r|
-5010482874414|Takeaway chicken Madras e serving sug||375g|r|m
 5010482492267|Chicken tenders|||m|m
 5010482439651|Spicy pepperoni|||m|p
 5010482401184|Tandoori chicken drumsticks|||m|m
 5010482458324|BBQ pork rib rack with BBQ sauce|||m|p
 5010482252427|Roast chicken fine slices|||m|m
 5010482461270|Tandoori mini fillets|||m|
-5010482195816|6 southern fried mozzarella XL dippers gormes the|||z|
+5010482195816|6 southern fried mozzarella XL dippers gormes|||z|
 5010482392994|British mature Cheddar|||d|
 5010482386801|Mozzarella dippers|TGI Fridays||d|
 5010482426583|Doner kebab meat|||m|m
@@ -1127,8 +1103,7 @@
 5010482403584|Cheesy garlic chicken enchilada|||m|m
 5010482164591|Cheesy hashbrowns|Cathedral City||o|
 5010482414856|Iced yule log|||b|
-5010482341558|E takeaway garlic & herb dip. for best||100g|r|
-5010482416416|Cathedral sity our mini cheesy hash brown pockets|||o|
+5010482341558|Takeaway garlic & herb dip. for best||100g|r|
 5010482490980|Lamb doner grillsteak|||m|m
 5010482449957|Sticky toffee pudding|||n|
 5010482442040|Potato skins|TGI Fridays||z|
@@ -1136,12 +1111,10 @@
 5010482414665|Prawn cracker costed prawns|Luxury||f|
 5010482462680|Vanilla custard|||c|
 5010482414955|Mince pie|||r|
-5010482415327|Te institute ed 2025 approved £21 பப d.b 30 icelan|||o|
-5010482391164|Belgian white chocolat majestics mastics 100 icela|||o|
+5010482391164|Belgian white chocolat majestics mastics|||o|
 5010482474201|Bubblegum icecream|||z|
 5022825002828|9 mini Christmas fairy cakes|||b|
 5010482403805|Maple glazed chantenay carrots|||v|
-5010482194918|British semi skimmed milk า||1000ml|d|
 5010482400415|Air fry 2 pizza slices|||r|
 5010482420604|Chicken and veg pie|||r|m
 5010482415365|Maple glazed pigs in blankets|||m|p
@@ -1151,14 +1124,11 @@
 5010482392277|Toffee pecan roulade|Luxury||n|
 5010482899677|Smoky BBQ beef sizzle steaks|||m|m
 5010482432270|Woodfire pizza BBQ meat feast|||r|p
-5010482948672|Cellmar galaxy 12 caramel profiteroles a serv plea|||d|
 5010482402365|Thai green chicken curry|Slimming World||r|m
 5010482420253|Turkey fillet tenders|||m|m
 5010482922894|Our cheesy potato croquettes|||z|
-5010482657246|Mix & match any 3 £5 unsmoked back ba||300g|c|p
 0016489660772|Boneless wild pink salmon fillets|||f|
 5010482195359|Our chicken & bacon pasta bake|Cathedral City|464g|r|p
-5010482417468|Ca oral c ces m cathed not ng. re not we will refu|||o|p
 5010482409876|Cheesy fries|||z|
 5010482414726|Crispy BBQ mini chicken bites|||m|m
 5010482910198|Cheesy bites|Cathedral City||n|
@@ -1168,21 +1138,17 @@
 5010482419936|Cheese and ham pizza slice|||r|p
 5010482879600|Cook from frozen meat feast loaded chicken|||z|p
 5010482430160|Mini party sausage rolls|||r|p
-5010482403461|Las iguanas cheesy chilli beef nacho topper top yo|||m|m
-5010482232399|Cathedral since city 1966 our cheesy Bolognese pas|Cathedral City||r|a
+5010482403461|Las iguanas cheesy chilli beef nacho topper top|||m|m
 5010482339500|Beef meatballs|||m|m
 5010482934910|Slow cooked cottage pie|||r|
 5010482434717|Nduja hot honey woodfired pizza|||r|p
 5010482430436|Cheeseburger deep pan pizza|||r|
 5010482449964|12 Jaffa profiteroles|||d|
 5010482414801|8 mini raspberry & white chocolate tarts|||b|
-5010482350048|Any 3 £10 £4 save lach hot&spicy dicken la|||o|m
 5010482414948|Slow cooked gammon shanks|||m|p
 5010482420192|Cheee pizza|||r|
-5010482139841|Air fryer oven 4 minutes 33 minutes ready cooked i|||o|
 5010482464998|Cookie dough ice cream|||z|
 5010482649043|Chicken tikka bites|||m|m
-5010482288358|New takeaway fajita chicken may contain|||m|m
 5010482402150|Tikka chicken skewers|||m|m
 5010482382056|Small frozen jacket potato|||z|
 5010482125349|BBQ pulled pork|||m|p
@@ -1198,7 +1164,7 @@
 5010482258535|Surimi tails|||f|
 5010482124083|Bbq slow cooked mini ribs|||m|p
 5010482358419|Onion rings|||z|
-5010482176372|New cook from frozen BBQ chicken drumstic|||z|m
+5010482176372|New cook from frozen BBQ chicken|||z|m
 5010482402358|Pea & asparagus risotto|Slimming World||r|
 5010482402617|Pastry pantry cocktail sausage rolls|||r|p
 5010482400743|Digestives gold vanilla & caramel ice cream bars|||n|
@@ -1212,9 +1178,7 @@
 5010482403898|Nacho cheese chicken bites|||m|m
 5010482213831|Stuffed turkey breast joint|||m|m
 5010482430566|Deep oan BBQ meat feast pizza|||r|p
-5010482912857|Han cathedral since city our cheesy potato & bacon|Cathedral City||m|p
 5010482662134|Steak cut chips|||z|
-5010482583163|Midnight bloom 4 creamy cheese & potato gr|||v|
 5010482400958|All day breakfast Scotch eggs|||r|p
 5010482401818|Cheese tang chicken strips|||m|m
 5010482374709|Chicken & chorizo lasagne|Myprotein||r|p
@@ -1234,7 +1198,6 @@
 5010482378677|Spanish chicken|||m|m
 5010482245214|Breaded garlic mushrooms|||v|
 5010482262839|Chicken pasanda|||m|m
-5010482391157|Che sau gravy pots 2 chip shop harry ramsden’s wor||300g|d|
 5010482401641|Hobnobs ice cream|||z|
 5010482934750|Majestics billionaire ice cream imp|||z|
 5010482401481|Chicken mince (3% fat)|||m|m

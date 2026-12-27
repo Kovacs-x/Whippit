@@ -132,7 +132,7 @@
 20336929|Classic cream crackers||300g|n|
 5063089282427|Pomodorini cherry tomatoes|Exceptional||v|
 5054781719724|Slightly salted rice cakes||130g|n|
-5063089281871|Perfect for classic. BBQ sauce smoky erich|||s|
+5063089281871|Perfect for classic. BBQ sauce smoky|||s|
 5054070266106|Tender chicken breast fillets||1000g|m|m
 21002885|Table salt||750g|s|
 5054781718499|Banana chips||15g|n|
@@ -175,7 +175,7 @@
 5063089971628|Strawberry conserve|||c|
 5057172783090|Cottage cheese|||d|
 5051413887851|Crispbreads|||n|
-5063089281840|Vegan chips4 perfect for burgers classic tomato ke|||s|
+5063089281840|Vegan chips4 perfect for burgers classic tomato|||s|
 5063089313749|100% smooth peanut butter|||c|
 5057172859665|Almonds||200g|n|
 5052449451764|Lean beef steak mince||250g|m|m
@@ -293,7 +293,7 @@
 5057172101610|Classic BBQ sauce|||s|
 5057172122103|Chicken breast slices|||m|m
 5054781593539|Strawberries||227g|v|
-5054781377498|No added sugar apple & blackcurrant squash litres|||k|
+5054781377498|No added sugar apple & blackcurrant squash|||k|
 5057172332953|Kalamata tapenade|||c|
 5057172484560|Choco squares||375g|n|
 5052449167122|Mixed herbs|||s|
@@ -460,9 +460,8 @@
 5063089967089|Hazelnut choc spread|omv!||d|
 5057172978243|Chicken and mushroom pasta & sauce|||s|m
 5063089221747|Chicken & bacon Caesar on a wheat wrap|||b|p
-5063089654668|E exception hand cooked mushroom & roasted ga||150g|v|
+5063089654668|Exception hand cooked mushroom & roasted||150g|v|
 5063089708897|Sweet & juicy seedless mixed grapes||500g|v|
-5063089519370|Passion for est. 2001 quality g|Extra Special||n|
 5063089519530|Lasagne sheets|||c|
 5051413855355|Scottish mackerel fillets in brine|||f|
 5063089485644|Butter roast turkey breast|Exceptional|100g|m|m
@@ -509,7 +508,7 @@
 5063089221563|Oak smoked ham and cheese|||d|p
 0400058410446|Pudding rice||500g|c|
 5063089281970|Mexican style chicken and bean soup|||c|m
-5063089066850|Steam bags giant couscous, vegetables and quiona||600g|z|
+5063089066850|Steam bags giant couscous, vegetables||600g|z|
 5063089307977|Pesto chicken, mozzarella & sunblush|||r|m
 5050854446801|Chunky chicken breast||240g|m|m
 5054781815419|Simply cook honey & maple gammon joint||450g|m|p
@@ -641,30 +640,27 @@
 5063089971543|Spanish forest honey|||c|
 5051413579381|Duo chocolate flavour spread||400g|n|
 5063089314869|Essentials salad cream||420g|s|
-5063717000256|Protein per serving protein creamy chicken kor||22g|m|m
+5063717000256|Protein per serving protein creamy chicken||22g|m|m
 5050854346002|8 brioche rolls||280g|b|
 5051413871256|Four cheese tortelloni||300g|d|
 5057172981304|Ready salted chips||150g|n|
-5054781982555|Creamy & nutty alm ond sweetened drink add to smoo||1000ml|k|
 5054781844181|Café instant latte||136g|k|
 5063717042812|Fruity berry muesli||500g|c|
 5057172999064|Organic passata|||c|
 5057172201587|Cheese & tomato pizza|||r|
 5063089862568|Cheesy garlic bread|||b|
 5052449844689|Malted milk biscuits||10ea|n|
-5063089595619|Pomegranate juice drink bursting with flavour high|||k|
+5063089595619|Pomegranate juice drink bursting with flavour|||k|
 5063089860458|Teriyaki|||o|
 5054781997719|Beef strips|||m|m
-5054781701705|Beef stock pots 4 pots perfect for hearty soups, s||96g|d|m
 5063089164488|Sticky Teriyaki marinade rich and sweet, with soy|||s|
-5063717041174|Tomato salsa sweet tomatoes with onions, parsley a|||v|
+5063717041174|Tomato salsa sweet tomatoes with onions, parsley|||v|
 5063717041235|Sour cream & chive|||d|
 5057172999088|Organic tomato puree double concentrate|||c|
 5057172262557|Chicken tikka masala||400g|r|m
 5052449651065|Salt nuts|||n|
 5063089580554|Aberdeen Angus 2 beef steak burgers|||m|m
 5052449519471|Chicken & mushroom soup|||c|m
-5063089654552|Excep 150ge hand cked sea alt & black pepper crisp|||n|
 5063089654514|Hand cooked sea salted crisps||150g|n|
 5063089519813|Intense orange dark chocolate|||n|
 5063089338469|4 crumpet bread men|||b|
@@ -677,9 +673,8 @@
 5063089485491|Thickly carved roast ham|||m|p
 5063089696125|Butternut squash sage soup||600g|c|
 5063089222027|Salmon and prawn sushi|||r|a
-5063089610145|E hand finished lemon drizzle cake zes|||b|
+5063089610145|Hand finished lemon drizzle cake|||b|
 5054070281611|Stevia granulated sweetener|||c|
-5063089281420|D containing the ’mother been produced from basque|||o|a
 5063089910610|Shortbread fingers|Exceptional||n|
 5054781964445|Smoked Norwegian haddock fillets||220g|f|
 5063089654873|Nacho cheese flavour tortilla chips|||n|
@@ -688,12 +683,11 @@
 5063089124994|Delicate prosciutto cotto herb ham||100g|m|p
 5051413822128|Cured pastrami||110g|m|m
 5054781875475|Mediterranean style tomato couscous|||c|
-5063089489956|Moky tremendo classico taco seasoning authentic fl|||s|
 5050854189548|Pasta shapes||500g|c|
 5063089543757|Spiced salted caramel yogurt|Exceptional|450g|d|
 5063089340851|Creamy white wine chicken bowl|||r|a
 5054781875697|Pork luncheon meat|||m|p
-5063089313886|350ge smooth hazelnut praline spread perfectly nut||350g|d|
+5063089313886|Smooth hazelnut praline spread perfectly nut||350g|d|
 5063089899199|Baked mix nut|Exceptional||n|
 5054781659167|Prawn crackers|||w|
 5063089518007|Milk chocolate||200g|n|
@@ -705,7 +699,7 @@
 23006263|Blackberries||150g|v|
 5063089798799|Sunflower & pumpkin seed sliced loaf|Exceptional||b|
 5063089627204|Cheddar and roasted onion bites||75g|v|
-5063089159163|Butter chicken cooking sauce rich and aromatic, wi|||s|m
+5063089159163|Butter chicken cooking sauce rich and aromatic|||s|m
 5054070484531|Chilli infused olive oil|||c|
 5063089323922|Cocoa powder||250g|k|
 5052449638004|Salt & vinegar flavour sticks|||n|
@@ -989,7 +983,6 @@
 5050854989889|Seasoned curly fries||750g|z|
 5063089477915|Bakery seeded tin loaf sliced||800g|b|
 5063089221969|Chicken & stuffing on malted bread|||c|m
-5054781516620|30 minutes 1kge 330 chicken wings covered in a swe|||m|m
 5054781247470|Extra virgin coconut oil|||c|
 5063089971215|Ethiopian mocha limu roast coffee||227g|k|
 5054070875490|12% fat Irish beef reduced fat steak mince|||m|m
@@ -1066,9 +1059,9 @@
 5063717000355|Magherita with basil pizza|||r|
 0284580001989|Granola squares|||c|
 5063089163610|Bistro buttery mash||400g|r|
-5063089868676|Ready to roll pizza dough perfect for delicious pi|||r|
-5063089283059|Salt & vinegar peanuts sharp and tangy, perfect fo|||n|
-5052449204643|Classic- light rice pudding delicately sweet, si|||d|
+5063089868676|Ready to roll pizza dough perfect for delicious|||r|
+5063089283059|Salt & vinegar peanuts sharp and tangy, perfect|||n|
+5052449204643|Classic- light rice pudding delicately sweet|||d|
 5054781793878|Sweet and delicious classic waffle||250g|b|
 5063089221501|Mango and passionfruit yoghurt with granola||190g|c|
 5063089846506|Berry meledy|||v|
@@ -1077,7 +1070,7 @@
 5054781337225|Low fat toffee yogurt|||d|
 5054070022931|Crumble topping|||b|
 20335083|Gluten free Lincolnshire pork sausages with sage|||m|p
-5052449215045|Mild & crisp apple, grapes & cheese created f|||v|
+5052449215045|Mild & crisp apple, grapes & cheese created|||v|
 0252950001273|Custard donuts|||b|
 5054781982654|Free from long life soya sweetened||1000ml|k|
 5063717042829|Mixed nut muesli|||c|
@@ -1085,7 +1078,7 @@
 3495566789891|Bake at home stone oven part baked bread sticks||420g|n|
 5054781246992|Giant couscous||300g|c|
 0204990001799|Stone baked white cob||380g|b|
-5063089282861|Salted peanuts deliciously crunchy, perfect for sn|||n|
+5063089282861|Salted peanuts deliciously crunchy, perfect|||n|
 5054781380139|Half salmon side|||f|
 5063717042379|Magical mini star mallows soft and fluffy, perfect||100g|n|p
 5057172318568|24 pork cocktail sausages||240g|m|p
@@ -1095,7 +1088,7 @@
 27656860|Baker’s selection 4 choc chunk muffins|||b|
 5054781741251|Roasted and salted almonds|||n|
 5063089307793|Garlic & herb ciabatta breadstickd|||b|
-5063089654651|150ge hand cooked roast chicken & thym|||m|m
+5063089654651|Hand cooked roast chicken|||m|m
 5063089003558|Honey roast ham|||m|p
 5063089281802|Sliced carrots in water|||c|
 5063089839096|Four cheese stonebaked pizza|||z|
@@ -1106,18 +1099,16 @@
 5063089799130|White baps|||b|
 5063089910290|Gouda sun|||d|
 5057172863495|Chicken wings|||m|m
-4061459258066|Caramelised biscuit plant based chocolate dairyfin|||n|
-5051413639566|Cooked ham with added water by asd||125g|m|p
+4061459258066|Caramelised biscuit plant based chocolate|||n|
+5051413639566|Cooked ham with added water||125g|m|p
 5063089609866|6 luxury mince pies|Exceptional||b|a
-0251830001273|Bakert as custard style donuts doo the bakery|||b|
-5054781502043|No artificial colours or hlavours litre e lime cor|||k|
 5057172845309|Spinach and feta parcels|||d|
-5057172567461|Marinated mozzarella pearls creamy Italian bocconc|||d|
+5057172567461|Marinated mozzarella pearls creamy Italian|||d|
 5054781701774|Chicken gravy||350g|s|a
 27563540|Tangy & sweet orange juice with bits||1000ml|k|
-5057172978618|Honey & mustard dressing made with blossom honey a|||s|
+5057172978618|Honey & mustard dressing made with blossom honey|||s|
 5063089910634|All-butter chocolate chip shortbread|Exceptional||n|
-21106446|Full of beans baked beans & sausages in a rich tom||405g|c|p
+21106446|Full of beans baked beans & sausages||405g|c|p
 5063089910252|Mature Cheddar cheese crumbles||75g|d|
 5063089910078|Savory crackers|||n|
 5063089739259|Kiln roasted mackerel fillets|||f|
@@ -1126,21 +1117,19 @@
 5063089826683|Lemon and herb spatchcock chicken|||m|m
 5054070716007|Tagliatelle||500g|c|
 5057172329328|Honey roasted peanuts|||n|
-5057172681945|Fat free protein strawberry yogurt high 25 protein|||d|
-5063089875599|Sof ess le muesl bowls of goodness alew secy ad k|||c|
-5054781763451|Free from gluten milk soya mature Cheddar alt||200g|d|
+5054781763451|Free from gluten milk soya mature Cheddar||200g|d|
 5063089221822|Sweet chilli chicken wrap|||b|m
 5054781891130|Chicken fajita wrap|||b|m
 5054781498476|6 toastie crumpets|||b|
 5063089539460|Pink slaw|||r|
-5063089110522|Omv! deliciously vegan grilled red pepper pesto en||190g|s|
+5063089110522|Omv! deliciously vegan grilled red pepper pesto||190g|s|
 21048494|Spaghetti smartprice||500g|c|
 5057172628414|5 gluten and milk free chocolate brownie slices|||b|
 5063089485767|Cumberland pork chipolata sausages|||m|p
 21142925|Paprika|||s|
 5054781701729|Chicken stock pots||96g|s|m
 5063089125434|Southern fried chicken bites||5ea|m|m
-5054070842713|Free from gluten margherita pizza our stoneba|||r|
+5054070842713|Free from gluten margherita pizza|||r|
 5063089466254|Random Cheddar cheese potato tots|||z|
 5063089794326|Lighter sweet chilli sauce|||w|
 5063089282137|Soup in a cup golden vegetable with croutons||92g|c|
@@ -1153,9 +1142,7 @@
 5063089684627|Battered chicken dippers|||z|m
 5063089794265|Free from egg roast garlic mayo savoury and creamy|||s|
 5054781377641|Apple, strawberry and raspberry high juice squash|||k|
-5063089501375|Apr25 526 1319 (n6 diet lemonade zingy and refresh|||k|
 5050854584244|Reduced fat potato salad|||r|
-5063089154878|The bakery at outy & yummy 20 flapjack mini b|||n|
 5057172978946|Seafood sauce||280g|f|
 5054781247869|Sliced beetroot in vinegar||462g|v|
 5057172863396|Chicken breast mini fillets|||m|m
@@ -1824,7 +1811,7 @@
 5063089518540|Cola flavour wands|||n|
 5063717058011|Tangy Buffalo sauce|||s|
 5057172420377|Steak and ale pie|||r|a
-5063089394991|Free from gluten sage & onion stuffing mix serve w|||c|
+5063089394991|Free from gluten sage & onion stuffing mix serve|||c|
 5063089492444|Olives & Greek feta|||d|
 5063717215216|Tomato & basil stir-in sauce|||s|
 5063717041969|Salted caramel munch bar|||n|
@@ -1952,14 +1939,13 @@
 5063089518601|Jelly beans|||n|
 5063089164464|Smoky kansas BBQ marinade|||s|
 5063717041815|Salami spianata & hot honey pizza|Exceptional||r|p
-5063089485699|E 12 classic mix & match any 2 for £4|Exceptional|375g|m|p
 5057172473854|Streaky bacob|||o|
 5063717000270|Chicken & Mediterranean style vegetable pasta|||c|m
 5063089867914|Yorkshire Wensleydale with cranberries|||d|
 5063089444085|Eclairs|||b|
 5057172100804|Marinated artichokes|||v|
 5063089610152|Red velvet cake|||b|
-5057172483730|Sliced cured pork loin formed, cooked and cured un|||m|p
+5057172483730|Sliced cured pork loin formed, cooked and cured|||m|p
 5057172978823|Burger sauce|||s|
 27656877|Triple choc muffins||4ea|b|
 5054070205532|Minted lamb and mutton quarter pounders|||z|m
@@ -1967,13 +1953,11 @@
 5063089341490|Arrabbiata arancini|||r|
 5063089860533|Simple to cook hot honey BBQ chicken breasts oven|||m|m
 5057172713738|Cheese & garlic flatbread|||b|
-5063089159040|Serving suggestion 120ge swee & sour stir-fry sauc|||o|
 5063089282366|Sun-dried tomato & basil passata|Exceptional||c|
 5054781648048|Pink wers by 1859|||n|
 5063717058257|Beef bourgignon|||m|m
-5057172332366|Chocolate mint thins mint fondant covered in rich|||c|
+5057172332366|Chocolate mint thins mint fondant|||c|
 5063717005640|White wine vinegar and chilli infused beetroot|||v|
-5063717010231|Ns by e British beef dripping roa|Exceptional||z|m
 5063089331125|2 runny Scotch eggs|||r|p
 5063089971857|White cooking chocolate||150g|n|
 5063089610107|Nutrition|Exceptional||o|
@@ -1988,12 +1972,10 @@
 5052449010749|Self raising flour|||c|
 5063089684603|Battered chicken nuggets|||z|m
 5054070580691|Chicken, tomato & basil pasta||350g|m|m
-5054070237847|Mini pork & pickle pies tender pork with sweet pic|||r|p
-5051413983102|The fantastic bakery 20 chocolate caramel min|||n|
+5054070237847|Mini pork & pickle pies tender pork with sweet|||r|p
 5063717143571|Protein sweet chilli prawn on oatmeal bread|||r|
 0204690001433|Almond croissant|||b|
 5063089971444|12 mini meringues|Exceptional||n|
-5063089518328|Ls able mint imperials classically minty with a cr|||n|
 5063089654729|Ridge cut margherita pizza flavour crisps|||n|
 5063089910696|Italian black grissini breadsticks|Exceptional|120g|n|
 5063717010118|Cheddar with sweet roast garlic||200g|d|
@@ -2004,36 +1986,32 @@
 5063717010316|Tandoori chicken masala|||m|m
 5063717061479|Beef meatballs|Exceptional||m|m
 5063089593431|Wild mushroom sauce|||s|
-5063089854846|Gluten free oat cookies made with chunks of belgia|||n|
+5063089854846|Gluten free oat cookies made with chunks|||n|
 5063089721667|Blue raspberry flavour lolly||438ml|z|
 5063089966570|Tomato & habanero chili chutney|Exceptional||s|
 5063089820490|Coley fillet||260g|m|
 5063089971741|Marmalade|||c|
 5063089495674|Tear and share grlic bread|||b|
 5052449010916|Wafer bars|||n|
-5063089966488|F jalapeño chilli jam energy 176kj eac|Exceptional||c|
 5063717011986|School cake|||b|
 5063089966396|Mint sauce|Exceptional||s|
 5063717143120|4 salmon fillets|||f|
-5063089870303|E tomato & grilled pepper stir-in sauc|||v|
+5063089870303|Tomato & grilled pepper stir-in|||v|
 5063089827383|Just essential orange juice|||k|
 5063717011382|Caramel florentine mince pies|||b|
 5063089610350|Luxury Christmas pudding|Exceptional|100g|d|a
 5063717009952|Medium grated Cheddar cheese|||d|
-5063089019733|Bri tractor British spurte of calcium red leiceste|||o|
 5054070628034|Austrian smoke flavoured cheese buttery and smoky|||d|
 5063089870426|Italian sugo alla Bolognese|||r|
-5063717033094|. hand finished toffee & pecan roulad|Exceptional||n|
+5063717033094|Hand finished toffee & pecan|Exceptional||n|
 5063089654989|Sweet chilli flavour crunch mix|||v|
 5057172226023|10 light cheesy slices||200g|d|
 5063089487174|Edam|||d|
-5057172858361|Sda crunchy & vibrant rainbow vegetable stir-fry s|||o|
 5010251462712|Hashbrown|||o|
-5063089628904|Strawberry flavour 9 Swiss roll|||b|
-5063089685785|Bramley apple crumble topped with an a|||b|
+5063089685785|Bramley apple crumble|||b|
 5063717004940|Daphinoise potatoes|Exceptional||v|
 5051413114476|Sweet and crunchy red onions||1000g|v|
-27325780|Le sweet&tangy. tomato chutney perfect with cold m|||s|
+27325780|Le sweet&tangy. tomato chutney perfect with cold|||s|
 5063089966341|Caramelised onion chutney|Exceptional||s|
 5063089482834|Fishcake|||f|
 5063089499177|Bake at home 4 stone baked pave rolls|Exceptional|300g|b|
@@ -2041,15 +2019,13 @@
 5054070683293|Ploughman’s Scotch eggs||226g|r|p
 5063089831878|Crispy chicken pops|||m|m
 0231220003988|The veggie one - medium pizza|||r|
-5063089854785|Free from gluten milk 5 angel slices oft vanilla f|||b|
 5063089324783|Joyful 10 halloumi fries|||z|
 5054781524595|Pork sausage rolls perfectly seasoned pork in gold||500g|r|p
-5057172599448|Flavourful 14 jumbo pork sausages gluten free|||m|p
 27676820|Crispy & golden potato slices|||v|
 5063089966433|Cranberry sauce with ruby port|||s|a
 0050750663574|Organic chickpeas in water||400g|c|
 5054070263075|Sweet vibrant Mediterranean style vegetable|||o|
-5063089518373|Chocolate honeycomb enrobed in smooth milk chocola|||n|
+5063089518373|Chocolate honeycomb enrobed in smooth milk|||n|
 5063717010293|Protein naked katsu chicken curry with brown rice|||r|m
 5063089765326|Protein chicken tikka masala|||r|m
 5063089309698|Onion bhaji|||r|
@@ -2062,10 +2038,8 @@
 0237590001371|White chocolate chip cookie|||n|
 5063089543726|Roasted hazelnut yoghurt|Exceptional||d|
 23026339|Chestnut mushrooms||250g|v|
-5052449018967|Dry cured chorizo sausage grill then toss into a p||200g|m|p
 5063089307779|Garlic & herb baguette slices|||b|
-5057172723263|Atmosphere warning in ons ben important from this|||o|
-5063089869987|2 gluten free white and dark chocolate muffins wit|||b|
+5063089869987|2 gluten free white and dark chocolate muffins|||b|
 5063717010255|Protein sweet and sour chicken noodles|||w|m
 5063089482827|2 beer battered cod fillets||350g|f|a
 5054781345916|Singapore chicken noodles|||w|m
@@ -2077,22 +2051,19 @@
 5063089224021|Chrg|||o|
 5063717010453|Sweetcorn fritter|||c|
 5063089821282|Double stuffed halkidiki olives|||c|
-5063089281895|Brown sauce vin by tach bg co|||s|
-5063089751923|Large vegetable samosa poppy seed pastry filled wi|||n|
+5063089751923|Large vegetable samosa poppy seed pastry|||n|
 5063089593448|Creamy three peppercorn sauce|Exceptional||s|a
 5054781312864|Free from swafer swap|||o|
-5063089654675|E 150ge hand cooked steak & peppercorn|Exceptional||m|m
+5063089654675|Hand cooked steak & peppercorn|Exceptional||m|m
 5063089862520|Dauphinoise potatoes|Extra Special|500g|r|
 5063089103982|Slow cooked 2 ham hocks with caramelised apple sauce|||m|p
 0284490001987|Milk chocolate shortbreads||4ea|n|
 5063089794401|Bacon flavours rashers|||m|p
 5052449439335|Chicken tikka slices|||b|m
 5054070951675|Egg mayonnaise|||s|
-5063089654712|Hand cooked beef Wellington crisps pre|||n|m
+5063089654712|Hand cooked beef Wellington crisps|||n|m
 5063089485521|Thickly carved honey roast ham|Exceptional||m|p
 5063089475041|Chicken & bacon Caesar|||m|p
-5063089831915|E5.02 simply defrost 4 chargrilled chicken skewers|||m|m
-5057172957637|35 24 variety flavour crisps perfect to grab as a|||n|
 5057172191246|Beef steak||170g|m|m
 5063089846711|Salted caramel cereal bars||95g|n|
 5063089799048|Teddy face plain pizza base|||r|
@@ -2107,7 +2078,6 @@
 5063089444405|Maple flavour protein pancakes|||b|
 5054781407782|10 slices honey roast ham subtle cured and cooked||10ea|m|p
 5063089689370|Ginger and chilli slaw|||r|
-5057172978878|Ture from stick r every so often. 2023. not for di|||o|
 5063089832059|Crispy chicken breast strips|||m|m
 5052449513684|Strawberry trifle|||d|
 5063089900093|Peppermint chocolate almonds|||n|
@@ -2120,12 +2090,10 @@
 0211540042188|Sourdough bloomer||400g|b|
 5051413577400|Gravy granuels|||s|
 5063089866320|Strong & spiced Middle Eastern style salad|||v|m
-21105593|Diet cola no artificial colours or flavours each 2||2ea|k|
 5063089222041|Vegetable sushi|||r|a
-5054070359105|Serving suggestion ready ashfields .....to..... c||710g|c|
+5054070359105|Ready ashfields .....to||710g|c|
 5063089854860|Caterpillar cakes|||b|
 5063089610190|Choclate cake|||b|
-5057172165667|78 £1.34 artificial colours or flamours 50% fruit|||v|
 5063089654897|Lemon aioli and parsley tortilla chips|Exceptional||n|
 5063089744642|Red wine & shallot sauce|||s|a
 5054781267645|Chocolate wheat bisks||30g|c|
@@ -2146,29 +2114,23 @@
 5063089799116|Scotch white roll|||o|
 5063089844014|Teriyaki chicken & Hoisin duck sushi|||r|a
 5063089154892|Chocolate cluster mini bites|||n|
-5052449528336|Trade cocoa free from gluten 6 milk chocolate|||n|
 5063089822296|Tuna pasta salad|||r|
 5063089326008|Gunpowder potatoes|Bom Bahia|300g|v|
 5063089502105|Diet pink lemonade||2000ml|c|
 5057172483792|Honey roast dry cured ham||120g|m|p
 5063089489925|Chapattis|||b|
-5063089159156|480ge Italian inspired tomato & bacon pasta bake r|||r|p
+5063089159156|Italian inspired tomato & bacon pasta bake|||r|p
 5050854945212|Sesame oil||250ml|c|
 0240430001349|Bakers selection white baguette||400g|b|
 5063089221730|Chicken and bacon Caesar triple wrap|||b|p
-5054781658849|Free te 4 mini garlic & coriander naans aromatic a|||b|
 5063089203460|Popper sour cream||85g|d|
 5057172859856|Prunes|||c|
-20341459|Ycle me reezable fat high in calcium co supporting||1000ml|d|
 5063089131985|Chinese style chicken breast slices|||m|m
-5063089794227|Fice from gluten milk 20 chicken nuggets made with|||m|m
 5063089844533|Mexican chicken|||m|m
 21142758|Cook by cayenne chilli pepper intense & spicy|||v|
 5057172100644|Free from fishcakes|||f|
-5057172848058|照 free from gluten 10 waffle cones top with r|||z|
-5063089304525|12 ittle angels by apple & raspberry corn cak|||v|
+5063089304525|12 ittle angels by apple & raspberry corn|||v|
 5063089910795|Caramelised biscuits||250g|n|
-5057172473984|Serving suggestion vegetarian each (microwaved) 1/|||o|
 5063089566084|6 minted lamb koftas|||m|m
 5063089827093|6 honey & mustard pork sausages with wholegrain and English mustards|Exceptional||m|p
 5052449065978|Cook by ground sweet cinnamon sweet & warming|||s|
@@ -2183,7 +2145,6 @@
 5063089518632|Caramel nougat bar|||n|
 5054070050149|8 chicken skewers||64g|m|m
 5063089821305|Stuffed cherry peppers|||v|
-5063089869888|Free from £1.38 free from gluten milk digestive sc|||n|
 5063089739235|Peppery kiln roasted mackerel fillets|||f|
 5063089477618|Jalapeño cheese|||d|
 0251830001143|5 jam donuts|||b|
@@ -2191,14 +2152,11 @@
 5063089518557|Rainbow laces||50g|n|
 5057172223459|Chocolate flavoured oat||200ml|k|
 5063089163740|Curry leaves|||s|
-5054781950523|Southern fried chicken breast strips made with 100|||m|m
+5054781950523|Southern fried chicken breast strips|||m|m
 5054781712114|16 smoked streaky bacon rashers||300g|m|p
 5054781733393|Clasic dip selection|||r|
 5063089130087|Chicken drumsticks|||m|m
-5057172999163|Oxo xxxx omv deliciously vegan burger bisto 4 ced|||m|
 5054781796657|Hoisin stir-fry sauce|||s|
-5054070208410|10 12 လ lection and air dried coarse pork salami|||m|p
-5063089595688|Als sda as apple juice from concentrate just essen|||k|
 5063089309995|Take out club mac & cheese bites|||r|
 5063089005125|Tasty minted lamb kebabs gisttenfree deliciou|||m|m
 5057172105960|Succulent chicken thighs|||m|m
@@ -2400,7 +2358,6 @@
 5054781557135|Sweet and crunchy sliced carrots|||v|
 5063089701140|Roasted tomato soup|||c|
 5063089206782|Chilli cypriot grilling cheese|||d|
-5063089224083|Zero sugar chrg energy drink with guarana extract|||k|
 5063089543719|Cherry yoghurt|||d|
 5063089606490|Garlic & coriander mini naan bites|||b|
 5063089503386|Swiss mountain bar|||n|
@@ -4177,12 +4134,11 @@
 5052449791150|Chocolate & hazelnut spread|||c|
 0217640015930|Rolled beef brisket|||m|m
 0234450004213|Sea salt & black pepper pork belly joint|||m|p
-5063089395073|Free from gluten milk egg Easter patch the bunny a|||d|
+5063089395073|Free from gluten milk egg Easter patch the bunny|||d|
 5063089617700|Mini rolls|||b|
 5063089721711|Really creamy millionaires ice cream|||z|
 5063717033339|Chunky beer battered fish fingers|||z|a
 0204720001006|Biscoff croissant|||b|
-5063717036750|Salted caramel espresso martini nutrition we sugge|||k|a
 5063717033117|Tempura battered prawns|||f|
 5063089163924|Bbq seasoning|||s|
 5063717033193|Frozen chicken thighs|||z|m
@@ -4211,14 +4167,12 @@
 5057172148486|Milk cooking chocolate|||n|
 5063089958261|Hasselbacl potatoes|||v|
 5063089139417|Tomato, mascarpone & spanich bake|||r|
-5054781509547|Free from gluten milk 2 chicken kievs made with 10||10ea|m|m
 5063089867105|Mixed mushrooms|||v|
 5063089845363|Slow cooked crackling pork belly|||m|p
 5063089485460|Hickory smoked ham|||m|p
 0254588003698|Pork tenderloin|||m|p
 0282128016792|Corn-fed Norfolk chicken|Exceptional||m|m
 5063717042553|Easter cinnamon roll shortbread kit|||n|
-5063089518625|Sda asd dolly mixture classic and sweet, with|||o|p
 5063717126512|Chocolate hearts|||n|
 5063089527306|Juicy & refreshing melon fingers|||v|
 5063089675892|Chocolate flavour dessert sauce|||n|
@@ -4228,12 +4182,12 @@
 5060238334341|Black pudding sausages|||m|p
 5063089958049|Beef dripping chunky chips|||z|m
 0243780021883|Bone in ribeye steak|Exceptional||m|m
-5057172484331|Cured salami & cheese selection, peppery and warmi|||d|p
+5057172484331|Cured salami & cheese selection, peppery|||d|p
 0242560002265|Hot & spicy breaded chicken||5ea|m|m
 5063089341254|Breaded no-brie hearts|||o|
-5063089765517|400ge bistro beef dripping skin on chips crisp, th|||m|m
+5063089765517|Bistro beef dripping skin on chips crisp|||m|m
 5063089316245|Lasagne al forno|||r|
-5063717058486|Bistro chicken & Spanish chorizo soup a rustic ble|||c|p
+5063717058486|Bistro chicken & Spanish chorizo soup a rustic|||c|p
 5063717000416|Creamy carbonara pizza|||r|
 09144088|Spinach ricotta & mascarpone ravioli|||c|
 0243010002439|Southern fried bap|||b|
@@ -4241,7 +4195,7 @@
 5063717201936|Heart shaped champagne coquilles|||k|a
 5063089112854|Chicken and mushroom risotto|||r|a
 5054781871163|British chicken breast southern fried goujons|||m|m
-5063717115318|Buffalo dip by hot and spicy cayenne pepper s|||s|
+5063717115318|Buffalo dip by hot and spicy cayenne pepper|||s|
 5063089654736|Ridge cut Korean style fried chicken flavour crisps|||n|
 5063089492147|Creamy baby potato salad|Exceptional||r|
 5063717058332|Chocolate flavoured mousse|Just Essentials||n|
@@ -4250,15 +4204,14 @@
 0282132008080|Corn fed Norfolk chicken breast fillets|Exceptional||m|m
 5063717057359|Gravy flavoured mayo|||s|
 0282143005924|Corn fed skinless boneless chicken thighs|Exceptional||m|m
-5063717033056|E 2 Sicilian lemon & raspberry mini ro|||v|
+5063717033056|2 Sicilian lemon & raspberry mini|||v|
 5063089328897|6 Mediterranean style pork loins|||m|p
 5063089844090|Melon, kiwi & grapes|||v|
-5063089518458|Great for hari super sour watermelons fizzy and so|||o|p
 5063089654910|Jalapeno & lime tortilla crisps|Exceptional||n|
 5054070406127|Free range 12 large eggs||12ea|d|
 5063089314470|10 snowy joey mini bites|||n|
 0237570001377|Double chocolate chip cookies|||n|
-5054781673880|15 packa jalapeño spicy chicken chicken breast wit||250g|m|m
+5054781673880|15 packa jalapeño spicy chicken chicken breast||250g|m|m
 5063089485514|Wiltshire ham|||m|p
 5063089228418|Chicken and mozzarella on thick white bread|||d|m
 0231180003721|Thin stonebaked medium pizza the meaty one|||r|
@@ -4271,8 +4224,6 @@
 5063089495650|Jalapeño, pepper and cheese bread|||b|
 5063089910191|Merry munch mix|||c|
 5063089862445|Cocktail sausage roll frozen|||z|p
-5054781878902|Cheese & broccoli flavour pasta & sauce ving sugge|||v|
-5054781878001|Cheese & broccoli flavour pasta & sauce e serving|||v|
 5063717058431|Protein salt & pepper chicken pizza|||r|m
 5063089910894|All butter pretzel and caramel cookie|||n|
 5063717047824|Pigs in blankets flavour Cheddar|||d|p
@@ -4280,7 +4231,6 @@
 5063089543627|Roquefort AOP|Exceptional||o|
 0254586003638|Pork loin|||m|p
 0205396012655|Beef roasting joint|||m|m
-5063089519912|Cintoredr natur cocoa e smooth & rich|||k|
 5063089845547|Rump steaks|||m|m
 5063089684375|Butter chicken samosa|Bom Bahia||n|m
 5063089752753|Spotty ice lollies|||z|
@@ -4292,7 +4242,6 @@
 5063717010330|Chilli beef noodles|||w|m
 5063717000294|Protein chicken chow main|||m|m
 5063717057434|Bloody mary chutney|||s|a
-5063089330807|Mix & match any 3 for 2 cheapest item free classic|||c|m
 5063089864036|Hog roast stuffing wreath|||c|
 5063717000683|Lamb rogan josh with pilau rice|||r|m
 5063717059391|Chicken and bacon terrine|||m|p
@@ -4300,15 +4249,12 @@
 5054070874417|Pork sage and onion stuffing balls|||c|p
 5063089866344|Sweet and spicy hot honey style dressing|||s|
 5054781875796|Tuna steaks in a little spring water|||f|
-5057172726820|Dddd 50 party cocktail sausage rolls succulent and|||r|p
 5063089305805|10 party sticky chicken skewers in an aromatic soy|||m|m
 5063089312025|Butter basted turkey|||m|m
-5063089958025|Serving suggestion e cauliflower chees|||v|
 5054781673828|3 cheese & onion by co|||v|
 5063717000515|8 French Brie wedges|||z|
 5063089327111|Rose and lemon Turkish delight|Exceptional||n|
 5063089518298|Caramelised biscuit fudge|Exceptional||n|
-5063717060298|3800c e showstopping profiterole tower|||o|
 5063089900079|Belgian blonde brazil nuts|||n|
 5063089626993|Chunky duo chocolate cookies|||n|
 5063089316627|Honey comb cheese cake slices||190g|b|
@@ -4318,13 +4264,10 @@
 5057172403431|Spring roll|||o|
 5063089331392|Mushroom carbonara|omv!|380g|r|
 0219130005018|Succulent extra large chicken|||m|m
-5063089654491|Vist wicke igk toffee popcorn delicious toffee coa|||n|
-5063089654750|Festive tortilla chip Christmas trees ligh y salte|||b|
 5063089870464|Ragu alla calabrese|Exceptional||o|
 5063717000812|Fish, chip & mushy pea stacks|||f|
 0296062007907|Tender beef roasting joint|||m|m
 5063089665367|Maple pigs in blankets|||m|p
-5063089628317|E e ptional double chocolate pudding flooded with|||n|
 5063089482780|Smoked haddock fishcakes|||f|
 5063717000539|Onion bhaji dipper|||r|
 5063089910832|Milk chocolate sprouts|||v|
@@ -4333,8 +4276,8 @@
 5063089910993|Belgian chocolate biscuit selection|||n|
 5063717000232|Fully loaded festive feast|||r|
 5063089831458|Buttery shortbread bites|||n|
-5063089610091|Rich layers of chocolate sponge cake, filled and t|||b|
-5054781668749|Artificial double strength apple & blackcurrant sq|||v|
+5063089610091|Rich layers of chocolate sponge cake|||b|
+5054781668749|Artificial double strength apple & blackcurrant|||v|
 5063717058318|Chocolate moose|||n|
 5063717010439|Mini burrito cups|||r|
 5063089832110|Hot & spicy chicken breast fillet burgers|||m|m
@@ -4344,12 +4287,12 @@
 0229856013624|Aberdeen Angus grass and forage fed fillet steak|||m|m
 5063717049132|Pork and stuffing sausage roll|||r|p
 5063089794272|Sweet chilli & garlic stir fry sauce|||w|
-5063089640708|Digestive health gut gummies mixed berry flavour w|||n|
+5063089640708|Digestive health gut gummies mixed berry flavour|||n|
 5063089821374|Cheese burger sandwich filled|||r|m
 5063089845233|Maple BBQ pork loin steaks|||m|p
 0216000006984|Extra tasty large whole chicken|||m|m
 5063089971826|Milk cooking choclolate|||d|
-5063717010170|Cooked and peeled, tail on king prawns in a protec|||f|
+5063717010170|Cooked and peeled, tail on king prawns|||f|
 5063089910337|Salted caramel rice cakes|||n|
 5057172287901|Pork sausage meat|||m|p
 5063089519899|Milk chocolate honey comb|||c|
@@ -4357,32 +4300,28 @@
 0290960007823|22 day matured beef filet steak|||m|m
 5063089307953|Garlic mushroom, truffle & mascarpone sourdough pizza|Extra Special||r|
 5054200003724|Seasoned fries|||z|
-5063089518304|Mint selection a delicious assortment of minty swe|||v|
+5063089518304|Mint selection a delicious assortment of minty|||v|
 5063717005015|Savoury & rich root roasting tray with salted butter|||d|
-5063089709016|Rich & creamy sun-dried tomato & smoked chedd|||v|
+5063089709016|Rich & creamy sun-dried tomato & smoked|||v|
 5063089576427|Spicy & smoky patatas bravas oven cook serves|||r|
 5060029720063|Saltfish Patty|The Original Patty|140g|r|h
 5063089462461|Italian style salad|||v|
-5063089518519|Strawberry flavour lages soft and fruity, with no|||n|
-5063089845219|Serving suggestion quality checked and strips flav|||m|p
+5063089518519|Strawberry flavour lages soft and fruity|||n|
+5063089845219|Quality checked and strips|||m|p
 5063089867853|French Brie|||d|
-5054781723769|M lon 12 party pigs inblankets deliciously succule|||m|p
-5057172354795|Cooking instruction nutrition on cook 200°c/400/fa|||o|m
+5057172354795|Cooking instruction nutrition on cook|||o|m
 5063089863527|Slice take out -club- by jalapeño cheese bite|||d|
 5051413832530|Hot chocolate fudge cake rich chocolate fudge cake|||b|
-5063089324929|Side for two braised red cabbage with sweet redcur|||v|
+5063089324929|Side for two braised red cabbage with sweet|||v|
 5057172077885|Crispy homestyle chips golden with an extra crunch|||z|
-5054070303689|Usly... ery or you... deliciously sweet vanilla pa|||o|
 5063717000676|Beef black bean|||m|m
-5063089159002|Serving suggestion 120ge sweet & sour stir-fry sau|||o|
-5063089159026|Serving suggestion 120 sweet & sour stir-fry sauce|||s|
-5063089654743|150ge 350ge hand cooked pigs in blanke|||m|p
+5063089159002|Sweet & sour stir-fry|||o|
+5063089654743|Hand cooked pigs|||m|p
 5063089866924|British baking potatoes|Exceptional||v|
 21091001|Beef paste|||m|m
-5063089957837|Vegetable green selection en bose live|Exceptional||o|
 5063089675960|Stawberry desert sauce|||s|
 5063717005244|Rich & creamy creamed cabbage|||v|
-5063089173022|Free from gluten milk egg mini choc orange segment|||v|
+5063089173022|Free from gluten milk egg mini choc orange|||v|
 5063089967027|Free from 8 Belgian chocolate chunk shortbread rounds|Exceptional||n|
 5063089315613|BBQ pulled pork pizza|||r|p
 5063089900130|Aberdeen Angus beef sausages|||m|m
@@ -4392,11 +4331,11 @@
 5063089694527|Woodfired Italian style prosciutto funghi pizza with sourdough|||r|p
 5063089485569|Finely sliced honey roast ham|Exceptional||m|p
 5063089636756|Gingerbread sweet buns|||b|
-5063089518526|Strawberry flavour wands fizzy and sweet, with no|||v|
+5063089518526|Strawberry flavour wands fizzy and sweet|||v|
 5063089443682|Banoffe cheesecake slices|||d|
 5063089862469|Meat pie|||r|
 5063089443828|Profiterole pots|||d|
-5063089866672|Crisp & golden roast potatoes oven cooks in 4||4ea|z|
+5063089866672|Crisp & golden roast potatoes oven cooks||4ea|z|
 5063089629130|4 all butter scones||4ea|b|
 5063717041259|Onion garlic dip|||r|
 5063089860540|Butter chicken curry|||r|m
@@ -4407,10 +4346,9 @@
 5063089845196|Sweet & sour pork tray bake|||r|p
 5063089860731|Beef dripping gravy|||s|a
 5063089221723|Chicken & bacon on malted bread|||m|p
-5063089276181|Party snack platter, a delicious selection of cris|||r|p
+5063089276181|Party snack platter, a delicious selection|||r|p
 5063089821343|Garlic ciabatta|Exceptional||b|
-5054070248560|May may parkaged ads, peardie come protective amor|||o|
-5063089862254|Simple to cook hunter’s gammon steaks oven cook in|||m|p
+5063089862254|Simple to cook hunter’s gammon steaks oven cook|||m|p
 5063717005053|Crispy & smokey potato waffles|||z|
 5063089443965|2 toffee meringues|||n|
 5063717041099|Cheese and chive dip|||r|
@@ -4419,13 +4357,11 @@
 5063089821367|Chicken & stuffing sandwich mix|||r|m
 5063089866269|Cheese stuffed peppers|||r|
 5063089832172|Southern fried chicken breast fillet burgers|||m|m
-5063089283028|Erving ma ridge cut Thai beef flavour crisps extra|||m|
 5063089845653|Northern Irish beef brising steak|||m|m
 5063089958155|Old English pork sausage|||m|p
-5063717011252|Excep hand 2 pis rasnge cupcakes filled with a fru|||b|
 5063089666081|Aberdeen Angus rump steak|||m|m
 5063089654774|Turkey Christmas dinner crisps|Exceptional||n|m
-5063089684443|Classic crème brûlée a delicious tradi|||d|
+5063089684443|Classic crème brûlée a delicious|||d|
 5063089485705|6 Bramley apple pork sausages|||m|p
 5063089863428|Cheese meltdown stuffed crust|||r|
 5063089666098|Sirloin steak||284g|m|m
@@ -4443,10 +4379,9 @@
 5063089654859|Crunchy claws|||o|
 5063089831892|Buttermilk chicken chunks|||m|m
 5052449785401|Italian gnocchi|||c|
-5063089854662|Free from gluten tomato & garlic sauce rich and fl|||s|
+5063089854662|Free from gluten tomato & garlic sauce|||s|
 5063089910276|Cheddar & roster onion bites|||v|
 5063089636879|Cherry Bakewell pudding|||b|
-5057172998920|Free from gluten 8 viennese fingers with milk choc|||d|
 5063089846612|Sweet & classic fruit salad|||v|
 2000000153370|Mediterranean inspired chilli with sourdough bread|Exceptional|400g|b|
 5021320156166|Zinc|Verywell Vitamins||o|
@@ -4469,20 +4404,19 @@
 5063089866221|Sweet and crunchy salad with sour cream dressing|||v|
 5010228007359|Shake Shake Crinkle|McCain||k|
 5063089844038|Sweet & tangy pineapple|||v|
-5063089827185|Red by simple to cook tomato & mozzarella por|||d|
+5063089827185|Red by simple to cook tomato & mozzarella|||d|
 5063089820438|Smoked haddock fillets|||f|
 5063089832363|Flat iron garlic and herb steak|||m|m
 5063089475034|All day breakfast sandwich filler|||r|
 5052449666687|Spaghetti carbonara|||r|
-5054781980988|Pack mini chelse bakes baked not fried, perfect fo|||b|
+5054781980988|Pack mini chelse bakes baked not fried, perfect|||b|
 5052449004892|Chosen|||o|
 5063089838150|Chocolate and caramel flavour buns|||n|
 5063089866696|Aromatic & buttery parmentier potatoes|||v|
-5054781714859|Serving suggestion 180ge lightly salted tortilla c|||b|
+5054781714859|Lightly salted tortilla|||b|
 5063089845721|Souther fried chicken|||m|m
 5063089868447|Colombian coffee mousse|Exceptional||d|
-5054781796671|Spicy &tangy weet chilli stir-fry sauce fect|||s|
-5054070882863|Reduced fat spreadable slightly salted made with r|||d|
+5054070882863|Reduced fat spreadable slightly salted|||d|
 5063089527573|Juicy & sweet mango fingers|||v|
 5063089518410|Cola flavour wanda|||k|
 5063089700501|Cod fishcakes with tartare sauce|||f|
@@ -4498,12 +4432,12 @@
 5063089627211|Gouda, sun-dried tomato &chilli bites|||d|
 5063089589618|Unsmoked gammon steak|||m|p
 5063089502983|White chocolate buttons|||n|
-5063089223918|Added sugar still strawberry flavoured water by as|||c|
+5063089223918|Added sugar still strawberry flavoured water|||c|
 5063089245118|Caramelised biscuit cheesecake|||d|
 5063089866382|Purple spouting broccoli|||v|
 27883402|Fast food gummy mix|||c|
 0269070005692|Rolled lamb breast|||m|m
-5052449911411|Deliciously the bakery created for you... so||180g|o|
+5052449911411|Deliciously the bakery created for you||180g|o|
 5063089860472|Hoisin sauce|||w|
 0247764014335|British carvery beef joint|||m|m
 5063089799673|All buyer fruit scones|||b|
@@ -4578,7 +4512,6 @@
 5063089475454|BBQ meatballer pizza|||r|
 5057172222247|Cheese & onion crumb topped pie|||r|
 5063089438183|2 lamb burgers|||m|m
-27968994|Kalamata oliven bio (ohne stein) natur gut (penny)|||o|
 5063089590720|Smoky bbq sausages|||m|p
 5063089839355|Mini ice cream|||z|
 5063089700457|Slow cooked gammon shanks with a honey mustard glaze|||m|p

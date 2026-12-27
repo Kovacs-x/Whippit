@@ -13,13 +13,13 @@ import type { ShopId } from '../src/lib/shops.ts'
 import { ownShop, rangeName, shopWords, soldAt } from './items/shops.ts'
 import { aisleOf } from './items/aisles.ts'
 import { flagsOf } from './items/flags.ts'
-import { cleanName, decode, english, junk, sizeOf } from './items/names.ts'
+import { cleanName, decode, english, junk, mend, photographed, sizeOf, vocabulary } from './items/names.ts'
 
 const [file, out = 'public/items'] = process.argv.slice(2)
 if (!file) { console.error('Usage: node scripts/build-items.ts <products.csv.gz> [folder]'); process.exit(1) }
 const report = process.env.REPORT
 
-interface Item { code: string; name: string; brand: string; size: string; aisle: string; flags: string; scans: number; when: number; own?: boolean }
+interface Item { code: string; name: string; brand: string; size: string; aisle: string; flags: string; scans: number; when: number; own?: boolean; photo?: boolean }
 const lists = new Map<ShopId | 'brands', Map<string, Item>>()
 const add = (to: ShopId | 'brands', i: Item) => {
   let m = lists.get(to)
@@ -76,12 +76,15 @@ for await (const line of lines) {
   if (report && aisle === 'o' && shop) lost.push(name)
   const flags = flagsOf({ name: raw, brands, cats, labels, ingredients: get('ingredients_text'), analysis: get('ingredients_analysis_tags') })
   if (shop) {
-    const item = { code, name, brand: rangeName(shop, brands), size, aisle, flags, scans, when, own: true }
+    if (soldAt(name).length) continue
+    const item = { code, name, brand: rangeName(shop, brands), size, aisle, flags, scans, when, own: true, photo: photographed(raw) }
     add(shop, item)
     continue
   }
   const brand = brandOf(brands.split(',')[0].trim())
   if (!brand || /^\d+$/.test(brand)) continue
+  // It has a shop's own name on it, but we can't tell which shop's.
+  if (soldAt(brand).length) continue
   const at = soldAt(get('stores'))
   // The list covers things sold in several countries. Keep what was made for here, seen in a shop here, or only sold here.
   const here = code.startsWith('50') || at.length > 0 || /^en:united-kingdom(,en:ireland)?$/.test(get('countries_tags')) || !get('countries_tags')
@@ -89,11 +92,18 @@ for await (const line of lines) {
   const spelt = spellings.get(keyOf(brand)) ?? new Map<string, number>()
   spellings.set(keyOf(brand), spelt.set(brand, (spelt.get(brand) ?? 0) + 1))
   // "Heinz Heinz Beanz" reads better as "Beanz" by Heinz.
-  const bare = name.toLowerCase().startsWith(`${brand.toLowerCase()} `) && name.length > brand.length + 4 ? name.slice(brand.length + 1) : name
-  const item = { code, name: bare[0].toUpperCase() + bare.slice(1), brand, size, aisle, flags, scans, when }
+  const bare = name.toLowerCase().startsWith(`${brand.toLowerCase()} `) && name.length > brand.length + 4 ? name.slice(brand.length + 1).replace(/^[\s,.;&–-]+/, '') : name
+  const item = { code, name: bare[0].toUpperCase() + bare.slice(1), brand, size, aisle, flags, scans, when, photo: photographed(raw) }
   for (const s of at) add(s, item)
   if (scans >= 4 || at.length > 1 || (flags === 'h' && (scans > 0 || at.length))) add('brands', item)
 }
+
+const everything = new Set([...lists.values()].flatMap((m) => [...m.values()]))
+const words = vocabulary([...everything].flatMap((i) => (i.photo ? [] : [i.name])))
+let mended = 0, dropped = 0
+for (const i of everything) if (i.photo) { const name = mend(i.name, words); if (!name) dropped++; else if (name !== i.name) mended++; i.name = name }
+for (const m of lists.values()) for (const [k, i] of m) if (!i.name) m.delete(k)
+console.log(`${dropped} names were gibberish, ${mended} were cut short and mended`)
 
 // Spell each brand the way most people did.
 const best = new Map([...spellings].map(([k, m]) => [k, [...m].sort((a, b) => b[1] - a[1])[0][0]]))
