@@ -376,6 +376,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .buy-body { flex: 1; display: flex; align-items: center; gap: 12px; padding: 9px 0; line-height: 1.32; min-height: 56px; }
 .buy-body b { font-weight: 600; }
 .buy.done .buy-body b { text-decoration: line-through; opacity: .6; }
+.at-shop .dot { width: 9px; height: 9px; margin-right: 6px; box-shadow: 0 0 0 1px var(--card); }
+.paper { display: none; }
 .folded { padding: 0; display: block; }
 .folded summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 4px 16px; cursor: pointer; list-style: none; border-radius: var(--r); }
 .folded summary::-webkit-details-marker { display: none; }
@@ -610,13 +612,16 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
   .app, .page, .stack, .recipe, .recipe-in, .page-head, .hero, .recipe-top, .ings, .method, .recipe-side, .card { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; background: none !important; box-shadow: none !important; }
   body { font-size: 12px; }
   .page-head h1, .recipe-top h1 { font-size: 26px; } .page-head { padding-bottom: 5mm !important; }
-  .aisles { display: block; columns: 3; column-gap: 8mm; } .aisles .card { break-inside: auto; padding-bottom: 5mm !important; } .aisle h2 { font-size: 14px; padding-bottom: 1mm; break-after: avoid; } .buy { break-inside: avoid; border-color: #ddd; }
-  .buy, .buy-body { min-height: 0; padding-block: .5mm; line-height: 1.25; } .buy .small-text { font-size: 10.5px; } .buy .price { font-size: 12px; }
-  .tick-btn { width: 7mm; height: auto; margin: 0; place-items: center start; } .tick-btn::before, .ing::before { content: ''; flex: none; width: 3.6mm; height: 3.6mm; border: 1px solid #000; border-radius: 1mm; } .buy.done { text-decoration: line-through; }
+  .paper { display: block; } .paper section + section { margin-top: 5mm; padding-top: 4mm; border-top: 1px solid #000; }
+  .paper h2 { font-size: 18px; display: flex; gap: 3mm; align-items: baseline; margin-bottom: 2mm; break-after: avoid; } .paper h2 span { font: 600 12px/1 var(--body); }
+  .paper section > div { columns: 3; column-gap: 8mm; } .paper h3 { font-size: 11.5px; color: #444; margin: 0 0 .5mm; break-after: avoid; } .paper section > div > div { padding-bottom: 3mm; }
+  .paper li { display: flex; gap: 2.5mm; align-items: baseline; padding: .7mm 0; line-height: 1.25; break-inside: avoid; font-size: 12px; } .paper li::before { content: ''; flex: none; align-self: center; width: 3.4mm; height: 3.4mm; border: 1px solid #000; border-radius: 1mm; }
+  .paper li b { font-weight: 600; } .paper li small { font-size: 10.5px; color: #444; margin-left: 1.5mm; }
+  .ing::before { content: ''; flex: none; width: 3.6mm; height: 3.6mm; border: 1px solid #000; border-radius: 1mm; }
   .hero { float: right; width: 58mm; margin: 0 0 4mm 8mm !important; } .hero .photo, .hero .photo.blank { width: 58mm; height: 43mm; padding: 0; border-radius: 3mm; box-shadow: none; } .hero .photo.blank { display: none; }
   .recipe-top > * { margin-bottom: 2.5mm; } .recipe-top .stats { width: auto; overflow: hidden; } .lede { font-size: 13px; }
   .ings, .method { clear: both; padding-top: 4mm !important; } .ings > .row { margin-bottom: 2mm; } .ings ul { columns: 2; column-gap: 8mm; } .ings .ing { min-height: 0; padding: 1mm 0; gap: 2mm; border: 0 !important; font-size: 12.5px; }
   .method ol { display: block; margin-top: 2mm; } .method ol li { font-size: 13px; line-height: 1.5; grid-template-columns: 7mm minmax(0, 1fr); margin-bottom: 2.5mm; break-inside: avoid; } .method ol li::before { font-size: 16px; }
   .in-timer { all: unset; } .in-timer svg { display: none; } .credit { font-size: 9.5px; padding-top: 3mm; }
-  .tabs, .skip, .tools, .float-stack, .note, .folded, .shop-tabs, .page-head button, .hero-tools, .cta, .segments, .stepper button, .checks, .macros, .meter, .tick, .stack > .small-text, .recipe-side .card:has(textarea:placeholder-shown) { display: none !important; }
+  .aisles, .aisle, .tabs, .skip, .tools, .float-stack, .note, .folded, .shop-tabs, .page-head button, .hero-tools, .cta, .segments, .stepper button, .checks, .macros, .meter, .tick, .stack > .small-text, .recipe-side .card:has(textarea:placeholder-shown) { display: none !important; }
 }

@@ -1,3 +1,4 @@
+import type { LivePacks } from './live.ts'
 import type { Ingredient, Pack } from './types.ts'
 import { doubtful, estimate, isMeat, shopBy, sells, type HalalRules, type ShopId } from './shops.ts'
 
@@ -8,13 +9,15 @@ export interface KnownPrice { price: number; at: string; source: PriceSource; na
 /** A real product somebody picked for an ingredient at one shop. */
 export interface Product { code?: string; name: string; brand?: string; size: number; price?: number; at?: string }
 
-export interface ShopPack extends Pack { source: PriceSource; at?: string; product?: string }
+export interface ShopPack extends Pack { source: PriceSource; at?: string; product?: string; url?: string; /** Only with the shop's loyalty card. */ card?: boolean }
 
 export const priceKey = (shop: ShopId, ing: string, size: number) => `${shop}:${ing}:${size}`
 
 export interface PriceBook {
   known: ReadonlyMap<string, KnownPrice>
   products: ReadonlyMap<string, Product>
+  /** Packs and prices looked up at each shop, under "tesco:rice". */
+  live?: ReadonlyMap<string, LivePacks>
   halal: HalalRules
 }
 
@@ -31,19 +34,28 @@ export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPac
     return [{ size: ANY_SIZE, label: 'as much as you need', price: known?.price ?? 0, source: known?.source ?? 'estimate', at: known?.at }]
   }
   const pick = book.products.get(`${shopId}:${i.id}`)
+  const live = book.live?.get(`${shopId}:${i.id}`)
+  if (!pick && live?.packs.length) {
+    const mine = (size: number) => { const k = book.known.get(priceKey(shopId, i.id, size)); return k && { price: k.price, source: k.source, at: k.at } }
+    const seen: ShopPack[] = live.packs.map((p) => ({ size: p.size, label: p.label, price: p.price, source: 'live', at: live.at, product: p.name, url: p.url, card: p.card, ...mine(p.size) }))
+    // Prices you've corrected still count, even for a size the search didn't turn up.
+    return [...seen, ...i.packs.flatMap((p) => { const k = mine(p.size); return k && !seen.some((s) => s.size === p.size) ? [{ ...p, ...k }] : [] })]
+  }
   const packs: Pack[] = pick
     ? [{ size: pick.size, label: pick.name, price: guessFor(i, pick.size) }]
     : i.packs
   return packs.map((p) => {
     const known = book.known.get(priceKey(shopId, i.id, p.size))
     if (known) return { ...p, price: known.price, source: known.source, at: known.at, product: pick?.name ?? known.name }
+    const same = pick && live?.packs.find((l) => l.name === pick.name)
+    if (same && pick.price == null) return { ...p, price: same.price, source: 'live', at: live!.at, product: pick.name, url: same.url }
     if (pick?.price != null) return { ...p, price: pick.price, source: 'you', at: pick.at, product: pick.name }
     return { ...p, price: estimate(i, p, shop), source: 'estimate', product: pick?.name }
   })
 }
 
 /** Whether we're only guessing that a shop sells this. */
-export const unsureAt = (i: Ingredient, shop: ShopId, book: PriceBook) => doubtful(shop, i) && !book.products.has(`${shop}:${i.id}`) && !i.packs.some((p) => book.known.has(priceKey(shop, i.id, p.size)))
+export const unsureAt = (i: Ingredient, shop: ShopId, book: PriceBook) => doubtful(shop, i) && !book.live?.get(`${shop}:${i.id}`)?.packs.length && !book.products.has(`${shop}:${i.id}`) && !i.packs.some((p) => book.known.has(priceKey(shop, i.id, p.size)))
 
 /** A fair guess for a pack size we have no figure for: the nearest pack's price per gram, with a small discount for bigger packs. */
 function guessFor(i: Ingredient, size: number): number {

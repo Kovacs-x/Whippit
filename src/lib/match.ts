@@ -1,5 +1,7 @@
 import type { Ingredient } from './types.ts'
+import { weight } from './format.ts'
 import { plain, stem, type ShopItem } from './items.ts'
+import { sizeOf } from './size.ts'
 
 /**
  * What it says on the packet, where that isn't the recipe's own word for it.
@@ -124,3 +126,26 @@ export function itemsFor(list: ShopItem[], i: Wanted, o: { halal?: boolean; most
 
 /** Whether a list shows a shop selling this. */
 export const inRange = (list: ShopItem[], i: Wanted) => { const near = nearFor(i); return list.some((x) => { const off = offBy(x.name, i); return off < 1 || (off < 2 && (!near || near.includes(x.aisle))) }) }
+
+/** For a price to be trusted: how close the name is, or null if it's something else. */
+export const plainEnough = (name: string, i: Wanted): number | null => { const off = offBy(name, i); return off < 1.95 ? off : null }
+
+/** What to type into a shop's search for this. */
+export const queryFor = (i: Pick<Ingredient, 'id' | 'one' | 'many'>) => lookFor(i).terms[0]
+
+/** A pack's size in the ingredient's own unit, or null when it can't be worked out. */
+export function itemSize(i: Pick<Ingredient, 'unit' | 'each' | 'packs' | 'aisle'>, size: string, name: string): { size: number; label: string } | null {
+  const s = sizeOf(size) || sizeOf(name)
+  const m = s.match(/^(\d+)(g|ml|ea)$/)
+  const n = m ? Number(m[1]) : 0
+  const by = m?.[2]
+  const said = by === 'ea' ? (n === 1 ? 'each' : `${n} pack`) : by ? weight(n, by as 'g' | 'ml', 'metric') : ''
+  if (i.unit === 'ea') {
+    if (by === 'ea') return { size: n, label: said }
+    if (by) return i.each ? { size: Math.max(1, Math.round(n / i.each)), label: said } : null
+    // "Cucumber, each" and "Lemon" have no size to read.
+    return i.packs.some((p) => p.size === 1) ? { size: 1, label: 'each' } : null
+  }
+  if (by === 'ea') return i.each ? { size: n * i.each, label: said } : null
+  return by ? { size: n, label: said } : null
+}

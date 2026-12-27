@@ -1,7 +1,7 @@
 // Checks the sharing server's rules against a running copy: npx wrangler dev, then node scripts/check-household.ts http://127.0.0.1:8787/
 import { randomBytes } from 'node:crypto'
 
-const base = process.argv[2] ?? 'http://127.0.0.1:8787/'
+const base = `${(process.argv[2] ?? 'http://127.0.0.1:8787').replace(/\/$/, '')}/`
 const hex = (n: number) => randomBytes(n).toString('hex')
 const room = hex(16)
 type Msg = { t: string; cells?: [string, string, number][]; seq?: number; more?: boolean; n?: number }
