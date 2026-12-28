@@ -209,6 +209,8 @@ describe('loyalty prices', () => {
   })
   it('gives one with no last day two weeks', () => {
     expect(read(seenAt({ until: undefined }), ['sainsburys'], now + 13 * 864e5).price).toBe(1.6)
+    // Christmas potatoes are 8p for a few days. Without a last day there's no knowing if they still are.
+    expect([read(seenAt({ offer: 0.08, until: undefined })).price, read(seenAt({ offer: 0.08 })).price]).toEqual([2.75, 0.08])
     expect(read(seenAt({ until: undefined }), ['sainsburys'], now + 15 * 864e5).price).toBe(2.75)
   })
   it('doesn’t count one that ends before the week’s shopping', () => {

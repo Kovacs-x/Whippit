@@ -14,12 +14,15 @@ describe('telling a product from something made with it', () => {
     for (const [id, names] of Object.entries({
       garlic: ['Garlic', 'Organic garlic'], broccoli: ['British broccoli'], 'chicken-breast': ['British chicken breast fillets', '2 skinless boneless chicken breasts'], chickpeas: ['Organic chickpeas in water'], 'creme-fraiche': ['Reduced fat crème fraîche'],
       tortilla: ['8 plain tortilla wraps'], harissa: ['Harissa paste'], 'chopped-tomatoes': ['Italian chopped tomatoes in tomato juice'], yoghurt: ['Greek style natural yoghurt'], 'white-fish': ['2 cod fillets'], 'chilli-flakes': ['Crushed chillies'],
+      couscous: ['Couscous'], cucumber: ['Whole cucumber'], 'green-beans': ['Fine green beans'], sugar: ['White granulated sugar'], hummus: ['Classic houmous'], penne: ['Penne', 'Penne pasta'], parmesan: ['Italian hard cheese'],
     })) for (const n of names) expect(offBy(n, ing(id)), n).toBeLessThan(1)
   })
   it('isn’t fooled by the rest', () => {
     for (const [id, names] of Object.entries({
       harissa: ['Harissa flatbread', 'Fish in a harissa sauce'], 'fish-sauce': ['Fish steaks in butter sauce'], 'beef-strips': ['Plant! no beef strips'], tomato: ['Tomato ketchup'], miso: ['Miso soup'], cheddar: ['Vegan Cheddar style'],
       'chicken-breast': ['Roast chicken breast slices'], 'red-cabbage': ['Pickled red cabbage'], macaroni: ['Macaroni cheese'], walnuts: ['Walnut oil'], pepper: ['Black pepper'], coriander: ['Ground coriander'], 'corn-tortilla': ['Wheat & corn tortillas'],
+      couscous: ['Giant couscous', 'Israeli couscous', 'Toasted pasta pearl couscous'], cucumber: ['Mini cucumbers', 'Pickled cucumber'], 'green-beans': ['Whole green beans', 'Sliced green beans'], sugar: ['Golden granulated sugar'], breadcrumbs: ['Golden breadcrumbs'],
+      'tomato-puree': ['Tomato purée with garlic'], 'chilli-flakes': ['Chipotle chilli flakes', 'Ancho chilli flakes'], peanuts: ['Dry roasted peanuts'], parmesan: ['Dried grated hard cheese'], bulgur: ['Quinoa and bulgur wheat'],
     })) for (const n of names) expect(offBy(n, ing(id)), n).toBeGreaterThanOrEqual(2)
   })
   it('puts something sensible first for nearly everything at a big shop', () => {

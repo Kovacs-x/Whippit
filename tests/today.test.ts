@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { distinct, READ_AGAIN, readFound, reread, searchWords, thing, toRead, unread, type FindNews, type Found, type Row, type TodayAsk, type TodayNews } from '../src/lib/live.ts'
+import { distinct, READ_AGAIN, readFound, reread, searchWords, sift, thing, toRead, unread, type FindNews, type Found, type Row, type TodayAsk, type TodayNews } from '../src/lib/live.ts'
 import { wordsFor } from '../src/lib/match.ts'
 import { choosePacks, packsAt, type ShopPack } from '../src/lib/prices.ts'
 import type { ShopId } from '../src/lib/shops.ts'
@@ -85,6 +85,18 @@ describe('things that aren’t what they look like', () => {
     expect(sizes('salmon', seen('aldi', 'Frozen Wild Salmon Fillet', 2.35, '250g'))).toEqual([[250, 2.35]])
     expect(sizes('yoghurt', seen('asda', 'Low Fat Natural Yogurt', 0.55, '500g'), seen('asda', 'Greek Style Yogurt', 0.95, '500g'))).toEqual([[500, 0.95]])
     expect(sizes('yoghurt', seen('asda', 'Low Fat Natural Yogurt', 0.55, '500g'))).toEqual([[500, 0.55]])
+  })
+  it('takes “each” to mean one, whatever size it says', () => { expect([sizes('squash', seen('tesco', 'Butternut Squash Each', 1.5, '15 pack')), sizes('lemon', seen('tesco', 'Lemons', 1.2, '5 pack'))]).toEqual([[[1, 1.5]], [[5, 1.2]]]) })
+  it('knows when a shop only had something close', () => {
+    const close = (...f: Found[]) => readFound(find('hummus')!, f, { on: true, shops: [] }).get('tesco')?.close
+    expect([close(seen('tesco', 'Jalapeno Houmous', 1.3, '200g')), close(seen('tesco', 'Jalapeno Houmous', 1.3, '200g'), seen('tesco', 'Houmous', 1.35, '200g'))]).toEqual([true, undefined])
+  })
+  it('drops what doesn’t fit any more, and says which shops that leaves with nothing', () => {
+    const giant = seen('tesco', 'Giant Couscous', 1.2, '300g'), right = [seen('aldi', 'Couscous', 0.8, '500g'), seen('asda', 'Couscous', 0.9, '500g')], also = seen('asda', 'Israeli Couscous', 1.3, '250g')
+    const now = sift(find('couscous')!, [giant, ...right, also], ['tesco', 'aldi', 'asda', 'iceland'], false)
+    expect([now.kept.map((f) => f.name + f.shop).sort(), now.lost]).toEqual([['Couscousaldi', 'Couscousasda'], ['tesco']])
+    // Once is enough: there's nothing left to drop, so it isn't asked for again and again.
+    expect(sift(find('couscous')!, now.kept, ['tesco', 'aldi', 'asda', 'iceland'], false).lost).toEqual([])
   })
 })
 

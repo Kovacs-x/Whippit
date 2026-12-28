@@ -246,6 +246,21 @@ async function snapshotPace() {
   } finally { s.stop() }
 }
 
+/** Tesco only shows its fancy houmous to the first question, and the plain one to the second. */
+async function snapshotClose() {
+  const plain = (store: string, name: string, pricePence: number) => ({ productId: `${store}-${name}`, name, brand: null, size: '200g', prices: [{ store, pricePence }] })
+  const s = await start(8854, { credits: 0, listings: 0, pal: (a) => (a.query === 'houmous' ? palSays([plain('tesco', 'Jalapeno Houmous', 130), plain('aldi', 'Houmous', 85)]) : a.query === 'hummus' ? palSays([plain('tesco', 'Houmous', 120)]) : palHas(a)) }, { PRICE_KEY: '' })
+  try {
+    const a = await s.today({ foods: ['hummus'], now: ['hummus'] }), first = a.snap.rows[0][2].map((f) => `${f.shop} ${f.name}`).sort().join()
+    ok('uses something close until it’s found the plain thing', first === 'aldi Houmous,tesco Jalapeno Houmous' && s.pal.join() === 'houmous at tesco and aldi', [first, s.pal])
+    await until(() => s.pal.length >= 2); await wait(400)
+    const b = await s.today({ foods: ['hummus'], since: a.snap.at }), then = b.snap.rows[0]?.[2].map((f) => `${f.shop} ${f.name}`).sort().join()
+    ok('and asks that shop once more, another way', then === 'aldi Houmous,tesco Houmous,tesco Jalapeno Houmous' && s.pal.slice(1).join() === 'hummus at tesco', [then, s.pal])
+    await wait(2600)
+    ok('but not a third time', s.pal.length === 2, s.pal)
+  } finally { s.stop() }
+}
+
 async function snapshotTrouble() {
   let how: [number, unknown, Record<string, string>?] = [500, 'oops']
   const s = await start(8822, { credits: 0, listings: 0, pal: () => how }, { PRICE_KEY: '' })
@@ -286,6 +301,6 @@ async function searches() {
   try { const a = await t.find('tesco', 'squash'); ok('says when a search gets no answer, and rests', a.why === 'trouble' && (await t.find('tesco', 'bread')).why === 'trouble' && t.pal.length === 1, [a, t.pal]) } finally { t.stop() }
 }
 
-await Promise.all([everyday(), oneShop(), limits(), trouble(), daily(), snapshot(), snapshotLimits(), snapshotPace(), snapshotTrouble(), searches()])
+await Promise.all([everyday(), oneShop(), limits(), trouble(), daily(), snapshot(), snapshotLimits(), snapshotPace(), snapshotClose(), snapshotTrouble(), searches()])
 console.log(bad ? `${bad} failed` : 'All fine')
 process.exit(bad ? 1 : 0)

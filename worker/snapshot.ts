@@ -1,5 +1,5 @@
 import { notFood } from '../src/lib/food.ts'
-import { distinct, LIST_AT_ONCE, PAL, READ_AGAIN, readFound, reread, searchWords, TOO_OLD, toRead, trim, unread, type Found, type Row, type Times, type TodayAsk } from '../src/lib/live.ts'
+import { distinct, LIST_AT_ONCE, mix, PAL, READ_AGAIN, readFound, reread, searchWords, sift, TOO_OLD, toRead, trim, unread, type Found, type Row, type Times, type TodayAsk } from '../src/lib/live.ts'
 import { wordsFor } from '../src/lib/match.ts'
 import { isMeat, SHOPS, type ShopId } from '../src/lib/shops.ts'
 import type { Env } from './index.ts'
@@ -30,7 +30,7 @@ const HELPING = 300_000
 const GONE = 8 * DAY
 
 type Wants = Pick<TodayAsk, 'shops' | 'meat' | 'halal' | 'foods'>
-/** Shops that had nothing the first time, and are worth asking another way. */
+/** Shops that had nothing the first time, or only something close, and are worth asking another way. */
 interface Gap { shops: ShopId[]; /** Nobody had it. */ none: boolean; /** It's on somebody's list. */ listed: boolean }
 /** What's next: gaps in a list, then things nobody's asked about, then the other gaps, then whatever was read longest ago. */
 interface Due { id: string; shops: ShopId[]; turn: 0 | 1 | 2 | 3; /** When it was last read. */ last: number }
@@ -188,8 +188,21 @@ export class Snapshot {
     if (set === null || set > at) await this.ctx.storage.setAlarm(at)
   }
 
+  /** Drops what doesn't fit any more, now that we know better what to look for. A shop left with nothing is asked again, another way. */
+  private recheck() {
+    const gaps = this.gaps()
+    for (const { id, shops, body } of this.sql.exec<{ id: string; shops: string; body: string }>('SELECT id, shops, body FROM read').toArray()) {
+      const food = foodOf(id), found = JSON.parse(body) as Found[], gap = gaps.get(id)
+      if (!food) continue
+      const { kept, lost } = sift(food.i, found, Object.keys(JSON.parse(shops) as Times) as ShopId[], food.halal), more = lost.filter((s) => !gap?.shops.includes(s))
+      if (kept.length < found.length) this.sql.exec('UPDATE read SET body = ? WHERE id = ?', JSON.stringify(kept), id)
+      if (more.length) this.setGap(id, { shops: [...(gap?.shops ?? []), ...more], none: false, listed: !!gap?.listed })
+    }
+  }
+
   /** One sitting. */
   async work() {
+    this.recheck()
     // Worked out afresh each time, as a phone might be reading some of these at the same moment.
     for (let n = 0; n < SITTING; n++) { const [d] = this.due(); if (!d || !(await this.one(d.id, d.shops, this.room(d), false))) break }
     if (this.sql.exec('SELECT 1 FROM wants WHERE at > ?', Date.now() - GONE).toArray().length) await this.plan()
@@ -224,10 +237,12 @@ export class Snapshot {
     let found: Found[]
     try { found = await askPal(this.env, query, ask, own) } catch (e) { this.stop(e); return false }
     const now = Date.now(), old = new Date(now - TOO_OLD * DAY).toISOString(), row = this.row(id), has = readFound(i, found, { on: halal, shops: ask }), none = (gap?.none ?? true) && !has.size
-    // Another go is only worth it at shops that had it before, or haven't been asked both ways for a while.
-    const left = again || !otherWay(words, halal, none) ? [] : ask.filter((s) => !has.has(s) && ((row.read?.[s] ?? 0) < now - READ_AGAIN.rest * DAY || row.found.some((f) => f.shop === s)))
+    // Another go is only worth it at shops with nothing but something close, that had it before, or that haven't been asked both ways for a while.
+    const left = again || !otherWay(words, halal, none) ? [] : ask.filter((s) => has.get(s)?.close || (!has.has(s) && ((row.read?.[s] ?? 0) < now - READ_AGAIN.rest * DAY || row.found.some((f) => f.shop === s))))
+    // The second answer goes with the first, which might have had the best there is.
+    const both = again ? mix(row.found.filter((f) => ask.includes(f.shop) && (row.read?.[f.shop] ?? 0) > now - READ_AGAIN.list * DAY), found) : found
     this.setGap(id, { shops: [...(gap?.shops ?? []).filter((s) => !ask.includes(s)), ...left], none, listed: listed || !!gap?.listed })
-    const next = reread(row, { found: trim(i, found), read: Object.fromEntries(ask.filter((s) => !left.includes(s)).map((s) => [s, now])) })
+    const next = reread(row, { found: trim(i, both), read: Object.fromEntries(ask.filter((s) => has.has(s) || !left.includes(s)).map((s) => [s, now])) })
     // Phones ask for what's changed since a time, so no two changes can share one.
     const last = this.sql.exec<{ at: number | null }>('SELECT MAX(at) AS at FROM read').one().at ?? 0
     if (next) this.sql.exec('INSERT OR REPLACE INTO read (id, at, shops, body) VALUES (?, ?, ?, ?)', id, Math.max(now, last + 1), JSON.stringify(next.read), JSON.stringify(next.found.filter((f) => f.at > old)))

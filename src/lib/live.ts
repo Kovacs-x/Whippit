@@ -59,6 +59,8 @@ export interface LivePacks {
   packs: LivePack[]
   /** How its shelf price compares with our guess: 1.2 is a fifth dearer. */
   off?: number
+  /** It only had something close, like sweet chilli houmous for houmous. */
+  close?: true
 }
 
 /** Its name with the maker's on the front. One shop can sell five different things called "Coconut Milk". */
@@ -216,8 +218,8 @@ export const worthwhile = <T extends { cost: number }>(things: T[], left: number
 /** The one in the middle, or 0 if there aren't any. */
 export const middle = (all: number[]) => { const s = [...all].sort((a, b) => a - b), n = s.length >> 1; return !s.length ? 0 : s.length % 2 ? s[n] : Math.sqrt(s[n - 1] * s[n]) }
 
-/** Offers come and go. One with no last day counts for two weeks after it was seen. */
-const stillOn = (f: Found, now: number) => (f.until ? f.until >= isoDay(new Date(now)) : Date.parse(f.at) > now - 14 * 864e5)
+/** Offers come and go. One with no last day counts for two weeks after it was seen, unless it's a giveaway: Christmas potatoes are 8p for a few days, and then they aren't. */
+const stillOn = (f: Found, now: number) => (f.until ? f.until >= isoDay(new Date(now)) : !(f.offer && f.offer < f.price * 0.3) && Date.parse(f.at) > now - 14 * 864e5)
 
 /** What it costs with the loyalty cards this household has. */
 export function dealOf(f: Found, cards: ShopId[], now = Date.now()): Deal {
@@ -275,7 +277,15 @@ export function readFound(i: Ingredient, found: Found[], halal: HalalRules, card
     const far = (size: number) => Math.min(...i.packs.map((p) => Math.abs(Math.log(p.size / size))), i.packs.length ? Infinity : 0)
     const best = [...cheapest.values()].sort((a, b) => far(a.pack.size) - far(b.pack.size) || a.pack.price / a.pack.size - b.pack.price / b.pack.size).slice(0, 5)
     const k = middle(best.map((x) => x.k).filter(Boolean))
-    out.set(shop, { at: best.map((x) => x.pack.at).sort()[0], packs: best.map((x) => x.pack).sort((a, b) => a.size - b.size), ...(k ? { off: k } : {}) })
+    out.set(shop, { at: best.map((x) => x.pack.at).sort()[0], packs: best.map((x) => x.pack).sort((a, b) => a.size - b.size), ...(k ? { off: k } : {}), ...(plain.length ? {} : { close: true as const }) })
   }
   return out
+}
+
+/** What still fits, now that we know better what to look for, and the shops left with nothing because of it. */
+export function sift(i: Ingredient, found: Found[], asked: ShopId[], halal: boolean): { kept: Found[]; lost: ShopId[] } {
+  const kept = trim(i, found)
+  if (kept.length === found.length) return { kept, lost: [] }
+  const fits = readFound(i, kept, { on: halal, shops: asked })
+  return { kept, lost: asked.filter((s) => !fits.has(s) && found.some((f) => f.shop === s && !kept.includes(f))) }
 }
