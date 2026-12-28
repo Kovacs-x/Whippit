@@ -46,9 +46,10 @@ export function ShopsPanel() {
       {p.shops.length > 1 && (
         <Card>
           <h2 className="sub">Most Supermarkets in One Week</h2>
-          <Segments label="Most supermarkets in one week" value={Math.min(p.maxShops, 3)} onChange={(maxShops) => setPrefs({ maxShops })} options={[1, 2, 3].filter((n) => n <= p.shops.length).map((n) => ({ id: n, name: n === 1 ? 'One' : n === 2 ? 'Two' : 'Three' }))} />
-          {p.maxShops > 1 && <><h2 className="sub">An Extra Stop Has to Save at Least</h2>
-            <Segments label="An extra stop has to save at least" value={p.minSaving} onChange={(minSaving) => setPrefs({ minSaving })} options={[2, 4, 7, 10].map((n) => ({ id: n, name: `£${n}` }))} /></>}
+          <Segments label="Most supermarkets in one week" value={Math.min(p.maxShops, 3, p.shops.length)} onChange={(maxShops) => setPrefs({ maxShops })} options={[1, 2, 3].filter((n) => n <= p.shops.length).map((n) => ({ id: n, name: n === 1 ? 'One' : n === 2 ? 'Two' : 'Three' }))} />
+          {p.maxShops > 1 && <><h2 className="sub">Use Another One When It Saves</h2>
+            <Segments label="Use another one when it saves" value={p.minSaving} onChange={(minSaving) => setPrefs({ minSaving })} options={[...new Set([0, 2, 4, 7, p.minSaving])].sort((a, b) => a - b).map((n) => ({ id: n, name: n ? `£${n}` : 'Anything' }))} />
+            <p className="soft small-text">{p.minSaving ? `If it saves less than £${p.minSaving}, the whole list is for one shop.` : 'Each thing on the list goes to whichever of your shops is cheapest.'}</p></>}
         </Card>
       )}
       <Card>

@@ -6,7 +6,7 @@ A dinner planner for one household. The README covers running, hosting and the r
 
 - **Halal comes first.** Halal is on by default. No built-in dinner has pork, gelatine or alcohol, and the tests enforce it. Prawns are the only shellfish, and setup asks about them. Meat is only bought at shops the household has marked for halal, which starts as the butcher. Stock, vinegar, sauces and similar carry a “check the label” note (`CHECK` in `src/lib/method.ts`).
 - **Variety is the point.** Weekly limits for each main ingredient, no repeats for four weeks, and a spread of cuisines. Beef is limited to one a week unless the household changes it.
-- **Several shops at once.** An extra stop has to save real money (`pickShops`). The butcher doesn’t count towards the limit.
+- **Several shops at once.** The shops they pick are there to be used, so each thing goes to whichever is cheapest (`pickShops`), and every line on the list names its shop. The butcher doesn’t count towards the limit, and has to save £4 when a supermarket has the meat too, because its prices are guesses.
 - **Whole packs.** Totals count what you’d really pay, multi-buys included. Leftovers that keep come off next week’s list.
 - **Nothing costs money.** Free hosting, open data, and price services held to their free allowances. Never read prices off the shops’ own websites, because their terms don’t allow it.
 - **Only food.** The household asked for that. `notFood` in `src/lib/food.ts` keeps everything else out of the shops’ lists, searches and what they find.
@@ -34,5 +34,7 @@ A dinner planner for one household. The README covers running, hosting and the r
 ## Before finishing a change
 
 Run `npm run build`, `npm test` and `npm run check`. Run `npx tsc --noEmit -p worker` for the server. After changing the server, run its check scripts too.
+
+Phones are where it’s used, and every browser on an iPhone is Safari underneath, so try a change to the layout in WebKit as well as Chromium. On Ubuntu, `webkit2gtk-driver` has WebKit and a way to drive it.
 
 Write for the person using the app: short, plain British English, no slogans. Say what happens, not how it works inside.

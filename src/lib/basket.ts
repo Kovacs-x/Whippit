@@ -35,7 +35,7 @@ export interface BasketRules {
   book: PriceBook
   /** Most supermarkets to visit in a week. The butcher is counted separately. */
   maxShops: number
-  /** What another stop has to save before it's worth the trip. */
+  /** What another supermarket has to save before it's used. Nothing means they all are. */
   minSaving: number
   have: ReadonlyMap<string, number>
   always: ReadonlySet<string>
@@ -86,19 +86,23 @@ export function* subsets<T>(all: T[], most: number, from = 0, picked: T[] = []):
   for (let i = from; i < all.length; i++) yield* subsets(all, most, i + 1, [...picked, all[i]])
 }
 
+/** What a halal butcher has to save when a supermarket's got the meat too. We can only guess at its prices, so it has to look a good deal cheaper. */
+const BUTCHER = 4
 /**
- * Which shops to visit, given what each item costs in each of them. Another
- * stop has to save real money. `doubts` lists shops that might not have an item,
- * which steers the choice between equal trips but is never a reason for a longer one.
+ * Which shops to visit, given what each item costs in each of them. The household
+ * picked them to be used, so another supermarket only has to save something, unless
+ * they've said how much. `doubts` lists shops that might not have an item, which
+ * steers the choice between equal trips but is never a reason for a longer one.
  */
 export function pickShops(costs: Map<ShopId, number>[], shops: ShopId[], pinned: Set<ShopId>, maxShops: number, minSaving: number, doubts?: Set<ShopId>[]): ShopId[] {
   const markets = shops.filter((s) => !shopBy[s].meatOnly)
   const butcher = shops.filter((s) => shopBy[s].meatOnly)
   const must = [...pinned].filter((s) => markets.includes(s))
-  /** The best trip with one stop, two stops and so on. */
+  const stop = Math.max(0.01, minSaving)
+  /** The best trip to one supermarket, then to one and the butcher, then to two and so on. */
   const best: ({ shops: ShopId[]; score: number; cash: number } | undefined)[] = []
-  const consider = (set: ShopId[]) => {
-    const now = best[set.length]
+  const consider = (set: ShopId[], meat: boolean) => {
+    const kind = set.length * 2 + (meat ? -1 : 0), now = best[kind]
     let score = 0
     let cash = 0
     for (let k = 0; k < costs.length; k++) {
@@ -114,20 +118,16 @@ export function pickShops(costs: Map<ShopId, number>[], shops: ShopId[], pinned:
       cash += pay
       if (now && score >= now.score) return
     }
-    best[set.length] = { shops: set, score, cash }
+    best[kind] = { shops: set, score, cash: cash + (set.length - (meat ? 1 : 0)) * stop + (meat ? Math.max(BUTCHER, stop) : 0) }
   }
   const sets: Iterable<ShopId[]> = markets.length ? subsets(markets, Math.max(maxShops, must.length, 1)) : [[]]
   for (const set of sets) {
     if (must.some((s) => !set.includes(s))) continue
-    if (set.length && !pinned.has('butcher')) consider(set)
-    for (const b of butcher) consider([...set, b])
+    if (set.length && !pinned.has('butcher')) consider(set, false)
+    for (const b of butcher) consider([...set, b], true)
   }
   let pick: { shops: ShopId[]; cash: number } | undefined
-  for (const b of best) {
-    if (!b) continue
-    const saves = pick ? pick.cash - b.cash : Infinity
-    if (!pick || (saves > 0.005 && saves >= (b.shops.length - pick.shops.length) * minSaving - 0.005)) pick = b
-  }
+  for (const b of best) if (b && (!pick || b.cash <= pick.cash + 0.001)) pick = b
   return pick?.shops ?? shops.slice(0, 1)
 }
 
@@ -226,7 +226,7 @@ export function compareTrips(items: BasketItem[], shops: ShopId[], most: number,
   const out: Trip[] = []
   for (const set of subsets(markets, most)) {
     let best = price(set)
-    for (const b of butchers) { const t = price([...set, b]); if (t.missing < best.missing || (t.missing === best.missing && t.total <= best.total - minSaving)) best = t }
+    for (const b of butchers) { const t = price([...set, b]); if (t.missing < best.missing || (t.missing === best.missing && t.total <= best.total - Math.max(BUTCHER, minSaving))) best = t }
     out.push(best)
   }
   // Leave out trips where one of the shops makes no difference.

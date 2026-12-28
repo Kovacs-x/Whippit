@@ -173,7 +173,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .chip.on .card-badge .edge { stroke: rgb(255 255 255 / .28); }
 :root[data-theme='dark'] .card-badge .edge { stroke: rgb(255 255 255 / .22); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .card-badge .edge { stroke: rgb(255 255 255 / .22); } }
-.badges { display: inline-flex; gap: 5px; }
+.badges { display: inline-flex; flex: none; gap: 5px; }
 .card-note { display: flex; align-items: center; gap: 10px; }
 .card-line { display: flex; align-items: center; gap: 6px; }
 .card-line .card-badge { width: 16px; height: 16px; }
@@ -291,7 +291,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .sheet::backdrop { background: rgb(8 20 14 / .55); animation: fade .2s; }
 @keyframes up { from { transform: translateY(60px); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
-.sheet-in { display: flex; flex-direction: column; max-height: 92dvh; height: 100%; }
+/* Safari works out a percentage of a height that fits its contents as nothing at all, so only the tall ones can have one. */
+.sheet-in { display: flex; flex-direction: column; max-height: 92dvh; } .tall .sheet-in { height: 100%; }
 .sheet header { display: flex; align-items: flex-start; gap: 10px; padding: 20px 10px 10px 20px; }
 .sheet header h2 { flex: 1; font-size: 23px; padding-top: 8px; }
 .sheet-body { padding: 4px 20px calc(22px + var(--safe-b)); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-content: start; --gut: 20px; }
@@ -376,8 +377,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .cook .segments button[aria-checked='true'] { background: var(--on-deep); color: #14241b; }
 
 /* Shopping */
-.shop-tabs { gap: 8px; }
-.shop-tabs button { display: flex; align-items: center; gap: 9px; padding: 9px 15px; min-height: 52px; border-radius: 16px; background: rgb(255 255 255 / .1); }
+.shop-tabs { gap: 6px; }
+.shop-tabs button { display: flex; align-items: center; gap: 8px; padding: 9px 12px; min-height: 52px; border-radius: 16px; background: rgb(255 255 255 / .1); }
 .shop-tabs b { display: block; line-height: 1.2; white-space: nowrap; }
 .shop-tabs small { font-size: 13.5px; color: var(--on-deep-soft); white-space: nowrap; }
 .shop-tabs button[aria-selected='true'] { background: var(--on-deep); color: #14241b; }

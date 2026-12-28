@@ -15,6 +15,7 @@ export interface Prefs {
   cards: ShopId[]
   /** Most supermarkets in a week. The butcher is extra. */
   maxShops: number
+  /** What another supermarket has to save before we use it. */
   minSaving: number
   budget: number
   adults: number
@@ -42,8 +43,9 @@ export const DEFAULTS: Prefs = {
   halal: { on: true, shops: ['butcher'] },
   // They're free, or a pound at the Co-op, so most people have the ones for where they shop.
   cards: SHOPS.filter((s) => s.card).map((s) => s.id),
-  maxShops: 2,
-  minSaving: 4,
+  // They picked their shops to be used.
+  maxShops: 3,
+  minSaving: 0,
   budget: 75,
   adults: 2,
   kids: 0,

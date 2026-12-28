@@ -1,6 +1,6 @@
 # Whippit
 
-A weekly dinner planner for one household. It picks seven different dinners, works out the shopping list in whole packs, and splits it across the shops you use when that saves money.
+A weekly dinner planner for one household. It picks seven different dinners, works out the shopping list in whole packs, and puts each thing on it at whichever of your shops is cheapest.
 
 - 281 dinners, all halal-friendly, with limits on how often beef or anything else comes up and no repeats for weeks
 - Several shops at once: Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Lidl, Waitrose, M&S, Ocado, Co-op, Iceland and a halal butcher

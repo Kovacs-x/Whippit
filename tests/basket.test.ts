@@ -4,6 +4,7 @@ import { buildBasket, needsOf, pickShops, type Dish } from '../src/lib/basket.ts
 import { canMiss, choosePacks, packsAt, priceKey, type ShopPack } from '../src/lib/prices.ts'
 import { isMeat, type ShopId } from '../src/lib/shops.ts'
 import { rng } from '../src/lib/planner.ts'
+import { DEFAULTS } from '../src/state/prefs.ts'
 import { basketRules, book, find } from './helpers.ts'
 
 const pick = (seed: number, n = 7): Dish[] => { const r = rng(seed); return Array.from({ length: n }, (_, k) => ({ slot: String(k), recipe: RECIPES[Math.floor(r() * RECIPES.length)], portions: 4 })) }
@@ -81,6 +82,20 @@ describe('the shopping list', () => {
     expect(pickShops(costs, ['aldi', 'tesco'], new Set(), 2, 4)).toEqual(['aldi'])
     // The same price either way is one trip, not two.
     expect(pickShops([at(2, 2)], ['aldi', 'tesco'], new Set(), 2, 0)).toHaveLength(1)
+  })
+
+  it('uses every shop you picked, with each thing at the cheapest', () => {
+    const at = (aldi: number, tesco: number, butcher?: number) => new Map<ShopId, number>([['aldi', aldi], ['tesco', tesco], ...(butcher ? [['butcher', butcher] as [ShopId, number]] : [])])
+    const costs = [at(1, 1.2), at(2, 1.9), at(3, 3.4)]
+    expect(pickShops(costs, ['aldi', 'tesco'], new Set(), 3, 0)).toEqual(['aldi', 'tesco'])
+    expect(pickShops(costs, ['aldi', 'tesco'], new Set(), 1, 0)).toEqual(['aldi'])
+    // A guess at what the butcher charges isn't worth another stop when a supermarket has the meat, unless it's a lot less.
+    expect(pickShops([...costs, at(7, 7.5, 6)], ['aldi', 'tesco', 'butcher'], new Set(), 3, 0)).toEqual(['aldi', 'tesco'])
+    expect(pickShops([...costs, at(12, 12.5, 6)], ['aldi', 'tesco', 'butcher'], new Set(), 3, 0)).toEqual(['aldi', 'tesco', 'butcher'])
+    for (let s = 1; s <= 12; s++) {
+      const b = buildBasket(needsOf(pick(s)), basketRules({ shops: ['tesco', 'sainsburys'], maxShops: DEFAULTS.maxShops, minSaving: DEFAULTS.minSaving }))
+      for (const x of b.items) if (x.shop) expect(x.cost).toBe(Math.min(...x.options.map((o) => o.choice.cost)))
+    }
   })
 
   it('leaves out what is already in the kitchen', () => {
