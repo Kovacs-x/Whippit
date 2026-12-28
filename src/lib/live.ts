@@ -124,6 +124,10 @@ export interface TodayNews {
   /** Why it isn't reading any more just now: that's all for today, or the service isn't answering. */
   why?: 'spent' | 'trouble'
 }
+/** What one shop has that fits something somebody's typed. */
+export interface FindNews extends Pick<TodayNews, 'why' | 'wait'> { at: number; found: Found[] }
+/** What they typed, written the same way each time, so the same search isn't asked twice. */
+export const searchWords = (q: string) => q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/[^a-z0-9&%.']+/g, ' ').trim().slice(0, 80).trim()
 /** Days before prices are read again: for a list that's been opened, when somebody taps, and for everything else. */
 export const READ_AGAIN = { list: 2, tapped: 0.25, rest: 14 }
 
@@ -175,12 +179,14 @@ export function reread(old: Row, next: Pick<Row, 'found' | 'read'>): Row | null 
 /** The shops whose prices for something haven't been read for this many days. */
 export const unread = (row: Pick<Row, 'read'> | null | undefined, shops: ShopId[], days: number, now = Date.now()) => shops.filter((s) => (row?.read?.[s] ?? 0) < now - days * 864e5)
 
-const spare = new Map<ShopId, RegExp>()
+const spare = new Map<ShopId, RegExp>(), things = new WeakMap<object, string>()
 /** Two lists can both have the same product, so it's told by what it's called and how big it is, leaving out the shop's own name. */
 export function thing(f: Pick<Found, 'shop' | 'name' | 'brand' | 'size'>): string {
-  let out = spare.get(f.shop)
+  let t = things.get(f), out = spare.get(f.shop)
+  if (t !== undefined) return t
   if (!out) spare.set(f.shop, (out = new RegExp(`\\b(?:${plain(shopBy[f.shop].name)}|(?:\\d+ x )?\\d+(?:\\.\\d+)? ?(?:kg|g|ml|cl|l|litres?|ltr|pints?|packs?|pk))\\b`, 'g')))
-  return `${f.shop} ${plain(inFull(f)).replace(out, ' ').replace(/[^a-z]+/g, ' ').trim()} ${sizeOf(f.size ?? '') || sizeOf(f.name)}`
+  things.set(f, (t = `${f.shop} ${plain(inFull(f)).replace(out, ' ').replace(/[^a-z]+/g, ' ').trim()} ${sizeOf(f.size ?? '') || sizeOf(f.name)}`))
+  return t
 }
 /** Keeps one of each, the most recently seen. The daily list wins when it's as fresh, because it knows when offers end. */
 export function distinct<T extends Found>(found: T[]): T[] {

@@ -1,15 +1,15 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { andList } from '../lib/format.ts'
-import { askFor, DAY_LIST, GUIDE, PAL, READ_AGAIN, worthwhile, type LivePack } from '../lib/live.ts'
+import { askFor, DAY_LIST, GUIDE, PAL, READ_AGAIN, searchWords, worthwhile, type LivePack } from '../lib/live.ts'
 import { shopBy, type ShopId } from '../lib/shops.ts'
 import type { Ingredient } from '../lib/types.ts'
 import { isoDay, nearDate } from '../lib/weeks.ts'
 import { shopsOf, type List } from '../state/house.ts'
 import { canLook, dayRead, guessing, livePacks, lookUp, rowOf, service, toAsk, useLooking } from '../state/live.ts'
 import { prefs } from '../state/prefs.ts'
-import { checkToday, coming, heard, readNow, stale, today, wanting } from '../state/today.ts'
-import { Card, Meter } from './kit.tsx'
+import { askShop, canAsk, checkToday, coming, follow, heard, lastAsked, readNow, stale, today, toFollow, wanting } from '../state/today.ts'
+import { Button, Card, Meter } from './kit.tsx'
 
 /** "today", or "on 27 December". */
 const on = (at: number | string) => nearDate(isoDay(new Date(at))).replace(/^(?=\d)/, 'on ')
@@ -22,11 +22,12 @@ const guesses = (list: List) => list.items.filter((x) => x.status === 'buy' && !
 export function usePrices(list: List) {
   const busy = useLooking(), s = service(), calm = !busy && !list.done, up = heard()
   const read = calm && up ? list.items.filter((x) => x.status === 'buy' && !x.tick && wanting(x.ing)).map((x) => x.ing) : []
+  const picked = calm && up && !read.length ? toFollow(list) : []
   // The other service is for what that hasn't got, because it only allows a few lookups a month.
-  const asks = calm && up && !read.length && s?.on && s.left ? worthwhile(guesses(list).filter((x) => !coming(x.ing)), s.left, s.of ?? 1).map((x): [Ingredient, ShopId[]] => [x.ing, [x.shop!]]) : []
+  const asks = calm && up && !read.length && !picked.length && s?.on && s.left ? worthwhile(guesses(list).filter((x) => !coming(x.ing)), s.left, s.of ?? 1).map((x): [Ingredient, ShopId[]] => [x.ing, [x.shop!]]) : []
   // A real price can move something to another shop, and then we ask that one. Nothing's asked twice, so it always comes to an end.
-  const key = !calm ? '' : !up ? 'first' : read.length ? read.map((i) => i.id).join() : asks.map(([i, [shop]]) => askFor(i.id, shop)).join()
-  useEffect(() => { if (key === 'first') void checkToday(); else if (read.length) void readNow(read); else if (key) void lookUp(asks) }, [key])
+  const key = !calm ? '' : !up ? 'first' : read.length ? read.map((i) => i.id).join() : picked.length ? picked.map((x) => x.seen).join() : asks.map(([i, [shop]]) => askFor(i.id, shop)).join()
+  useEffect(() => { if (key === 'first') void checkToday(); else if (read.length) void readNow(read); else if (picked.length) void follow(picked); else if (key) void lookUp(asks) }, [key])
 }
 
 /** Where the list's prices came from. */
@@ -66,6 +67,18 @@ export function LivePrices({ ing }: { ing: Ingredient }) {
   )
 }
 
+const NO = { spent: 'That’s all the free checks for today. They start again at midnight.', trouble: 'We couldn’t check just now. Try again later.' }
+/** Under a search: finds what the shop has that fits, at today's prices. */
+export function AskShop({ shop, q, found }: { shop: ShopId; q: string; /** How many things with a checked price are showing. */ found: number }) {
+  const [busy, setBusy] = useState(false)
+  const [no, setNo] = useState<{ on: string; why: keyof typeof NO } | null>(null)
+  const words = searchWords(q), on = `${shop} ${words}`, name = shopBy[shop].name
+  if (words.length < 3 || !canAsk(shop)) return null
+  if (lastAsked(shop, q)) return <p className="soft small-text" role="status">{found ? <>{name}’s prices today, from <Pal />.</> : <><Pal /> has nothing like that at {name}.</>}</p>
+  if (no?.on === on) return <p className="soft small-text" role="status">{NO[no.why]}</p>
+  return <Button look="quiet" icon={RefreshCw} wide disabled={busy} onClick={async () => { setBusy(true); const why = await askShop(shop, q); setNo(why ? { on, why } : null); setBusy(false) }}>{busy ? 'Checking…' : 'Check Today’s Prices'}</Button>
+}
+
 const names = (shops: ShopId[]) => andList(shops.map((x) => shopBy[x].name))
 /** The part of "How prices work" about reading them online. */
 export function ServiceCard() {
@@ -80,6 +93,7 @@ export function ServiceCard() {
         <Meter value={t.done} max={t.of} label={`${t.done} of ${t.of} things checked`} />
         <p className="soft small-text">{t.done < t.of ? <>{t.done} of {t.of} things checked so far. {t.why === 'trouble' ? 'It isn’t answering just now, so we’ll try again later.' : t.why === 'spent' ? 'That’s all the free checks for today, and they start again at midnight.' : 'The rest will follow over a few days, starting with what you spend the most on.'}</> : <>All {t.of} have been checked. {t.why === 'trouble' && 'It isn’t answering just now, so we’ll try again later.'}</>}</p>
       </>}
+      {t?.on && read.length > 0 && <p><b>Anything else.</b> Search a shop or add something to your list, then choose Check Today’s Prices. Whatever you pick is kept up to date.</p>}
       {not.length > 0 && <p>{names(not)} {not.length > 1 ? 'don’t have prices' : 'doesn’t have prices'} we can read, so {not.length > 1 ? 'theirs are' : 'its are'} estimates until you correct them.{not.filter((x) => GUIDE[x]).map((x) => ` For ${shopBy[x].name} we go by what ${shopBy[GUIDE[x]!].name} charges.`)}</p>}
       <p><b>Everyday things.</b> Each morning, 20 kinds of staple such as milk, eggs, onions and rice are read at Tesco, Sainsbury’s, Asda and Aldi, with the day each offer ends. {day ? `We last got them ${on(day)}.` : 'We’ll fetch them when you’re online.'}</p>
       <p className="soft small-text">Source: <Day />, {DAY_LIST.title}, <a href={DAY_LIST.licence} target="_blank" rel="noreferrer">CC BY 4.0</a>. We match it to the things in our dinners.</p>

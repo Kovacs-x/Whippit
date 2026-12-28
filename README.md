@@ -28,17 +28,19 @@ The files also work on any plain web host, without sharing, live prices or readi
 
 ## Prices
 
-Real prices come from three free places. The first two need no setting up.
+Real prices come from three free places. Only the last needs setting up.
 
 1. **Everything the dinners use.** [MyGroceryPal](https://mygrocerypal.co.uk/) reads the supermarkets every day, and the server asks it what each ingredient costs at the shops you use. Opening a shopping list checks anything on it that’s more than two days old. The server works through the rest by itself over the first few days, and goes over them again every couple of weeks.
 2. **Everyday things.** About 20 kinds of staple, such as milk, eggs, onions and rice, arrive each morning from Tesco, Sainsbury’s, Asda and Aldi, with the day each offer ends.
 3. **Anything still missing.** With a free key, Grocery Stats fills some of the gaps.
 
-They show on the shopping list and on each shop’s own page, and multi-buys count when you need that many. Everything else is an estimate, shown in grey, which moves with what your other shops charge for the same thing. Correct one and the app remembers it.
+For anything else, search a shop or add something to the list, then choose **Check Today’s Prices**. That finds things the product lists don’t have, such as washing-up liquid. Whatever you pick is kept up to date, and exact products you’ve chosen for a dinner are too.
+
+Prices show on the shopping list and on each shop’s own page, and multi-buys count when you need that many. Everything else is an estimate, shown in grey, which moves with what your other shops charge for the same thing. Correct one and the app remembers it.
 
 Nobody has free prices for Lidl, M&S or butchers. Lidl’s estimates go by Aldi, and M&S’s by the M&S food Ocado sells.
 
-MyGroceryPal is one person’s work, for shoppers. It allows 150 questions a day and asks people not to copy it wholesale, so the app only asks about what your dinners use, at your shops, while somebody’s using the app, and never more than 130 times a day. To ask less, add a variable called `TODAY_LIMIT` to the Worker. `0` turns it off.
+MyGroceryPal is one person’s work, for shoppers. It allows 150 questions a day and asks people not to copy it wholesale, so the app only asks about what your dinners use and what you search for, at your shops, while somebody’s using the app, and never more than 130 times a day. To ask less, add a variable called `TODAY_LIMIT` to the Worker. `0` turns it off.
 
 ### Filling the gaps
 

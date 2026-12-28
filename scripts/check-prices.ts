@@ -10,6 +10,7 @@ let bad = 0
 const ok = (what: string, yes: boolean, more: unknown = '') => { console.log(`${yes ? 'ok  ' : 'FAIL'} ${what}`, yes ? '' : JSON.stringify(more).slice(0, 400)); if (!yes) bad++ }
 
 interface Found { shop: string; name: string; price: number; size?: string; offer?: number; multi?: { n: number; price: number; card?: true }; until?: string; day?: true }
+interface FindNews { at: number; found: Found[]; why?: string }
 interface News { on: boolean; left: number; of: number; why?: string; prices: [string, number, Found[]][] }
 /** What the pretend service has left, and anything it should do wrong. */
 interface Pretend { credits: number; listings: number; wrong?: (q: string) => [number, unknown] | null; none?: (q: string, shop: string) => boolean; daily?: () => [number, unknown]; pal?: (a: PalAsk) => [number, unknown, Record<string, string>?] }
@@ -70,6 +71,7 @@ async function start(port: number, p: Pretend, vars: Record<string, string> = {}
   return {
     base, asked, pal, checks: () => checks, dailies: () => dailies,
     today: async (more: Record<string, unknown> = {}, headers: Record<string, string> = {}) => { const r = await fetch(`${base}api/today`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ since: 0, shops: ['tesco', 'aldi', 'lidl'], meat: ['butcher'], halal: true, foods: ['rice', 'feta', 'onion', 'halal.chicken-breast'], ...more }) }); return { status: r.status, snap: (await r.json()) as Snap } },
+    find: async (shop: string, words: unknown, headers: Record<string, string> = {}) => { const r = await fetch(`${base}api/find`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ shop, words }) }); return { status: r.status, ...((await r.json()) as FindNews) } },
     news: async () => (await (await fetch(`${base}api/prices`)).json()) as News,
     look: async (look: unknown, headers: Record<string, string> = {}, now = false) => { const r = await fetch(`${base}api/prices`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ look, now }) }); return { status: r.status, news: (await r.json()) as News } },
     daily: async () => { const r = await fetch(`${base}api/daily.json`); return { status: r.status, list: (await r.json()) as { found?: Found[] } } },
@@ -215,7 +217,8 @@ async function snapshotLimits() {
     const foods = readFileSync(`${root}src/data/ingredients.txt`, 'utf8').split('\n').flatMap((l) => { const [id, , , type] = l.split('|'); return type && !['meat', 'water'].includes(type) && !l.startsWith('#') ? [id] : [] }).slice(0, 40)
     let last: Snap | undefined
     for (let n = 0; n < foods.length && !last?.wait; n += 8) last = (await t.today({ foods, now: foods.slice(n, n + 8) })).snap
-    ok('stops for breath before it’s asked too much in a minute, and says for how long', t.pal.length === 54 && last!.wait! > 30_000 && last!.wait! <= 60_100 && !last!.why, [t.pal.length, last?.wait, last?.why, last?.done])
+    ok('stops for breath before it’s asked too much in a minute, and says for how long', t.pal.length === 50 && last!.wait! > 30_000 && last!.wait! <= 60_100 && !last!.why, [t.pal.length, last?.wait, last?.why, last?.done])
+    ok('but a search doesn’t have to wait for that', (await t.find('tesco', 'soap')).at > 0 && t.pal.length === 51, t.pal.slice(-2))
   } finally { t.stop() }
 }
 
@@ -235,6 +238,28 @@ async function snapshotTrouble() {
   try { ok('can be turned off', (await u.today({ now: ['rice'] })).status === 404 && !u.pal.length, u.pal) } finally { u.stop() }
 }
 
-await Promise.all([everyday(), oneShop(), limits(), trouble(), daily(), snapshot(), snapshotLimits(), snapshotTrouble()])
+async function searches() {
+  // Everything's sold, but only soap comes in more kinds than fit on a page.
+  const many = (a: PalAsk) => palSays(Array.from({ length: a.ownBrandOnly ? 2 : 20 }, (_, n) => ({ productId: `s${a.ownBrandOnly ? 'o' : ''}${n}`, name: `${'abcdefghijklmnopqrst'[n]} ${a.ownBrandOnly ? 'own ' : ''}soap`, brand: null, size: '1 pack', prices: [{ store: a.stores[0], pricePence: 100 }] })))
+  const s = await start(8838, { credits: 0, listings: 0, pal: (a) => (a.query === 'soap' ? many(a) : palHas(a)) }, { PRICE_KEY: '' })
+  try {
+    const a = await s.find('tesco', 'Washing-up  Liquid')
+    ok('finds what somebody’s typed, at the shop they’re looking at', a.found.length === 1 && a.found[0].shop === 'tesco' && a.found[0].price === 2 && a.found[0].offer === 1.5 && s.pal.join() === 'washing up liquid at tesco, any brand', [a, s.pal])
+    const b = await s.find('tesco', 'washing up liquid')
+    ok('gives the same answer to the same search', b.at === a.at && b.found.length === 1 && s.pal.length === 1, [b, s.pal])
+    ok('refuses shops it can’t read, and nonsense', (await Promise.all([s.find('lidl', 'soap'), s.find('butcher', 'soap'), s.find('toString', 'soap'), s.find('tesco', '!'), s.find('tesco', 5)])).every((r) => r.status === 400) && s.pal.length === 1, s.pal)
+    const own = await s.find('tesco', 'soap')
+    ok('asks for the shop’s own as well when there’s more than fits on a page', s.pal.slice(1).join() === 'soap at tesco, any brand,soap at tesco' && own.found.length === 22, [s.pal, own.found.length])
+    ok('refuses searches from other websites', (await s.find('tesco', 'soap', { origin: 'https://elsewhere.example' })).status === 403)
+    for (let n = 0; n < 23; n++) await s.find('tesco', `thing ${n}`)
+    const c = await s.find('tesco', 'one more')
+    ok('keeps most of the day’s questions for the dinners', s.pal.length === 26 && c.why === 'spent' && !c.found.length && (await s.find('tesco', 'thing 3')).found.length === 1, [s.pal.length, c])
+    ok('which can still be read', (await s.today({ foods: ['rice'], now: ['rice'] })).snap.rows.length === 1)
+  } finally { s.stop() }
+  const t = await start(8842, { credits: 0, listings: 0, pal: () => [500, 'oops'] }, { PRICE_KEY: '' })
+  try { const a = await t.find('tesco', 'soap'); ok('says when a search gets no answer, and rests', a.why === 'trouble' && (await t.find('tesco', 'bread')).why === 'trouble' && t.pal.length === 1, [a, t.pal]) } finally { t.stop() }
+}
+
+await Promise.all([everyday(), oneShop(), limits(), trouble(), daily(), snapshot(), snapshotLimits(), snapshotTrouble(), searches()])
 console.log(bad ? `${bad} failed` : 'All fine')
 process.exit(bad ? 1 : 0)

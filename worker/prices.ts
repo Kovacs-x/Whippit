@@ -42,6 +42,8 @@ export class Prices extends DurableObject<Env> {
 
   /** Today's prices for what a household's dinners use. */
   today(said: string) { return this.snapshot.tell(said) }
+  /** Today's prices for something somebody's typed. */
+  find(said: string) { return this.snapshot.find(said) }
   /** Carries on reading them when nobody's asking. */
   alarm() { return this.snapshot.work() }
 

@@ -50,9 +50,10 @@ export default {
       const { look, now } = safely(() => JSON.parse(said) as { look?: unknown; now?: unknown } | null) ?? {}
       return Array.isArray(look) ? json(await prices.look(look.filter((x): x is string => typeof x === 'string' && x.length < 60), now === true)) : json({ error: 'not understood' }, 400)
     }
-    if (url.pathname === '/api/today') {
+    if (url.pathname === '/api/today' || url.pathname === '/api/find') {
       if (req.method !== 'POST') return json({ error: 'not allowed' }, 405)
-      const said = await env.PRICES.get(env.PRICES.idFromName('uk')).today((await req.text()).slice(0, 12_000))
+      const prices = env.PRICES.get(env.PRICES.idFromName('uk')), asked = (await req.text()).slice(0, 12_000)
+      const said = await (url.pathname === '/api/find' ? prices.find(asked) : prices.today(asked))
       return said ? written(said) : said === null ? json({ error: 'not understood' }, 400) : json({ error: 'turned off' }, 404)
     }
     if (req.method !== 'GET') return json({ error: 'not allowed' }, 405)

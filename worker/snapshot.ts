@@ -1,4 +1,4 @@
-import { AT_ONCE, READ_AGAIN, readFound, reread, TOO_OLD, toRead, trim, unread, type Found, type Row, type Times, type TodayAsk } from '../src/lib/live.ts'
+import { AT_ONCE, distinct, PAL, READ_AGAIN, readFound, reread, searchWords, TOO_OLD, toRead, trim, unread, type Found, type Row, type Times, type TodayAsk } from '../src/lib/live.ts'
 import { wordsFor } from '../src/lib/match.ts'
 import { isMeat, SHOPS, type ShopId } from '../src/lib/shops.ts'
 import type { Env } from './index.ts'
@@ -12,8 +12,13 @@ const DAY = 24 * HOUR
 const A_DAY = 130
 const FIRST = 100
 const AFTER = 40
-/** It allows 60 a minute. */
-const A_MINUTE = 55
+/** Searches a day for what people type in, at one or two questions each, so there are always some left for the dinners. */
+const SEARCHES = 25
+/** An answer this long has more behind it. A page is 20, less any with no price we can use. */
+const FULL = 16
+/** It allows 60 a minute. The last few are for searches, so nobody has to wait while a list's being read. */
+const A_MINUTE = 50
+const AT_MOST = 58
 /** How many things to read in one sitting, and how long to leave it before the next. */
 const SITTING = 5
 const PAUSE = MINUTE / 2
@@ -43,6 +48,13 @@ function understood(said: string): TodayAsk | null {
     return a && shops.length && foods.length ? { since: Number(a.since) || 0, shops, meat: shopsIn(a.meat), halal: a.halal === true, foods, now: foodsIn(a.now), tapped: a.tapped === true } : null
   } catch { return null }
 }
+/** The same for a search. */
+function searching(said: string): { shop: ShopId; words: string } | null {
+  try {
+    const a = JSON.parse(said) as Record<string, unknown> | null, shop = PAL.shops.find((s) => s === a?.shop), words = typeof a?.words === 'string' ? searchWords(a.words) : ''
+    return shop && words.length > 1 ? { shop, words } : null
+  } catch { return null }
+}
 const shopsFor = (id: string, w: Wants) => toRead(isMeat(foodOf(id)!.i) ? w.meat : w.shops)
 
 /** Keeps up-to-date prices for everything the household's dinners use, by asking MyGroceryPal a few questions at a time. */
@@ -59,6 +71,7 @@ export class Snapshot {
     this.sql.exec('CREATE TABLE IF NOT EXISTS read (id TEXT PRIMARY KEY, at INTEGER NOT NULL, shops TEXT NOT NULL, body TEXT NOT NULL) WITHOUT ROWID')
     this.sql.exec('CREATE TABLE IF NOT EXISTS asked (at INTEGER NOT NULL)')
     this.sql.exec('CREATE TABLE IF NOT EXISTS wants (body TEXT PRIMARY KEY, at INTEGER NOT NULL) WITHOUT ROWID')
+    this.sql.exec('CREATE TABLE IF NOT EXISTS searched (words TEXT PRIMARY KEY, at INTEGER NOT NULL, body TEXT NOT NULL) WITHOUT ROWID')
     this.sql.exec('CREATE TABLE IF NOT EXISTS pause (one INTEGER PRIMARY KEY CHECK (one = 1), until INTEGER NOT NULL, why TEXT NOT NULL)')
   }
 
@@ -86,6 +99,27 @@ export class Snapshot {
     await this.plan(2000)
     // The phone asks again when there's room, because a phone that's kept waiting for a minute gives up.
     return this.news(since, wants, now.slice(0, AT_ONCE), old().length && !this.resting() && !this.spent() ? Math.max(1, this.wait()) : 0)
+  }
+
+  /** What one shop has that fits what somebody's typed. The same search soon after gets the same answer. */
+  async find(said: string): Promise<string | null> {
+    const ask = searching(said)
+    if (!ask || !this.limit()) return ask && ''
+    const words = `${ask.shop} ${ask.words}`, now = Date.now(), answer = (at: number, found: string, more = '') => `{"at":${at},"found":${found}${more}}`
+    this.sql.exec('DELETE FROM searched WHERE at < ?', now - DAY)
+    const old = this.sql.exec<{ at: number; body: string }>('SELECT at, body FROM searched WHERE words = ? AND at > ?', words, now - READ_AGAIN.tapped * DAY).toArray()[0]
+    if (old) return answer(old.at, old.body)
+    const no = () => this.resting()?.why ?? (this.spent() || this.sql.exec<{ n: number }>('SELECT COUNT(*) AS n FROM searched WHERE at >= ?', midnight()).one().n >= SEARCHES ? 'spent' : '')
+    if (no() || !this.count(this.limit(), AT_MOST)) return answer(0, '[]', no() ? `,"why":"${no()}"` : `,"wait":${Math.max(1, this.wait(AT_MOST))}`)
+    try {
+      const found = await askPal(this.env, ask.words, [ask.shop], false)
+      // The shop's own are usually the cheapest, and big brands can fill a page.
+      if (found.length < FULL) this.giveBack()
+      else found.push(...(await askPal(this.env, ask.words, [ask.shop], true).catch((e): Found[] => { this.stop(e); return [] })))
+      const body = JSON.stringify(distinct(found))
+      this.sql.exec('INSERT OR REPLACE INTO searched (words, at, body) VALUES (?, ?, ?)', words, now, body)
+      return answer(now, body)
+    } catch (e) { this.stop(e); return answer(0, '[]', `,"why":"${no()}"`) }
   }
 
   /** Written out here, because the part of the server that answers phones gets very little time to think. */
@@ -144,17 +178,20 @@ export class Snapshot {
   }
 
   /** How long until there's room for two more questions this minute. */
-  private wait(): number {
-    const now = Date.now(), full = this.sql.exec<{ at: number }>('SELECT at FROM asked WHERE at > ? ORDER BY at DESC LIMIT 1 OFFSET ?', now - MINUTE, A_MINUTE - 2).toArray()[0]
+  private wait(most = A_MINUTE): number {
+    const now = Date.now(), full = this.sql.exec<{ at: number }>('SELECT at FROM asked WHERE at > ? ORDER BY at DESC LIMIT 1 OFFSET ?', now - MINUTE, most - 2).toArray()[0]
     return full ? full.at + MINUTE - now + 20 : 0
   }
   /** Counts two questions, if there's room for them. They're counted before they're asked, so a failure can't lead to more than the limit. */
-  private count(most: number): boolean {
-    if (this.resting() || this.spent(most) || this.wait()) return false
+  private count(most: number, minute = A_MINUTE): boolean {
+    if (this.resting() || this.spent(most) || this.wait(minute)) return false
     this.sql.exec('INSERT INTO asked (at) VALUES (?1), (?1)', Date.now())
     this.sql.exec('DELETE FROM asked WHERE at < ?', Date.now() - 2 * DAY)
     return true
   }
+
+  /** The second question wasn't needed. */
+  private giveBack() { this.sql.exec('DELETE FROM asked WHERE rowid = (SELECT MAX(rowid) FROM asked)') }
 
   /** Reads what one thing costs at these shops. Says whether it finished. */
   private async read(id: string, shops: ShopId[], most: number): Promise<boolean> {
@@ -169,7 +206,7 @@ export class Snapshot {
       const none = left.length === shops.length
       const again: [string, boolean] | null = !left.length ? null : halal ? (none && words[1] ? [words[1], false] : null) : none ? [words[0], false] : [words[1] ?? words[0], !!words[1]]
       if (again) found.push(...(await askPal(this.env, again[0], left, again[1])))
-      else this.sql.exec('DELETE FROM asked WHERE rowid = (SELECT MAX(rowid) FROM asked)')
+      else this.giveBack()
       left = []
     } catch (e) { this.stop(e) }
     // Any that got no answer are left for next time.
