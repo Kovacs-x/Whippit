@@ -97,10 +97,10 @@ export class Store {
     for (const h of this.hooks) h(out, 'disk')
   }
 
-  /** The whole lot, for a backup. */
+  /** Everything the household has set up, for a backup. Prices read online aren't in it, because by the time it's needed they'd be old. */
   dump(): Cells {
     const out: Cells = {}
-    for (const [g, m] of this.groups) if (!isLocal(g)) for (const [id, c] of m) if (c.v != null) out[id ? `${g}:${id}` : g] = { v: c.v, t: c.t }
+    for (const [g, m] of this.groups) if (!isLocal(g) && g !== 'live') for (const [id, c] of m) if (c.v != null) out[id ? `${g}:${id}` : g] = { v: c.v, t: c.t }
     return out
   }
 

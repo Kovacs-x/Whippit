@@ -1,5 +1,6 @@
 import type { ShopItem } from './items.ts'
-import { inFull, NOT_HALAL, type Deal, type Found } from './live.ts'
+import { notHalal, saysHalal } from './halal.ts'
+import { inFull, thing, type Deal, type Found } from './live.ts'
 import { titleCase } from './format.ts'
 import { shopBy, type ShopId } from './shops.ts'
 import { sizeOf } from './size.ts'
@@ -33,22 +34,35 @@ export function asItem(f: Found, deal: Deal, aisle = aisleOf(f.name)): ShopItem 
   const cut = !!end && (!said || (said.replace(/\d+/, '') === end.replace(/\d+/, '') && Math.abs(parseInt(said) / parseInt(end) - 1) < 0.02))
   const counted = said.endsWith('ea') && full.startsWith(`${parseInt(said)} `)
   const [, n, unit] = (cut ? end : sizeOf(full) || counted ? '' : said).match(/^(\d+)(g|ml|ea)$/) ?? []
-  const bad = NOT_HALAL.exec(whole)?.[0]
+  const bad = notHalal(whole), halal = saysHalal(whole)
   return {
     code: f.code ?? deal.id, name: cut ? full.slice(0, -tail!.length) : full, brand: '', ...(n ? { size: Number(n), unit: unit as ShopItem['unit'] } : {}), aisle, deal, brandwide: false,
-    halal: /\bhalal\b/i.test(whole), avoid: !bad ? null : /beer|ale|brandy|rum|sherry|wine|cider/i.test(bad) ? 'alcohol' : 'pork', meat: aisle === 'm' && !/\bhalal\b/i.test(whole),
+    halal, avoid: !bad ? null : /beer|ale|brandy|rum|sherry|wine|cider/i.test(bad) ? 'alcohol' : 'pork', meat: aisle === 'm' && !halal,
   }
 }
 
 /** Something that's been seen on sale, and the part of the shop it's in if we know. */
 export type Sighting = Found & { aisle?: string }
 
+const things = new WeakMap<ShopItem, string>()
+/** What a listed product would be called if it had a price. */
+function thingOf(i: ShopItem, shop: ShopId): string {
+  let t = things.get(i)
+  if (t === undefined) things.set(i, (t = thing({ shop, name: i.name, brand: i.brand, size: i.size ? `${i.size}${i.unit === 'ea' ? ' pack' : i.unit}` : '' })))
+  return t
+}
+
 /** Puts checked prices on a shop's list, and adds any products it was missing. The shop's own name for something beats a shopper's. */
 export function withDeals(items: ShopItem[], seen: Sighting[], dealFor: (f: Found) => Deal): ShopItem[] {
   if (!seen.length) return items
   const bar = (code: string) => code.replace(/^0+/, '')
-  const by = new Map(seen.flatMap((f) => (f.code ? [[bar(f.code), f] as const] : [])))
-  const used = new Set<Found>()
-  const priced = items.map((i) => { const f = by.get(bar(i.code)); if (!f || used.has(f)) return i; used.add(f); return { ...asItem(f, dealFor(f), i.aisle), code: i.code, halal: i.halal, avoid: i.avoid, meat: i.meat, brandwide: i.brandwide } })
+  const codes = new Map(seen.flatMap((f) => (f.code ? [[bar(f.code), f] as const] : [])))
+  const pairs = new Map<ShopItem, Sighting>(), used = new Set<Sighting>()
+  const pair = (i: ShopItem, f?: Sighting) => { if (f && !used.has(f)) { used.add(f); pairs.set(i, f) } }
+  for (const i of items) pair(i, codes.get(bar(i.code)))
+  // Most prices come without a barcode, but the name and size say it's the same thing.
+  const names = new Map(seen.filter((f) => !used.has(f)).map((f) => [thing(f), f]))
+  if (names.size) for (const i of items) if (!pairs.has(i)) pair(i, names.get(thingOf(i, seen[0].shop)))
+  const priced = items.map((i) => { const f = pairs.get(i); return f ? { ...asItem(f, dealFor(f), i.aisle), code: i.code, halal: i.halal, avoid: i.avoid, meat: i.meat, brandwide: i.brandwide } : i })
   return [...seen.filter((f) => !used.has(f)).map((f) => asItem(f, dealFor(f), f.aisle)), ...priced]
 }

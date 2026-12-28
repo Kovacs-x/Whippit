@@ -10,9 +10,12 @@ export interface PriceKeys {
   PRICE_KEY?: string
   /** Fewer lookups a month than the free plan allows, if you want to keep some back. */
   PRICE_LIMIT?: string
-  /** Other addresses for the price service and the daily list, for testing. */
+  /** Most questions a day for MyGroceryPal. 0 stops it being asked at all. */
+  TODAY_LIMIT?: string
+  /** Other addresses for all three, for testing. */
   PRICE_URL?: string
   DAILY_URL?: string
+  TODAY_URL?: string
 }
 
 /** Somewhere that knows what supermarkets charge. */
@@ -31,7 +34,9 @@ export interface Source {
 /** The service said no, and there's no point asking again straight away. */
 export class Refused extends Error {
   why: 'key' | 'trouble' | 'spent'
-  constructor(why: 'key' | 'trouble' | 'spent') { super(why); this.why = why }
+  /** How many seconds it said to wait. */
+  wait?: number
+  constructor(why: 'key' | 'trouble' | 'spent', wait?: number) { super(why); this.why = why; this.wait = wait }
 }
 
 type Row = Record<string, unknown>
@@ -117,6 +122,68 @@ const keyed = (env: PriceKeys) => ({ headers: { authorization: `Bearer ${env.PRI
 
 /** The service that's been set up, if any. */
 export const sourceFor = (env: PriceKeys): Source | null => (env.PRICE_KEY ? groceryStats : null)
+
+/** "33p each" on a £1 pack means there are three in it, and "£4.91/kg" on one at £2.75 means it's 560g. */
+function sizeFrom(per: string, pence: number): string {
+  const [, pounds, n, by] = per.match(/^(£?)([\d.]+)p?(?: each|\/(kg|litre))$/) ?? [], one = Number(n) * (pounds ? 100 : 1)
+  if (!(one >= 10)) return ''
+  if (by) return `${Math.round((pence / one) * 200) * 5}${by === 'kg' ? 'g' : 'ml'}`
+  const many = Math.round(pence / one)
+  return many > 1 ? `${many} pack` : ''
+}
+/** What shops put in brackets that says nothing about the product. */
+const ASIDE = /\s*\((?:\*|colou?rs? may vary|sugar levy applied|only \d+ [a-z ]+)\)/gi
+/** Splits the maker off the front of a name: "Tilda" and "Basmati Rice". */
+function split(name: string, brand: string): Pick<Found, 'name' | 'brand'> {
+  const bare = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '')
+  const words = name.split(' '), want = bare(brand)
+  for (let n = 1; want && n < Math.min(words.length, 7); n++) if (bare(words.slice(0, n).join('')) === want) return { name: words.slice(n).join(' '), brand: words.slice(0, n).join(' ') }
+  return { name, ...(brand && !NOBODY.test(brand) && !bare(name).includes(want) ? { brand } : {}) }
+}
+
+/** Reads MyGroceryPal's answer, as described at mygrocerypal.co.uk/ai-assistants. It reads every shop each day, but doesn't say when, so a price is as old as the question. */
+export function readPal(body: unknown): Found[] {
+  const at = new Date().toISOString()
+  return rowsOf((body as Row | null)?.products).flatMap((p) => {
+    const name = text(p.name, 140).replace(ASIDE, ' ').replace(/^[.\s]+/, '').replace(/\s+/g, ' ').trim(), said = split(name, text(p.brand, 40))
+    return rowsOf(p.prices).flatMap((x): Found[] => {
+      const shop = shopBy[text(x.store, 20) as ShopId], price = money(Number(x.pricePence) / 100), full = money(Number(x.regularPricePence) / 100), card = !!text(x.loyaltyCard, 40)
+      // A price that needs a card is no use without knowing what it is for everybody else.
+      if (!shop || !said.name || !price || (card && !(full > price))) return []
+      const per = text(x.unitPrice, 40)
+      // Sainsbury's sells loose veg by the kilo, which comes out as the price of one.
+      const kilo = shop.id === 'sainsburys' && /\bloose\b/i.test(name) && / each$/.test(per) && !text(p.size, 40) && !sizeOf(name)
+      const size = kilo ? PER_KG : text(p.size, 40) || (sizeOf(name) ? '' : sizeFrom(per, Number(x.pricePence)))
+      return [{ shop: shop.id, ...said, ...(card ? { price: full, offer: price } : { price }), ...(size ? { size } : {}), ...link(x.storeUrl), at }]
+    })
+  })
+}
+
+/**
+ * One question for MyGroceryPal, about one thing at any of its shops. It's free and needs no key, but it's one person's work
+ * and it's for shoppers: 150 questions a day, 60 a minute, and no copying it wholesale. So the app only asks about what the
+ * dinners use, and stays well inside that.
+ */
+export async function askPal(env: PriceKeys, query: string, stores: ShopId[], own: boolean): Promise<Found[]> {
+  let res: Response, said = ''
+  try {
+    res = await fetch(env.TODAY_URL ?? 'https://mygrocerypal.co.uk/api/mcp', {
+      method: 'POST', signal: AbortSignal.timeout(20_000), headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': 'household-meal-planner/1.0' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_grocery_prices', arguments: { query, stores, limit: 20, ...(own ? { ownBrandOnly: true } : {}) } } }),
+    })
+    said = await res.text()
+  } catch { throw new Refused('trouble') }
+  const wait = Number(res.headers.get('retry-after')) || undefined
+  if (res.status === 429) throw wait && wait <= 300 ? new Refused('trouble', wait) : new Refused('spent')
+  if (!res.ok) throw new Refused('trouble', wait)
+  // It may answer as a stream of events, where the last one is the answer.
+  const line = said.trimStart().startsWith('{') ? said : said.split('\n').filter((l) => l.startsWith('data:')).at(-1)?.slice(5) ?? ''
+  const { result, error } = tryJson(line) as { result?: Row; error?: Row }
+  if (result?.structuredContent && !result.isError) return readPal(result.structuredContent)
+  // A no comes as words: "Daily limit reached. Try again tomorrow."
+  throw new Refused(/limit|quota|too many|tomorrow|midnight/i.test(JSON.stringify(error ?? result ?? '')) ? 'spent' : 'trouble')
+}
+const tryJson = (t: string): object => { try { return (JSON.parse(t) as object | null) ?? {} } catch { return {} } }
 
 const FIELDS = 'retailer,retailerProductId,name,packSize,price,unitPrice,loyaltyPrice,multibuyQuantity,multibuyPrice,promotionText,promotionStartsAt,promotionEndsAt,ean,url,scrapedAt,inStock'
 const day = (v: unknown) => text(v, 10).match(/^\d{4}-\d\d-\d\d$/)?.[0]

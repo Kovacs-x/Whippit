@@ -62,7 +62,7 @@ describe('reading prices', () => {
     expect(packs('pepper', [seen('waitrose', 'Essential Red Pepper', 0.75), seen('ocado', 'Red Peppers Loose', 0.7)])).toEqual({ waitrose: [[1, 0.75]], ocado: [[1, 0.7]] })
     expect([packs('lime', [seen('tesco', 'Tesco Limes', 0.3)]), packs('onion', [seen('tesco', 'Brown Onions', 0.99)]), packs('garlic', [seen('tesco', 'Tesco Garlic', 0.25, 'each')])]).toEqual([{ tesco: [[1, 0.3]] }, { tesco: [[8, 0.99]] }, { tesco: [[10, 0.25]] }])
     // Nothing like any of the usual prices, so there's no telling.
-    expect(packs('pepper', [seen('tesco', 'Mixed Peppers', 3.6), seen('aldi', 'Mixed Peppers', 0.95)])).toEqual({})
+    expect(packs('pepper', [seen('tesco', 'Mixed Peppers', 3.6), seen('aldi', 'Mixed Peppers', 1.15)])).toEqual({})
   })
   it('never prices fresh veg by the nearest thing', () => {
     expect(packs('orange', [seen('waitrose', 'Lindt Lindor Orange', 5, '200g'), seen('tesco', 'Chocolate Orange', 1.2, '157g')])).toEqual({})

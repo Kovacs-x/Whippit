@@ -1,6 +1,6 @@
-import { codeId, type Deal, type LivePacks } from './live.ts'
+import { codeId, GUIDE, middle, type Deal, type LivePacks } from './live.ts'
 import type { Ingredient, Pack } from './types.ts'
-import { doubtful, estimate, isMeat, shopBy, sells, type HalalRules, type ShopId } from './shops.ts'
+import { doubtful, estimate, isMeat, shopBy, SHOPS, sells, type HalalRules, type ShopId } from './shops.ts'
 
 export type PriceSource = 'you' | 'live' | 'estimate'
 
@@ -61,6 +61,27 @@ function multiBuy(p: ShopPack, deal: Deal, shop: ShopId, book: PriceBook): ShopP
   return [{ ...one, size: p.size * m.n, many: m.n, price: m.price, ...(m.card ? { card: true, full: Math.round((p.full ?? p.price) * m.n * 100) / 100 } : {}), ...(deal.until ? { until: deal.until } : {}) }]
 }
 
+const moves = new WeakMap<object, Map<string, number>>()
+/**
+ * How far to move a guess, going by what's really charged for the same thing: at this shop in another size, at the shop most
+ * like it, or at the rest. Butchers don't follow the supermarkets, so theirs stay put.
+ */
+function moved(i: Ingredient, shop: ShopId, book: PriceBook): number {
+  if (!book.live || shopBy[shop].meatOnly) return 1
+  let known = moves.get(book.live)
+  if (!known) moves.set(book.live, (known = new Map()))
+  const key = `${shop}:${i.id}`
+  let n = known.get(key)
+  if (n === undefined) {
+    const at = (s: ShopId | undefined) => (s && book.live!.get(`${s}:${i.id}`)?.off) || 0
+    n = Math.min(1.6, Math.max(0.6, at(shop) || at(GUIDE[shop]) || middle(SHOPS.map((s) => at(s.id)).filter(Boolean)) || 1))
+    known.set(key, n)
+  }
+  return n
+}
+/** Our best guess at what a pack costs there today. */
+const guess = (i: Ingredient, p: Pack, shop: ShopId, book: PriceBook) => estimate(i, { ...p, price: p.price * moved(i, shop, book) }, shopBy[shop])
+
 /** Everything this shop sells the ingredient in, each with the best price we know. */
 export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPack[] {
   const shop = shopBy[shopId]
@@ -74,8 +95,8 @@ export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPac
   if (!pick && live?.packs.length) {
     const seen = live.packs.flatMap((p) => { const one: ShopPack = { size: p.size, label: p.label, product: p.name, url: p.url, ...(told(p.size) ?? { source: 'live', at: p.at, ...dealPrice(p, book.day) }) }; return [one, ...multiBuy(one, p, shopId, book)] })
     // Nobody lists every size. A pint of milk is still for sale when only four pints turned up, so sizes nothing came close to get a guess.
-    const near = (size: number) => live.packs.some((l) => Math.abs(Math.log(l.size / size)) < 0.25)
-    return [...seen, ...i.packs.flatMap((p): ShopPack[] => { const k = told(p.size); return seen.some((s) => s.size === p.size) ? [] : k ? [{ ...p, ...k }] : near(p.size) ? [] : [{ ...p, price: estimate(i, p, shop), source: 'estimate' }] })]
+    const near = (size: number) => live.packs.some((l) => Math.abs(Math.log(l.size / size)) < 0.4)
+    return [...seen, ...i.packs.flatMap((p): ShopPack[] => { const k = told(p.size); return seen.some((s) => s.size === p.size) ? [] : k ? [{ ...p, ...k }] : near(p.size) ? [] : [{ ...p, price: guess(i, p, shopId, book), source: 'estimate' }] })]
   }
   const packs: Pack[] = pick
     ? [{ size: pick.size, label: pick.name, price: guessFor(i, pick.size) }]
@@ -88,7 +109,7 @@ export function packsAt(i: Ingredient, shopId: ShopId, book: PriceBook): ShopPac
     if (known && !(deal && known.at < (pick.at ?? ''))) return [{ ...p, ...mine, ...known }]
     if (pick?.price != null && (!pick.card || book.cards?.includes(shopId))) return [{ ...p, ...mine, price: pick.price, source: 'you', at: pick.at, ...(pick.card ? { card: pick.card } : {}) }]
     if (deal) { const one: ShopPack = { ...p, ...mine, source: 'live', at: deal.at, url: deal.url, ...dealPrice(deal, book.day) }; return [one, ...multiBuy(one, deal, shopId, book)] }
-    return [{ ...p, ...mine, price: estimate(i, p, shop), source: 'estimate' }]
+    return [{ ...p, ...mine, price: guess(i, p, shopId, book), source: 'estimate' }]
   })
 }
 
@@ -111,17 +132,17 @@ export const cardSaves = (c: PackChoice | null | undefined) => (c?.packs ?? []).
 /** How little short you can be without buying another pack: six tomatoes will do where seven were wanted, but six burger buns won't. */
 export const canMiss = (i: Pick<Ingredient, 'unit' | 'aisle'>, qty: number) => (i.unit !== 'ea' ? qty * 0.07 : i.aisle === 'veg' && qty > 5 ? qty * 0.15 : 0.05)
 
-/** The cheapest way to get this much, give or take what you can do without. */
+/** The cheapest way to get this much, give or take what you can do without. For the same money it's better to have enough, but not more than that. */
 export function choosePacks(packs: ShopPack[], qty: number, miss: number): PackChoice | null {
   if (!packs.length) return null
-  const want = qty - miss
+  const want = qty - miss, short = (size: number) => size < qty - 1e-9
   const sorted = [...packs].sort((a, b) => b.size - a.size)
   let best: { counts: number[]; cost: number; size: number } | null = null
   const counts = sorted.map(() => 0)
   const go = (k: number, left: number, cost: number, size: number) => {
     if (best && cost > best.cost + 1e-9) return
     if (left <= 1e-9) {
-      if (!best || cost < best.cost - 1e-9 || size < best.size) best = { counts: [...counts], cost, size }
+      if (!best || cost < best.cost - 1e-9 || (short(size) === short(best.size) ? size < best.size : short(best.size))) best = { counts: [...counts], cost, size }
       return
     }
     if (k === sorted.length) return

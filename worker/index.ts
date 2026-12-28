@@ -10,7 +10,8 @@ export interface Env extends PriceKeys {
   PRICES: DurableObjectNamespace<Prices>
 }
 
-const json = (body: unknown, status = 200, headers: Record<string, string> = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers } })
+const written = (body: string, status = 200, cache = 'no-store') => new Response(body, { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache, 'x-content-type-options': 'nosniff' } })
+const json = (body: unknown, status = 200) => written(JSON.stringify(body), status)
 
 /** A simple brake on anyone hammering the server. */
 const recent = new Map<string, { n: number; from: number }>()
@@ -49,11 +50,16 @@ export default {
       const { look, now } = safely(() => JSON.parse(said) as { look?: unknown; now?: unknown } | null) ?? {}
       return Array.isArray(look) ? json(await prices.look(look.filter((x): x is string => typeof x === 'string' && x.length < 60), now === true)) : json({ error: 'not understood' }, 400)
     }
+    if (url.pathname === '/api/today') {
+      if (req.method !== 'POST') return json({ error: 'not allowed' }, 405)
+      const said = await env.PRICES.get(env.PRICES.idFromName('uk')).today((await req.text()).slice(0, 12_000))
+      return said ? written(said) : said === null ? json({ error: 'not understood' }, 400) : json({ error: 'turned off' }, 404)
+    }
     if (req.method !== 'GET') return json({ error: 'not allowed' }, 405)
 
     if (url.pathname === '/api/daily.json') {
       const list = await env.PRICES.get(env.PRICES.idFromName('uk')).daily()
-      return list ? new Response(list, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, max-age=3600', 'x-content-type-options': 'nosniff' } }) : json({ error: 'nothing yet' }, 503)
+      return list ? written(list, 200, 'private, max-age=3600') : json({ error: 'nothing yet' }, 503)
     }
     const room = url.pathname.match(/^\/api\/room\/([0-9a-f]{32})$/)
     if (room) {

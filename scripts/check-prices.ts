@@ -1,6 +1,6 @@
-// Checks the server's price lookups and daily list against a pretend price service: npm run build && node scripts/check-prices.ts
+// Checks the server's price lookups, daily list and snapshot against pretend price services: npm run build && node scripts/check-prices.ts
 import { spawn } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 
@@ -12,20 +12,37 @@ const ok = (what: string, yes: boolean, more: unknown = '') => { console.log(`${
 interface Found { shop: string; name: string; price: number; size?: string; offer?: number; multi?: { n: number; price: number; card?: true }; until?: string; day?: true }
 interface News { on: boolean; left: number; of: number; why?: string; prices: [string, number, Found[]][] }
 /** What the pretend service has left, and anything it should do wrong. */
-interface Pretend { credits: number; listings: number; wrong?: (q: string) => [number, unknown] | null; none?: (q: string, shop: string) => boolean; daily?: () => [number, unknown] }
+interface Pretend { credits: number; listings: number; wrong?: (q: string) => [number, unknown] | null; none?: (q: string, shop: string) => boolean; daily?: () => [number, unknown]; pal?: (a: PalAsk) => [number, unknown, Record<string, string>?] }
+/** A question for the pretend MyGroceryPal, and what the server tells a phone. */
+interface PalAsk { query: string; stores: string[]; ownBrandOnly?: boolean; limit: number }
+interface Snap { at: number; done: number; of: number; why?: string; more?: true; wait?: number; rows: [string, Record<string, number>, Found[]][] }
 
 const today = new Date().toISOString()
 const listing = (retailer: string, name: string, price_gbp: number, pack_size: string, more = {}) => ({ id: 1, retailer, name, brand: null, price_gbp, offer_price_gbp: null, pack_size, pack_unit: 'g', pack_count: null, observed_on: today.slice(0, 10), listing_status: 'recently_seen', ...more })
 const results = (q: string) => [listing('tesco', `Tesco ${q} 1kg`, 1.5, '1000', { offer_price_gbp: 1.2 }), listing('aldi', `Everyday Essentials ${q} 1kg`, 1.2, '1000'), listing('boots', `${q} 1kg`, 3, '1000'), listing('asda', `${q} 1kg`, 1.4, '1000', { listing_status: 'discontinued' })]
 const staple = (retailer: string, id: string, name: string, price: number, more = {}) => ({ retailer, retailerProductId: id, name, packSize: '1kg', price, loyaltyPrice: null, url: `https://example.com/${id}`, scrapedAt: today, inStock: true, ...more })
 
+const palSays = (products: unknown[]): [number, unknown] => [200, { jsonrpc: '2.0', id: 1, result: { content: [], structuredContent: { query: '', products, totalHits: products.length } } }]
+/** What MyGroceryPal would say if every shop had it but these. */
+const palHas = (a: PalAsk, not: string[] = [], size = '1kg') => palSays(a.stores.filter((s) => !not.includes(s)).map((store) => ({ productId: `p-${store}`, name: `${store} ${a.query}`, brand: null, size, prices: [{ store, pricePence: 150, regularPricePence: store === 'tesco' ? 200 : null, offer: null, loyaltyCard: store === 'tesco' ? 'Clubcard' : null, unitPrice: '£1.50/kg', storeUrl: `https://mygrocerypal.co.uk/api/go/${store}/p-${a.query.replace(/ /g, '-')}` }] })))
+
 /** A server of our own with a pretend price service behind it, which keeps count the way the real one does. */
 async function start(port: number, p: Pretend, vars: Record<string, string> = {}) {
-  const asked: string[] = []
+  const asked: string[] = [], pal: string[] = []
   let checks = 0, dailies = 0
   const fake = createServer((req, res) => {
     const url = new URL(req.url!, 'http://x')
     const answer = (status: number, body: unknown, headers = {}) => setTimeout(() => { res.writeHead(status, { 'content-type': 'application/json', ...headers }); res.end(JSON.stringify(body)) }, 60)
+    if (url.pathname === '/pal') {
+      let said = ''
+      req.on('data', (d) => { said += String(d) }).on('end', () => {
+        const a = (JSON.parse(said) as { params: { arguments: PalAsk } }).params.arguments
+        pal.push(`${a.query} at ${a.stores.join(' and ')}${a.ownBrandOnly ? '' : ', any brand'}`)
+        const [status, body, headers] = p.pal?.(a) ?? palHas(a)
+        answer(status, body, headers)
+      })
+      return
+    }
     if (url.pathname === '/daily') { dailies++; const [status, body] = p.daily?.() ?? [404, {}]; return answer(status, body) }
     if (req.headers.authorization !== `Bearer ${KEY}`) return answer(401, { error: { code: 'invalid_api_key' } })
     if (url.pathname === '/api/v1/credits') { checks++; return p.wrong?.('') ? answer(...p.wrong('')!) : answer(200, { remaining: p.credits, listings: { used: 500 - p.listings, limit: 500, remaining: p.listings, resets_at: today } }) }
@@ -45,13 +62,14 @@ async function start(port: number, p: Pretend, vars: Record<string, string> = {}
   writeFileSync(config, JSON.stringify({
     name: 'whippit-check', main: '../worker/index.ts', compatibility_date: '2026-12-01', assets: { directory: '../dist', not_found_handling: 'none', run_worker_first: ['/api/*'] },
     durable_objects: { bindings: [{ name: 'HOUSEHOLD', class_name: 'Household' }, { name: 'PRICES', class_name: 'Prices' }] }, migrations: [{ tag: 'v1', new_sqlite_classes: ['Household', 'Prices'] }],
-    vars: { PRICE_KEY: KEY, PRICE_URL: `http://127.0.0.1:${port + 1}`, DAILY_URL: `http://127.0.0.1:${port + 1}/daily`, ...vars },
+    vars: { PRICE_KEY: KEY, PRICE_URL: `http://127.0.0.1:${port + 1}`, DAILY_URL: `http://127.0.0.1:${port + 1}/daily`, TODAY_URL: `http://127.0.0.1:${port + 1}/pal`, ...vars },
   }))
   const worker = spawn('npx', ['wrangler', 'dev', '-c', config, '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', String(port + 2), '--persist-to', state, '--show-interactive-dev-session=false'], { cwd: root, detached: true, stdio: 'ignore' })
   const base = `http://127.0.0.1:${port}/`
   for (let n = 0; n < 60; n++) { try { if ((await fetch(base)).ok) break } catch { /* Not up yet. */ } await new Promise((r) => setTimeout(r, 500)) }
   return {
-    base, asked, checks: () => checks, dailies: () => dailies,
+    base, asked, pal, checks: () => checks, dailies: () => dailies,
+    today: async (more: Record<string, unknown> = {}, headers: Record<string, string> = {}) => { const r = await fetch(`${base}api/today`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ since: 0, shops: ['tesco', 'aldi', 'lidl'], meat: ['butcher'], halal: true, foods: ['rice', 'feta', 'onion', 'halal.chicken-breast'], ...more }) }); return { status: r.status, snap: (await r.json()) as Snap } },
     news: async () => (await (await fetch(`${base}api/prices`)).json()) as News,
     look: async (look: unknown, headers: Record<string, string> = {}, now = false) => { const r = await fetch(`${base}api/prices`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify({ look, now }) }); return { status: r.status, news: (await r.json()) as News } },
     daily: async () => { const r = await fetch(`${base}api/daily.json`); return { status: r.status, list: (await r.json()) as { found?: Found[] } } },
@@ -150,6 +168,72 @@ async function daily() {
   } finally { s.stop() }
 }
 
-await Promise.all([everyday(), oneShop(), limits(), trouble(), daily()])
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+/** Waits for something the server does by itself. */
+const until = async (yes: () => boolean, most = 15) => { for (let n = 0; n < most * 10 && !yes(); n++) await wait(100) }
+
+async function snapshot() {
+  const s = await start(8814, { credits: 0, listings: 0, pal: (a) => (a.query === 'feta' ? palHas(a, ['aldi'], '200g') : a.query === 'halal beef mince' ? palHas(a, ['aldi'], '250g') : a.query === 'fish sauce' ? (a.ownBrandOnly ? palSays([]) : palHas(a, [], '150ml')) : palHas(a)) }, { PRICE_KEY: '' })
+  try {
+    const [a] = await Promise.all([s.today({ now: ['rice'] }), s.today({ now: ['rice'] })])
+    ok('reads what’s on a list straight away, at every shop at once', a.snap.rows[0]?.[0] === 'rice' && a.snap.rows[0][2].map((f) => f.shop).sort().join() === 'aldi,tesco' && s.pal.join() === 'basmati rice at tesco and aldi', [a.snap, s.pal])
+    ok('with the loyalty price beside the shelf price', a.snap.rows[0]?.[2].some((f) => f.shop === 'tesco' && f.price === 2 && f.offer === 1.5), a.snap.rows)
+    await until(() => s.pal.length >= 4); await wait(400)
+    ok('then reads the rest by itself, in order', s.pal.slice(1).join() === 'feta at tesco and aldi,feta at aldi, any brand,brown onion at tesco and aldi', s.pal)
+    const b = await s.today({ since: a.snap.at })
+    ok('says what’s changed since last time, and no more', b.snap.rows.map(([id]) => id).join() === 'feta,onion' && b.snap.at > a.snap.at && !(await s.today({ since: b.snap.at })).snap.rows.length, b.snap)
+    ok('counts what it can read, which isn’t the butcher’s', b.snap.done === 3 && b.snap.of === 3 && !b.snap.why, b.snap)
+    await s.today({ now: ['rice', 'feta'] }); await s.today({ now: ['rice'], tapped: true })
+    ok('doesn’t ask again so soon', s.pal.length === 4, s.pal)
+    await s.today({ now: ['nonsense', 'toString', 'halal.rice', 5], foods: ['rice', 'nonsense', 'halal.rice', 7] })
+    ok('ignores anything that isn’t in the dinners', s.pal.length === 4, s.pal)
+    const c = await s.today({ meat: ['asda', 'aldi'], foods: ['halal.beef-mince', 'fish-sauce'], now: ['halal.beef-mince', 'fish-sauce'] })
+    ok('asks for halal meat by name, at the shops trusted for it', s.pal.includes('halal beef mince at asda and aldi, any brand') && !s.pal.some((q) => q.startsWith('halal') && q.includes('at aldi')), s.pal)
+    ok('tries every brand when no shop has its own', s.pal.includes('fish sauce at tesco and aldi') && s.pal.includes('fish sauce at tesco and aldi, any brand') && c.snap.rows.some(([id, , f]) => id === 'fish-sauce' && f.length === 2), [s.pal, c.snap.rows])
+    await s.today({ shops: ['lidl'], foods: ['milk'], now: ['milk'] })
+    ok('goes by Aldi for a home that only uses Lidl', s.pal.includes('semi skimmed milk at aldi'), s.pal)
+    ok('refuses other websites', (await s.today({}, { origin: 'https://elsewhere.example' })).status === 403)
+    const say = async (method: string, body?: string) => (await fetch(`${s.base}api/today`, { method, body })).status
+    ok('refuses nonsense', (await say('POST', 'hello')) === 400 && (await say('POST', '{"shops":[],"foods":["rice"]}')) === 400 && (await say('GET')) === 405)
+  } finally { s.stop() }
+}
+
+async function snapshotLimits() {
+  const s = await start(8818, { credits: 0, listings: 0 }, { PRICE_KEY: '', TODAY_LIMIT: '3' })
+  try {
+    const ask = () => s.today({ foods: ['rice', 'onion', 'feta', 'milk', 'butter'], now: ['rice', 'onion', 'feta'] })
+    let a = await ask()
+    while (a.snap.wait) a = await ask()
+    ok('stops at a limit of our own', s.pal.length === 2 && a.snap.why === 'spent' && a.snap.done === 2 && a.snap.of === 5, [s.pal, a.snap])
+    await wait(3000)
+    ok('and asks for nothing more by itself', s.pal.length === 2, s.pal)
+  } finally { s.stop() }
+  // Nobody has any of it, so everything takes two questions.
+  const t = await start(8834, { credits: 0, listings: 0, pal: () => palSays([]) }, { PRICE_KEY: '' })
+  try {
+    const foods = readFileSync(`${root}src/data/ingredients.txt`, 'utf8').split('\n').flatMap((l) => { const [id, , , type] = l.split('|'); return type && !['meat', 'water'].includes(type) && !l.startsWith('#') ? [id] : [] }).slice(0, 40)
+    let last: Snap | undefined
+    for (let n = 0; n < foods.length && !last?.wait; n += 8) last = (await t.today({ foods, now: foods.slice(n, n + 8) })).snap
+    ok('stops for breath before it’s asked too much in a minute, and says for how long', t.pal.length === 54 && last!.wait! > 30_000 && last!.wait! <= 60_100 && !last!.why, [t.pal.length, last?.wait, last?.why, last?.done])
+  } finally { t.stop() }
+}
+
+async function snapshotTrouble() {
+  let how: [number, unknown, Record<string, string>?] = [500, 'oops']
+  const s = await start(8822, { credits: 0, listings: 0, pal: () => how }, { PRICE_KEY: '' })
+  try {
+    const a = await s.today({ now: ['rice'] })
+    ok('says when it isn’t answering, and rests', a.snap.why === 'trouble' && !a.snap.rows.length && a.snap.done === 0, a.snap)
+    const n = s.pal.length; await s.today({ now: ['rice', 'onion'] }); await wait(2500)
+    ok('without asking again', s.pal.length === n && n <= 4, s.pal)
+  } finally { s.stop() }
+  how = [200, { jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text: 'Daily limit reached. Try again after midnight.' }], isError: true } }]
+  const t = await start(8826, { credits: 0, listings: 0, pal: () => how }, { PRICE_KEY: '' })
+  try { const a = await t.today({ now: ['rice'] }); ok('knows when it’s had its share for the day', a.snap.why === 'spent' && t.pal.length === 1, [a.snap, t.pal]) } finally { t.stop() }
+  const u = await start(8830, { credits: 0, listings: 0 }, { PRICE_KEY: '', TODAY_LIMIT: '0' })
+  try { ok('can be turned off', (await u.today({ now: ['rice'] })).status === 404 && !u.pal.length, u.pal) } finally { u.stop() }
+}
+
+await Promise.all([everyday(), oneShop(), limits(), trouble(), daily(), snapshot(), snapshotLimits(), snapshotTrouble()])
 console.log(bad ? `${bad} failed` : 'All fine')
 process.exit(bad ? 1 : 0)

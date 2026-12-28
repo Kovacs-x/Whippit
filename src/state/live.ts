@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { AGAIN, answer, askedFor, askFor, AT_ONCE, codeId, dealOf, lookAgain, mix, readFound, TOO_OLD, trim, type DayList, type Deal, type Found, type LivePacks, type PriceNews, type Row } from '../lib/live.ts'
+import { AGAIN, answer, askedFor, askFor, AT_ONCE, codeId, dealOf, distinct, lookAgain, mix, readFound, TOO_OLD, trim, type DayList, type Deal, type Found, type LivePacks, type PriceNews, type Row } from '../lib/live.ts'
 import { nearFor } from '../lib/match.ts'
 import type { Sighting } from '../lib/deals.ts'
 import { ingredientBy } from '../lib/data.ts'
@@ -13,18 +13,24 @@ const DAY = 864e5
 /** How this device last found the price service. */
 interface Service extends Omit<PriceNews, 'prices'> { at: number }
 
-const plainId = (id: string) => id.replace(/^halal\./, '')
-const idOf = (i: Ingredient) => (prefs().halal.on && isMeat(i) ? `halal.${i.id}` : i.id)
+export const plainId = (id: string) => id.replace(/^halal\./, '')
+/** What its prices are kept under. */
+export const idOf = (i: Ingredient) => (prefs().halal.on && isMeat(i) ? `halal.${i.id}` : i.id)
 export const rowOf = (i: Ingredient) => store.get<Row>(`live:${idOf(i)}`)
 export const service = (): Service | undefined => store.get<Service>('~:live')
 
+/** Each row's packs, kept until the row changes, so one new price doesn't mean working out all the others again. */
+const worked = memo(() => [prefs().halal, prefs().cards, isoDay(new Date())], () => new WeakMap<Row, Map<ShopId, LivePacks>>())
 /** Everything looked up so far, as packs with prices, under "tesco:rice". */
-export const livePacks = memo(() => [store.rev('live'), prefs().halal, prefs().cards, isoDay(new Date())], (): Map<string, LivePacks> => {
-  const m = new Map<string, LivePacks>()
+export const livePacks = memo(() => [store.rev('live'), worked()], (): Map<string, LivePacks> => {
+  const m = new Map<string, LivePacks>(), done = worked()
   const old = new Date(Date.now() - TOO_OLD * DAY).toISOString()
   for (const [id, row] of store.all<Row>('live')) {
     const i = ingredientBy.get(plainId(id))
-    if (i && idOf(i) === id) for (const [shop, packs] of readFound(i, row.found.filter((f) => f.at > old), prefs().halal, prefs().cards)) m.set(`${shop}:${i.id}`, packs)
+    if (!i || idOf(i) !== id) continue
+    let at = done.get(row)
+    if (!at) done.set(row, (at = readFound(i, distinct(row.found.filter((f) => f.at > old)), prefs().halal, prefs().cards)))
+    for (const [shop, packs] of at) m.set(`${shop}:${i.id}`, packs)
   }
   return m
 })
@@ -33,7 +39,7 @@ export const livePacks = memo(() => [store.rev('live'), prefs().halal, prefs().c
 const sightings = memo(() => [store.rev('live'), store.get('~:day'), isoDay(new Date())], (): Sighting[] => {
   const old = new Date(Date.now() - TOO_OLD * DAY).toISOString()
   const looked = store.all<Row>('live').flatMap(([id, r]): Sighting[] => { const i = ingredientBy.get(plainId(id)); return r.found.map((f) => ({ ...f, aisle: i && nearFor(i)[0] })) })
-  return mix(store.get<DayList>('~:day')?.found ?? [], looked).filter((f) => f.at > old)
+  return distinct(mix(store.get<DayList>('~:day')?.found ?? [], looked).filter((f) => f.at > old))
 })
 /** What a shop sells that we've a checked price for. */
 export const seenAt = memoBy((shop) => [sightings(), shop], (shop) => sightings().filter((f) => f.shop === shop))
@@ -60,7 +66,9 @@ export const toAsk = (i: Ingredient) => askable(i).filter((s) => quiet(i, s, AGA
 
 let busy: { done: number; of: number } | null = null
 const subs = new Set<() => void>()
-const say = (b: typeof busy) => { busy = b; subs.forEach((f) => f()) }
+/** Shows how far along a check is, or that it's finished. */
+export const say = (b: typeof busy) => { busy = b; subs.forEach((f) => f()) }
+export const looking = () => busy
 export const useLooking = () => useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, () => busy)
 
 async function ask(look?: string[], now = false): Promise<PriceNews | null> {

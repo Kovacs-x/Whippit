@@ -12,13 +12,13 @@ import { ANY_SIZE, canMiss, cardSaves, needsCard, packsAt, withCard, type PackCh
 import { isMeat, sells, shopBy, SHOPS, type ShopId } from '../lib/shops.ts'
 import { addWeeks, DAYS, DAYS_SHORT, daysBetween, nearDate, weekName, weekRange, type WeekId } from '../lib/weeks.ts'
 import { book, bookFor, dishesOf, findIng, listOf, shopsOf, thisWeek, todayIso, toFreeze, tripOf, tripsOf, weekBudget, type Added, type Extra, type List, type ListItem } from '../state/house.ts'
-import { deals, seenAt, service } from '../state/live.ts'
+import { deals, seenAt } from '../state/live.ts'
 import { addExtra, alreadyGot, buyFrom, cupboard, editExtra, setPrice, setProduct, setStock, setTrip, tick, tickExtra } from '../state/actions.ts'
 import { prefs } from '../state/prefs.ts'
 import { Button, Card, Chip, copy, cx, Dot, Empty, IconButton, Meter, PageHead, Price, send, Sheet, ShopName, To, toast, Toggle, useKept } from './kit.tsx'
 import { CardBadge, ShopPrice } from './badges.tsx'
 import { go } from './nav.ts'
-import { LivePrices, PriceNote, Source, usePrices } from './live.tsx'
+import { LivePrices, PriceNote, Sources, usePrices } from './live.tsx'
 
 export const AISLES: [Aisle, string][] = [
   ['veg', 'Fruit and Veg'], ['meat', 'Meat'], ['fish', 'Fish'], ['dairy', 'Milk, Cheese and Eggs'], ['chilled', 'Chilled'], ['bakery', 'Bread'], ['tins', 'Tins and Jars'], ['dry', 'Rice, Pasta and Pulses'], ['world', 'World Food'], ['sauces', 'Oils, Sauces and Stock'], ['spices', 'Herbs and Spices'], ['baking', 'Baking and Nuts'], ['frozen', 'Frozen'], ['other', 'Everything Else'],
@@ -412,7 +412,6 @@ export function ShopPage({ shop }: { shop: ShopId }) {
   const browsing = !found.trim() && !aisle && !only && !priced
   const row = (i: ShopItem) => <li key={i.code}><div className="product"><ProductText i={i} shop={s.id} /><IconButton icon={Plus} label={`Add ${titleCase(i.name)} to the list`} onClick={() => { const undo = addExtra({ name: fullName(i), shop: s.id, week, ...(i.deal ? { seen: i.deal.id } : { code: i.code }) }); toast(`${titleCase(i.name)} added`, undo) }} /></div></li>
   const week = thisWeek()
-  const looked = service()?.on && service()!.from?.name
   const pick = (id: string) => { setAisle(id); setMost(60); scrollTo({ top: 0 }) }
   return (
     <div>
@@ -428,7 +427,7 @@ export function ShopPage({ shop }: { shop: ShopId }) {
         {hits.length > 0 && <section>{browsing && <h2 className="over">Popular at {s.name}</h2>}<ul className="products card">{(browsing ? hits.filter((i) => !i.deal).slice(0, 20) : hits.slice(0, most)).map(row)}</ul></section>}
         {!browsing && hits.length > most && <Button look="quiet" wide onClick={() => setMost(most + 100)}>Show More</Button>}
         {!loading && !bad && !hits.length && <p className="soft center">Nothing matches that.</p>}
-        <p className="soft small-text">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, where shoppers scan what’s on the shelves, so some things will be missing or out of date.{checked.some((i) => i.deal) && <> Checked prices are from <Source />’s free daily list{looked ? ` and ${looked}` : ''}.</>}{p.halal.on && ' Anything listing pork, gelatine or alcohol is hidden. Always check the label.'}</p>
+        <p className="soft small-text">From <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, where shoppers scan what’s on the shelves, so some things will be missing or out of date.{checked.some((i) => i.deal) && <> Checked prices are from <Sources />.</>}{p.halal.on && ' Anything listing pork, gelatine or alcohol is hidden. Always check the label.'}</p>
       </main>
     </div>
   )

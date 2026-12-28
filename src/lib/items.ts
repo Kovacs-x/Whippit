@@ -64,7 +64,7 @@ export async function loadItems(shop: ShopId): Promise<ShopItem[]> {
 }
 
 /** Shops spell things their own way, so "chillies" should find "chilli" and "yoghurt" should find "yogurt". */
-export const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[-/&,]+/g, ' ').replace(/yoghurt/g, 'yogurt').replace(/ho?umm?ous|humm?ous|humous/g, 'hummus').replace(/chill?i(es|s)?\b/g, 'chilli')
+export const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/×/g, ' x ').replace(/[-/&,]+/g, ' ').replace(/yoghurt/g, 'yogurt').replace(/ho?umm?ous|humm?ous|humous/g, 'hummus').replace(/chill?i(es|s)?\b/g, 'chilli')
 /** Words shops often leave off. */
 const MINOR = /^(fresh|dried|ground|whole|large|medium|small|baby|style|plain|firm|raw|cooked|boneless|skinless|bone|in|ready|rolled|light|dark|reduced|fat|low|salt|mild|hot|toasted|roasted|halal|chopped|sliced|grated|organic|free|range|and|of|the)$/
 export const stem = (w: string) => (w.length > 4 ? w.replace(/(oes|ies|es|s)$/, (e) => (e === 'oes' ? 'o' : '')) : w)

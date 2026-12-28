@@ -1,3 +1,4 @@
+import { notHalal, RENNET, saysHalal } from './halal.ts'
 import { plain } from './items.ts'
 import { asSold, itemSize, plainEnough } from './match.ts'
 import { estimate, isMeat, shopBy, type HalalRules, type Shop, type ShopId } from './shops.ts'
@@ -53,7 +54,12 @@ export interface Deal {
 /** A product that will do for an ingredient, with its size in the ingredient's own unit. */
 export interface LivePack extends Deal { size: number; label: string; day?: true }
 /** What one shop sells an ingredient in, with real prices. Empty when it was looked for and not found. */
-export interface LivePacks { at: string; packs: LivePack[] }
+export interface LivePacks {
+  at: string
+  packs: LivePack[]
+  /** How its shelf price compares with our guess: 1.2 is a fifth dearer. */
+  off?: number
+}
 
 /** Its name with the maker's on the front. One shop can sell five different things called "Coconut Milk". */
 export const inFull = (f: Pick<Found, 'name' | 'brand'>) => (f.brand ? `${f.brand} ${f.name}` : f.name)
@@ -82,6 +88,45 @@ export interface PriceNews {
 export interface DayList { at: number; found: Found[] }
 export const DAY_LIST = { name: 'Yappman Data', title: 'UK Supermarket Prices: Daily 212-Item Basket', url: 'https://data.yappman.com/', licence: 'https://creativecommons.org/licenses/by/4.0/' }
 
+/** Reads its shops every day, and answers questions about them for nothing. */
+export const PAL = { name: 'MyGroceryPal', url: 'https://mygrocerypal.co.uk/', shops: ['tesco', 'sainsburys', 'asda', 'morrisons', 'aldi', 'waitrose', 'ocado', 'coop', 'iceland'] as ShopId[] }
+/** Nobody can read these two, so the shop most like each one shows which way its prices have gone. */
+export const GUIDE: Partial<Record<ShopId, ShopId>> = { lidl: 'aldi', mands: 'ocado' }
+/** Whose prices to read for a household that uses these shops. */
+export const toRead = (shops: ShopId[]): ShopId[] => [...new Set(shops.flatMap((s) => (PAL.shops.includes(s) ? [s] : GUIDE[s] ?? [])))]
+
+/** What a phone tells the server, so it knows what to read. */
+export interface TodayAsk {
+  /** The last thing it heard, by the server's clock. */
+  since: number
+  /** Where the household shops, and where it gets its meat. */
+  shops: ShopId[]
+  meat: ShopId[]
+  halal: boolean
+  /** What its dinners use, starting with what matters most: "rice", "halal.chicken-breast". */
+  foods: string[]
+  /** What's on a list that's just been opened, to read straight away. */
+  now?: string[]
+  /** Somebody tapped to check again, so a price from this morning won't do. */
+  tapped?: boolean
+}
+/** What it says back: every price that's changed since. */
+export interface TodayNews {
+  at: number
+  rows: [food: string, read: Times, found: Found[]][]
+  /** There's another helping to come. */
+  more?: true
+  /** It's had to stop for breath. The rest can be asked for again in this many milliseconds. */
+  wait?: number
+  /** How much of what the dinners use has been read. */
+  done: number
+  of: number
+  /** Why it isn't reading any more just now: that's all for today, or the service isn't answering. */
+  why?: 'spent' | 'trouble'
+}
+/** Days before prices are read again: for a list that's been opened, when somebody taps, and for everything else. */
+export const READ_AGAIN = { list: 2, tapped: 0.25, rest: 14 }
+
 /** Most things to ask about at once. */
 export const AT_ONCE = 8
 /** An older price than this isn't worth showing. */
@@ -93,10 +138,10 @@ export const lookAgain = (left: number, of: number) => (left > of / 2 ? 10 : lef
 export const AGAIN = 2
 
 /** Drops everything that isn't the thing itself, so there's less to keep and share. */
-export function trim(i: Ingredient, found: Found[]): Found[] {
+export function trim(i: Ingredient, found: Found[], most = 10): Found[] {
   const shops = new Map<ShopId, number>()
   return found.map((f) => ({ f, off: plainEnough(f.name, i, f.brand) })).filter((x) => x.off !== null && shopBy[x.f.shop]).sort((a, b) => a.off! - b.off!).map((x) => x.f)
-    .filter((f) => { const n = (shops.get(f.shop) ?? 0) + 1; shops.set(f.shop, n); return n <= 10 })
+    .filter((f) => { const n = (shops.get(f.shop) ?? 0) + 1; shops.set(f.shop, n); return n <= most })
 }
 
 /** A product's page says which one it is, however the name's written. */
@@ -110,21 +155,57 @@ export function mix<T extends Found>(old: T[], fresh: T[]): T[] {
   return [...by.values()]
 }
 
+export type Times = Partial<Record<ShopId, number>>
 /** What's been seen for one thing, when it was last looked up, and when each shop was asked. It's shared with the household, so every phone works out the same list. */
-export interface Row { at: number; found: Found[]; asked?: Partial<Record<ShopId, number>> }
+export interface Row {
+  at: number
+  found: Found[]
+  asked?: Times
+  /** When the server last read each shop's prices for it, which it does by itself. */
+  read?: Times
+}
+
+/** Takes in a newer reading. A shop that's been read again loses its old prices, unless nothing turned up: a search can miss things, so those stay until they're too old to use. */
+export function reread(old: Row, next: Pick<Row, 'found' | 'read'>): Row | null {
+  const newer = (Object.entries(next.read ?? {}) as [ShopId, number][]).filter(([s, at]) => at > (old.read?.[s] ?? 0))
+  if (!newer.length) return null
+  const fresh = next.found.filter((f) => newer.some(([s]) => s === f.shop)), again = new Set(fresh.map((f) => f.shop))
+  return { ...old, at: Math.max(old.at, ...newer.map(([, at]) => at)), found: mix(old.found.filter((f) => f.day || !again.has(f.shop)), fresh), read: { ...old.read, ...Object.fromEntries(newer) } }
+}
+/** The shops whose prices for something haven't been read for this many days. */
+export const unread = (row: Pick<Row, 'read'> | null | undefined, shops: ShopId[], days: number, now = Date.now()) => shops.filter((s) => (row?.read?.[s] ?? 0) < now - days * 864e5)
+
+const spare = new Map<ShopId, RegExp>()
+/** Two lists can both have the same product, so it's told by what it's called and how big it is, leaving out the shop's own name. */
+export function thing(f: Pick<Found, 'shop' | 'name' | 'brand' | 'size'>): string {
+  let out = spare.get(f.shop)
+  if (!out) spare.set(f.shop, (out = new RegExp(`\\b(?:${plain(shopBy[f.shop].name)}|(?:\\d+ x )?\\d+(?:\\.\\d+)? ?(?:kg|g|ml|cl|l|litres?|ltr|pints?|packs?|pk))\\b`, 'g')))
+  return `${f.shop} ${plain(inFull(f)).replace(out, ' ').replace(/[^a-z]+/g, ' ').trim()} ${sizeOf(f.size ?? '') || sizeOf(f.name)}`
+}
+/** Keeps one of each, the most recently seen. The daily list wins when it's as fresh, because it knows when offers end. */
+export function distinct<T extends Found>(found: T[]): T[] {
+  const by = new Map<string, T>(), age = (f: Found) => Date.parse(f.at) + (f.day ? 1.5 * 864e5 : 0)
+  for (const f of found) { const k = thing(f), b = by.get(k); if (!b || age(f) > age(b)) by.set(k, f) }
+  return [...by.values()]
+}
 
 /** Adds an answer to what's known, except about shops that have been asked since. Nothing at all from one shop means it's gone, but a look round every shop doesn't show everything. */
 export function answer(old: Row, shops: ShopId[], at: number, found: Found[]): Row | null {
   const newer = shops.filter((s) => at > (old.asked?.[s] ?? 0))
   if (!newer.length) return null
-  const fresh = found.filter((f) => newer.includes(f.shop)), gone = shops.length === 1 ? newer : fresh.map((f) => f.shop)
-  return { at: Math.max(at, old.at), found: mix(old.found.filter((f) => f.day || !gone.includes(f.shop)), fresh), asked: { ...old.asked, ...Object.fromEntries(newer.map((s) => [s, at])) } }
+  const fresh = found.filter((f) => newer.includes(f.shop)), seen = new Set(fresh.map((f) => f.shop))
+  // What the server read there itself still stands when this turns up nothing.
+  const gone = (f: Found) => seen.has(f.shop) || (shops.length === 1 && newer.includes(f.shop) && !(Date.parse(f.at) >= (old.read?.[f.shop] ?? Infinity) - 6e4))
+  return { ...old, at: Math.max(at, old.at), found: mix(old.found.filter((f) => f.day || !gone(f)), fresh), asked: { ...old.asked, ...Object.fromEntries(newer.map((s) => [s, at])) } }
 }
 
 /** What something has to cost to be worth one of the free lookups. The fewer are left, the dearer. */
 const worth = (left: number, of: number) => (left > of / 2 ? 0.5 : left > of / 5 ? 1 : 2)
 /** The ones to look up, dearest first, because that's where a wrong guess matters most. */
 export const worthwhile = <T extends { cost: number }>(things: T[], left: number, of: number): T[] => [...things].sort((a, b) => b.cost - a.cost).filter((x, n) => n < left && x.cost >= worth(left - n, of))
+
+/** The one in the middle, or 0 if there aren't any. */
+export const middle = (all: number[]) => { const s = [...all].sort((a, b) => a - b), n = s.length >> 1; return !s.length ? 0 : s.length % 2 ? s[n] : Math.sqrt(s[n - 1] * s[n]) }
 
 /** Offers come and go. One with no last day counts for two weeks after it was seen. */
 const stillOn = (f: Found, now: number) => (f.until ? f.until >= isoDay(new Date(now)) : Date.parse(f.at) > now - 14 * 864e5)
@@ -140,8 +221,6 @@ export function dealOf(f: Found, cards: ShopId[], now = Date.now()): Deal {
   }
 }
 
-export const NOT_HALAL = /\b(pork|bacon|hams?|gammon|lard|chorizo|pancetta|prosciutto|salami|pepperoni|gelatine|beer|ale|brandy|rum|sherry|wine(?! vinegar)|cider(?! vinegar))\b/i
-
 /** "Mixed Peppers" with no size is one of the usual packs, and the price says which. */
 function usualPack(i: Ingredient, f: Found, shop: Shop): { size: number; label: string } | null {
   if (i.unit !== 'ea' || sizeOf(f.size ?? '') || sizeOf(f.name)) return null
@@ -156,25 +235,27 @@ function usualPack(i: Ingredient, f: Found, shop: Shop): { size: number; label: 
  * shops the household has a card for.
  */
 export function readFound(i: Ingredient, found: Found[], halal: HalalRules, cards: ShopId[] = [], now = Date.now()): Map<ShopId, LivePacks> {
-  const by = new Map<ShopId, { off: number; pack: LivePack }[]>()
+  const by = new Map<ShopId, { off: number; pack: LivePack; /** How it compares with our guess, if that's for much the same size. */ k: number }[]>()
   for (const f of found) {
     const shop = shopBy[f.shop], name = inFull(f)
     if (!shop || !(f.price > 0) || !f.name) continue
-    if (halal.on && (NOT_HALAL.test(name) || (isMeat(i) && !(halal.shops.includes(f.shop) && /\bhalal\b/i.test(name))))) continue
+    if (halal.on && (notHalal(name) || (i.aisle === 'dairy' && RENNET.test(name)) || (isMeat(i) && !(halal.shops.includes(f.shop) && saysHalal(name))))) continue
     const off = plainEnough(f.name, i, f.brand)
-    if (off === null || !asSold(f.name, i, off)) continue
-    // Where we count things, a price by weight becomes a price for one.
-    const share = f.size === PER_KG && i.unit === 'ea' && i.each ? i.each / 1000 : 1
-    const s = itemSize(i, f.size !== PER_KG ? f.size ?? '' : share < 1 ? '1 each' : '1kg', f.name) ?? usualPack(i, f, shop)
-    if (!s) continue
+    if (off === null || !asSold(name, i, off)) continue
+    // A price by weight becomes a price for one, or for as much as people usually buy.
+    const kilo = f.size === PER_KG, weigh = i.unit === 'ea' ? 0 : Math.min(1000, i.packs[0]?.size ?? 1000)
+    const s = itemSize(i, !kilo ? f.size ?? '' : weigh ? `${weigh}g` : '1 each', f.name) ?? (kilo ? null : usualPack(i, f, shop))
+    if (!s || (kilo && !weigh && !i.each)) continue
+    const share = !kilo ? 1 : (weigh || s.size * i.each!) / 1000
     // Ten times the usual price for the size means we've matched the wrong thing.
     const near = i.packs.length ? i.packs.reduce((a, b) => (Math.abs(Math.log(b.size / s.size)) < Math.abs(Math.log(a.size / s.size)) ? b : a)) : null
-    if (near) { const k = (f.price * share) / s.size / (estimate(i, near, shop) / near.size); if (k > 3.2 || k < 0.28) continue }
+    const k = near ? (f.price * share) / s.size / (estimate(i, near, shop) / near.size) : 0
+    if (near && (k > 3.2 || k < 0.28)) continue
     const pack: LivePack = { ...dealOf(f, cards, now), size: s.size, label: s.label, ...(f.day ? { day: f.day } : {}) }
     if (share < 1) for (const k of ['price', 'full', 'offer'] as const) if (pack[k]) pack[k] = Math.max(0.01, Math.round(pack[k] * share * 100) / 100)
     const list = by.get(f.shop) ?? []
     if (!list.length) by.set(f.shop, list)
-    list.push({ off, pack })
+    list.push({ off, pack, k: near && Math.abs(Math.log(near.size / s.size)) < 0.15 ? k : 0 })
   }
   const out = new Map<ShopId, LivePacks>()
   for (const [shop, all] of by) {
@@ -184,7 +265,8 @@ export function readFound(i: Ingredient, found: Found[], halal: HalalRules, card
     // The sizes people usually buy first, so there's a small one and a big one to choose from.
     const far = (size: number) => Math.min(...i.packs.map((p) => Math.abs(Math.log(p.size / size))), i.packs.length ? Infinity : 0)
     const best = [...cheapest.values()].sort((a, b) => far(a.pack.size) - far(b.pack.size) || a.pack.price / a.pack.size - b.pack.price / b.pack.size).slice(0, 5)
-    out.set(shop, { at: best.map((x) => x.pack.at).sort()[0], packs: best.map((x) => x.pack).sort((a, b) => a.size - b.size) })
+    const k = middle(best.map((x) => x.k).filter(Boolean))
+    out.set(shop, { at: best.map((x) => x.pack.at).sort()[0], packs: best.map((x) => x.pack).sort((a, b) => a.size - b.size), ...(k ? { off: k } : {}) })
   }
   return out
 }

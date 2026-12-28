@@ -88,7 +88,7 @@ export function PricesPage() {
       <main id="main" className="stack prose">
         <Card><h2><StoreIcon size={20} aria-hidden /> Where They Come From</h2>
           <p>Every price shows where it came from. We use the first of these we have:</p>
-          <ol><li><b>Your price.</b> One you’ve corrected. It’s remembered for the whole household.</li><li><b>A checked price.</b> One read online, with the date.</li><li><b>Our estimate.</b> Shown in grey. It’s based on typical own-brand prices, moved up or down for each shop using Which?’s November 2026 supermarket comparison.</li></ol>
+          <ol><li><b>Your price.</b> One you’ve corrected. It’s remembered for the whole household.</li><li><b>A checked price.</b> One read online, with the date.</li><li><b>Our estimate.</b> Shown in grey. It’s based on typical own-brand prices, moved up or down for each shop using Which?’s November 2026 supermarket comparison, and by what your other shops charge for the same thing now.</li></ol>
           <p>M&amp;S, Co-op and Iceland weren’t in that comparison, so theirs are rougher.</p></Card>
         <Card><h2><BadgePercent size={20} aria-hidden /> Loyalty Prices</h2>
           <p>Where a loyalty card makes something cheaper, that’s the price we use, with the card’s badge beside it. Tap the item to see what it is without the card, and when the offer ends.</p>

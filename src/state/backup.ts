@@ -15,7 +15,7 @@ export async function restoreBackup(f: File): Promise<(() => void) | null> {
   try {
     const d = JSON.parse(await f.text()) as { app?: string; cells?: Cells }
     if (d.app !== 'whippit' || !d.cells || typeof d.cells !== 'object') return null
-    const before = store.write(Object.fromEntries(Object.entries(d.cells).filter(([k, c]) => /^[a-z]+(:|$)/.test(k) && c && typeof c === 'object' && 'v' in c).map(([k, c]) => [k, c.v])))
+    const before = store.write(Object.fromEntries(Object.entries(d.cells).filter(([k, c]) => /^(?!live:)[a-z]+(:|$)/.test(k) && c && typeof c === 'object' && 'v' in c).map(([k, c]) => [k, c.v])))
     return () => { store.write(before) }
   } catch { return null }
 }

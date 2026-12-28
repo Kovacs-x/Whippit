@@ -1,3 +1,5 @@
+import { HALAL_BRANDS } from '../../src/lib/halal.ts'
+
 /** Halal, pork, gelatine, alcohol and meat, worked out from the label, the name and the ingredients. When unsure it leans towards caution. */
 export interface Row { name: string; brands: string; cats: string; labels: string; ingredients: string; analysis: string }
 
@@ -13,8 +15,6 @@ const DRINK = /\b(wine|beer|lager|ale|ipa|stout|porter|cider|perry|vodka|gin|rum
 const NOT_DRINK = /(red |white |rice |sherry |cider |spirit |malt |wine )*vinegars?|wine gums?|ginger (beer|ale)|root beer|port salut|bourbon (cream|creams|biscuits?)|sugar alcohols?|alcohol[- ]free|non[- ]alcoholic|0(\.0+)?% ?(alcohol|abv)?|no alcohol|dealcoholi[sz]ed|low in alcohol|ale[- ]?house|virgin (mojito|daiquiri)|mocktail/g
 const MEAT = /\b(chicken|beef|lamb|mutton|turkey|duck|veal|goose|venison|rabbit|pheasant|poultry|steaks?|mince|brisket|sirloin|rump|ribeye|kebabs?|koftas?|doner|shawarma|meatballs?|burgers?|sausages?|hot dogs?|dripping|tallow|bone broth|animal fat|oxtail|liver|kidneys?|biltong|jerky|pastrami|corned beef|pate)\b/
 const NOT_MEAT = /mince pies?|mincemeat|beef tomato(es)?|lamb'?s lettuce|duck eggs?|goose ?berr(y|ies)|(chicken|beef|lamb|turkey|duck|steak|bacon|meat|sausage|burger)[- ]flavou?r(ed)?|for (chicken|beef|lamb|steaks?|burgers?|meat|fish)|(hot ?dog|burger|steak|kebab|chicken|beef|kofta|meatball|mince) (rolls?|onions|buns?|sauce|relish|seasoning|rub|mix|spice|marinade|thins|baps|coating|gravy mix)|tuna steaks?|salmon steaks?|fish burgers?|bean burgers?|mushroom burgers?|pates? de fruits?|halloumi burgers?|kidney beans?/g
-/** Butchers and brands that only sell halal. */
-const HALAL_BRANDS = /tariq halal|shazans|humza|haji ?baba|tahira|najma|\bjahan\b|haloodies|isla ?delice|\bkqf\b/
 
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’`]/g, "'").replace(/_/g, '')
 

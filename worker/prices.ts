@@ -1,11 +1,11 @@
 import { DurableObject } from 'cloudflare:workers'
-import list from '../src/data/ingredients.txt'
 import { AGAIN, askedFor, askFor, AT_ONCE, lookAgain, type DayList, type Found, type Looked, type PriceNews } from '../src/lib/live.ts'
 import { asSold, plainEnough, queriesFor } from '../src/lib/match.ts'
-import { parseIngredients } from '../src/lib/parse.ts'
 import type { ShopId } from '../src/lib/shops.ts'
 import type { Ingredient } from '../src/lib/types.ts'
+import { foodOf } from './foods.ts'
 import type { Env } from './index.ts'
+import { Snapshot } from './snapshot.ts'
 import { daily, Refused, sourceFor, type Source } from './sources.ts'
 
 const HOUR = 36e5
@@ -14,31 +14,36 @@ const DAY = 24 * HOUR
 const monthStart = () => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) }
 const MOST_KEPT = 120
 
-let known: Map<string, Ingredient> | null = null
 interface Wanted { i: Ingredient; words: string[]; shop?: ShopId }
 /** What to search for. Only things the dinners use can be looked up, so nobody can waste the free lookups on anything else. */
 function wanted(key: string, source: Source): Wanted | null {
-  known ??= new Map(parseIngredients(list).map((i) => [i.id, i]))
-  const { id, shop } = askedFor(key), halal = id.startsWith('halal.'), i = known.get(halal ? id.slice(6) : id)
-  if (!i?.packs.length || (halal && i.aisle !== 'meat') || key !== askFor(id, shop) || (shop && !source.shops.includes(shop))) return null
-  return { i, words: queriesFor(i).map((w) => (halal ? `halal ${w}` : w)), shop }
+  const { id, shop } = askedFor(key), food = foodOf(id)
+  if (!food || key !== askFor(id, shop) || (shop && !source.shops.includes(shop))) return null
+  return { i: food.i, words: queriesFor(food.i).map((w) => (food.halal ? `halal ${w}` : w)), shop }
 }
 
-/** Remembers every price that's been looked up, and stops when the free lookups run out. */
+/** Remembers every price that's been read or looked up, and stops when the free lookups run out. */
 export class Prices extends DurableObject<Env> {
   private sql: SqlStorage
+  private snapshot: Snapshot
   private going = new Map<string, Promise<void>>()
   private reading: Promise<string | null> | null = null
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env)
     this.sql = ctx.storage.sql
+    this.snapshot = new Snapshot(ctx, env)
     this.sql.exec('CREATE TABLE IF NOT EXISTS looked (id TEXT PRIMARY KEY, at INTEGER NOT NULL, body TEXT NOT NULL) WITHOUT ROWID')
     this.sql.exec('CREATE TABLE IF NOT EXISTS used (at INTEGER NOT NULL)')
     this.sql.exec('CREATE TABLE IF NOT EXISTS said (one INTEGER PRIMARY KEY CHECK (one = 1), at INTEGER NOT NULL, left INTEGER NOT NULL)')
     this.sql.exec('CREATE TABLE IF NOT EXISTS rest (one INTEGER PRIMARY KEY CHECK (one = 1), until INTEGER NOT NULL, why TEXT NOT NULL)')
     this.sql.exec('CREATE TABLE IF NOT EXISTS daily (one INTEGER PRIMARY KEY CHECK (one = 1), tried INTEGER NOT NULL, body TEXT NOT NULL)')
   }
+
+  /** Today's prices for what a household's dinners use. */
+  today(said: string) { return this.snapshot.tell(said) }
+  /** Carries on reading them when nobody's asking. */
+  alarm() { return this.snapshot.work() }
 
   private limit(source: Source) { const n = Number(this.env.PRICE_LIMIT || NaN); return Number.isInteger(n) && n >= 0 && n < source.free ? n : source.free }
   /** What the service last said was left, this month. */
