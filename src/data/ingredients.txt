@@ -1,5 +1,5 @@
 # id | one | many | aisle | unit | each (g, or "400 tin") | g per tsp | packs size=label:price | kcal,protein,carbs,sugars,fat,fibre per 100 | allergens | kind | keeps (days) | flags
-# flags: s cupboard staple, m usually price-matched, r not in smaller ranges, f freezes well, rice/pasta/noodle/potato/bread/grain = the filling part of a meal
+# flags: s cupboard staple, m usually price-matched, r not in smaller ranges, f freezes well, h mixed at home because supermarkets don’t sell it (its packs are "-"), rice/pasta/noodle/potato/bread/grain = the filling part of a meal
 onion|onion|onions|veg|ea|150|-|1=loose:.13,3=3 pack:1.05,8=1kg bag:.95|38,1,8,6.2,.1,2.2|-|plant|28|m
 red-onion|red onion|red onions|veg|ea|140|-|1=loose:.17,3=3 pack:1|38,1,8,6,.1,2|-|plant|28|m
 shallot|shallot|shallots|veg|ea|30|-|12=400g bag:1.15|40,1.5,7.5,6,.1,2|-|plant|28|
@@ -35,6 +35,7 @@ portobello|portobello mushroom|portobello mushrooms|veg|ea|70|-|4=4 pack:1.50|18
 corn-cob|corn cob|corn cobs|veg|ea|130|-|2=2 pack:1.25|90,3.2,14,3,1.5,2.5|-|plant|5|
 mangetout|mangetout|mangetout|veg|g|-|-|150=pack:1.20|36,3.2,5,3.6,.2,2.5|-|plant|5|
 green-beans|green beans|green beans|veg|g|-|-|220=pack:.88|26,1.9,3.2,2.3,.5,3.4|-|plant|6|f
+okra|okra|okra|veg|g|-|-|175=pack:1.25|31,2.8,3,2.5,1,4.5|-|plant|4|r f
 asparagus|asparagus|asparagus|veg|g|-|-|230=bundle:2.10|26,2.9,2,1.9,.6,1.7|-|plant|4|
 bean-sprouts|bean sprouts|bean sprouts|veg|g|-|-|300=bag:.70|32,2.9,4,2.2,.5,1.5|-|plant|3|
 pak-choi|pak choi|pak choi|veg|ea|120|-|2=2 pack:.95|14,1.5,1.2,1.2,.2,1|-|plant|5|
@@ -57,6 +58,7 @@ lime|lime|limes|veg|ea|35|-|1=each:.24,5=5 pack:1.15|20,.5,3,1.6,.2,.5|-|plant|2
 orange|orange|oranges|veg|ea|140|-|1=each:.42,5=5 pack:1.60|40,.9,8.2,8.2,.2,1.5|-|plant|14|
 apple|apple|apples|veg|ea|130|-|1=each:.36,6=6 pack:1.55|51,.4,11.6,11.6,.1,1.8|-|plant|21|m
 mango|mango|mangoes|veg|ea|230|-|1=each:1.10|60,.7,14,13.7,.2,2.3|-|plant|6|
+banana|banana|bananas|veg|ea|110|-|1=each:.18,5=5 pack:.85|81,1.2,20.3,18.1,.1,1.4|-|plant|6|
 pomegranate|pomegranate seeds|pomegranate seeds|veg|g|-|3|80=pot:1.50|75,1.5,14,13,.6,3.5|-|plant|3|r
 chicken-breast|chicken breasts|chicken breasts|meat|g|165|-|500=500g pack:4.00,1000=1kg pack:7.50|106,24,0,0,1.1,0|-|poultry|2|f
 chicken-thigh|chicken thigh fillets|chicken thigh fillets|meat|g|85|-|500=500g pack:4.10,1000=1kg pack:7.80|125,19.5,0,0,5.2,0|-|poultry|2|f
@@ -120,6 +122,7 @@ corn-tortilla|corn tortilla|corn tortillas|world|ea|25|-|12=12 pack:1.95|215,5,4
 pitta|pitta bread|pitta breads|bakery|ea|60|-|6=6 pack:.65|255,9,51,3,1.3,3|gluten|plant|7|m f bread
 naan|naan bread|naan breads|bakery|ea|130|-|2=2 pack:1.20|280,8.5,47,4,5.5,2.5|gluten,milk|dairy|7|f bread
 flatbread|flatbread|flatbreads|bakery|ea|80|-|4=4 pack:1.85|270,8,45,3,5.5,2.5|gluten|plant|7|f bread
+chapati|chapati|chapatis|bakery|ea|45|-|8=8 pack:1.35|290,8,48,2,6,4.5|gluten|plant|7|r f bread
 breadcrumbs|panko breadcrumbs|panko breadcrumbs|world|g|-|1.5|150=pack:2.10|360,11,72,4,2.3,3.5|gluten|plant|300|
 taco-shells|taco shell|taco shells|world|ea|12|-|12=12 pack:1.35|480,6,58,1,24,5|-|plant|200|bread
 tortilla-chips|plain tortilla chips|plain tortilla chips|world|g|-|-|200=bag:1.00|490,7,60,1.5,24,5|-|plant|60|m bread
@@ -132,6 +135,8 @@ butter-beans|butter beans|butter beans|tins|g|400 tin|-|400=tin:.55|50,3.5,7.2,.
 cannellini|cannellini beans|cannellini beans|tins|g|400 tin|-|400=tin:.55|55,4.1,8,.4,.3,3.8|-|plant|700|
 kidney-beans|kidney beans|kidney beans|tins|g|400 tin|-|400=tin:.49|60,4.6,8,1.5,.4,4|-|plant|700|m
 black-beans|black beans|black beans|tins|g|400 tin|-|400=tin:.60|62,4.5,8.4,.4,.5,4.2|-|plant|700|
+black-eyed-beans|black-eyed beans|black-eyed beans|tins|g|400 tin|-|400=tin:.70|70,4.8,9.6,.6,.4,3.4|-|plant|700|r
+broad-beans-tin|broad beans in water|broad beans in water|tins|g|300 tin|-|300=tin:.70|53,4.2,6.2,.5,.4,3.8|-|plant|700|r
 lentils-tin|green lentils in water|green lentils in water|tins|g|400 tin|-|400=tin:.68|55,4.2,7.5,.4,.3,2.8|-|plant|700|
 refried-beans|refried beans|refried beans|world|g|435 tin|-|435=tin:1.30|90,5,12.5,.8,1,5|-|plant|700|
 sweetcorn|sweetcorn|sweetcorn|tins|g|260 tin|-|260=tin:.75|78,2.7,14,7,1.1,2|-|plant|700|m
@@ -239,6 +244,7 @@ smoked-paprika|smoked paprika|smoked paprika|spices|g|-|2.5|45=jar:1.10|290,14,1
 chilli-flakes|chilli flakes|chilli flakes|spices|g|-|2|35=jar:.95|315,12,29,10,17,27|-|plant|500|s
 chilli-powder|mild chilli powder|mild chilli powder|spices|g|-|2.5|45=jar:.95|290,13,20,7,14,34|-|plant|500|s
 garam-masala|garam masala|garam masala|spices|g|-|2.5|45=jar:.95|340,14,32,3,15,25|-|plant|500|s
+xawaash|xawaash|xawaash|spices|g|-|2.5|-|335,13,26,2,17,28|-|plant|300|s h
 curry-powder|mild curry powder|mild curry powder|spices|g|-|2.5|45=jar:.95|325,14,26,3,14,33|mustard|plant|500|s
 cinnamon|ground cinnamon|ground cinnamon|spices|g|-|2.5|40=jar:.95|250,4,27,2,1.2,53|-|plant|500|s
 cardamom|cardamom pod|cardamom pods|spices|ea|.2|-|120=jar:1.60|310,11,40,1,7,28|-|plant|700|

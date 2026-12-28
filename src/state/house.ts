@@ -300,7 +300,7 @@ function planRules(week: WeekId, nights: NightAsk[]): PlanRules {
   const own = nightsOf(week)
   // Nights that stay as they are still count towards the week's money.
   return {
-    nights, eaten: eatenAround(week), repeatWeeks: p.repeatWeeks, most: p.most, tastes: p.tastes, cuisines: p.cuisines, loved: loved(), blocked: hidden(),
+    nights, eaten: eatenAround(week), repeatWeeks: p.repeatWeeks, most: p.most, tastes: p.tastes, cuisines: p.cuisines, weekly: p.weekly, loved: loved(), blocked: hidden(),
     kidFriendly: p.kidFriendly, halal: p.halal.on, maxSpice: p.maxSpice, kit: p.kit, budget: budgetFor(p, nights.length, own), month: Number(week.slice(5, 7)),
     basket: { ...rulesFor(week), pins: new Map() }, seed: (Date.now() ^ (Math.random() * 1e9)) >>> 0,
   }
@@ -369,6 +369,19 @@ export function swapsFor(week: WeekId, slot: string): Alternative[] {
   const nights = nightsOf(week).filter((n) => n.recipe).map((n): NightAsk => ({ slot: n.slot, day: n.day, mins: p.nights[n.day]?.mins ?? 45, portions: n.cook, fixed: n.recipe!.id }))
   if (!nights.some((n) => n.slot === slot)) nights.push({ slot, day: now.day, mins: p.nights[now.day]?.mins ?? 45, portions: now.eat })
   return alternatives(candidates(), { ...planRules(week, nights), seed: weeksBetween('2024-01-01', week) * 7 + now.day }, slot)
+}
+
+/** A dinner still to come that isn't being kept or cooked double. */
+export const canChange = (n: Night) => !!n.recipe && !n.past && !n.second && !n.gives && !n.meal?.lock
+
+/** Finds a week with nothing from a kitchen a dinner from it, and the night it suits best. */
+export function fitIn(week: WeekId, kitchen: string): { slot: string; recipe: Recipe } | undefined {
+  const nights = nightsOf(week)
+  if (listOf(week).done || nights.some((n) => n.recipe?.cuisine === kitchen)) return
+  const open = nights.filter(canChange)
+  const later = open.filter((n) => !n.today)
+  const from = (n: Night) => swapsFor(week, n.slot).flatMap((a) => { const recipe = candidateOf(a.recipe)?.recipe; return recipe?.cuisine === kitchen ? [{ slot: n.slot, recipe, score: a.score }] : [] })
+  return (later.length ? later : open).flatMap(from).sort((a, b) => b.score - a.score)[0]
 }
 
 /** Short reasons a dinner is a good pick. */

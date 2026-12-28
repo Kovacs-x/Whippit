@@ -17,7 +17,7 @@ export const STEPS: Step[] = [
   { id: 'food', short: 'Diet and Allergies', title: 'What’s Off the Menu?', intro: 'Dinners you can’t eat never show up.', Panel: FoodPanel },
   { id: 'nights', short: 'Nights and Times', title: 'Which Nights Do You Cook?', intro: 'And how long you’ve got on each.', Panel: NightsPanel, ok: (p) => p.nights.some((n) => n.on), why: 'Pick at least one night' },
   { id: 'tastes', short: 'Tastes', title: 'What Do You Like?', intro: 'Pick a few, or none for a bit of everything.', Panel: TastesPanel },
-  { id: 'variety', short: 'Variety', title: 'How Should It Be Mixed Up?', intro: 'Set how often each one can turn up, and how soon a dinner can come back.', Panel: VarietyPanel },
+  { id: 'variety', short: 'Variety', title: 'How Should It Be Mixed Up?', intro: 'Set how often things come up, and any kitchen you want every week.', Panel: VarietyPanel },
   { id: 'kitchen', short: 'Kitchen', title: 'What’s in Your Kitchen?', intro: 'We only suggest dinners you can cook.', Panel: KitPanel, ok: (p) => p.kit.includes('hob') || p.kit.includes('oven') || p.kit.includes('air'), why: 'Pick a hob, oven or air fryer' },
   { id: 'cupboard', short: 'Cupboard', title: 'What’s in the Cupboard?', intro: 'Leave ticked what you’ve already got.', Panel: CupboardPanel },
   { id: 'budget', short: 'Budget', title: 'What’s the Budget?', intro: 'For the week’s dinners.', Panel: BudgetPanel },

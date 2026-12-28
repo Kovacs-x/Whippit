@@ -3,6 +3,7 @@ import { Amphora, ArrowLeftRight, Beef, Carrot, Check, ChevronDown, ChevronRight
 import type { Aisle, Ingredient, Pack } from '../lib/types.ts'
 import { amountOf, andList, facts, money, shelfName, titleCase, weight, whose } from '../lib/format.ts'
 import { CHECK } from '../lib/method.ts'
+import { HowToMix } from './mix.tsx'
 import { hasItems, ITEM_AISLES, loadItems, searchItems, sizeText, type ShopItem } from '../lib/items.ts'
 import { itemsFor, itemSize, nearFor } from '../lib/match.ts'
 import { called, withDeals, type Sighting } from '../lib/deals.ts'
@@ -233,8 +234,8 @@ function ItemSheet({ x, week, onClose }: { x: ListItem; week: WeekId; onClose: (
       {left > 0 && needText(i, left) && <p className="soft small-text">About {needText(i, left)} will be left over{i.keeps >= 7 ? ', and it keeps, so next week’s dinners can use it' : i.freezes ? '. It freezes well' : ''}.</p>}
       {p.halal.on && CHECK[i.id] && <p className="note small-text"><Info size={16} aria-hidden /> {CHECK[i.id]}</p>}
 
-      <h3>Where to Buy It</h3>
-      {x.options.length ? (
+      <h3>{i.homemade ? 'How to Mix It' : 'Where to Buy It'}</h3>
+      {i.homemade ? <div className="mix"><HowToMix id={i.id} /></div> : x.options.length ? (
         <ul className="offers">
           {x.options.map((o) => { const s = o.choice.packs[0].pack; const here = o.shop === x.shop; return (
             <li key={o.shop} className={cx(here && 'here')}>
@@ -312,6 +313,10 @@ function TripSheet({ week, onClose }: { week: WeekId; onClose: () => void }) {
   )
 }
 
+/** What none of the household's shops have, and where to try. */
+const elsewhere = (list: List) => list.items.filter((x) => (list.missing.includes(x.id) || x.status === 'make') && !x.tick)
+const tryAt = (i: Ingredient) => (isMeat(i) ? 'Say where you buy halal meat' : i.homemade ? 'Mix your own, or try a Somali grocer' : `Try ${SHOPS.filter((s) => sells(s, i, { on: false, shops: [] }) && !s.meatOnly && !prefs().shops.includes(s.id)).slice(0, 3).map((s) => s.name).join(', ')}`)
+
 export function listText(list: List, week: WeekId): string {
   const p = prefs()
   const out: string[] = [`Shopping for ${weekRange(week)}`]
@@ -320,6 +325,8 @@ export function listText(list: List, week: WeekId): string {
     for (const x of list.items) if (x.shop === s.shop && x.status === 'buy' && !x.tick) out.push(`- ${rowName(x, p.halal.on)}${x.choice && buyText(x.choice, x.ing, s.shop) ? `, ${buyText(x.choice, x.ing, s.shop)}` : ''}${needsCard(x.choice) ? ` (${shopBy[s.shop].card!.name} price)` : ''}`)
     for (const e of list.extras) if (e.shop === s.shop && !e.tick) out.push(`- ${e.name}${e.card ? ` (${shopBy[s.shop].card!.name} price)` : ''}`)
   }
+  const none = elsewhere(list)
+  if (none.length) out.push('', 'NOT USUALLY AT YOUR SHOPS', ...none.map((x) => `- ${itemName(x.ing, p.halal.on)}${isMeat(x.ing) ? '' : `. ${tryAt(x.ing)}`}`))
   return out.join('\n')
 }
 
@@ -341,6 +348,7 @@ function Paper({ list, only }: { list: List; only: ShopId | 'all' }) {
           </section>
         )
       })}
+      {only === 'all' && elsewhere(list).length > 0 && <section><h2>Not Usually at Your Shops</h2><div><ul>{elsewhere(list).map((x) => <li key={x.id}><span className="grow"><b>{itemName(x.ing, p.halal.on)}</b>{!isMeat(x.ing) && <small>{tryAt(x.ing)}</small>}</span></li>)}</ul></div></section>}
     </div>
   )
 }
@@ -366,8 +374,8 @@ export function ShoppingPage({ week }: { week: WeekId }) {
   const row = (y: ListItem) => <Row key={y.id} x={y} say={say} going={going} onOpen={() => setOpen(y.id)} onTick={() => { if (!y.tick) hold(y.id); tick(week, y) }} />
   const extraRow = (e: Added) => <ExtraRow key={e.id} e={e} shop={e.shop ?? p.shops[0]} say={say} going={going} onEdit={() => setAdd(e.id)} onTick={() => { if (!e.tick) hold(`+${e.id}`); tickExtra(week, e, e.shop ?? p.shops[0]) }} />
   const aisle = (key: string, name: string, rows: { tick?: unknown }[], list: ReactNode) => { const left = rows.filter((y) => !y.tick).length; return rows.length > 0 && <Card key={key} className={cx('aisle', going && !left && 'going')}><h2>{name}{left > 0 && <span>{left}</span>}</h2><ul>{list}</ul></Card> }
-  const home = list.items.filter((x) => x.status !== 'buy')
-  const missing = list.items.filter((x) => list.missing.includes(x.id) && !x.tick)
+  const home = list.items.filter((x) => x.status !== 'buy' && x.status !== 'make')
+  const missing = elsewhere(list)
   const x = open ? list.items.find((y) => y.id === open) : undefined
   const edit = typeof add === 'string' ? list.extras.find((e) => e.id === add) : undefined
   const markets = list.shops.filter((s) => !shopBy[s.shop].meatOnly).length
@@ -398,7 +406,7 @@ export function ShoppingPage({ week }: { week: WeekId }) {
           <div className="row tools"><Button look="deep" small icon={Plus} onClick={() => setAdd(true)}>Add</Button><Button look="quiet" small icon={ArrowLeftRight} onClick={() => setTrips(true)}>Compare Shops</Button><span className="grow" /><IconButton icon={Share2} label="Share or print the list" onClick={() => setSharing(true)} /></div>
           {markets > 1 && list.saving >= 0.5 && <p className="note">Shopping at {markets > 2 ? `all ${markets === 3 ? 'three' : markets}` : 'both'} saves you {money(list.saving)} this week.</p>}
           {off >= 0.1 && <p className="note card-note"><span className="badges">{cards.map((s) => <CardBadge key={s} shop={s} quiet />)}</span><span>You save {money(off)} with {andList(cards.map((s) => shopBy[s].card!.need))}.</span></p>}
-          {missing.length > 0 && <Card className="aisle"><h2>Not Usually at Your Shops</h2><ul>{missing.map((y) => <li key={y.id} className="buy"><button type="button" className="buy-body" onClick={() => setOpen(y.id)}><span className="grow"><b>{itemName(y.ing, p.halal.on)}</b><span className="soft small-text block">{isMeat(y.ing) ? 'Say where you buy halal meat' : `Try ${SHOPS.filter((s) => sells(s, y.ing, { on: false, shops: [] }) && !s.meatOnly && !p.shops.includes(s.id)).slice(0, 3).map((s) => s.name).join(', ')}`}</span></span><ChevronRight size={20} aria-hidden /></button></li>)}</ul></Card>}
+          {missing.length > 0 && <Card className="aisle"><h2>Not Usually at Your Shops</h2><ul>{missing.map((y) => <li key={y.id} className="buy"><button type="button" className="buy-body" onClick={() => setOpen(y.id)}><span className="grow"><b>{itemName(y.ing, p.halal.on)}</b><span className="soft small-text block">{tryAt(y.ing)}</span></span><ChevronRight size={20} aria-hidden /></button></li>)}</ul></Card>}
           <Paper list={list} only={shown} />
           <div className="aisles">
             {AISLES.map(([a, name]) => { const rows = todo.filter((y) => y.ing.aisle === a); return aisle(a, name, rows, rows.map(row)) })}

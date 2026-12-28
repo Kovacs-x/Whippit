@@ -2,7 +2,8 @@
 
 A weekly dinner planner for one household. It picks seven different dinners, works out the shopping list in whole packs, and puts each thing on it at whichever of your shops is cheapest.
 
-- 281 dinners, all halal-friendly, with limits on how often beef or anything else comes up and no repeats for weeks
+- 323 dinners, all halal-friendly, with limits on how often beef or anything else comes up and no repeats for weeks
+- A favourite kitchen in every week’s plan if you like, such as one or two of the 42 Somali dinners
 - Several shops at once: Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Lidl, Waitrose, M&S, Ocado, Co-op, Iceland and a halal butcher
 - About 65,000 real food products to search and pick from
 - Clubcard, Nectar and other loyalty prices, each marked with its card’s badge
@@ -96,7 +97,7 @@ The product lists come from Open Food Facts. The top of `scripts/build-items.ts`
 ## Where things come from
 
 - **Products:** [Open Food Facts](https://world.openfoodfacts.org/), under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/). Shoppers scan them, so there are gaps. `public/items` is shared under the same licence.
-- **Photos:** Flickr photographers, through Open Images, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Every one is credited beside its recipe and in **You → Photo Credits**.
+- **Photos:** Flickr photographers, through Open Images, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), and a few from [Wikimedia Commons](https://commons.wikimedia.org/) under the licence named with them. Every one is credited beside its recipe and in **You → Photo Credits**. Some show a similar dish.
 - **Prices for what the dinners use:** [MyGroceryPal](https://mygrocerypal.co.uk/), asked as you go. They’re never copied into this repository.
 - **Daily prices:** [Yappman Data](https://data.yappman.com/), UK Supermarket Prices: Daily 212-Item Basket, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app matches them to the things in its dinners.
 - **Looked-up prices:** [Grocery Stats](https://grocerystats.com/), with your own key.

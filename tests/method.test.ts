@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { RECIPES, recipeBy } from '../src/lib/data.ts'
+import { INGREDIENTS, RECIPES, recipeBy } from '../src/lib/data.ts'
 import { fitRecipe, isFit } from '../src/lib/diet.ts'
-import { sayPlainly, sayStep, waysOf } from '../src/lib/method.ts'
+import { MIX, sayPlainly, sayStep, waysOf } from '../src/lib/method.ts'
 import { find } from './helpers.ts'
 
 const tell = (id: string, k = 1, rules = { diet: 'everything' as const, avoid: [] as never[], dislikes: [] as string[] }) => {
@@ -28,6 +28,11 @@ describe('the method', () => {
     const t = tell('beef-broccoli', 1, { diet: 'everything', avoid: ['gluten'] as never[], dislikes: [] })
     expect(t).toMatch(/tamari/)
     expect(t).not.toMatch(/soy sauce/)
+  })
+  it('tells you how to mix whatever the shops don’t sell', () => {
+    const made = INGREDIENTS.filter((i) => i.homemade).map((i) => i.id)
+    expect(made).toEqual(Object.keys(MIX))
+    for (const id of made) { expect(RECIPES.some((r) => r.lines.some((l) => l.id === id)), id).toBe(true); expect(MIX[id].parts.length).toBeGreaterThan(3) }
   })
   it('gives fan and gas settings', () => {
     const lasagne = tell('beef-lasagne')

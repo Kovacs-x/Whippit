@@ -7,13 +7,15 @@ import { sizeOf } from './size.ts'
 /**
  * What it says on the packet, where that isn't the recipe's own word for it.
  * First choice first, with a "~" before what will only do if there's nothing better.
- * After a "!", words that mean it's something else.
+ * After a "!", words that mean it's something else. "Broad beans in water" has to say so: without it they're frozen.
  */
 const LOOK: Record<string, string> = {
   asparagus: 'asparagus spears, asparagus tips, asparagus',
   hummus: 'houmous, hummus', penne: 'penne pasta, penne', couscous: 'couscous ! israeli giant pearl pasta vegetable', cucumber: 'cucumber, whole cucumber ! baby mini pickled',
   'green-beans': 'green beans, fine green beans, fine beans ! whole cut sliced',
-  orzo: 'orzo',
+  orzo: 'orzo', banana: 'bananas, banana ! chips shallots dried mini snack foam blossom ketchup puree', okra: 'okra ! sauce pickled',
+  chapati: 'chapattis, plain chapattis, chapatis, chapatti, chapati, plain parathas, parathas, paratha, flame baked roti, roti ! mix kit flour methi masala tikka madras korma',
+  'black-eyed-beans': 'black eyed beans, black eye beans, black eyed peas ! dried foods', 'broad-beans-tin': 'broad beans in water',
   'red-lentils': 'red split lentils, red lentils',
   spinach: 'spinach, babyleaf spinach ! ricotta creamed',
   honey: 'clear honey, honey, runny honey, set honey', avocado: 'avocados, hass avocados',
@@ -60,6 +62,8 @@ interface Look {
   terms: string[]
   /** Each term as single words, ready to compare. */
   wants: string[][]
+  /** What has to come after the "in". */
+  within: string[][]
   /** Which of them are only second best. */
   less: boolean[]
   not: Set<string>
@@ -74,7 +78,7 @@ export function lookFor(i: Pick<Ingredient, 'id' | 'one' | 'many'>): Look {
     const [yes, no = ''] = (LOOK[i.id] ?? '').split('!')
     const said = yes.trim() ? yes.split(',').map((t) => t.trim()) : [...new Set([i.many, i.one].map((n) => n.replace(/^(halal|fresh|raw|dried|frozen) /, '').replace(/,.*$/, '')))]
     const terms = said.map((t) => t.replace('~', ''))
-    looks.set(i.id, (l = { terms, wants: terms.map(words), less: said.map((t) => t.startsWith('~')), not: new Set(words(no)), pretend: terms.some((t) => PRETEND.test(` ${t}`) || /soya|oat/.test(t)) }))
+    looks.set(i.id, (l = { terms, wants: terms.map((t) => words(t.split(' in ')[0])), within: terms.map((t) => words(t.split(' in ')[1] ?? '')), less: said.map((t) => t.startsWith('~')), not: new Set(words(no)), pretend: terms.some((t) => PRETEND.test(` ${t}`) || /soya|oat/.test(t)) }))
   }
   return l
 }
@@ -106,7 +110,7 @@ const ANIMAL = new Set<Ingredient['aisle']>(['meat', 'fish', 'dairy'])
  * thing, under 2 has something extra about it, and more is something made with it.
  */
 export function offBy(name: string, i: Wanted): number {
-  const { wants, less, not, pretend } = lookFor(i)
+  const { wants, within, less, not, pretend } = lookFor(i)
   const n = read(name)
   for (const w of not) if (n.all.has(w)) return Infinity
   if (n.pretend && !pretend && ANIMAL.has(i.aisle)) return Infinity
@@ -114,7 +118,7 @@ export function offBy(name: string, i: Wanted): number {
   const odd = (w: string) => !SAME.has(w) && !/^x?\d/.test(w) && (raw || !COOKED.has(w))
   let best = Infinity
   wants.forEach((want, k) => {
-    for (const w of want) if (!n.head.includes(w)) return
+    if (!want.every((w) => n.head.includes(w)) || !within[k].every((w) => n.tail.includes(w))) return
     // "Fish sauce" isn't "fish in butter sauce", so the words have to run together.
     const at = n.head.findIndex((_, j) => want.every((w, m) => n.head[j + m] === w))
     let off = (at < 0 ? 1.5 : 0) + (less[k] ? 1 : 0)

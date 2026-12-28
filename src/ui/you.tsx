@@ -18,6 +18,7 @@ import { STEPS } from './setup.tsx'
 import { InstallCard, installed } from './install.tsx'
 import { service } from '../state/live.ts'
 import { CardBadge } from './badges.tsx'
+import { Licence } from './recipe.tsx'
 import { ServiceCard } from './live.tsx'
 import { go } from './nav.ts'
 import { clearTimers } from './timers.tsx'
@@ -28,7 +29,7 @@ const names = (p: Prefs): Record<string, string> => ({
   food: title([p.diet === 'everything' ? '' : p.diet === 'pescatarian' ? 'fish, no meat' : p.diet, p.halal.on ? 'halal' : '', p.prawns ? '' : 'no prawns', ...p.avoid.map((a) => `no ${ALLERGENS.find((x) => x.id === a)!.name.toLowerCase()}`), p.dislikes.length ? `${p.dislikes.length} ${p.dislikes.length === 1 ? 'dislike' : 'dislikes'}` : ''].filter(Boolean).join(', ') || 'everything'),
   nights: `${p.nights.filter((n) => n.on).length} nights a week`,
   tastes: p.tastes.map((t) => TASTES.find((x) => x.id === t)!.name).join(', ') || 'A bit of everything',
-  variety: `${GROUPS.map((g) => `${GROUP_NAMES[g].split(' ')[0]} ${p.most[g]}`).join(', ')}`,
+  variety: [...Object.keys(p.weekly).map((c) => `${c} Every Week`), ...GROUPS.map((g) => `${GROUP_NAMES[g].split(' ')[0]} ${p.most[g]}`)].join(', '),
   kitchen: `${p.kit.length} things to cook with`,
   cupboard: `${staples.filter((i) => inCupboard(i.id)).length} of ${staples.length} basics in`,
   budget: `£${p.budget} a week`,
@@ -107,10 +108,10 @@ export function PhotosPage() {
   const rows = RECIPES.filter((r) => CREDITS[r.id]).map((r) => ({ r, c: CREDITS[r.id] })).sort((a, b) => a.r.title.localeCompare(b.r.title))
   return (
     <div>
-      <PageHead title="Photo Credits" sub={`${rows.length} photos, shared under CC BY 2.0`} up="/you" />
+      <PageHead title="Photo Credits" sub={`${rows.length} photos, free to use with thanks`} up="/you" />
       <main id="main" className="stack prose">
-        <p>Thank you to the photographers. Each photo was cropped and its colours adjusted, and shows a dish like ours rather than our exact recipe. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">Read the licence</a>.</p>
-        <Card><ul className="credits">{rows.map(({ r, c }) => <li key={r.id}><b>{recipeBy.get(r.id)!.title}</b><span><a href={c[2]} target="_blank" rel="noreferrer">{shorten(c[1])}</a> by {c[0]}</span></li>)}</ul></Card>
+        <p>Thank you to the photographers. Each photo was cropped and its colours adjusted, and shows a dish like ours rather than our exact recipe. They’re shared under <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>, apart from the few that say something else.</p>
+        <Card><ul className="credits">{rows.map(({ r, c }) => <li key={r.id}><b>{recipeBy.get(r.id)!.title}</b><span><a href={c[2]} target="_blank" rel="noreferrer">{shorten(c[1])}</a> by {c[0]}{c[3] && <>, <Licence of={c} /></>}</span></li>)}</ul></Card>
         <p className="soft small-text">Product lists come from Open Food Facts, under the Open Database Licence.</p>
       </main>
     </div>

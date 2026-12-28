@@ -51,6 +51,7 @@ const SWAPS: Record<string, string[]> = {
   naan: ['flatbread', 'gf-wraps'],
   pitta: ['gf-wraps'],
   flatbread: ['gf-wraps'],
+  chapati: ['flatbread', 'gf-wraps'],
   couscous: ['quinoa'],
   bulgur: ['quinoa'],
   vermicelli: ['rice-noodles'],
@@ -90,7 +91,7 @@ const SWAPS: Record<string, string[]> = {
 const CAN_GO = new Set((
   'sesame-seeds peanuts almonds cashews walnuts pine-nuts pumpkin-seeds coriander parsley mint basil dill chives thyme rosemary ' +
   'jalapenos chilli chilli-flakes olives capers gherkins sultanas pomegranate soured-cream wholegrain-mustard celery radish sumac ' +
-  'mango-chutney cranberry-sauce salad-leaves rocket lettuce cucumber avocado sriracha spring-onion lemon lime anchovy hummus feta bay-leaf desiccated-coconut'
+  'mango-chutney cranberry-sauce salad-leaves rocket lettuce cucumber avocado sriracha spring-onion lemon lime anchovy hummus feta bay-leaf desiccated-coconut banana'
 ).split(' '))
 
 export function allowed(i: Ingredient, rules: DietRules): boolean {

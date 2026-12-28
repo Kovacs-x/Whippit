@@ -38,6 +38,8 @@ export interface Ingredient {
   matched: boolean
   rare: boolean
   freezes: boolean
+  /** Supermarkets don't sell it, so nobody is sent there for it. `MIX` says how to make it. */
+  homemade: boolean
   carb?: Carb
 }
 

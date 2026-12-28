@@ -53,6 +53,15 @@ function inUnits(n: number, as: Line['as'], i: Ingredient): number {
 
 export const sayPlainly = (parts: Said[]) => parts.map((p) => (p.t === 'text' ? p.v : p.t === 'timer' ? p.label : p.gone ? '' : [p.amount, p.name].filter(Boolean).join(' '))).join('').replace(/\s+/g, ' ')
 
+/** How to make what supermarkets don't sell. */
+export const MIX: Record<string, { about: string; parts: string[]; how: string }> = {
+  xawaash: {
+    about: 'Somalia’s everyday spice mix. Somali grocers and some halal shops sell it ready mixed, or make a jar for about six dinners:',
+    parts: ['3 tbsp ground cumin', '3 tbsp ground coriander', '1 tbsp ground turmeric', '2 tsp ground black pepper', '1 tsp ground cinnamon', '1 tsp ground cardamom, or the crushed seeds of 12 pods', '¼ tsp ground cloves'],
+    how: 'Stir it all together and keep it in a jar for up to six months. For more flavour, toast whole spices in a dry pan for 2 to 3 minutes, let them cool, then grind them and add the turmeric.',
+  },
+}
+
 /** Things in a dinner worth checking the label of when you eat halal. */
 export const CHECK: Record<string, string> = {
   'chicken-stock': 'Look for halal stock cubes; most supermarket meat stocks aren’t.',

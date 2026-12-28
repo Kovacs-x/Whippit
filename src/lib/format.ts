@@ -71,7 +71,7 @@ export const andList = (s: string[]) => (s.length < 2 ? s.join('') : `${s.slice(
 export const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** Words that stay small in the middle of a title. */
-const SMALL = new Set('a al alla an and as at au aux by con de du en for from in la le nor of on or per the to vs with x à'.split(' '))
+const SMALL = new Set('a al alla an and as at au aux by con de du en for from in iyo la le nor of on or per the to vs with x à'.split(' '))
 const RAISED = /^(And|As|At|By|For|From|In|Of|On|Or|The|To|With)$/
 /** Always in capitals, and never. */
 const LETTERS = /^(bbq|blt|gf|hp|pg|uht|uk|usa|xl|xxl)$/i
@@ -112,6 +112,9 @@ const ON_SHELF: Record<string, string> = {
   garlic: 'garlic', celery: 'celery', broccoli: 'broccoli', fennel: 'fennel', lemongrass: 'lemongrass', bread: 'crusty bread', 'gf-bread': 'gluten-free bread', yeast: 'fast-action yeast', 'beef-pepperoni': 'beef pepperoni',
   'chicken-thigh-bone': 'bone-in chicken thighs', 'lamb-shoulder': 'lamb shoulder', 'puff-pastry': 'ready-rolled puff pastry', shortcrust: 'ready-rolled shortcrust pastry', anchovy: 'anchovies', 'squash': 'butternut squash', lettuce: 'little gem lettuce',
 }
+/** A kitchen's own page: "Middle Eastern" is at /discover/middle-eastern. */
+export const kitchenId = (name: string) => name.toLowerCase().replace(/\W+/g, '-')
+
 export const shelfName = (i: Pick<Ingredient, 'id' | 'many'>) => ON_SHELF[i.id] ?? i.many
 
 /** "Tesco’s", "Morrisons’", and "Sainsbury’s" just as it is. */

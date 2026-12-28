@@ -56,7 +56,7 @@ export const isMeat = (i: Pick<Ingredient, 'aisle'>) => i.aisle === 'meat'
 /** Can this be bought there? Halal households only get meat from the shops they trust for it. */
 export function sells(shop: Shop, i: Ingredient, halal: HalalRules): boolean {
   if (isMeat(i)) return halal.on ? halal.shops.includes(shop.id) : shop.id !== 'butcher' || halal.shops.includes('butcher')
-  if (shop.meatOnly) return false
+  if (shop.meatOnly || i.homemade) return false
   return !(i.rare && shop.small) || seenAt(shop.id, i)
 }
 

@@ -40,6 +40,7 @@
    "pomegranate",
    "silken-tofu",
    "kimchi",
+   "black-eyed-beans",
    "massaman-paste",
    "gochujang",
    "edamame"
@@ -73,6 +74,7 @@
  "mands": {
   "has": [
    "kimchi",
+   "chapati",
    "polenta",
    "edamame",
    "vegan-cheese"

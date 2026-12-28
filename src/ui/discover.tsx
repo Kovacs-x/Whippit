@@ -1,16 +1,17 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { ChevronRight, Clock, Heart, Search, SlidersHorizontal } from 'lucide-react'
-import type { Form, Recipe } from '../lib/types.ts'
+import type { Form, MainGroup, Recipe } from '../lib/types.ts'
 import { GROUP_NAMES, GROUPS, groupOf } from '../lib/diet.ts'
-import { money, timeText, titleCase } from '../lib/format.ts'
+import { kitchenId, money, timeText, titleCase } from '../lib/format.ts'
 import { HALAL_KITCHENS, inSeason, suits } from '../lib/tastes.ts'
 import type { Candidate } from '../lib/planner.ts'
 import { candidates, cookable, findIng, hidden, loved, thisWeek, varietyTo } from '../state/house.ts'
 import { store } from '../state/store.ts'
 import type { Meal } from '../state/house.ts'
 import { love } from '../state/actions.ts'
-import { prefs } from '../state/prefs.ts'
-import { Button, Chip, cx, PageHead, Photo, Sheet, To, toast, useKept } from './kit.tsx'
+import { everyWeek, prefs } from '../state/prefs.ts'
+import { Button, Card, Chip, cx, PageHead, Photo, Sheet, To, toast, Toggle, useKept } from './kit.tsx'
+import { HowMany } from './panels.tsx'
 
 export function DinnerCard({ c, wide }: { c: Candidate; wide?: boolean }) {
   const r = c.recipe
@@ -24,16 +25,21 @@ export function DinnerCard({ c, wide }: { c: Candidate; wide?: boolean }) {
   )
 }
 
-interface Shelf { id: string; name: string; test: (c: Candidate) => boolean; sort?: (a: Candidate, b: Candidate) => number }
+interface Shelf { id: string; name: string; kitchen?: string; test: (c: Candidate) => boolean; sort?: (a: Candidate, b: Candidate) => number }
 const everEaten = () => new Set(store.all<Meal>('meal').map(([, m]) => m.r))
+
+const kitchen = (name: string): Shelf => ({ id: kitchenId(name), name: `${name} Dinners`, kitchen: name, test: (c) => c.recipe.cuisine === name })
 
 function shelves(): Shelf[] {
   const p = prefs()
+  const weekly = Object.keys(p.weekly)
   const month = new Date().getMonth() + 1
   const eaten = everEaten()
   const cold = month >= 10 || month <= 4
   const all: (Shelf | false)[] = [
+    ...weekly.map(kitchen),
     p.halal.on && { id: 'halal', name: 'From Halal Kitchens', test: (c) => HALAL_KITCHENS.has(c.recipe.cuisine) },
+    !weekly.includes('Somali') && p.cuisines.Somali !== 'never' && kitchen('Somali'),
     { id: 'quick', name: 'Ready in Half an Hour', test: (c) => c.recipe.mins <= 30, sort: (a, b) => a.recipe.mins - b.recipe.mins },
     { id: 'grill', name: 'Kebabs and Grills', test: (c) => suits('grill', c.recipe, c.n) >= 1 },
     { id: 'cheap', name: 'Under £1.50 a Portion', test: (c) => c.perHead < 1.5, sort: (a, b) => a.perHead - b.perHead },
@@ -75,6 +81,7 @@ const FORMS: [Form, string][] = [['curry', 'Curry'], ['pasta', 'Pasta'], ['rice'
 export function DiscoverPage({ shelf, using }: { shelf?: string; using?: string }) {
   const [q, setQ] = useKept(`disc-q:${using ?? ''}`, '')
   const [f, setF] = useKept<Filters>('disc-f', NONE)
+  const [kind, setKind] = useKept<MainGroup | ''>(`disc-g:${shelf ?? ''}`, '')
   const [open, setOpen] = useState(false)
   const [most, setMost] = useState(40)
   const words = useDeferredValue(q).trim().toLowerCase()
@@ -89,6 +96,7 @@ export function DiscoverPage({ shelf, using }: { shelf?: string; using?: string 
     if (on) { out = out.filter(on.test); if (on.sort) out = [...out].sort(on.sort) }
     if (using) out = out.filter((c) => c.recipe.lines.some((l) => l.id === using))
     if (words) out = out.filter((c) => words.split(/\s+/).every((w) => text(c.recipe).includes(w)))
+    if (kind) out = out.filter((c) => groupOf(c.recipe) === kind)
     if (f.group) out = out.filter((c) => groupOf(c.recipe) === f.group)
     if (f.cuisine) out = out.filter((c) => c.recipe.cuisine === f.cuisine)
     if (f.form) out = out.filter((c) => c.recipe.form === f.form)
@@ -96,7 +104,7 @@ export function DiscoverPage({ shelf, using }: { shelf?: string; using?: string 
     if (f.price) out = out.filter((c) => c.perHead <= f.price)
     if (f.heat >= 0) out = out.filter((c) => c.recipe.spice === f.heat)
     return out
-  }, [all, on, using, words, f])
+  }, [all, on, using, words, f, kind])
   const cuisines = useMemo(() => [...new Set(all.map((c) => c.recipe.cuisine))].sort(), [all])
   const had = new Set(varietyTo(thisWeek()).cuisines.map(([c]) => c))
   // The kitchens with most to choose from first, halal ones ahead of the rest when that matters.
@@ -120,6 +128,8 @@ export function DiscoverPage({ shelf, using }: { shelf?: string; using?: string 
           </>
         ) : (
           <>
+            {on?.kitchen && <Card><Toggle label="Have These Every Week" about={p.weekly[on.kitchen] ? 'How many in each plan?' : 'We’ll put one or two in each plan.'} on={!!p.weekly[on.kitchen]} onChange={(v) => everyWeek(on.kitchen!, v ? [1, 2] : undefined)} /><HowMany kitchen={on.kitchen} /></Card>}
+            {on?.kitchen && <div className="chips scroll" role="group" aria-label="Main ingredient"><Chip on={!kind} onClick={() => setKind('')}>All</Chip>{GROUPS.filter((g) => all.some((c) => on.test(c) && groupOf(c.recipe) === g)).map((g) => <Chip key={g} on={kind === g} onClick={() => setKind(kind === g ? '' : g)}>{GROUP_NAMES[g]}</Chip>)}</div>}
             {n > 0 && <div className="row"><span className="grow soft">{n} {n === 1 ? 'filter' : 'filters'} on</span><Button look="quiet" small onClick={() => setF(NONE)}>Clear</Button></div>}
             <div className="grid">{hits.slice(0, most).map((c) => <DinnerCard key={c.recipe.id} c={c} wide />)}</div>
             {!hits.length && <p className="soft center pad">Nothing matches. {n ? 'Try taking a filter off.' : 'Try another word.'}</p>}

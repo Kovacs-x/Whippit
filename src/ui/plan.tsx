@@ -5,13 +5,14 @@ import { andList, money, timeText, titleCase } from '../lib/format.ts'
 import { addWeeks, DAYS, DAYS_SHORT, dayDate, weekName, weekRange, weekSub, weekWords, type WeekId } from '../lib/weeks.ts'
 import type { MainGroup } from '../lib/types.ts'
 import type { Candidate } from '../lib/planner.ts'
-import { candidateOf, detailsOf, firstWeek, hasPlan, listOf, loved, nightsOf, planNotes, planWeek, reasons, swapsFor, thisWeek, toThaw, varietyTo, weekBudget, type Night } from '../state/house.ts'
+import { canChange, candidateOf, candidates, cookable, detailsOf, firstWeek, fitIn, hasPlan, hidden, listOf, loved, nightsOf, planNotes, planWeek, reasons, swapsFor, thisWeek, toThaw, varietyTo, weekBudget, type Night } from '../state/house.ts'
 import { choose, clearWeek, cookDouble, cookOnce, hide, keep, love, move, nightOff, portions, remove, saveWeek, undoTo } from '../state/actions.ts'
-import { prefs } from '../state/prefs.ts'
+import { everyWeek, prefs, setPrefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
 import { Button, Card, Chip, cx, Dot, HeadMore, IconButton, Meter, PageHead, Photo, Sheet, Stepper, To, toast, WeekArrows } from './kit.tsx'
 import { go } from './nav.ts'
 import { shopBy } from '../lib/shops.ts'
+import { kitchenId } from '../lib/format.ts'
 import { SyncBadge } from './share.tsx'
 
 let reveal = 0
@@ -97,7 +98,7 @@ function GoneRow({ n }: { n: Night }) {
   )
 }
 
-type Filter = 'best' | 'cheap' | 'quick' | 'loved' | MainGroup
+type Filter = 'best' | 'cheap' | 'quick' | 'loved' | MainGroup | `from ${string}`
 export function SwapSheet({ week, slot, onClose, first = 'best' }: { week: WeekId; slot: string; onClose: () => void; first?: Filter }) {
   const [filter, setFilter] = useState<Filter>(first)
   const [q, setQ] = useState('')
@@ -111,6 +112,7 @@ export function SwapSheet({ week, slot, onClose, first = 'best' }: { week: WeekI
   if (filter === 'cheap') list = list.filter((x) => x.a.cost < 0 || !now?.recipe).sort((x, y) => x.a.cost - y.a.cost)
   else if (filter === 'quick') list = [...list].sort((x, y) => x.c.recipe.mins - y.c.recipe.mins || y.a.score - x.a.score)
   else if (filter === 'loved') list = list.filter((x) => loved().has(x.c.recipe.id))
+  else if (filter.startsWith('from ')) list = list.filter((x) => `from ${x.c.recipe.cuisine}` === filter)
   else if (filter !== 'best') list = list.filter((x) => groupOf(x.c.recipe) === filter)
   const pick = (id: string, name: string) => { const undo = choose(week, slot, id); onClose(); toast(`${name} is on for ${DAYS[day]}`, undo) }
   return (
@@ -118,7 +120,7 @@ export function SwapSheet({ week, slot, onClose, first = 'best' }: { week: WeekI
       <div className="sheet-tools">
         <div className="search"><Search size={19} aria-hidden /><input type="search" aria-label="Search dinners" placeholder="Search dinners or ingredients" value={q} onChange={(e) => { setQ(e.target.value); setMost(20) }} /></div>
         <div className="chips scroll" role="group" aria-label="Show">
-          {([['best', 'Best Fit'], ['cheap', 'Cheaper'], ['quick', 'Quicker'], ...(loved().size ? [['loved', 'Favourites']] : []), ...GROUPS.map((g) => [g, GROUP_NAMES[g]])] as [Filter, string][]).map(([id, name]) => <Chip key={id} on={filter === id} onClick={() => { setFilter(id); setMost(20) }}>{name}</Chip>)}
+          {([['best', 'Best Fit'], ...Object.keys(prefs().weekly).map((c) => [`from ${c}`, c]), ['cheap', 'Cheaper'], ['quick', 'Quicker'], ...(loved().size ? [['loved', 'Favourites']] : []), ...GROUPS.map((g) => [g, GROUP_NAMES[g]])] as [Filter, string][]).map(([id, name]) => <Chip key={id} on={filter === id} onClick={() => { setFilter(id); setMost(20) }}>{name}</Chip>)}
         </div>
       </div>}>
       <ul className="swaps">
@@ -193,6 +195,31 @@ function WeekFood({ week }: { week: WeekId }) {
   return <Card className="facts"><h2>An Average Dinner</h2><dl>{rows.map(([name, v]) => <div key={name}><dd>{v}</dd><dt>{name}</dt></div>)}</dl></Card>
 }
 
+/** Puts a kitchen's dinner on the night it suits best, or says why not. */
+function addFrom(week: WeekId, kitchen: string, none: string) {
+  const put = fitIn(week, kitchen)
+  toast(put ? `${put.recipe.title} is on for ${DAYS[Number(put.slot[0])]}` : none, put && choose(week, put.slot, put.recipe.id))
+}
+
+/** The kitchen with the most new dinners. Asks once, for the whole household, whether they'd like it every week. */
+const NEW = 'Somali', FIRST = ['bariis-iskukaris', 'baasto-suugo', 'sambuus', 'mishaakiig']
+function KitchenAsk({ week }: { week: WeekId }) {
+  const all = useMemo(() => {
+    const list = candidates().map((c) => c.recipe).filter((r) => r.cuisine === NEW && !hidden().has(r.id) && cookable(r))
+    return [...list.filter((r) => FIRST.includes(r.id)).sort((a, b) => FIRST.indexOf(a.id) - FIRST.indexOf(b.id)), ...list.filter((r) => !FIRST.includes(r.id))]
+  }, [candidates(), hidden(), prefs()])
+  if (all.length < 6 || prefs().cuisines[NEW] === 'never') return null
+  const yes = () => { everyWeek(NEW, [1, 2]); addFrom(week, NEW, 'You’ll have one or two in every new plan') }
+  return (
+    <section className="note ask" aria-labelledby="ask-h">
+      <div className="ask-plates" aria-hidden>{all.slice(0, 4).map((r) => <span key={r.id} className="plate small-plate"><Photo recipe={r} /></span>)}</div>
+      <h2 id="ask-h">{NEW} Dinners Every Week?</h2>
+      <p>There are {all.length} to choose from now, like {all[0].title} and {all[1].title}. We can put one or two in each plan.</p>
+      <div className="row"><Button small onClick={yes}>Yes Please</Button><Button look="quiet" small onClick={() => { setPrefs({ weekly: {} }); toast('They’re under Discover if you fancy one') }}>No Thanks</Button><To to={`/discover/${kitchenId(NEW)}`} className="text-link">See Them</To></div>
+    </section>
+  )
+}
+
 export function PlanPage({ week }: { week: WeekId }) {
   const nights = nightsOf(week)
   const list = listOf(week)
@@ -213,6 +240,9 @@ export function PlanPage({ week }: { week: WeekId }) {
   const cells = ahead.filter((n) => !(n.today && !n.second && n.recipe)).length
   const gaps = nights.filter((n) => !n.meal && !n.past && p.nights[n.day]?.on).length
   const bought = list.done
+  const notes = planned > 0 ? planNotes(week) : []
+  // Kitchens they want every week that this plan has nothing from, while there's still a night to change.
+  const without = past || bought || !nights.some(canChange) ? [] : Object.keys(p.weekly).filter((c) => p.cuisines[c] !== 'never' && !nights.some((n) => n.recipe?.cuisine === c) && !notes.some((t) => t.startsWith(`No ${c} `)))
   const over = list.total - budget
 
   const run = (shape: 'shuffle' | 'fill') => {
@@ -243,7 +273,9 @@ export function PlanPage({ week }: { week: WeekId }) {
             </>}
           </div>}
         </HeadMore>
-        {planNotes(week).map((t) => planned > 0 && <p key={t} className="note">{t}</p>)}
+        {!past && !store.get('prefs:weekly') && <KitchenAsk week={week} />}
+        {notes.map((t) => <p key={t} className="note">{t}</p>)}
+        {without.map((c) => <div key={c} className="note row"><span className="grow">Nothing {c} in this plan.</span><Button look="quiet" small icon={Plus} onClick={() => addFrom(week, c, `No ${c} dinner fits these nights`)}>Add One</Button></div>)}
         {thaw.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Take the {andList([...new Set(thaw.map((x) => x.what))])} out of the freezer tonight, ready for tomorrow’s {(thaw[0].night.recipe ?? thaw[0].night.from!.recipe)!.title}.</p>}
         {planned > 0 && over > budget * 0.02 && !past && <div className="note row"><span className="grow">{money(over)} over budget.</span>{dear && <Button look="quiet" small onClick={() => setSwap({ slot: dear.slot, first: 'cheap' })}>Find Something Cheaper</Button>}</div>}
         {gaps > 0 && planned > 0 && <div className="note row"><span className="grow">{gaps} {gaps === 1 ? 'night has' : 'nights have'} nothing planned.</span><Button look="quiet" small icon={Sparkles} onClick={() => run('fill')}>Fill {gaps === 1 ? 'It' : 'Them'}</Button></div>}

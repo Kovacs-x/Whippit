@@ -13,7 +13,7 @@ const seen = new Set<string>()
 const used = new Set<string>()
 const FORMS = 'curry stir-fry noodles pasta rice soup stew bake pie traybake roast burger wrap pizza salad bowl grill pan'.split(' ')
 const MAINS = 'chicken beef lamb fish seafood eggs cheese beans tofu veg'.split(' ')
-const CUISINES = 'British,Italian,Indian,Pakistani,Chinese,Japanese,Korean,Thai,Vietnamese,Malaysian,Indonesian,Filipino,Mexican,Middle Eastern,Lebanese,Turkish,Persian,Central Asian,Greek,Moroccan,North African,European,French,Spanish,Portuguese,American,Cajun,Jamaican,Cuban,Austrian,Swedish,Hungarian,Irish'.split(',')
+const CUISINES = 'British,Italian,Indian,Pakistani,Chinese,Japanese,Korean,Thai,Vietnamese,Malaysian,Indonesian,Filipino,Mexican,Middle Eastern,Lebanese,Turkish,Persian,Central Asian,Greek,Moroccan,North African,European,French,Spanish,Portuguese,American,Cajun,Jamaican,Cuban,Austrian,Swedish,Hungarian,Irish,Somali'.split(',')
 const TAGS = 'family batch onepan cosy fresh treat ahead'.split(' ')
 const KIT = 'oven hob grill air slow blender microwave'.split(' ')
 const meat = new Set(['beef', 'lamb', 'poultry', 'fish', 'shell'])
@@ -68,7 +68,7 @@ for (const f of readdirSync(root + 'src/data/recipes').filter((f) => f.endsWith(
       const i = by.get(l.id)!
       const g = (i.unit === 'ea' ? l.qty * (i.each ?? 0) : l.qty) * (l.frying ? 0.3 : 1)
       for (const k of Object.keys(n) as (keyof typeof n)[]) n[k] += (i.n[k] * g) / 100 / 4
-      cost += Math.min(...i.packs.map((p) => p.price / p.size)) * l.qty / 4
+      if (i.packs.length) cost += Math.min(...i.packs.map((p) => p.price / p.size)) * l.qty / 4
     }
     const kinds = new Set(r.lines.filter((l) => !l.optional).map((l) => by.get(l.id)!.kind))
     const isVeg = ![...kinds].some((k) => meat.has(k))

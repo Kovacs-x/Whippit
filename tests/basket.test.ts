@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { RECIPES } from '../src/lib/data.ts'
 import { buildBasket, needsOf, pickShops, type Dish } from '../src/lib/basket.ts'
 import { canMiss, choosePacks, packsAt, priceKey, type ShopPack } from '../src/lib/prices.ts'
-import { isMeat, type ShopId } from '../src/lib/shops.ts'
+import { isMeat, sells, SHOPS, type ShopId } from '../src/lib/shops.ts'
 import { rng } from '../src/lib/planner.ts'
 import { DEFAULTS } from '../src/state/prefs.ts'
 import { basketRules, book, find } from './helpers.ts'
@@ -129,6 +129,18 @@ describe('the shopping list', () => {
     const pho = RECIPES.find((r) => r.lines.some((l) => l.id === 'gochujang'))!
     const b = buildBasket(needsOf([{ slot: '0', recipe: pho, portions: 4 }]), basketRules({ shops: ['aldi', 'butcher'] }))
     expect(b.missing).toContain('gochujang')
+  })
+
+  it('has you mix what no supermarket sells, and only when it’s run out', () => {
+    const needs = () => needsOf([{ slot: '0', recipe: RECIPES.find((r) => r.id === 'suqaar-digaag')!, portions: 4 }])
+    const out = buildBasket(needs(), basketRules())
+    const mix = out.items.find((x) => x.id === 'xawaash')!
+    expect(mix).toMatchObject({ status: 'make', shop: null, cost: 0 })
+    expect(out.missing).not.toContain('xawaash')
+    const stocked = buildBasket(needs(), basketRules({ always: new Set(['xawaash']) }))
+    expect(stocked.items.find((x) => x.id === 'xawaash')!.status).toBe('cupboard')
+    expect(stocked.total).toBe(out.total)
+    for (const s of SHOPS) expect(sells(s, find('xawaash')!, { on: false, shops: [] })).toBe(false)
   })
 
   it('buys what a shop may not have from one that surely does', () => {

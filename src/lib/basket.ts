@@ -54,7 +54,8 @@ export interface BasketItem {
   /** Already in the kitchen. */
   have: number
   buy: number
-  status: 'buy' | 'have' | 'cupboard'
+  /** "make" is for what no supermarket sells, once it's run out. */
+  status: 'buy' | 'have' | 'cupboard' | 'make'
   shop: ShopId | null
   choice: PackChoice | null
   cost: number
@@ -142,6 +143,7 @@ export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
     const buy = n.qty - have
     // A few grams short isn't worth a trip.
     if (buy <= n.qty * 0.05 + 0.01) { items.push({ ...base, have: n.qty, buy: 0, status: 'have', left: Math.max(0, (r.have.get(n.id) ?? 0) - n.qty) }); continue }
+    if (i.homemade) { items.push({ ...base, have, buy, status: 'make' }); continue }
     const options: Option[] = []
     for (const shop of r.shops) {
       const choice = choosePacks(packsAt(i, shop, r.book), buy, canMiss(i, buy))
@@ -175,7 +177,7 @@ export function buildBasket(needs: Map<string, Need>, r: BasketRules): Basket {
   }
   for (const x of items) {
     const i = r.find(x.id)!
-    if (x.status === 'cupboard') continue
+    if (x.status === 'cupboard' || x.status === 'make') continue
     used += x.choice && x.choice.size >= ANY_SIZE ? x.cost : x.choice ? Math.min(1, x.buy / x.choice.size) * x.cost + x.have * (unitCost(i, x.need, r.shops, r.book) ?? 0) : x.need * (unitCost(i, x.need, r.shops, r.book) ?? 0)
   }
 

@@ -88,6 +88,63 @@ describe('planning a week', () => {
   })
 })
 
+describe('a kitchen you want every week', () => {
+  const from = (c: string, p: ReturnType<typeof plan>) => p.picks.filter((x) => get(x.recipe).cuisine === c)
+
+  it('has as many as you asked for, in every plan for months', () => {
+    for (const range of [[1, 1], [1, 2], [2, 2], [3, 3]] as [number, number][]) {
+      const eaten = new Map<string, number>(), seen = new Set<string>()
+      let last = 0
+      for (let w = 0; w < 10; w++) {
+        const p = plan(all, planRules({ weekly: { Somali: range }, eaten, seed: 50 + w }))
+        const n = from('Somali', p).length
+        expect(n, `${range}, week ${w}`).toBeGreaterThanOrEqual(range[0])
+        expect(n, `${range}, week ${w}`).toBeLessThanOrEqual(range[1])
+        expect(p.notes).toEqual([])
+        expect(p.picks.filter((x) => groupOf(get(x.recipe)) === 'beef').length).toBeLessThanOrEqual(1)
+        for (const x of p.picks) expect(eaten.get(x.recipe) ?? 99).toBeGreaterThan(4)
+        for (const [k, v] of eaten) eaten.set(k, v + 1)
+        for (const x of p.picks) eaten.set(x.recipe, 1)
+        for (const x of from('Somali', p)) seen.add(x.recipe)
+        last += n
+      }
+      // A different one nearly every time.
+      expect(seen.size).toBeGreaterThanOrEqual(last * 0.75)
+    }
+  })
+
+  it('counts the nights you’ve kept', () => {
+    const nights = planRules().nights.map((n) => (n.slot === '2' ? { ...n, fixed: 'maraq-digaag' } : n.slot === '4' ? { ...n, fixed: 'baasto-tuuna' } : n))
+    for (let seed = 1; seed <= 6; seed++) expect(from('Somali', plan(all, planRules({ nights, weekly: { Somali: [1, 2] }, seed })))).toEqual([])
+  })
+
+  it('lets one come back sooner when a kitchen has only a few, and says so', () => {
+    const persian = all.filter((c) => c.recipe.cuisine === 'Persian')
+    expect(persian.length).toBeLessThan(4)
+    const p = plan(all, planRules({ weekly: { Persian: [1, 1] }, eaten: new Map(persian.map((c, k) => [c.recipe.id, k + 1])) }))
+    expect(from('Persian', p).length).toBe(1)
+    expect(p.notes.join(' ')).toMatch(/is back sooner than usual, so there’s something Persian this week/)
+  })
+
+  it('says when none of them fit, and leaves out a kitchen you never want', () => {
+    const quick = planRules().nights.map((n) => ({ ...n, mins: 15 }))
+    const none = plan(all, planRules({ weekly: { Persian: [1, 1] }, nights: quick }))
+    expect(from('Persian', none)).toEqual([])
+    expect(none.notes).toContain('No Persian dinner fits your other choices this week.')
+    const never = plan(all, planRules({ weekly: { Somali: [1, 2] }, cuisines: { Somali: 'never' } }))
+    expect(from('Somali', never)).toEqual([])
+    expect(never.notes).toEqual([])
+  })
+
+  it('offers another from the same kitchen when you swap the only one', () => {
+    const p = plan(all, planRules({ weekly: { Somali: [1, 1] }, seed: 3 }))
+    const only = from('Somali', p)[0]
+    const nights = planRules().nights.map((n) => ({ ...n, fixed: p.picks.find((x) => x.slot === n.slot)!.recipe }))
+    const rank = (weekly: Record<string, [number, number]>) => alternatives(all, planRules({ nights, weekly }), only.slot).slice(0, 12).filter((x) => get(x.recipe).cuisine === 'Somali').length
+    expect(rank({ Somali: [1, 1] })).toBeGreaterThan(rank({}))
+  })
+})
+
 describe('swapping one dinner', () => {
   it('offers dinners that are not already on the menu, with a real price difference', () => {
     const p = plan(all, planRules())

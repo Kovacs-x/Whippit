@@ -20,7 +20,7 @@ export const candidates = (rules: DietRules = EAT_ALL, b: BasketRules = basketRu
 
 export const planRules = (over: Partial<PlanRules> = {}): PlanRules => ({
   nights: [0, 1, 2, 3, 4, 5, 6].map((d) => ({ slot: String(d), day: d, mins: d < 5 ? 45 : 150, portions: 4 })),
-  eaten: new Map(), repeatWeeks: 4, most: { chicken: 3, beef: 1, lamb: 2, fish: 2, veggie: 2 }, tastes: [], cuisines: {},
+  eaten: new Map(), repeatWeeks: 4, most: { chicken: 3, beef: 1, lamb: 2, fish: 2, veggie: 2 }, tastes: [], cuisines: {}, weekly: {},
   loved: new Set(), blocked: new Set(), kidFriendly: false, halal: true, maxSpice: 3, kit: ['oven', 'hob', 'grill', 'blender'],
   budget: 90, month: 1, basket: basketRules(), seed: 1, ...over,
 })

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, CalendarPlus, Check, ChefHat, ChevronLeft, Clock, Ellipsis, EyeOff, Flame, Heart, Pencil, Share2, Timer as TimerIcon, Trash2, Volume2, VolumeX, X } from 'lucide-react'
 import type { Recipe } from '../lib/types.ts'
-import { CREDITS } from '../lib/data.ts'
+import { CREDITS, licenceOf, type Credit } from '../lib/data.ts'
 import { amountOf, timeText, titleCase } from '../lib/format.ts'
-import { CHECK, sayPlainly, sayStep, waysOf, type Said, type Way } from '../lib/method.ts'
+import { CHECK, MIX, sayPlainly, sayStep, waysOf, type Said, type Way } from '../lib/method.ts'
 import { isMeat } from '../lib/shops.ts'
 import { DAYS, dayDate, weekName, type WeekId } from '../lib/weeks.ts'
 import { addWeeks } from '../lib/weeks.ts'
@@ -16,6 +16,7 @@ import { Button, Card, cx, Empty, IconButton, Photo, Price, Segments, send, Shee
 import { back, go, scroller } from './nav.ts'
 import { startTimer } from './timers.tsx'
 import { currentWeek } from './plan.tsx'
+import { HowToMix } from './mix.tsx'
 
 export const WAY_NAMES: Record<Way, string> = { usual: 'Oven or Hob', air: 'Air Fryer', slow: 'Slow Cooker' }
 
@@ -38,6 +39,12 @@ function useDinner(id: string, week?: WeekId, slot?: string) {
   const ways = d ? waysOf(d.recipe) : ['usual' as Way]
   const [way, setWay] = useKept<Way>(`way:${id}`, ways.includes('air') && p.kit.includes('air') && !p.kit.includes('oven') ? 'air' : 'usual')
   return { d, written, n, setN, k: d ? n / d.recipe.serves : 1, ways, way: ways.includes(way) ? way : 'usual', setWay, night: mine, p }
+}
+
+/** The name of a photo's licence, linked to what it says. */
+export function Licence({ of }: { of: Credit }) {
+  const { name, url } = licenceOf(of)
+  return url ? <a href={url} target="_blank" rel="noreferrer">{name}</a> : <>{name}</>
 }
 
 export function AddSheet({ r, onClose }: { r: Recipe; onClose: () => void }) {
@@ -95,7 +102,7 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
   const blocked = fit && 'blocked' in fit ? fit.blocked : null
   const credit = CREDITS[id]
   const isLoved = loved().has(id)
-  const checks = p.halal.on ? r.lines.filter((l) => CHECK[l.id]).map((l) => l.id) : []
+  const checks = p.halal.on ? r.lines.filter((l) => CHECK[l.id]).map((l) => l.id) : [], mixes = r.lines.filter((l) => MIX[l.id]).map((l) => l.id)
   const haram = p.halal.on && r.own && notHalal([r.title, ...r.lines.map((l) => l.label ?? ''), ...r.steps.map((s) => s.text)].join(' '))
   const share = () => {
     const lines = r.lines.map((l) => { const a = say(l); return `- ${a.amount} ${a.name}${l.note ? `, ${l.note}` : ''}` })
@@ -133,6 +140,7 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
           </ul>
           <div className="row between"><p className="soft small-text">Plus salt, pepper and water.</p><Segments label="Measurements" value={p.units} onChange={(units) => setPrefs({ units })} options={[{ id: 'metric', name: 'g' }, { id: 'imperial', name: 'oz' }]} /></div>
           {checks.length > 0 && <details className="checks"><summary>{checks.length} {checks.length === 1 ? 'Label' : 'Labels'} to Check for Halal</summary><ul>{checks.map((x) => <li key={x}><b>{titleCase(findIng(x)?.many ?? x)}.</b> {CHECK[x]}</li>)}</ul></details>}
+          {mixes.map((x) => <details key={x} className="checks mix"><summary>How to Mix {titleCase(findIng(x)?.many ?? x)}</summary><HowToMix id={x} /></details>)}
         </section></div>
 
         <section className="method" aria-labelledby="method-h">
@@ -144,7 +152,7 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
         <div className="recipe-side">
           <Macros d={d} />
           <Card className="field"><label htmlFor="note"><h2>Your Notes</h2></label><textarea id="note" rows={3} placeholder="Less chilli next time…" value={text} onChange={(e) => setText(e.target.value)} onBlur={() => { if (text !== saved) note(id, text) }} /></Card>
-          {credit && !r.own && <p className="credit">Photo: <a href={credit[2]} target="_blank" rel="noreferrer">{credit[1] || 'Untitled'}</a> by {credit[0]}, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>, cropped and adjusted. It shows a dish like this one, not this exact recipe.</p>}
+          {credit && !r.own && <p className="credit">Photo: <a href={credit[2]} target="_blank" rel="noreferrer">{credit[1] || 'Untitled'}</a> by {credit[0]}, <Licence of={credit} />, cropped and adjusted. It shows a dish like this one, not this exact recipe.</p>}
           {r.source && <p className="credit">From <a href={r.source} target="_blank" rel="noreferrer">{r.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</a></p>}
         </div>
       </main>

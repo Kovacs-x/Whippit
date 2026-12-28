@@ -1,17 +1,18 @@
 import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Ban, Heart, Search, X } from 'lucide-react'
+import { Ban, ChevronDown, Heart, Search, X } from 'lucide-react'
 import type { Allergen, Kit, MainGroup } from '../lib/types.ts'
 import { GROUP_NAMES, GROUPS, type Diet } from '../lib/diet.ts'
 import { INGREDIENTS, ingredientBy, RECIPES } from '../lib/data.ts'
 import { money, roughMoney, titleCase } from '../lib/format.ts'
 import { SHOPS, shopBy, type ShopId } from '../lib/shops.ts'
 import { TASTES } from '../lib/tastes.ts'
+import type { Weekly } from '../lib/planner.ts'
 import { DAYS } from '../lib/weeks.ts'
 import { candidates, inCupboard, leastFor, staples, thisWeek, typicalFor } from '../state/house.ts'
-import { NO_LIMIT, portionsFor, prefs, setPrefs, type Prefs } from '../state/prefs.ts'
+import { everyWeek, NO_LIMIT, portionsFor, prefs, setPrefs, type Prefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
 import { CardBadge } from './badges.tsx'
-import { Card, Chip, cx, Segments, Stepper, Toggle } from './kit.tsx'
+import { Card, Chip, cx, IconButton, Segments, Stepper, Toggle } from './kit.tsx'
 
 const flip = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x])
 
@@ -139,10 +140,41 @@ export function TastesPanel() {
   )
 }
 
+const RANGES: [name: string, range: Weekly[string]][] = [['One', [1, 1]], ['One or Two', [1, 2]], ['Two', [2, 2]], ['Three', [3, 3]]]
+const rangeName = ([least, most]: Weekly[string]) => RANGES.find(([, r]) => r[0] === least && r[1] === most)?.[0] ?? `${least} to ${most}`
+
+/** How many of a kitchen's dinners to have in every plan, once it's in them. */
+export function HowMany({ kitchen }: { kitchen: string }) {
+  const range = prefs().weekly[kitchen]
+  return range && <Segments label={`${kitchen} dinners a week`} value={rangeName(range)} onChange={(name) => everyWeek(kitchen, RANGES.find((r) => r[0] === name)![1])} options={RANGES.map(([name]) => ({ id: name, name }))} />
+}
+
+/** Kitchens with a dinner in every plan. */
+function EveryWeek({ kitchens }: { kitchens: string[] }) {
+  const { weekly } = prefs()
+  const on = Object.keys(weekly)
+  return (
+    <Card>
+      <h2 className="sub">Every Week</h2>
+      <p className="soft small-text">{on.length ? 'You’ll have these in every plan.' : 'Pick a kitchen you’d like in every plan.'}</p>
+      {on.map((c) => (
+        <div key={c} className="every">
+          <div className="row"><b className="grow strong">{c}</b><IconButton icon={X} label={`Stop having ${c} every week`} onClick={() => everyWeek(c)} /></div>
+          <HowMany kitchen={c} />
+        </div>
+      ))}
+      <div className="picker"><select aria-label="Kitchen to have every week" value="" onChange={(e) => { if (e.target.value) everyWeek(e.target.value, [1, 2]) }}>
+        <option value="">{on.length ? 'Add Another Kitchen' : 'Choose a Kitchen'}</option>
+        {kitchens.filter((c) => !weekly[c]).map((c) => <option key={c}>{c}</option>)}
+      </select><ChevronDown size={20} aria-hidden /></div>
+    </Card>
+  )
+}
+
 export function VarietyPanel() {
   const p = prefs()
   const cuisines = useMemo(() => { const m = new Map<string, number>(); for (const r of RECIPES) m.set(r.cuisine, (m.get(r.cuisine) ?? 0) + 1); return [...m].filter(([c]) => c !== 'European').sort((a, b) => b[1] - a[1]) }, [])
-  const turn = (c: string) => { const now = p.cuisines[c]; const next = { ...p.cuisines }; if (!now) next[c] = 'more'; else if (now !== 'never') next[c] = 'never'; else delete next[c]; setPrefs({ cuisines: next }) }
+  const turn = (c: string) => { const now = p.cuisines[c]; const next = { ...p.cuisines }; if (!now) next[c] = 'more'; else if (now !== 'never') { next[c] = 'never'; if (p.weekly[c]) everyWeek(c) } else delete next[c]; setPrefs({ cuisines: next }) }
   const room = GROUPS.reduce((t, g) => t + p.most[g], 0)
   const nights = p.nights.filter((n) => n.on).length
   return (
@@ -155,6 +187,7 @@ export function VarietyPanel() {
       <Card>
         <div className="line"><span className="grow"><b className="strong">Weeks Before a Dinner Comes Back</b><span className="soft small-text block">{p.repeatWeeks === 0 ? 'Repeats are fine' : `Nothing you’ve had in the last ${p.repeatWeeks === 1 ? 'week' : `${p.repeatWeeks} weeks`}`}</span></span><Stepper label="weeks before a dinner comes back" value={p.repeatWeeks} max={8} onChange={(repeatWeeks) => setPrefs({ repeatWeeks })} /></div>
       </Card>
+      <EveryWeek kitchens={cuisines.map(([c]) => c)} />
       <Card>
         <h2 className="sub">Cuisines</h2>
         <p className="soft small-text">Tap once for more of it, twice for never.</p>

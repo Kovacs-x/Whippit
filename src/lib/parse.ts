@@ -29,7 +29,7 @@ export function parseIngredients(text: string): Ingredient[] {
       each: each ? Number(each[1]) : undefined,
       eachName: each?.[2] || undefined,
       tsp: c[6] === '-' ? undefined : Number(c[6]),
-      packs: c[7].split(',').map((p): Pack => {
+      packs: c[7] === '-' ? [] : c[7].split(',').map((p): Pack => {
         const [left, price] = p.split(':')
         const [size, label] = left.split('=')
         return { size: Number(size), label: label ?? packLabel(Number(size), unit), price: Number(price) }
@@ -42,6 +42,7 @@ export function parseIngredients(text: string): Ingredient[] {
       matched: flags.includes('m'),
       rare: flags.includes('r'),
       freezes: flags.includes('f'),
+      homemade: flags.includes('h'),
       carb: flags.find((f) => CARBS.has(f)) as Carb | undefined,
     })
   }

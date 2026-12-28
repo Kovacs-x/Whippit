@@ -25,7 +25,7 @@ export const TASTES: { id: Taste; name: string; about: string }[] = [
 ]
 
 /** Kitchens where halal is simply how the food is cooked. */
-export const HALAL_KITCHENS = new Set(['Pakistani', 'Turkish', 'Lebanese', 'Middle Eastern', 'Moroccan', 'North African', 'Persian', 'Central Asian', 'Malaysian', 'Indonesian'])
+export const HALAL_KITCHENS = new Set(['Pakistani', 'Turkish', 'Lebanese', 'Middle Eastern', 'Moroccan', 'North African', 'Persian', 'Central Asian', 'Malaysian', 'Indonesian', 'Somali'])
 
 const MED = new Set(['Italian', 'Greek', 'Spanish', 'Turkish', 'Lebanese', 'Moroccan', 'Middle Eastern', 'North African', 'Portuguese', 'French'])
 const ramp = (v: number, zero: number, one: number) => Math.max(0, Math.min(1, (v - zero) / (one - zero)))

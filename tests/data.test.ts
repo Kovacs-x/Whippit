@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
-import { CREDITS, INGREDIENTS, ingredientBy, RECIPES } from '../src/lib/data.ts'
+import { CREDITS, INGREDIENTS, ingredientBy, licenceOf, RECIPES } from '../src/lib/data.ts'
 import { parseStep } from '../src/lib/parse.ts'
 
 describe('the built-in dinners', () => {
@@ -10,7 +10,9 @@ describe('the built-in dinners', () => {
     for (const r of RECIPES) {
       expect(existsSync(`public/photos/${r.id}.webp`), r.id).toBe(true)
       expect(existsSync(`public/photos/s/${r.id}.webp`), r.id).toBe(true)
-      expect(CREDITS[r.id]?.length, r.id).toBe(3)
+      expect(CREDITS[r.id]?.slice(0, 3).filter(Boolean).length, r.id).toBeGreaterThan(1)
+      const { name, url } = licenceOf(CREDITS[r.id])
+      expect(url ? /^CC BY(-SA)? \d\.\d$/.test(name) : name === 'public domain', `${r.id}: ${name}`).toBe(true)
     }
   })
 

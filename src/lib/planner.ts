@@ -17,6 +17,9 @@ export interface NightAsk {
   fixed?: string
 }
 
+/** Kitchens wanted every week, each with the fewest and most dinners. */
+export type Weekly = Record<string, [least: number, most: number]>
+
 export interface PlanRules {
   nights: NightAsk[]
   /** How many weeks away each dinner was last on the menu, before or after. The nearest counts. */
@@ -25,6 +28,7 @@ export interface PlanRules {
   most: Record<MainGroup, number>
   tastes: Taste[]
   cuisines: Record<string, 'more' | 'less' | 'never'>
+  weekly: Weekly
   loved: ReadonlySet<string>
   blocked: ReadonlySet<string>
   kidFriendly: boolean
@@ -104,7 +108,7 @@ export class Coster {
     if (p) return p
     p = { at: [], per: [] }
     for (const l of recipe.lines) {
-      if (this.r.always.has(l.id) || this.r.got.has(l.id)) continue
+      if (this.r.always.has(l.id) || this.r.got.has(l.id) || this.r.find(l.id)?.homemade) continue
       let k = this.slot.get(l.id)
       if (k === undefined) { k = this.ids.length; this.slot.set(l.id, k); this.ids.push(l.id); this.known.push(new Map()); this.low.push(new Map()); this.sum.push(0) }
       p.at.push(k)
@@ -196,6 +200,17 @@ export function plan(all: Candidate[], p: PlanRules): Plan {
   while (repeat > 0 && pool.length < enough) { repeat--; pool = fresh() }
   if (repeat < p.repeatWeeks && open.length) notes.push(repeat ? `Not many dinners fit your choices, so some may be ones you had ${repeat + 1} weeks ago.` : 'Not many dinners fit your choices, so there may be a repeat from last week.')
   if (pool.length < open.length) pool = usable.filter((c) => !fixed.has(c.recipe.id))
+  // A kitchen they want every week needs a few to pick from, even if one has to come back sooner.
+  const weekly = Object.entries(p.weekly).filter(([c]) => p.cuisines[c] !== 'never')
+  const wanted = new Set(weekly.map(([c]) => c))
+  const sooner = new Set<string>()
+  for (const [c, [least]] of open.length ? weekly : []) {
+    const from = (list: Candidate[]) => list.filter((x) => x.recipe.cuisine === c && open.some((n) => timeOn(x.recipe, p.kit) <= n.mins))
+    const have = new Set(from(pool))
+    const again = from(usable).filter((x) => !have.has(x) && !fixed.has(x.recipe.id) && !p.skip?.has(x.recipe.id))
+      .sort((a, b) => (p.eaten.get(b.recipe.id) ?? 99) - (p.eaten.get(a.recipe.id) ?? 99)).slice(0, Math.max(0, least + 2 - have.size))
+    for (const x of again) { pool.push(x); sooner.add(x.recipe.id) }
+  }
 
   const rated: Rated[] = pool.map((c) => {
     const r = c.recipe
@@ -259,7 +274,8 @@ export function plan(all: Candidate[], p: PlanRules): Plan {
       prev = c
     }
     for (const g of GROUPS) v -= Math.max(0, (group[g] ?? 0) - p.most[g]) * 8
-    for (const n of Object.values(cuisine)) v -= Math.max(0, n - 1) * 0.7 + Math.max(0, n - 2) * 1.5
+    for (const [c, n] of Object.entries(cuisine)) if (!wanted.has(c)) v -= Math.max(0, n - 1) * 0.7 + Math.max(0, n - 2) * 1.5
+    for (const [c, [least, most]] of weekly) { const n = cuisine[c] ?? 0; v -= Math.max(0, least - n) * 6 + Math.max(0, n - most) * 4 }
     for (const n of Object.values(form)) v -= Math.max(0, n - 1) * 0.35 + Math.max(0, n - 2) * 1
     for (const n of Object.values(carb)) v -= Math.max(0, n - 2) * 0.5
     for (const n of Object.values(main)) v -= Math.max(0, n - 1) * 0.35 + Math.max(0, n - 2) * 0.8
@@ -276,12 +292,14 @@ export function plan(all: Candidate[], p: PlanRules): Plan {
     return { v: togetherness(s) - Math.max(0, cost - p.budget * 0.98) * strict - cost * 0.012, cost }
   }
 
-  // Start with a sensible pick for each night, hardest nights first.
-  for (const k of [...free].sort((a, b) => choices[a].length - choices[b].length)) {
+  // Start with a sensible pick for each night, hardest nights first and nights alike in any order.
+  const turn = new Map(free.map((k) => [k, rand()]))
+  for (const k of [...free].sort((a, b) => choices[a].length - choices[b].length || turn.get(a)! - turn.get(b)!)) {
     let best: Rated | undefined
     let top = -Infinity
-    for (let t = 0; t < 40; t++) {
-      const c = choices[k][Math.floor(rand() * choices[k].length)]
+    const must = choices[k].filter((c) => wanted.has(c.recipe.cuisine))
+    for (let t = 0; t < 40 + must.length; t++) {
+      const c = must[t - 40] ?? choices[k][Math.floor(rand() * choices[k].length)]
       if (state.includes(c)) continue
       state[k] = c
       const v = togetherness(state)
@@ -335,6 +353,8 @@ export function plan(all: Candidate[], p: PlanRules): Plan {
     const total = Math.round(c.total(d) * 100) / 100
     const empty = state.filter((x) => !x).length
     if (empty) notes.push(`${empty === 1 ? 'One night is' : `${empty} nights are`} empty, because nothing else fits your choices.`)
+    for (const x of state) if (x && sooner.has(x.recipe.id) && !fixed.has(x.recipe.id)) notes.push(`${x.recipe.title} is back sooner than usual, so there’s something ${x.recipe.cuisine} this week.`)
+    for (const [c, [least]] of open.length ? weekly : []) if (state.filter((x) => x?.recipe.cuisine === c).length < least) notes.push(least > 1 ? `We couldn’t fit in as many ${c} dinners as you wanted this week.` : `No ${c} dinner fits your other choices this week.`)
     return {
       picks: state.flatMap((x, k) => (x && !nights[k].fixed ? [{ slot: nights[k].slot, recipe: x.recipe.id }] : [])),
       total, overBudget: total > p.budget * 1.02, notes,
@@ -380,7 +400,10 @@ export function alternatives(all: Candidate[], p: PlanRules, slot: string): Alte
       const ago = p.eaten.get(r.id)
       if (ago !== undefined && ago <= p.repeatWeeks) s -= 2.5
       if ((counts[g] ?? 0) >= p.most[g]) s -= 3
-      s -= (cuisines[r.cuisine] ?? 0) * 0.7 + (forms[r.form] ?? 0) * 0.35
+      const same = cuisines[r.cuisine] ?? 0, want = p.weekly[r.cuisine]
+      s -= (want ? Math.max(0, same + 1 - want[1]) * 2 : same * 0.7) + (forms[r.form] ?? 0) * 0.35
+      // The last dinner from a kitchen they want every week is best swapped for another from it.
+      if (want && same < want[0]) s += 1.5
       if (near.some((x) => groupOf(x.recipe) === g)) s -= 0.6
       if (timeOn(r, p.kit) > night.mins) s -= 2.5
       s += weatherFit(r, p.month) * 0.2 + rand() * 0.6
