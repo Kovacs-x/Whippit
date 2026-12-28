@@ -20,7 +20,7 @@ The app needs somewhere to live. These steps use [Cloudflare Workers](https://wo
 3. Deploy. The app appears at `https://whippit.<your-account>.workers.dev`, and updates whenever `main` changes.
 4. Open it on each phone, choose **Add to Home Screen**, and use **You → Household** to share one plan.
 
-If it’s online but doesn’t update, it isn’t connected to this repository. Open the `whippit` Worker, then **Settings → Builds → Connect**, and choose this repository and `main`. The next change to `main` updates the app. Don’t delete the Worker, because your price key and shared plan are kept there.
+If it’s online but doesn’t update, check both ends. In the `whippit` Worker, **Settings → Builds** should show this repository and `main`. On GitHub, Cloudflare’s app must be allowed to see this repository: choose **Configure** next to it in [your GitHub settings](https://github.com/settings/installations). The next change to `main` then updates the app. Don’t delete the Worker, because your price key and shared plan are kept there.
 
 From a computer, `npm ci` and `npm run deploy` do the same thing.
 
