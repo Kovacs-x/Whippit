@@ -94,7 +94,7 @@ export function ServiceCard() {
         <p className="soft small-text">{t.done < t.of ? <>{t.done} of {t.of} things checked so far. {t.why === 'trouble' ? 'It isn’t answering just now, so we’ll try again later.' : t.why === 'spent' ? 'That’s all the free checks for today, and they start again at midnight.' : 'The rest will follow over a few days, starting with what you spend the most on.'}</> : <>All {t.of} have been checked. {t.why === 'trouble' && 'It isn’t answering just now, so we’ll try again later.'}</>}</p>
       </>}
       {t?.on && read.length > 0 && <p><b>Anything else.</b> Search a shop or add something to your list, then choose Check Today’s Prices. Whatever you pick is kept up to date.</p>}
-      {not.length > 0 && <p>{names(not)} {not.length > 1 ? 'don’t have prices' : 'doesn’t have prices'} we can read, so {not.length > 1 ? 'theirs are' : 'its are'} estimates until you correct them.{not.filter((x) => GUIDE[x]).map((x) => ` For ${shopBy[x].name} we go by what ${shopBy[GUIDE[x]!].name} charges.`)}</p>}
+      {not.length > 0 && <p>There are no prices we can read for {names(not)}, so those are estimates until you correct them.{not.filter((x) => GUIDE[x]).map((x) => ` For ${shopBy[x].name} we go by what ${shopBy[GUIDE[x]!].name} charges.`)}</p>}
       <p><b>Everyday things.</b> Each morning, 20 kinds of staple such as milk, eggs, onions and rice are read at Tesco, Sainsbury’s, Asda and Aldi, with the day each offer ends. {day ? `We last got them ${on(day)}.` : 'We’ll fetch them when you’re online.'}</p>
       <p className="soft small-text">Source: <Day />, {DAY_LIST.title}, <a href={DAY_LIST.licence} target="_blank" rel="noreferrer">CC BY 4.0</a>. We match it to the things in our dinners.</p>
       {s?.on && (

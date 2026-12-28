@@ -120,7 +120,9 @@ function AddSheet({ week, shop, edit, onClose }: { week: WeekId; shop: ShopId; e
   const forget = () => { setPicked(null); setSeen(undefined); if (asChecked) { setP(''); setCard(false) } }
   const q = useDeferredValue(name)
   const p = prefs()
-  const hits = useMemo(() => (q.trim().length > 1 && !picked && q !== edit?.name ? searchShop(items, at, q, { halal: p.halal.on, most: 12 }) : []), [items, at, q, picked, p.halal.on, edit?.name])
+  /** Something that's on the list with no price can be found again under the name it's got. */
+  const same = q === edit?.name, find = !picked && !seen && !(same && edit?.price)
+  const hits = useMemo(() => (q.trim().length > 1 && !picked && (!same || lastAsked(at, q)) ? searchShop(items, at, q, { halal: p.halal.on, most: 12 }) : []), [items, at, q, picked, same, p.halal.on])
   const save = (i?: ShopItem) => {
     const n = (i ? fullName(i) : name).trim()
     if (!n) return
@@ -134,8 +136,8 @@ function AddSheet({ week, shop, edit, onClose }: { week: WeekId; shop: ShopId; e
     <Sheet tall={!edit} title={edit ? 'Change It' : 'Add to the List'} onClose={onClose} foot={<>{edit && <Button look="danger" icon={Trash2} onClick={() => { const undo = editExtra(edit.id, null); onClose(); toast(`${edit.name} removed`, undo) }}>Remove</Button>}<Button wide icon={edit ? Check : Plus} disabled={!name.trim()} onClick={() => save()}>{edit ? 'Save' : 'Add'}</Button></>}>
       <div className="chips scroll" role="group" aria-label="Shop">{shopsOf(p).filter((s) => !shopBy[s].meatOnly).map((s) => <Chip key={s} on={at === s} onClick={() => { if (at !== s) forget(); setAt(s) }}>{shopBy[s].name}</Chip>)}</div>
       <div className="field"><label htmlFor="x-name">What Do You Need?</label><input id="x-name" value={name} autoComplete="off" placeholder="Washing-up liquid, milk, bananas…" maxLength={90} onChange={(e) => { setName(e.target.value); forget() }} onKeyDown={(e) => { if (e.key === 'Enter') save() }} /></div>
+      {find && <AskShop shop={at} q={q} found={hits.filter((i) => i.deal).length} />}
       {hits.length > 0 && <ul className="products" aria-label={`Sold at ${shopBy[at].name}`}>{hits.map((i) => <li key={i.code}><button type="button" onClick={() => choose(i)}><ProductText i={i} shop={at} /></button></li>)}</ul>}
-      {!picked && !seen && q !== edit?.name && <AskShop shop={at} q={q} found={hits.filter((i) => i.deal).length} />}
       <div className="row"><div className="field grow"><label htmlFor="x-price">Price (Optional)</label><div className="pound"><span aria-hidden>£</span><input id="x-price" inputMode="decimal" value={price} placeholder="0.00" onChange={(e) => setP(e.target.value.replace(/[^\d.]/g, ''))} /></div></div></div>
       {asChecked ? <p className="soft small-text">Checked {nearDate(deal!.at)}{deal!.said === PER_KG && ', for a kilo'}. We’ll keep it up to date.<DealLine d={deal!} shop={at} /></p> : Number(price) > 0 && <CardToggle shop={at} on={card} onChange={setCard} />}
       <Toggle label="We Buy This Every Week" on={every} onChange={setEvery} />

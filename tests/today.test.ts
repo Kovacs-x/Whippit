@@ -29,9 +29,9 @@ describe('MyGroceryPal’s answers', () => {
   })
   it('works out how many from the price of one', () => { expect(one({ name: 'Happy Eggs Free Range Eggs', brand: 'Happy Eggs', size: null }, { pricePence: 240, unitPrice: '40p each' }).size).toBe('6 pack') })
   it('knows Sainsbury’s loose veg is priced by the kilo', () => {
-    const loose = one({ name: "Sainsbury's Root Ginger Loose", brand: "Sainsbury's", size: null }, { store: 'sainsburys', pricePence: 570, unitPrice: '£5.70 each' })
+    const loose = one({ name: "Sainsbury's Root Ginger Loose", brand: "Sainsbury's", size: null }, { store: 'sainsburys', pricePence: 600, unitPrice: '£6.00 each' })
     expect(loose.size).toBe('per kg')
-    expect(readFound(find('ginger')!, [loose], { on: true, shops: [] }).get('sainsburys')?.packs).toMatchObject([{ size: 100, price: 0.57 }])
+    expect(readFound(find('ginger')!, [loose], { on: true, shops: [] }).get('sainsburys')?.packs).toMatchObject([{ size: 100, price: 0.6 }])
   })
   it('makes nothing of nonsense', () => { expect([readPal(null), readPal('hi'), readPal({ products: 'no' }), readPal({ products: [null, { name: 'Rice' }, { name: 'Rice', prices: [{ store: 'boots', pricePence: 5 }] }] })]).toEqual([[], [], [], []]) })
 })
