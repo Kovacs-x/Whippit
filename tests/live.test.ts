@@ -80,6 +80,16 @@ describe('reading prices', () => {
   it('knows long-life milk and Mini Cheddars when it sees them', () => {
     expect([packs('milk', [seen('aldi', 'Skimmed UHT Milk', 0.65, '1L')]), packs('milk', [seen('aldi', 'Semi Skimmed Long Life Milk', 0.95, '1L')]), packs('cheddar', [seen('tesco', 'Jacobs Mini Cheddars Original 6 Pack 150g', 1.65)])]).toEqual([{}, {}, {}])
   })
+  it('knows ordinary things by the words shops add', () => {
+    const plain = (id: string, ...names: string[]) => names.filter((n) => { const off = plainEnough(n, find(id)!); return off === null || off >= 1 })
+    expect([
+      plain('butter', 'Tesco British Salted Block Butter 250G', 'Slightly Salted Butter'), plain('honey', 'Clear Honey', 'Set Honey'), plain('prawn', 'Raw & Peeled King Prawns'), plain('egg', 'Free Range Mixed Weight Eggs', '6 Mixed Sized Eggs', '15 British Barn Eggs', 'Very Large British Eggs'),
+      plain('avocado', 'Ready to Eat Avocados', 'Hass Avocados'), plain('tomato', 'Round Tomatoes'), plain('burger-bun', 'Brioche Burger Buns'), plain('puff-pastry', 'Ready to Roll Puff Pastry'), plain('cheddar', 'Mature Coloured Cheddar'), plain('cream-cheese', 'Full Fat Soft Cheese'), plain('rice', 'Easy Cook Basmati Rice', 'Fairtrade White Basmati Rice'),
+    ].flat()).toEqual([])
+    // Near enough in words, but something else to buy, or dearer than usual.
+    expect(plain('honey', 'Organic Clear Honey', 'Hot Honey', 'Honey Mustard', 'Honey Roast Ham', 'Honey Nut Cereal').concat(plain('butter', 'Almond Butter', 'All Butter Shortbread'), plain('rice', 'Basmati Rice Pots'), plain('ginger', 'Easy Ginger'), plain('prawn', 'Peeled King Prawns in Garlic Butter')).length).toBe(10)
+    expect(packs('butter', [seen('tesco', 'Kerrygold Pure Irish Salted Butter 200g', 2.65), seen('tesco', 'Tesco British Salted Block Butter 250G', 1.95)])).toEqual({ tesco: [[200, 2.65], [250, 1.95]] })
+  })
   it('keeps meat and fish plain too', () => {
     const is = (id: string, name: string) => Object.keys(packs(id, [seen('tesco', name, 4.2, id === 'salmon' ? '240g' : '600g')], { on: false, shops: [] })).length
     expect([is('salmon', 'Sweet Chilli Salmon Fillets'), is('salmon', 'Asian Style Salmon Fillets'), is('salmon', 'Boneless Salmon Fillets'), is('chicken-breast', 'Breaded Chicken Breast Fillets'), is('chicken-breast', 'Chicken Breast Fillets')]).toEqual([0, 0, 1, 0, 1])
