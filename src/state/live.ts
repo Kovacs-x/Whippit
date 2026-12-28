@@ -3,6 +3,7 @@ import { AGAIN, answer, askedFor, askFor, AT_ONCE, codeId, dealOf, distinct, loo
 import { nearFor } from '../lib/match.ts'
 import type { Sighting } from '../lib/deals.ts'
 import { ingredientBy } from '../lib/data.ts'
+import type { Lookup } from '../lib/prices.ts'
 import { isMeat, type ShopId } from '../lib/shops.ts'
 import { isoDay } from '../lib/weeks.ts'
 import type { Ingredient } from '../lib/types.ts'
@@ -21,18 +22,18 @@ export const service = (): Service | undefined => store.get<Service>('~:live')
 
 /** Each row's packs, kept until the row changes, so one new price doesn't mean working out all the others again. */
 const worked = memo(() => [prefs().halal, prefs().cards, isoDay(new Date())], () => new WeakMap<Row, Map<ShopId, LivePacks>>())
-/** Everything looked up so far, as packs with prices, under "tesco:rice". */
-export const livePacks = memo(() => [store.rev('live'), worked()], (): Map<string, LivePacks> => {
-  const m = new Map<string, LivePacks>(), done = worked()
+/** Everything looked up so far, as packs with prices, under "tesco:rice". Each thing's only worked out when it's wanted, so the app opens just as fast with prices for everything. */
+export const livePacks = memo(() => [store.rev('live'), worked()], (): Lookup<LivePacks> => {
+  const by = new Map<string, Map<ShopId, LivePacks> | undefined>(), done = worked()
   const old = new Date(Date.now() - TOO_OLD * DAY).toISOString()
-  for (const [id, row] of store.all<Row>('live')) {
-    const i = ingredientBy.get(plainId(id))
-    if (!i || idOf(i) !== id) continue
-    let at = done.get(row)
-    if (!at) done.set(row, (at = readFound(i, distinct(row.found.filter((f) => f.at > old)), prefs().halal, prefs().cards)))
-    for (const [shop, packs] of at) m.set(`${shop}:${i.id}`, packs)
+  const find = (id: string) => {
+    const i = ingredientBy.get(id), row = i && rowOf(i)
+    let at = row && done.get(row)
+    if (i && row && !at) done.set(row, (at = readFound(i, distinct(row.found.filter((f) => f.at > old)), prefs().halal, prefs().cards)))
+    by.set(id, at)
+    return at
   }
-  return m
+  return { get(key) { const n = key.indexOf(':'), id = key.slice(n + 1); return (by.has(id) ? by.get(id) : find(id))?.get(key.slice(0, n) as ShopId) } }
 })
 
 /** Every product with a checked price, whatever it's for: what's been looked up, and the daily list this device read. */

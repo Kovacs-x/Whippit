@@ -3,7 +3,7 @@ import { ingredientBy } from '../lib/data.ts'
 import { isMeat, type ShopId } from '../lib/shops.ts'
 import type { Ingredient } from '../lib/types.ts'
 import { addWeeks } from '../lib/weeks.ts'
-import { candidates, findIng, hidden, listOf, loved, thisWeek, type Tick } from './house.ts'
+import { findIng, hidden, listOf, loved, suited, thisWeek, type Tick } from './house.ts'
 import { idOf, looking, plainId, rowOf, say } from './live.ts'
 import { meatShops, prefs } from './prefs.ts'
 import { memo, store } from './store.ts'
@@ -32,9 +32,9 @@ const who = memo(() => [prefs()], () => JSON.stringify(wants()))
 export const moved = () => prefs().ready && today()?.for !== who()
 
 /** Everything our dinners use: what's on this week's list and next week's, then whatever we spend the most on. */
-export const foods = memo(() => [candidates(), listOf(thisWeek()), listOf(addWeeks(thisWeek(), 1)), loved(), hidden()], (): string[] => {
+export const foods = memo(() => [suited(), listOf(thisWeek()), listOf(addWeeks(thisWeek(), 1)), loved(), hidden()], (): string[] => {
   const spend = new Map<Ingredient, number>()
-  for (const { recipe: r } of candidates()) {
+  for (const r of suited()) {
     if (hidden().has(r.id)) continue
     for (const l of r.lines) { const i = findIng(l.id); if (i?.packs.length && ingredientBy.has(i.id)) spend.set(i, (spend.get(i) ?? 0) + Math.max(0.4, i.packs[0].price) * (i.staple ? 0.5 : 1) * (loved().has(r.id) ? 4 : 1)) }
   }

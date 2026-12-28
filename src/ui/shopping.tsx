@@ -90,8 +90,8 @@ export function useItems(shop: ShopId | null) {
     loadItems(shop).then((items) => { if (on) set({ shop, items }) }, () => { if (on) set({ shop, items: [], bad: true }) })
     return () => { on = false }
   }, [shop])
-  const seen = shop ? seenAt(shop) : NONE, by = deals()
-  const items = useMemo(() => (state.shop === shop ? withDeals(state.items, seen, (f) => by.get(seenId(f))!) : []), [state, shop, seen, by])
+  const seen = shop ? seenAt(shop) : NONE, by = shop ? deals() : null
+  const items = useMemo(() => (by && state.shop === shop ? withDeals(state.items, seen, (f) => by.get(seenId(f))!) : []), [state, shop, seen, by])
   return { items, loading: !!shop && hasItems(shop) && state.shop !== shop, bad: state.shop === shop && !!state.bad }
 }
 

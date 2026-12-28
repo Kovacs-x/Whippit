@@ -85,8 +85,8 @@ const fits = memo(() => [library(), dietRules()], () => new Map(library().map((r
 /** The dinner with any swaps this household needs, or why it's not suitable. */
 export const fitOf = (id: string) => fits().get(id)
 
-export const book = memo(() => [store.rev('price'), store.rev('product'), livePacks(), deals(), prefs().halal, prefs().cards], (): PriceBook => ({
-  known: new Map(store.all<KnownPrice>('price')), products: new Map(store.all<Product>('product')), live: livePacks(), deals: deals(), halal: prefs().halal, cards: prefs().cards,
+export const book = memo(() => [store.rev('price'), store.rev('product'), livePacks(), store.get('~:day'), prefs().halal, prefs().cards], (): PriceBook => ({
+  known: new Map(store.all<KnownPrice>('price')), products: new Map(store.all<Product>('product')), live: livePacks(), deals: { get: (id) => deals().get(id) }, halal: prefs().halal, cards: prefs().cards,
 }))
 
 /** Shops the household uses, with the butcher added when that's where the meat comes from. */
@@ -97,14 +97,18 @@ export const shopsOf = (p: Prefs): ShopId[] => {
 }
 const shops = memo(() => [prefs().shops, prefs().halal], () => shopsOf(prefs()))
 
-/** Every dinner that suits the household, with what's in it and what it costs. */
-export const candidates = memo(() => [fits(), book(), shops()], (): Candidate[] => {
-  const out: Candidate[] = []
-  for (const f of fits().values()) if (isFit(f)) out.push({ recipe: f.recipe, n: nutritionOf(f.recipe, findIng), perHead: costPerHead(f.recipe, findIng, shops(), book()) })
-  return out
-})
-const candidateBy = memo(() => [candidates()], () => new Map(candidates().map((c) => [c.recipe.id, c])))
-export const candidateOf = (id: string) => candidateBy().get(id)
+/** Every dinner that suits the household. */
+export const suited = memo(() => [fits()], () => [...fits().values()].filter(isFit).map((f) => f.recipe))
+const costed = memo(() => [fits(), book(), shops()], () => new Map<string, Candidate>())
+/** What's in a dinner and what it costs, if it suits the household. Only worked out when it's wanted, so a week doesn't have to wait for every dinner there is. */
+export function candidateOf(id: string): Candidate | undefined {
+  const f = fits().get(id)
+  let c = costed().get(id)
+  if (!c && f && isFit(f)) costed().set(id, (c = { recipe: f.recipe, n: nutritionOf(f.recipe, findIng), perHead: costPerHead(f.recipe, findIng, shops(), book()) }))
+  return c
+}
+/** The same for every dinner that suits them. */
+export const candidates = memo(() => [costed()], (): Candidate[] => [...fits().keys()].flatMap((id) => candidateOf(id) ?? []))
 
 /** The same figures for a dinner that doesn't suit the household, so its page still works. */
 export function detailsOf(id: string): Candidate | undefined {

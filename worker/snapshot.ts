@@ -85,16 +85,19 @@ export class Snapshot {
     await Promise.all([next(), next(), next(), next()])
     await this.plan(2000)
     // The phone asks again when there's room, because a phone that's kept waiting for a minute gives up.
-    return this.news(since, wants, old().length && !this.resting() && !this.spent() ? Math.max(1, this.wait()) : 0)
+    return this.news(since, wants, now.slice(0, AT_ONCE), old().length && !this.resting() && !this.spent() ? Math.max(1, this.wait()) : 0)
   }
 
   /** Written out here, because the part of the server that answers phones gets very little time to think. */
-  private news(since: number, wants: Wants, wait: number): string {
-    const rows: string[] = []
+  private news(since: number, wants: Wants, now: string[], wait: number): string {
+    type Line = { id: string; at: number; shops: string; body: string }
+    const line = (r: Line) => `[${JSON.stringify(r.id)},${r.shops},${r.body}]`
+    // Whatever it asked for by name goes in, new or not, in case the household's lost track of it.
+    const rows = now.flatMap((id) => this.sql.exec<Line>('SELECT * FROM read WHERE id = ? AND at <= ?', id, since).toArray().map(line))
     let at = since, size = 0, more = false
-    for (const r of this.sql.exec<{ id: string; at: number; shops: string; body: string }>('SELECT id, at, shops, body FROM read WHERE at > ? ORDER BY at', since)) {
+    for (const r of this.sql.exec<Line>('SELECT * FROM read WHERE at > ? ORDER BY at', since)) {
       if (size > HELPING) { more = true; break }
-      const s = `[${JSON.stringify(r.id)},${r.shops},${r.body}]`
+      const s = line(r)
       rows.push(s); size += s.length; at = r.at
     }
     const times = this.times(), all = wants.foods.map((id) => [id, shopsFor(id, wants)] as const).filter(([, shops]) => shops.length)

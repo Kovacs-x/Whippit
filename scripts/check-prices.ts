@@ -185,6 +185,7 @@ async function snapshot() {
     ok('counts what it can read, which isn’t the butcher’s', b.snap.done === 3 && b.snap.of === 3 && !b.snap.why, b.snap)
     await s.today({ now: ['rice', 'feta'] }); await s.today({ now: ['rice'], tapped: true })
     ok('doesn’t ask again so soon', s.pal.length === 4, s.pal)
+    ok('but says what it knows about anything asked for by name', (await s.today({ since: b.snap.at, now: ['rice'] })).snap.rows.map(([id]) => id).join() === 'rice')
     await s.today({ now: ['nonsense', 'toString', 'halal.rice', 5], foods: ['rice', 'nonsense', 'halal.rice', 7] })
     ok('ignores anything that isn’t in the dinners', s.pal.length === 4, s.pal)
     const c = await s.today({ meat: ['asda', 'aldi'], foods: ['halal.beef-mince', 'fish-sauce'], now: ['halal.beef-mince', 'fish-sauce'] })

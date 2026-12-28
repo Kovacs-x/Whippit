@@ -30,13 +30,15 @@ export interface ShopPack extends Pack {
 
 export const priceKey = (shop: ShopId, ing: string, size: number) => `${shop}:${ing}:${size}`
 
+/** Somewhere to look things up. */
+export type Lookup<T> = Pick<ReadonlyMap<string, T>, 'get'>
 export interface PriceBook {
   known: ReadonlyMap<string, KnownPrice>
   products: ReadonlyMap<string, Product>
   /** Packs and prices looked up at each shop, under "tesco:rice". */
-  live?: ReadonlyMap<string, LivePacks>
+  live?: Lookup<LivePacks>
   /** Every product with a checked price, by which product it is and by barcode. */
-  deals?: ReadonlyMap<string, Deal>
+  deals?: Lookup<Deal>
   halal: HalalRules
   /** Shops the household has a loyalty card for. */
   cards?: ShopId[]

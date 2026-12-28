@@ -19,7 +19,8 @@ applyTheme()
 createRoot(document.getElementById('root')!).render(<App />)
 startSync()
 const checkPrices = () => { if (!document.hidden && !outShopping()) { void checkService(); void checkDaily(); void checkToday() } }
-checkPrices()
+// The page comes first.
+setTimeout(checkPrices, 800)
 document.addEventListener('visibilitychange', checkPrices)
 setInterval(checkPrices, 5 * 6e4)
 // A new shop has prices of its own to fetch, once whoever's choosing has finished.

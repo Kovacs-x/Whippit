@@ -28,20 +28,32 @@ The files also work on any plain web host, without sharing, live prices or readi
 
 ## Prices
 
-Real prices for about 20 everyday things, such as milk, eggs, onions and rice, arrive each morning from Tesco, Sainsbury’s, Asda and Aldi, loyalty prices included. That needs no setting up. They show on the shopping list and on each shop’s own page, and multi-buys count when you need that many. Everything else is an estimate, shown in grey. Correct one and the app remembers it.
+Real prices come from three free places. The first two need no setting up.
 
-To look up most of the rest, at Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Waitrose and Ocado:
+1. **Everything the dinners use.** [MyGroceryPal](https://mygrocerypal.co.uk/) reads the supermarkets every day, and the server asks it what each ingredient costs at the shops you use. Opening a shopping list checks anything on it that’s more than two days old. The server works through the rest by itself over the first few days, and goes over them again every couple of weeks.
+2. **Everyday things.** About 20 kinds of staple, such as milk, eggs, onions and rice, arrive each morning from Tesco, Sainsbury’s, Asda and Aldi, with the day each offer ends.
+3. **Anything still missing.** With a free key, Grocery Stats fills some of the gaps.
+
+They show on the shopping list and on each shop’s own page, and multi-buys count when you need that many. Everything else is an estimate, shown in grey, which moves with what your other shops charge for the same thing. Correct one and the app remembers it.
+
+Nobody has free prices for Lidl, M&S or butchers. Lidl’s estimates go by Aldi, and M&S’s by the M&S food Ocado sells.
+
+MyGroceryPal is one person’s work, for shoppers. It allows 150 questions a day and asks people not to copy it wholesale, so the app only asks about what your dinners use, at your shops, while somebody’s using the app, and never more than 130 times a day. To ask less, add a variable called `TODAY_LIMIT` to the Worker. `0` turns it off.
+
+### Filling the gaps
+
+To look up some of what’s left, at Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Waitrose and Ocado:
 
 1. Make a free account with [Grocery Stats](https://grocerystats.com/signin) and create an API key. It doesn’t ask for a bank card.
 2. In Cloudflare, open the `whippit` Worker, then **Settings → Variables and Secrets → Add**. Choose **Secret**, name it `PRICE_KEY`, paste the key and deploy.
 
-Opening a shopping list then looks up what it’s still guessing at, dearest first, at the shop you’d buy it from. Cheap things stay as estimates unless you tap one and check it, and the fewer lookups are left, the dearer something has to be. Every answer is kept, so nothing is looked up twice in a hurry. The free allowance is about 50 lookups a month, and lookups stop when it’s used up, so there’s never a charge. To stop sooner, add a variable called `PRICE_LIMIT`.
+Opening a shopping list then looks up what the others didn’t have, dearest first, at the shop you’d buy it from. Cheap things stay as estimates unless you tap one and check it, and the fewer lookups are left, the dearer something has to be. Every answer is kept, so nothing is looked up twice in a hurry. The free allowance is about 50 lookups a month, and lookups stop when it’s used up, so there’s never a charge. To stop sooner, add a variable called `PRICE_LIMIT`.
 
 The key stays on the server. Never put it in this repository. The free account is for private use, so take out a paid one before opening the app to other people.
 
 ### Loyalty cards
 
-The app assumes you have the card for each shop you use. Change that under **You → Shops**. Loyalty prices are found by themselves at Tesco and Sainsbury’s, and at Morrisons with a key. Anywhere else, type in the price and mark it as the card’s. Asda Rewards and M&S Sparks pay you back later, so they don’t change a price.
+The app assumes you have the card for each shop you use. Change that under **You → Shops**. Loyalty prices are found by themselves at Tesco and Sainsbury’s, and sometimes at Morrisons with a key. Anywhere else, type in the price and mark it as the card’s. Asda Rewards and M&S Sparks pay you back later, so they don’t change a price.
 
 ## Work on it
 
@@ -55,7 +67,7 @@ npm test             # tests
 npm run check        # checks every dinner
 ```
 
-`node scripts/check-household.ts <address>` tests sharing against a running server, and `node scripts/check-prices.ts` tests price lookups and the daily list against a pretend price service.
+`node scripts/check-household.ts <address>` tests sharing against a running server, and `node scripts/check-prices.ts` tests everything about prices against pretend price services.
 
 ### Add or change a dinner
 
@@ -83,9 +95,10 @@ The product lists come from Open Food Facts. The top of `scripts/build-items.ts`
 
 - **Products:** [Open Food Facts](https://world.openfoodfacts.org/), under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/). Shoppers scan them, so there are gaps. `public/items` is shared under the same licence.
 - **Photos:** Flickr photographers, through Open Images, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Every one is credited beside its recipe and in **You → Photo Credits**.
+- **Prices for what the dinners use:** [MyGroceryPal](https://mygrocerypal.co.uk/), asked as you go. They’re never copied into this repository.
 - **Daily prices:** [Yappman Data](https://data.yappman.com/), UK Supermarket Prices: Daily 212-Item Basket, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app matches them to the things in its dinners.
 - **Looked-up prices:** [Grocery Stats](https://grocerystats.com/), with your own key.
-- **Estimated prices:** typical own-brand prices, moved up or down for each shop using Which?’s November 2026 supermarket comparison.
+- **Estimated prices:** typical own-brand prices, moved up or down for each shop using Which?’s November 2026 supermarket comparison, and by what other shops charge for the same thing.
 - **Recipes:** written for this app.
 - **Loyalty badges:** small drawings made for this app, so each card is easy to spot. The cards belong to their shops.
 

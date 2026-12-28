@@ -42,6 +42,11 @@ describe('adding prices to a shop’s list', () => {
     expect(itemsFor(all, find('cheddar')!).map((i) => !!i.deal)).toEqual([true, true, false])
     expect(searchItems(all, 'cheddar').map((i) => !!i.deal)).toEqual([true, true, false])
   })
+  it('knows the same product by its name and size when there’s no barcode', () => {
+    const shelf = [item('Basmati rice', '11', { brand: 'Tesco', size: 1000, unit: 'g', aisle: 'c' }), item('Basmati rice', '12', { brand: 'Tesco', size: 500, unit: 'g', aisle: 'c' })]
+    const now = withDeals(shelf, [see('Basmati Rice', { brand: 'Tesco', size: '1kg', price: 1.8 }), see('Tesco Brown Rice 1kg', { price: 1.5 })], (f) => dealOf(f, []))
+    expect(now.map((i) => [i.code.length > 3 ? '-' : i.code, i.name, i.deal?.price])).toEqual([['-', 'Brown Rice', 1.5], ['11', 'Basmati Rice', 1.8], ['12', 'Basmati rice', undefined]])
+  })
   it('leaves a list alone when there’s nothing to add', () => { expect(withDeals(list, [], (f) => dealOf(f, []))).toBe(list) })
   it('says what isn’t halal', () => {
     const flags = (name: string) => { const f = see(name); const i = asItem(f, dealOf(f, [])); return [i.halal, i.avoid, i.meat] }
