@@ -1,4 +1,5 @@
-import { AT_ONCE, PAL, READ_AGAIN, reread, searchWords, seenId, TOO_OLD, toRead, unread, type FindNews, type Row, type TodayAsk, type TodayNews } from '../lib/live.ts'
+import { notFood } from '../lib/food.ts'
+import { LIST_AT_ONCE, PAL, READ_AGAIN, reread, searchWords, seenId, TOO_OLD, toRead, unread, type FindNews, type Row, type TodayAsk, type TodayNews } from '../lib/live.ts'
 import { ingredientBy } from '../lib/data.ts'
 import { isMeat, type ShopId } from '../lib/shops.ts'
 import type { Ingredient } from '../lib/types.ts'
@@ -24,8 +25,13 @@ interface Heard {
   for: string
   done: number
   of: number
+  next?: number
   why?: TodayNews['why']
+  /** The food we told it about. */
+  told?: string[]
 }
+/** Something has to be in this many dinners for its price to be worth keeping up with all the time. */
+const OFTEN = 5
 export const today = () => store.get<Heard>('~:today')
 
 const wants = (): Pick<TodayAsk, 'shops' | 'meat' | 'halal'> => ({ shops: prefs().shops, meat: meatShops(prefs()), halal: prefs().halal.on })
@@ -33,38 +39,43 @@ const who = memo(() => [prefs()], () => JSON.stringify(wants()))
 /** The household's changed where it shops since the server last heard. */
 export const moved = () => prefs().ready && today()?.for !== who()
 
-/** Everything our dinners use: what's on this week's list and next week's, then whatever we spend the most on. */
+/**
+ * The food our dinners need: what's on this week's list and next week's, then what they use the most, dearest first. Rarer
+ * things, and ones that are usually in the cupboard, can wait until they're on a list.
+ */
 export const foods = memo(() => [suited(), listOf(thisWeek()), listOf(addWeeks(thisWeek(), 1)), loved(), hidden()], (): string[] => {
-  const spend = new Map<Ingredient, number>()
+  const spend = new Map<Ingredient, number>(), uses = new Map<Ingredient, number>()
   for (const r of suited()) {
     if (hidden().has(r.id)) continue
-    for (const l of r.lines) { const i = findIng(l.id); if (i?.packs.length && ingredientBy.has(i.id)) spend.set(i, (spend.get(i) ?? 0) + Math.max(0.4, i.packs[0].price) * (i.staple ? 0.5 : 1) * (loved().has(r.id) ? 4 : 1)) }
+    const times = loved().has(r.id) ? OFTEN : 1
+    for (const l of r.lines) { const i = findIng(l.id); if (i?.packs.length && ingredientBy.has(i.id)) { uses.set(i, (uses.get(i) ?? 0) + times); spend.set(i, (spend.get(i) ?? 0) + Math.max(0.4, i.packs[0].price) * times) } }
   }
   const listed = [thisWeek(), addWeeks(thisWeek(), 1)].flatMap((w) => listOf(w).items).filter((x) => x.status === 'buy' && !x.tick && spend.has(x.ing)).map((x) => x.ing)
-  return [...new Set([...listed, ...[...spend].sort((a, b) => b[1] - a[1]).map(([i]) => i)])].map(idOf)
+  const often = [...spend].filter(([i]) => !i.staple && uses.get(i)! >= OFTEN).sort((a, b) => b[1] - a[1]).map(([i]) => i)
+  return [...new Set([...listed, ...often])].map(idOf)
 })
 
 /** Somebody's ticked something in the last couple of hours. New prices can wait, so nothing moves to another shop while they're halfway round. */
 export const outShopping = () => { const since = new Date(Date.now() - 2 * HOUR).toISOString(); return store.all<Tick>('tick').some(([, t]) => t.at > since) }
 
 /** Adds newer prices to what we know. */
-function take({ rows, more: _, wait: __, ...news }: TodayNews, asked: string) {
+function take({ rows, more: _, wait: __, ...news }: TodayNews, asked: string, told: string[]) {
   const { shops, meat } = JSON.parse(asked) as ReturnType<typeof wants>
   store.write(Object.fromEntries(rows.flatMap(([id, read, found]) => {
     const i = ingredientBy.get(plainId(id)), ours = i ? toRead(isMeat(i) ? meat : shops) : []
     const row = reread(store.get<Row>(`live:${id}`) ?? { at: 0, found: [] }, { found: found.filter((f) => ours.includes(f.shop)), read: Object.fromEntries(Object.entries(read).filter(([s]) => ours.includes(s as ShopId))) })
     return row ? [[`live:${id}`, row]] : []
   })))
-  store.set('~:today', { ...news, on: true, asked: Date.now(), for: asked } satisfies Heard)
+  store.set('~:today', { ...news, on: true, asked: Date.now(), for: asked, told } satisfies Heard)
 }
 
-/** Tells the server what our dinners use, and takes in whatever it's read since last time. */
+/** Tells the server what our dinners need, and takes in whatever it's read since last time. */
 async function tell(now: string[] = [], tapped = false): Promise<TodayNews | null> {
-  const asked = who()
+  const asked = who(), told = foods()
   let wait: number | undefined
   for (let first = true; ; first = false) {
     const last = today(), since = last?.for === asked ? last.at : 0
-    const res = await fetch(`${import.meta.env.BASE_URL}api/today`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...wants(), since, foods: foods(), ...(first && now.length ? { now, tapped } : {}) } satisfies TodayAsk) })
+    const res = await fetch(`${import.meta.env.BASE_URL}api/today`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...wants(), since, foods: told, ...(first && now.length ? { now, tapped } : {}) } satisfies TodayAsk) })
     if (!res.ok || !res.headers.get('content-type')?.includes('json')) {
       // A copy of the app with no server behind it answers with a page, or nothing. Any other trouble will pass.
       const none = res.ok || res.status === 404 || res.status === 405
@@ -72,16 +83,17 @@ async function tell(now: string[] = [], tapped = false): Promise<TodayNews | nul
       return null
     }
     const news = (await res.json()) as TodayNews
-    take(news, asked)
+    take(news, asked, told)
     if (first) wait = news.wait
     if (!news.more) return { ...news, wait }
   }
 }
 
-/** Whether we've heard lately enough: every few minutes while the server's on its first time round, and then a few times a day. */
+/** Whether we've heard lately enough. The server says when it'll have something new, which is every minute or so the first time round, and it's worth asking a few times a day anyway. It needs telling when we plan something new, too. */
 export function heard(): boolean {
-  const t = today()
-  return !!t && !moved() && t.asked > Date.now() - (t.on && t.done < t.of && !t.why ? 5 * MINUTE : 6 * HOUR)
+  const t = today(), ago = Date.now() - (t?.asked ?? 0)
+  if (!t || moved()) return false
+  return ago < MINUTE || (ago < Math.min(6 * HOUR, (t.next ?? DAY) + MINUTE / 3) && !(t.on && foods().some((id) => !t.told?.includes(id))))
 }
 let telling = false
 /** Fetches new prices, if it's time to. */
@@ -108,13 +120,13 @@ export async function readNow(things: Ingredient[], tapped = false): Promise<voi
   if (looking() || !ids.length || navigator.onLine === false) return
   say({ done: 0, of: ids.length })
   try {
-    for (let n = 0; n < ids.length; n += AT_ONCE) {
-      const some = ids.slice(n, n + AT_ONCE)
+    for (let n = 0; n < ids.length; n += LIST_AT_ONCE) {
+      const some = ids.slice(n, n + LIST_AT_ONCE)
       some.forEach((id) => tried.add(id))
       let news = await tell(some, tapped)
       while (news?.wait) { await pause(news.wait); news = await tell(some, tapped) }
       if (!news || news.why) break
-      say({ done: Math.min(ids.length, n + AT_ONCE), of: ids.length })
+      say({ done: Math.min(ids.length, n + LIST_AT_ONCE), of: ids.length })
     }
   } catch { /* Lost signal part way. What came back is kept. */ }
   say(null)
@@ -151,7 +163,7 @@ export async function askShop(shop: ShopId, q: string, /** The one product it's 
 
 /** A product somebody picked, and the shop it's at. */
 interface Picked { shop: ShopId; name: string; seen: string }
-/** The products on a list that somebody picked themselves, where the price is more than a couple of days old. The rest of the list doesn't cover those. */
+/** The food on a list that somebody picked themselves, where the price is more than a couple of days old. The rest of the list doesn't cover those. */
 export function toFollow(list: List): Picked[] {
   if (today()?.why) return []
   const old = Date.now() - READ_AGAIN.list * DAY
@@ -159,7 +171,7 @@ export function toFollow(list: List): Picked[] {
     ...list.items.flatMap((x): Picked[] => { const p = x.status === 'buy' && !x.tick && x.shop ? book().products.get(`${x.shop}:${x.ing.id}`) : undefined; return p?.seen && p.price == null ? [{ shop: x.shop!, name: p.name, seen: p.seen }] : [] }),
     ...list.extras.flatMap((e): Picked[] => (e.seen && !e.tick && (e.checked || !e.price) ? [{ shop: e.seen.split(' ')[0] as ShopId, name: e.name, seen: e.seen }] : [])),
   ]
-  return picked.filter((p) => { const key = searchKey(p.shop, p.name); return canAsk(p.shop) && !tried.has(key) && !(Date.parse(deals().get(p.seen)?.at ?? '') > old) && !((store.get<Row>(key)?.at ?? 0) > old) })
+  return picked.filter((p) => !notFood(p.name)).filter((p) => { const key = searchKey(p.shop, p.name); return canAsk(p.shop) && !tried.has(key) && !(Date.parse(deals().get(p.seen)?.at ?? '') > old) && !((store.get<Row>(key)?.at ?? 0) > old) })
 }
 /** Brings their prices up to date. */
 export async function follow(picked: Picked[]): Promise<void> {

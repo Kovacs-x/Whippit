@@ -135,7 +135,7 @@ describe('keeping the household’s prices up to date', () => {
   })
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
-  it('asks for everything the dinners use, with this week’s list first', async () => {
+  it('asks for the food the dinners need, with this week’s list first', async () => {
     const r = listOf(thisWeek())
     expect(r.items).toEqual([])
     store.set(mealKey(thisWeek(), '1'), { r: 'chicken-karahi' })
@@ -144,9 +144,12 @@ describe('keeping the household’s prices up to date', () => {
     await checkToday()
     expect(asks).toHaveLength(1)
     expect(asks[0]).toMatchObject({ since: 0, shops: ['tesco', 'aldi'], meat: ['butcher', 'asda'], halal: true })
-    expect(asks[0].foods.length).toBeGreaterThan(150)
     expect(asks[0].foods.slice(0, first.length).map((id) => id.replace('halal.', ''))).toEqual(first)
     expect(asks[0].foods).toContain('halal.chicken-breast')
+    // A day's worth, so what's rare or usually in the cupboard has to be on a list.
+    expect(asks[0].foods.length).toBeGreaterThan(80); expect(asks[0].foods.length).toBeLessThan(135)
+    const rare = ['preserved-lemon', 'laksa-paste', 'sugar'].filter((id) => !first.includes(id))
+    expect([rare.length, rare.filter((id) => asks[0].foods.includes(id))]).toEqual([3, []])
     expect(asks[0].now).toBeUndefined()
   })
   it('takes in prices at the household’s own shops', async () => {
@@ -156,15 +159,25 @@ describe('keeping the household’s prices up to date', () => {
     expect([price('tesco:rice'), price('asda:rice'), price('asda:beef-mince'), price('tesco:beef-mince')]).toEqual([1.8, undefined, 5.5, undefined])
     expect(Object.keys(rowOf(find('rice')!)!.read!)).toEqual(['tesco', 'aldi'])
   })
-  it('asks every few minutes at first, and then a few times a day', async () => {
-    say = () => ({ done: 3, of: 9 }); await checkToday(); await checkToday()
+  it('asks again when the server says there’ll be more, and a few times a day anyway', async () => {
+    const after = async (ms: number) => { vi.setSystemTime(start + ms); await checkToday(); return asks.length }
+    say = () => ({ next: 2000 }); await checkToday(); await checkToday()
     expect(asks).toHaveLength(1)
-    vi.setSystemTime(start + 6 * MINUTE); say = () => ({}); await checkToday()
-    expect([asks.length, asks[1].since]).toEqual([2, start])
-    vi.setSystemTime(start + 2 * HOUR); await checkToday()
-    expect([asks.length, heard()]).toEqual([2, true])
-    vi.setSystemTime(start + 7 * HOUR); await checkToday()
-    expect(asks).toHaveLength(3)
+    // Never more than once a minute.
+    expect([await after(MINUTE / 2), await after(1.1 * MINUTE)]).toEqual([1, 2])
+    expect(asks[1].since).toBe(start)
+    say = () => ({ next: HOUR }); expect(await after(3 * MINUTE)).toBe(3)
+    expect([await after(50 * MINUTE), heard(), await after(70 * MINUTE)]).toEqual([3, true, 4])
+    say = () => ({ next: 20 * HOUR }); expect([await after(3 * HOUR), await after(8 * HOUR), await after(9.5 * HOUR)]).toEqual([5, 5, 6])
+  })
+  it('tells the server about a new plan straight away', async () => {
+    await checkToday(); vi.setSystemTime(start + 2 * MINUTE); expect(heard()).toBe(true)
+    // Nothing else needs this one's things often enough.
+    store.set(mealKey(thisWeek(), '1'), { r: 'chicken-karahi' }); store.set(mealKey(thisWeek(), '2'), { r: 'beef-chilli' })
+    const more = listOf(thisWeek()).items.filter((x) => x.status === 'buy').map((x) => x.ing.id)
+    expect(heard()).toBe(false); await checkToday()
+    expect([asks.length, heard(), more.every((id) => asks[1].foods.some((f) => f.replace('halal.', '') === id))]).toEqual([2, true, true])
+    vi.setSystemTime(start + 4 * MINUTE); expect(heard()).toBe(true)
   })
   it('starts again when the household changes shops', async () => {
     await checkToday(); expect(moved()).toBe(false)
@@ -178,11 +191,11 @@ describe('keeping the household’s prices up to date', () => {
     vi.setSystemTime(start + 2 * HOUR); await checkToday(); expect(asks).toHaveLength(1)
   })
   it('reads a list a few at a time, and never twice', async () => {
-    const ten = ['onion', 'garlic', 'carrot', 'leek', 'potato', 'milk', 'butter', 'feta', 'halloumi', 'egg'].map((id) => find(id)!)
-    await checkToday(); expect(ten.every(wanting)).toBe(true)
-    await readNow(ten)
-    expect(asks.slice(1).map((a) => a.now)).toEqual([ten.slice(0, 8).map((i) => i.id), ['halloumi', 'egg']])
-    expect([ten.some(wanting), looking()]).toEqual([false, null])
+    const some = ['onion', 'garlic', 'carrot', 'leek', 'potato', 'milk', 'butter', 'feta', 'halloumi', 'egg', 'spinach', 'kale', 'naan', 'pitta'].map((id) => find(id)!)
+    await checkToday(); expect(some.every(wanting)).toBe(true)
+    await readNow(some)
+    expect(asks.slice(1).map((a) => a.now)).toEqual([some.slice(0, 12).map((i) => i.id), ['naan', 'pitta']])
+    expect([some.some(wanting), looking()]).toEqual([false, null])
   })
   it('waits when the server’s been told to', async () => {
     await checkToday()
@@ -194,11 +207,11 @@ describe('keeping the household’s prices up to date', () => {
   })
   it('stops when that’s all for today, and says it’s coming', async () => {
     await checkToday(); say = () => ({ why: 'spent', done: 2 })
-    const more = ['tofu', 'orzo', 'lime', 'lemon', 'mango', 'apple', 'orange', 'avocado', 'pitta'].map((id) => find(id)!)
+    const more = ['tofu', 'orzo', 'lime', 'lemon', 'mango', 'apple', 'orange', 'avocado', 'leek', 'kale', 'feta', 'egg', 'pitta'].map((id) => find(id)!), last = more.at(-1)!
     await readNow(more)
-    expect([asks.length, today()?.why, wanting(more[8]), coming(more[8])]).toEqual([2, 'spent', false, true])
+    expect([asks.length, today()?.why, wanting(last), coming(last)]).toEqual([2, 'spent', false, true])
     // When it isn't answering, there's no telling when it'll come.
-    say = () => ({ why: 'trouble' }); await readNow([more[8]]); expect(coming(more[8])).toBe(false)
+    say = () => ({ why: 'trouble' }); await readNow([last]); expect(coming(last)).toBe(false)
   })
   it('reads things again after a couple of days', async () => {
     read = { rice: [seen('tesco', 'Basmati Rice', 1.8)] }
@@ -226,12 +239,12 @@ describe('keeping the household’s prices up to date', () => {
   })
 })
 
-describe('searching a shop for anything else', () => {
+describe('searching a shop for other food', () => {
   /** What the shop has, by its number, and what's been typed. */
   let has: Record<string, Found[]>
   let typed: string[]
   let no: () => Partial<FindNews>
-  const soap = (price: number, more: Partial<Found> = {}) => seen('tesco', 'Fairy Original Washing Up Liquid', price, '780ml', more)
+  const squash = (price: number, more: Partial<Found> = {}) => seen('tesco', 'Robinsons Orange Squash', price, '1 litre', more)
   const extra = () => listOf(thisWeek()).extras[0]
   const seenOf = (f: Found) => `${f.shop} ${f.url!.split('/').at(-1)}`
   beforeEach(async () => {
@@ -248,28 +261,35 @@ describe('searching a shop for anything else', () => {
   })
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
-  it('writes a search the same way each time', () => { expect([searchWords('  Washing-Up  Liquid! '), searchWords('Ben & Jerry’s'), searchWords('Nescafé 200g'), searchWords('🧻'), searchWords('x'.repeat(200)).length]).toEqual(['washing up liquid', "ben & jerry's", 'nescafe 200g', '', 80]) })
+  it('writes a search the same way each time', () => { expect([searchWords('  Half-Fat  Crème Fraîche! '), searchWords('Ben & Jerry’s'), searchWords('Nescafé 200g'), searchWords('🧻'), searchWords('x'.repeat(200)).length]).toEqual(['half fat creme fraiche', "ben & jerry's", 'nescafe 200g', '', 80]) })
+  it('is only for food', async () => {
+    for (const n of ['Nappies', 'Bread']) addExtra({ name: n, shop: 'tesco', week: thisWeek(), seen: `tesco ${n}` })
+    expect(toFollow(listOf(thisWeek())).map((p) => p.name)).toEqual(['Bread'])
+    // Somebody searched for these when it wasn't.
+    store.set('live:+tesco.nappies', { at: start, found: [seen('tesco', 'Size 4', 5, '40 pack')] }); store.set('live:+tesco.bread', { at: start, found: [seen('tesco', 'Toastie White', 0.75, '800g')] })
+    expect(seenAt('tesco').map((f) => f.name)).toEqual(['Toastie White'])
+  })
   it('is only for shops it can read', () => { expect([canAsk('tesco'), canAsk('lidl'), canAsk('butcher')]).toEqual([true, false, false]) })
   it('puts what it finds on the shop’s list, for the whole household', async () => {
-    has = { 'washing up liquid': [soap(1.5)] }
-    expect(await askShop('tesco', 'Washing-up liquid')).toBeNull()
-    expect(seenAt('tesco').map((f) => [f.name, f.price])).toEqual([['Fairy Original Washing Up Liquid', 1.5]])
-    expect([lastAsked('tesco', 'washing up liquid')?.found.length, store.get('live:+tesco.washing up liquid')]).toEqual([1, { at: start, found: [expect.objectContaining({ price: 1.5 })] }])
-    vi.setSystemTime(start + 7 * HOUR); expect(lastAsked('tesco', 'washing up liquid')).toBeNull()
+    has = { 'orange squash': [squash(1.5)] }
+    expect(await askShop('tesco', 'Orange  squash')).toBeNull()
+    expect(seenAt('tesco').map((f) => [f.name, f.price])).toEqual([['Robinsons Orange Squash', 1.5]])
+    expect([lastAsked('tesco', 'orange squash')?.found.length, store.get('live:+tesco.orange squash')]).toEqual([1, { at: start, found: [expect.objectContaining({ price: 1.5 })] }])
+    vi.setSystemTime(start + 7 * HOUR); expect(lastAsked('tesco', 'orange squash')).toBeNull()
   })
   it('doesn’t take what somebody searched for as what a dinner needs', async () => {
     has = { rice: [seen('tesco', 'Basmati Rice', 1.8)] }; await askShop('tesco', 'rice')
     expect(price('tesco:rice')).toBeUndefined()
   })
   it('says when it can’t', async () => {
-    no = () => ({ at: 0, why: 'spent' }); expect(await askShop('tesco', 'nappies')).toBe('spent')
-    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline') })); expect(await askShop('tesco', 'nappies')).toBe('trouble')
-    expect(lastAsked('tesco', 'nappies')).toBeNull()
+    no = () => ({ at: 0, why: 'spent' }); expect(await askShop('tesco', 'ice lollies')).toBe('spent')
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline') })); expect(await askShop('tesco', 'ice lollies')).toBe('trouble')
+    expect(lastAsked('tesco', 'ice lollies')).toBeNull()
   })
   it('waits its turn when the minute’s full', async () => {
-    let waits = 1; no = () => (waits-- > 0 ? { wait: 30_000 } : {}); has = { nappies: [seen('tesco', 'Nappies', 5, '40 pack')] }
-    const one = askShop('tesco', 'nappies'); await vi.advanceTimersByTimeAsync(31_000)
-    expect([await one, typed.length, lastAsked('tesco', 'nappies')?.found.length]).toEqual([null, 2, 1])
+    let waits = 1; no = () => (waits-- > 0 ? { wait: 30_000 } : {}); has = { 'ice lollies': [seen('tesco', 'Ice Lollies', 2, '8 pack')] }
+    const one = askShop('tesco', 'ice lollies'); await vi.advanceTimersByTimeAsync(31_000)
+    expect([await one, typed.length, lastAsked('tesco', 'ice lollies')?.found.length]).toEqual([null, 2, 1])
   })
   it('only keeps so many', async () => {
     for (let n = 0; n < 45; n++) { vi.setSystemTime(start + n * MINUTE); await askShop('tesco', `thing ${n}`) }
@@ -278,21 +298,21 @@ describe('searching a shop for anything else', () => {
   })
 
   it('keeps up with the price of something they picked', async () => {
-    has = { 'washing up liquid': [soap(1.5), seen('tesco', 'Washing Up Liquid', 0.8, '500ml')], 'fairy original washing up liquid 780ml': [soap(1.75), seen('tesco', 'Fairy Lemon Washing Up Liquid', 1.7, '780ml')] }
-    await askShop('tesco', 'washing up liquid')
-    addExtra({ name: 'Fairy Original Washing Up Liquid 780ml', shop: 'tesco', week: thisWeek(), every: true, seen: seenOf(soap(1)) })
+    has = { 'orange squash': [squash(1.5), seen('tesco', 'Orange Squash', 0.8, '500ml')], 'robinsons orange squash 1 litre': [squash(1.75), seen('tesco', 'Robinsons Lemon Squash', 1.7, '1 litre')] }
+    await askShop('tesco', 'orange squash')
+    addExtra({ name: 'Robinsons Orange Squash 1 litre', shop: 'tesco', week: thisWeek(), every: true, seen: seenOf(squash(1)) })
     expect([extra().price, toFollow(listOf(thisWeek()))]).toEqual([1.5, []])
     vi.setSystemTime(start + 3 * DAY)
     const due = toFollow(listOf(thisWeek())); expect(due).toHaveLength(1)
     await follow(due)
     expect([extra().price, extra().checked?.slice(0, 10), looking()]).toEqual([1.75, '2026-12-31', null])
     // Only the one they buy is kept.
-    expect(store.get<Row>('live:+tesco.fairy original washing up liquid 780ml')!.found).toHaveLength(1)
+    expect(store.get<Row>('live:+tesco.robinsons orange squash 1 litre')!.found).toHaveLength(1)
     expect(toFollow(listOf(thisWeek()))).toEqual([])
   })
   it('asks once in a while about something that’s gone, and keeps its last price', async () => {
-    has = { soap: [soap(1.5, { name: 'Soap' })] }; await askShop('tesco', 'soap')
-    addExtra({ name: 'Soap 780ml', shop: 'tesco', week: thisWeek(), every: true, seen: seenOf(soap(1)) })
+    has = { squash: [squash(1.5, { name: 'Squash' })] }; await askShop('tesco', 'squash')
+    addExtra({ name: 'Squash 1 litre', shop: 'tesco', week: thisWeek(), every: true, seen: seenOf(squash(1)) })
     vi.setSystemTime(start + 3 * DAY); await follow(toFollow(listOf(thisWeek())))
     expect([extra().price, typed.length, toFollow(listOf(thisWeek()))]).toEqual([1.5, 2, []])
   })
@@ -308,7 +328,7 @@ describe('searching a shop for anything else', () => {
     expect(rice().cost).toBe(5)
   })
   it('leaves a price somebody typed in alone', async () => {
-    addExtra({ name: 'Soap', shop: 'tesco', week: thisWeek(), price: 2, seen: seenOf(soap(1)) })
+    addExtra({ name: 'Squash', shop: 'tesco', week: thisWeek(), price: 2, seen: seenOf(squash(1)) })
     expect(toFollow(listOf(thisWeek()))).toEqual([])
   })
   it('stops at the first sign of trouble, and doesn’t go round and round', async () => {
@@ -317,9 +337,9 @@ describe('searching a shop for anything else', () => {
     await follow(due); expect([typed.length, toFollow(listOf(thisWeek())).length]).toEqual([1, 1])
   })
   it('knows a product by its number on either list', async () => {
-    const daily = seen('tesco', 'Tesco Fairy Original Washing Up Liquid 780ml', 1.4, '780ml', { url: 'https://www.tesco.com/groceries/en-GB/products/254', day: true })
-    has = { soap: [soap(1.5)] }; await askShop('tesco', 'soap')
-    addExtra({ name: 'Soap', shop: 'tesco', week: thisWeek(), seen: seenOf(soap(1)) }); expect(extra().price).toBe(1.5)
+    const daily = seen('tesco', 'Tesco Robinsons Orange Squash 1 litre', 1.4, '1 litre', { url: 'https://www.tesco.com/groceries/en-GB/products/254', day: true })
+    has = { squash: [squash(1.5)] }; await askShop('tesco', 'squash')
+    addExtra({ name: 'Squash', shop: 'tesco', week: thisWeek(), seen: seenOf(squash(1)) }); expect(extra().price).toBe(1.5)
     // Now the daily list has it as well, and that's the one that counts.
     store.set('~:day', { read: start, found: [daily] })
     expect([extra().price, deals().get('tesco 254')?.price, seenAt('tesco')]).toEqual([1.4, 1.4, [expect.objectContaining({ price: 1.4 })]])

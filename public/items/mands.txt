@@ -337,7 +337,6 @@
 29237166|Milk chocolate tea cakes|||b|
 00421102|Wiltshire cured honey roast ham||115g|m|p
 00360944|Mushroom pie|Plant Kitchen|200g|r|a
-29122424|Veggie protein powder mix|||c|
 00741361|Est, 1884 gold|||k|
 00201377|Woodfired pizza base||215g|r|
 00018647|British free range mixed size eggs||328g|d|
@@ -3691,7 +3690,6 @@
 29368730|Juicy Vitamin water - revitalise||500ml|k|
 00058018|Bramly apple & blackberry crumble|||b|
 29283354|Beef bone broth|||c|m
-29388912|Net of sports balls|||o|
 29376445|Jarlsberg light|||d|
 29205431|Jerk paste||200g|w|a
 29364787|Seedless oranges||4ea|v|
@@ -4039,7 +4037,6 @@
 29113170|Prosecco rose brut|||k|a
 00084925|British beef burgers 3% fat||400g|m|m
 00731515|Gluten free white loaf||400g|b|
-00430258|Epsom pharmacy vitamins|||o|
 29058808|Pickled cornichons and onions|||v|
 29113187|Prosecco rose|||k|a
 00905114|Baby book choi|||v|
@@ -5339,7 +5336,6 @@
 29471386|Fruity cupcake|||b|
 29493210|Chocolate chip pancakes|||b|
 00696975|Bubbly bunny milk chocolate|||n|
-29492213|Collagen|||o|
 29493791|Tiramisu hot cross buns|||b|
 29498833|Satay chicken, black rice & mango salad|||m|m
 00709231|Choc chip pancakes|||b|
@@ -6283,7 +6279,6 @@
 29221028|Marks ans spencers|||o|
 29102273|British toulouse style sausages||6ea|m|p
 29250073|Lamb shawarma|||m|m
-07427664|Pure cotton shorts||2ea|o|
 29251605|The patisserie handmade lemon meringue cheesecake sphere|||d|
 29227921|Bannana, berry & grape medley|||v|
 50039043|Chocolate honeycomb|||n|
@@ -6331,8 +6326,6 @@
 29119066|Battered scallops|||f|
 29247639|Raspberry jam sponge pudding|||b|
 29124329|Coconut seaweed crunch|||n|
-07071461|Thank you card|||o|
-00177207|Birthday card|||o|
 36582723|Mac ‘n’ cheese bombs|||d|
 29155194|Greek queen Kalamata garlic stuffed olives|||c|
 29216796|Creamy wedges|||z|
@@ -6347,7 +6340,6 @@
 29037483|Percy pig dessert sauce||290g|s|
 29088010|Pea shoots|||v|
 00770170|Syrup sponge dessert|||d|
-00567411|Greeting card|||o|
 29217267|Vegan cake in a jar|||b|
 29038510|Nuts about you cheesecake|||d|
 29188925|Cashews||350g|n|
@@ -6424,7 +6416,6 @@
 29144730|Chicken in black bean sauce|||m|m
 29148530|Cheese & onion beef burgers|||m|m
 00619783|Apricot sponge roll|||n|
-56912746|Bare invisable sheers|||o|
 29161324|M&splant kitchen|||o|
 29101306|Skinless & boneless thigh fillets|||m|
 29157396|Spiced cauliflower and lentils|||c|
@@ -6465,8 +6456,6 @@
 29104314|Spinach and ricotta tortellini|||c|
 2908975807564|British fillet steak|||m|m
 29157891|Beef dripping roast potatoes|||z|m
-21535666|Knee high tights|||o|
-03890929|Opaque tights|||o|
 29044214|Chocolate & caramel sticks|||n|
 00702225|Dark chocolate drizzled plantain chips sprinkled with sea salt|||n|
 00418355|Basted lamb leg joint with rosemy|||m|m
@@ -6479,7 +6468,6 @@
 29167777|Bang bang satay dip|||r|
 29161317|Sweet poteto fries|||z|
 5000169548639|Cocktails with Cumberland style seasoning|||s|
-01881486|Bikini lingerie|||o|
 00570121|Breaded cod fillet bites||380g|f|
 29149971|Stonebaked pizza double pepperoni|||r|p
 29149940|Stonebaked pizza tomato and mozzarella|||r|
@@ -6487,11 +6475,9 @@
 00919180|Mini Belgian chocolate ice creams|||z|
 29152339|Popped chips|||z|
 29114436|Plum grapes & raspberries with apricot jelly|||v|
-06218911|Leggings||2ea|o|
 29124145|Crunchy oat bar|||n|
 29059348|Fine sea salt crystals|||s|
 29115464|Dark chocolate egg|||n|
-25443080|Mattress protector|||o|
 00096737|Passion fruit & orange jelly|||c|
 29122387|Popped pea & lentil chips protein power (chipotle)|||n|
 00199162|British pork pie||290g|r|p
@@ -6528,7 +6514,6 @@
 29149322|Sweet potato mash|||r|
 00303453|Raspberry & lemon mascarpone baked cheesecake|||d|
 29056460|Organic British mild chedar|||o|
-08863393|Hollowfibre pillows|||o|
 00209137|Snowy mini yule log bites|||n|
 29088683|Organic figs|||c|
 00258470|Christmas dry gin|||k|a

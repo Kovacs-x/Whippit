@@ -16,7 +16,7 @@ interface News { on: boolean; left: number; of: number; why?: string; prices: [s
 interface Pretend { credits: number; listings: number; wrong?: (q: string) => [number, unknown] | null; none?: (q: string, shop: string) => boolean; daily?: () => [number, unknown]; pal?: (a: PalAsk) => [number, unknown, Record<string, string>?] }
 /** A question for the pretend MyGroceryPal, and what the server tells a phone. */
 interface PalAsk { query: string; stores: string[]; ownBrandOnly?: boolean; limit: number }
-interface Snap { at: number; done: number; of: number; why?: string; more?: true; wait?: number; rows: [string, Record<string, number>, Found[]][] }
+interface Snap { at: number; done: number; of: number; next: number; why?: string; more?: true; wait?: number; rows: [string, Record<string, number>, Found[]][] }
 
 const today = new Date().toISOString()
 const listing = (retailer: string, name: string, price_gbp: number, pack_size: string, more = {}) => ({ id: 1, retailer, name, brand: null, price_gbp, offer_price_gbp: null, pack_size, pack_unit: 'g', pack_count: null, observed_on: today.slice(0, 10), listing_status: 'recently_seen', ...more })
@@ -181,10 +181,11 @@ async function snapshot() {
     ok('reads what’s on a list straight away, at every shop at once', a.snap.rows[0]?.[0] === 'rice' && a.snap.rows[0][2].map((f) => f.shop).sort().join() === 'aldi,tesco' && s.pal.join() === 'basmati rice at tesco and aldi', [a.snap, s.pal])
     ok('with the loyalty price beside the shelf price', a.snap.rows[0]?.[2].some((f) => f.shop === 'tesco' && f.price === 2 && f.offer === 1.5), a.snap.rows)
     await until(() => s.pal.length >= 4); await wait(400)
-    ok('then reads the rest by itself, in order', s.pal.slice(1).join() === 'feta at tesco and aldi,feta at aldi, any brand,brown onion at tesco and aldi', s.pal)
+    ok('then reads the rest by itself, in order, and fills in any gaps after that', s.pal.slice(1).join() === 'feta at tesco and aldi,brown onion at tesco and aldi,feta at aldi, any brand', s.pal)
     const b = await s.today({ since: a.snap.at })
-    ok('says what’s changed since last time, and no more', b.snap.rows.map(([id]) => id).join() === 'feta,onion' && b.snap.at > a.snap.at && !(await s.today({ since: b.snap.at })).snap.rows.length, b.snap)
+    ok('says what’s changed since last time, and no more', b.snap.rows.map(([id]) => id).sort().join() === 'feta,onion' && b.snap.at > a.snap.at && !(await s.today({ since: b.snap.at })).snap.rows.length, b.snap)
     ok('counts what it can read, which isn’t the butcher’s', b.snap.done === 3 && b.snap.of === 3 && !b.snap.why, b.snap)
+    ok('says when it’ll have something new', a.snap.next <= 2000 && b.snap.next > 6e5, [a.snap.next, b.snap.next])
     await s.today({ now: ['rice', 'feta'] }); await s.today({ now: ['rice'], tapped: true })
     ok('doesn’t ask again so soon', s.pal.length === 4, s.pal)
     ok('but says what it knows about anything asked for by name', (await s.today({ since: b.snap.at, now: ['rice'] })).snap.rows.map(([id]) => id).join() === 'rice')
@@ -207,19 +208,42 @@ async function snapshotLimits() {
     const ask = () => s.today({ foods: ['rice', 'onion', 'feta', 'milk', 'butter'], now: ['rice', 'onion', 'feta'] })
     let a = await ask()
     while (a.snap.wait) a = await ask()
-    ok('stops at a limit of our own', s.pal.length === 2 && a.snap.why === 'spent' && a.snap.done === 2 && a.snap.of === 5, [s.pal, a.snap])
+    ok('stops at a limit of our own', s.pal.length === 3 && a.snap.why === 'spent' && a.snap.done === 3 && a.snap.of === 5, [s.pal, a.snap])
     await wait(3000)
-    ok('and asks for nothing more by itself', s.pal.length === 2, s.pal)
+    ok('and asks for nothing more by itself', s.pal.length === 3, s.pal)
   } finally { s.stop() }
   // Nobody has any of it, so everything takes two questions.
   const t = await start(8834, { credits: 0, listings: 0, pal: () => palSays([]) }, { PRICE_KEY: '' })
   try {
     const foods = readFileSync(`${root}src/data/ingredients.txt`, 'utf8').split('\n').flatMap((l) => { const [id, , , type] = l.split('|'); return type && !['meat', 'water'].includes(type) && !l.startsWith('#') ? [id] : [] }).slice(0, 40)
     let last: Snap | undefined
-    for (let n = 0; n < foods.length && !last?.wait; n += 8) last = (await t.today({ foods, now: foods.slice(n, n + 8) })).snap
-    ok('stops for breath before it’s asked too much in a minute, and says for how long', t.pal.length === 50 && last!.wait! > 30_000 && last!.wait! <= 60_100 && !last!.why, [t.pal.length, last?.wait, last?.why, last?.done])
-    ok('but a search doesn’t have to wait for that', (await t.find('tesco', 'soap')).at > 0 && t.pal.length === 51, t.pal.slice(-2))
+    for (let n = 0; n < foods.length && !last?.wait; n += 12) last = (await t.today({ foods, now: foods.slice(n, n + 12) })).snap
+    ok('stops for breath before it’s asked too much in a minute, and says for how long', t.pal.length === 54 && last!.wait! > 30_000 && last!.wait! <= 60_100 && !last!.why, [t.pal.length, last?.wait, last?.why, last?.done])
+    ok('but a search doesn’t have to wait for that', (await t.find('tesco', 'squash')).at > 0 && t.pal.length === 55, t.pal.slice(-2))
   } finally { t.stop() }
+}
+
+/** The first time round, for a home with a list and plenty else its dinners need. */
+async function snapshotPace() {
+  const foods = ['onion', 'garlic', 'carrot', 'milk', 'egg', 'lemon', 'kale', 'leek', 'potato', 'naan', 'pitta', 'orzo', 'pepper', 'celery', 'mushroom', 'broccoli', 'tomato', 'spaghetti', 'rice', 'passata', 'gnocchi', 'honey', 'sugar', 'flour', 'peas', 'cucumber', 'couscous', 'chickpeas', 'yoghurt', 'red-onion'], list = foods.slice(0, 14)
+  // Aldi hasn't got its own carrots or celery, but it has somebody else's.
+  const s = await start(8846, { credits: 0, listings: 0, pal: (a) => palHas(a, a.query === 'carrots' || a.query === 'celery' ? ['aldi'] : []) }, { PRICE_KEY: '' })
+  try {
+    const began = Date.now(); let a: Snap | undefined
+    for (let n = 0; n < list.length; n += 12) a = (await s.today({ foods, now: list.slice(n, n + 12) })).snap
+    const took = Date.now() - began, first = s.pal.slice(0, 14)
+    ok('reads a list in seconds, with one question about each thing', took < 4000 && new Set(first).size === 14 && first.every((q) => !q.includes('any brand')) && !a!.wait, [took, s.pal])
+    ok('and counts the ones with a gap, because they’ve a price', a!.done === 14 && a!.of === foods.length, a)
+    await until(() => s.pal.length >= 24, 12); await wait(300)
+    ok('then fills the list’s gaps before anything else', s.pal.slice(14, 16).every((q) => /^(?:carrot|celery) at aldi/.test(q)), s.pal.slice(14))
+    ok('and reads the rest ten at a time', s.pal.length === 24 && new Set(s.pal).size === 24, [s.pal.length, s.pal.slice(14)])
+    const b = await s.today({ foods, since: a!.at })
+    ok('saying what’s new as it goes', b.snap.done === 22 && b.snap.rows.length === 10 && b.snap.next <= 30_000 && !b.snap.why, [b.snap.done, b.snap.rows.length, b.snap.next])
+    const asked = s.pal.length; await s.today({ foods: ['orange'], now: ['orange'] })
+    ok('a list opened part way through doesn’t have to wait', s.pal.length === asked + 1 && s.pal.at(-1) === 'oranges at tesco and aldi', s.pal.slice(asked))
+    await wait(2600)
+    ok('and a new plan takes the place of the old one', s.pal.length === asked + 1, s.pal.slice(asked))
+  } finally { s.stop() }
 }
 
 async function snapshotTrouble() {
@@ -239,27 +263,29 @@ async function snapshotTrouble() {
 }
 
 async function searches() {
-  // Everything's sold, but only soap comes in more kinds than fit on a page.
-  const many = (a: PalAsk) => palSays(Array.from({ length: a.ownBrandOnly ? 2 : 20 }, (_, n) => ({ productId: `s${a.ownBrandOnly ? 'o' : ''}${n}`, name: `${'abcdefghijklmnopqrst'[n]} ${a.ownBrandOnly ? 'own ' : ''}soap`, brand: null, size: '1 pack', prices: [{ store: a.stores[0], pricePence: 100 }] })))
-  const s = await start(8838, { credits: 0, listings: 0, pal: (a) => (a.query === 'soap' ? many(a) : palHas(a)) }, { PRICE_KEY: '' })
+  // Everything's sold, but only squash comes in more kinds than fit on a page. Lemons come up beside something for the sink.
+  const many = (a: PalAsk) => palSays(Array.from({ length: a.ownBrandOnly ? 2 : 20 }, (_, n) => ({ productId: `s${a.ownBrandOnly ? 'o' : ''}${n}`, name: `${'abcdefghijklmnopqrst'[n]} ${a.ownBrandOnly ? 'own ' : ''}squash`, brand: null, size: '1 litre', prices: [{ store: a.stores[0], pricePence: 100 }] })))
+  const s = await start(8838, { credits: 0, listings: 0, pal: (a) => (a.query === 'squash' ? many(a) : a.query === 'lemon' ? palSays(['Lemons', 'Lemon Washing Up Liquid'].map((name) => ({ productId: name, name, brand: null, size: '1 pack', prices: [{ store: 'tesco', pricePence: 90 }] }))) : palHas(a)) }, { PRICE_KEY: '' })
   try {
-    const a = await s.find('tesco', 'Washing-up  Liquid')
-    ok('finds what somebody’s typed, at the shop they’re looking at', a.found.length === 1 && a.found[0].shop === 'tesco' && a.found[0].price === 2 && a.found[0].offer === 1.5 && s.pal.join() === 'washing up liquid at tesco, any brand', [a, s.pal])
-    const b = await s.find('tesco', 'washing up liquid')
+    const a = await s.find('tesco', 'Oven  Chips')
+    ok('finds what somebody’s typed, at the shop they’re looking at', a.found.length === 1 && a.found[0].shop === 'tesco' && a.found[0].price === 2 && a.found[0].offer === 1.5 && s.pal.join() === 'oven chips at tesco, any brand', [a, s.pal])
+    const b = await s.find('tesco', 'oven chips')
     ok('gives the same answer to the same search', b.at === a.at && b.found.length === 1 && s.pal.length === 1, [b, s.pal])
-    ok('refuses shops it can’t read, and nonsense', (await Promise.all([s.find('lidl', 'soap'), s.find('butcher', 'soap'), s.find('toString', 'soap'), s.find('tesco', '!'), s.find('tesco', 5)])).every((r) => r.status === 400) && s.pal.length === 1, s.pal)
-    const own = await s.find('tesco', 'soap')
-    ok('asks for the shop’s own as well when there’s more than fits on a page', s.pal.slice(1).join() === 'soap at tesco, any brand,soap at tesco' && own.found.length === 22, [s.pal, own.found.length])
-    ok('refuses searches from other websites', (await s.find('tesco', 'soap', { origin: 'https://elsewhere.example' })).status === 403)
-    for (let n = 0; n < 23; n++) await s.find('tesco', `thing ${n}`)
+    ok('refuses shops it can’t read, and nonsense', (await Promise.all([s.find('lidl', 'bread'), s.find('butcher', 'bread'), s.find('toString', 'bread'), s.find('tesco', '!'), s.find('tesco', 5)])).every((r) => r.status === 400) && s.pal.length === 1, s.pal)
+    ok('refuses anything that isn’t food', (await Promise.all([s.find('tesco', 'nappies'), s.find('tesco', 'washing up liquid'), s.find('tesco', 'cat food')])).every((r) => r.status === 400) && s.pal.length === 1, s.pal)
+    ok('and leaves it out of what it finds', (await s.find('tesco', 'lemon')).found.map((f) => f.name).join() === 'Lemons' && s.pal.length === 2, s.pal)
+    const own = await s.find('tesco', 'squash')
+    ok('asks for the shop’s own as well when there’s more than fits on a page', s.pal.slice(2).join() === 'squash at tesco, any brand,squash at tesco' && own.found.length === 22, [s.pal, own.found.length])
+    ok('refuses searches from other websites', (await s.find('tesco', 'squash', { origin: 'https://elsewhere.example' })).status === 403)
+    for (let n = 0; n < 22; n++) await s.find('tesco', `thing ${n}`)
     const c = await s.find('tesco', 'one more')
     ok('keeps most of the day’s questions for the dinners', s.pal.length === 26 && c.why === 'spent' && !c.found.length && (await s.find('tesco', 'thing 3')).found.length === 1, [s.pal.length, c])
     ok('which can still be read', (await s.today({ foods: ['rice'], now: ['rice'] })).snap.rows.length === 1)
   } finally { s.stop() }
   const t = await start(8842, { credits: 0, listings: 0, pal: () => [500, 'oops'] }, { PRICE_KEY: '' })
-  try { const a = await t.find('tesco', 'soap'); ok('says when a search gets no answer, and rests', a.why === 'trouble' && (await t.find('tesco', 'bread')).why === 'trouble' && t.pal.length === 1, [a, t.pal]) } finally { t.stop() }
+  try { const a = await t.find('tesco', 'squash'); ok('says when a search gets no answer, and rests', a.why === 'trouble' && (await t.find('tesco', 'bread')).why === 'trouble' && t.pal.length === 1, [a, t.pal]) } finally { t.stop() }
 }
 
-await Promise.all([everyday(), oneShop(), limits(), trouble(), daily(), snapshot(), snapshotLimits(), snapshotTrouble(), searches()])
+await Promise.all([everyday(), oneShop(), limits(), trouble(), daily(), snapshot(), snapshotLimits(), snapshotPace(), snapshotTrouble(), searches()])
 console.log(bad ? `${bad} failed` : 'All fine')
 process.exit(bad ? 1 : 0)

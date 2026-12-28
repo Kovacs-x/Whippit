@@ -4,7 +4,7 @@ A weekly dinner planner for one household. It picks seven different dinners, wor
 
 - 281 dinners, all halal-friendly, with limits on how often beef or anything else comes up and no repeats for weeks
 - Several shops at once: Tesco, Sainsbury’s, Asda, Morrisons, Aldi, Lidl, Waitrose, M&S, Ocado, Co-op, Iceland and a halal butcher
-- About 66,000 real products to search and pick from
+- About 65,000 real food products to search and pick from
 - Clubcard, Nectar and other loyalty prices, each marked with its card’s badge
 - One plan shared between phones, scrambled so the server can’t read it
 - Works without signal, and adds to the home screen like an app
@@ -30,17 +30,17 @@ The files also work on any plain web host, without sharing, live prices or readi
 
 Real prices come from three free places. Only the last needs setting up.
 
-1. **Everything the dinners use.** [MyGroceryPal](https://mygrocerypal.co.uk/) reads the supermarkets every day, and the server asks it what each ingredient costs at the shops you use. Opening a shopping list checks anything on it that’s more than two days old. The server works through the rest by itself over the first few days, and goes over them again every couple of weeks.
+1. **Food the dinners need.** [MyGroceryPal](https://mygrocerypal.co.uk/) reads the supermarkets every day, and the server asks it what each ingredient costs at the shops you use. What’s on this week’s list and next week’s comes first. Then it works through what the dinners use most. That takes about ten minutes the first time, and any gaps are filled that day or the next. After that it checks them every week, and opening a shopping list checks anything on it that’s more than two days old. Rarer things, and ones that are usually in the cupboard, are checked when they’re on a list.
 2. **Everyday things.** About 20 kinds of staple, such as milk, eggs, onions and rice, arrive each morning from Tesco, Sainsbury’s, Asda and Aldi, with the day each offer ends.
 3. **Anything still missing.** With a free key, Grocery Stats fills some of the gaps.
 
-For anything else, search a shop or add something to the list, then choose **Check Today’s Prices**. That finds things the product lists don’t have, such as washing-up liquid. Whatever you pick is kept up to date, and exact products you’ve chosen for a dinner are too.
+For other food, search a shop or add something to the list, then choose **Check Today’s Prices**. Whatever you pick is kept up to date, and exact products you’ve chosen for a dinner are too. You can add things that aren’t food to the list, but their prices aren’t checked.
 
 Prices show on the shopping list and on each shop’s own page, and multi-buys count when you need that many. Everything else is an estimate, shown in grey, which moves with what your other shops charge for the same thing. Correct one and the app remembers it.
 
 Nobody has free prices for Lidl, M&S or butchers. Lidl’s estimates go by Aldi, and M&S’s by the M&S food Ocado sells.
 
-MyGroceryPal is one person’s work, for shoppers. It allows 150 questions a day and asks people not to copy it wholesale, so the app only asks about what your dinners use and what you search for, at your shops, while somebody’s using the app, and never more than 130 times a day. To ask less, add a variable called `TODAY_LIMIT` to the Worker. `0` turns it off.
+MyGroceryPal is one person’s work, for shoppers. It allows 150 questions a day and asks people not to copy it wholesale, so the app only asks about the food your dinners need and what you search for, at your shops, while somebody’s using the app, and never more than 140 times a day. To ask less, add a variable called `TODAY_LIMIT` to the Worker. `0` turns it off.
 
 ### Filling the gaps
 

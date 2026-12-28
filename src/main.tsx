@@ -22,10 +22,10 @@ const checkPrices = () => { if (!document.hidden && !outShopping()) { void check
 // The page comes first.
 setTimeout(checkPrices, 800)
 document.addEventListener('visibilitychange', checkPrices)
-setInterval(checkPrices, 5 * 6e4)
-// A new shop has prices of its own to fetch, once whoever's choosing has finished.
-let later: ReturnType<typeof setTimeout> | undefined
-store.subscribe(() => { if (moved()) { clearTimeout(later); later = setTimeout(checkPrices, 4000) } })
+setInterval(checkPrices, 6e4)
+// New shops and new plans have prices of their own to fetch, once whoever's choosing has finished.
+let later: ReturnType<typeof setTimeout> | undefined, plans = store.rev('meal')
+store.subscribe(() => { if (moved() || plans !== store.rev('meal')) { plans = store.rev('meal'); clearTimeout(later); later = setTimeout(checkPrices, 4000) } })
 void navigator.storage?.persist?.().catch(() => {})
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   let had = !!navigator.serviceWorker.controller

@@ -9,6 +9,7 @@
 import { createReadStream, mkdirSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 import { createGunzip } from 'node:zlib'
+import { notFood } from '../src/lib/food.ts'
 import type { ShopId } from '../src/lib/shops.ts'
 import { ownShop, rangeName, shopWords, soldAt } from './items/shops.ts'
 import { aisleOf } from './items/aisles.ts'
@@ -33,7 +34,6 @@ const add = (to: ShopId | 'brands', i: Item) => {
 const SINCE = Date.UTC(2021, 0) / 1000
 /** Ranges the shops have dropped. */
 const GONE = /everyday value|smart price|sainsbury.?s basics|\bm savers|chosen by you|jack.?s$|be good to yourself|love life|safeway/i
-const NOT_FOOD = /\b(shampoo|conditioner|toothpaste|mouthwash|bleach|washing (up|powder|liquid)|laundry|fabric softener|dishwasher|toilet|kitchen roll|nappies|wipes|cat food|dog food|cat litter|kitten|puppy|pouches for cats|deodorant|shower gel|hand soap|soap|sun ?cream|moisturi[sz]er|candle|batteries|paracetamol|ibuprofen|multivitamins?|tablets|capsules (vitamin|omega)|whey|creatine|pre[- ]?workout|mass gainer|collagen powder|formula milk|follow[- ]on milk|cotton (buds|wool)|tissues?|cleaner|cloths?|towels?|lotion|bin liners?|liners|flowers|bouquet|effervescent|nasal|antacid|cough|lozenges|plasters|face mask|gonk|hand wash|body wash|bubble bath|foil|cling film|baking paper|parchment|sponges scourers|firelighters|charcoal|air freshener|sanitary|tampons|razors?|hair)\b/i
 
 /** Company names and capitals aren't what's on the front of the pack. */
 const brandOf = (s: string) => {
@@ -61,7 +61,7 @@ for await (const line of lines) {
   if (!raw || !/^\d{6,14}$/.test(code)) continue
   const scans = Math.round(Number(get('unique_scans_n')) || 0)
   const when = Math.max(Number(get('created_t')) || 0, Number(get('last_image_t')) || 0)
-  if (GONE.test(brands) || GONE.test(raw) || NOT_FOOD.test(raw)) continue
+  if (GONE.test(brands) || GONE.test(raw) || notFood(raw, brands.split(',')[0].trim())) continue
   // Either somebody scanned it lately or its photo is recent, so it's probably still on the shelf.
   if (!scans && when < SINCE) continue
   const shop = ownShop(code, brands)
@@ -72,7 +72,7 @@ for await (const line of lines) {
   const name = shop ? cleanName(raw, shopWords(shop), true) : cleanName(raw, [], false)
   if (name.length < 3 || (name.length === 3 && !/^(egg|bap|blt|jam|ham|tea|rum|gin|cod|fig|pie|oil|veg)$/i.test(name)) || name.length > 80 || !english(name, !!shop) || junk(name)) continue
   const aisle = aisleOf(name, cats)
-  if (aisle === 'x') continue
+  if (aisle === 'x' || notFood(name)) continue
   if (report && aisle === 'o' && shop) lost.push(name)
   const flags = flagsOf({ name: raw, brands, cats, labels, ingredients: get('ingredients_text'), analysis: get('ingredients_analysis_tags') })
   if (shop) {

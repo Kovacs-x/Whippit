@@ -2809,7 +2809,6 @@
 5000169579510|Variety crisps|||n|
 5000169584361|2 British lamb shank||800g|m|m
 5000169301630|Tandoori chicken shashlik|||m|m
-5000169426302|Magazine|||o|
 5000169001530|Apricot frangipane tart|||b|
 5000169101049|Tomato cup soup|||c|
 5000169603062|Caramelised|||o|
@@ -4560,7 +4559,6 @@
 5000169078907|Spaghatti|Essential|500g|c|
 5000169554401|Courgette and feta quiche|||r|
 5000169322192|9 richly fruited mini hot cross buns|||b|
-5000169547038|Sink & drain unblocker|||o|
 5000169604434|Organic peanut butter|||c|
 5000169476246|Green Thai inspired curry with soya pieces & rice|||r|
 5000169168868|Roast beef and horseradish sordough baguette|||b|m

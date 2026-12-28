@@ -103,7 +103,7 @@ export interface TodayAsk {
   shops: ShopId[]
   meat: ShopId[]
   halal: boolean
-  /** What its dinners use, starting with what matters most: "rice", "halal.chicken-breast". */
+  /** What its dinners need, starting with what matters most: "rice", "halal.chicken-breast". */
   foods: string[]
   /** What's on a list that's just been opened, to read straight away. */
   now?: string[]
@@ -118,9 +118,11 @@ export interface TodayNews {
   more?: true
   /** It's had to stop for breath. The rest can be asked for again in this many milliseconds. */
   wait?: number
-  /** How much of what the dinners use has been read. */
+  /** How much of what the dinners need has been read. */
   done: number
   of: number
+  /** How many milliseconds until it reads some more by itself, so there's no point asking before then. */
+  next?: number
   /** Why it isn't reading any more just now: that's all for today, or the service isn't answering. */
   why?: 'spent' | 'trouble'
 }
@@ -129,10 +131,11 @@ export interface FindNews extends Pick<TodayNews, 'why' | 'wait'> { at: number; 
 /** What they typed, written the same way each time, so the same search isn't asked twice. */
 export const searchWords = (q: string) => q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'").replace(/[^a-z0-9&%.']+/g, ' ').trim().slice(0, 80).trim()
 /** Days before prices are read again: for a list that's been opened, when somebody taps, and for everything else. */
-export const READ_AGAIN = { list: 2, tapped: 0.25, rest: 14 }
+export const READ_AGAIN = { list: 2, tapped: 0.25, rest: 7 }
 
-/** Most things to ask about at once. */
+/** Most things to ask about at once, and most of a list for the server to read at once. */
 export const AT_ONCE = 8
+export const LIST_AT_ONCE = 12
 /** An older price than this isn't worth showing. */
 export const TOO_OLD = 60
 

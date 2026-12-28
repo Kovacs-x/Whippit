@@ -2457,7 +2457,6 @@
 5000128808637|Blood orange and mango flavour sparkling water|||k|
 5000128732048|4 almond Bakewell tarts|||b|
 5000128230391|Navy rum||350ml|k|a
-0240644000008|Plastic shopping bag|||o|
 5000128599122|Orvieto|||k|a
 5000129306231|6 milk choc ices||420ml|z|
 5000128562928|Organic lemon|||v|
@@ -2668,7 +2667,6 @@
 5000128424165|High fibre bran||500g|c|
 5000128645188|Beet burger||227g|m|
 5000128653831|Garlic bread slices|||b|
-5000128814973|75 unfragranced nappy bags|||o|
 5000128724548|Dark chocolate & orange ice creams|||z|
 5000128595032|Thai sweet chilli coated peanuts|||n|
 5000129285192|Wood fired procuutto cotto mushroom & mascarpone pizza|||r|

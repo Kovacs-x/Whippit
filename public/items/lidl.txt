@@ -1078,7 +1078,6 @@
 4056489227496|Stone backed pizza margherita|||r|
 20561390|Premium diet lemonade|||k|
 20420925|Firone|Sondey|550g|n|
-20712518|Pet Christmas costume packaging||400g|b|
 20157678|Greek feta|Milbona||d|
 20225124|British extra mature Cheddar|Valley Spire|400g|d|
 4335619370159|Chicken meatballs & tomato pasta|Chef Select||r|m
@@ -2582,7 +2581,6 @@
 4335619315259|Corned beef slices|Birchwood|175g|c|m
 4056489712022|Spicy Cheddar slices with chilli|Valley Spire|140g|d|
 4056489438250|Smoked Scottish salmon|Deluxe|170g|f|
-4056489579342|Salami dog treats|||m|p
 4335619009851|Freeway cola diet can||330ml|k|
 4335619181212|Chicken katsu curry|Newgate||r|m
 4335619312531|Toffee cheesecake|Milbona||d|
@@ -2685,7 +2683,6 @@
 4056489198970|Smoked gammon joint|Birchwood||m|p
 5026084204672|Welsh Brew 80 Tea Bags|Murroughs|250g|k|
 4056489462118|9 garlic baguette slices|Chef Select||b|
-4056489602217|Cien sun kids sensitive 50+|||o|
 4056489341154|Fibre up lemon|Crownfield|120g|n|
 4335619124080|Tuna steaks in brine|Nixe||f|
 4056489901037|Prawn cocktail crisps|Snaktastic||n|
@@ -3254,7 +3251,6 @@
 20301002|Organic mini oat cookies cherry|Sondey||n|
 20574581|Mediterranean herb tortilla wraps||512g|b|
 20282127|Cup soup chicken and vegetable|Newgate||c|m
-4056489000662|Max strength cold & flu relief powder for oral suspension|||s|
 20719166|Low fat natural yogurt|Milbona|500g|d|
 20991258|Guatemalan roast & ground coffee|Deluxe|227g|k|
 40893020|Original rice|Milbona||d|
@@ -3610,7 +3606,6 @@
 4335619071575|Thai chilli jumbo king prawns raw & peeled|Deluxe|200g|f|
 4056489902393|Sirloin steak||800g|m|m
 20574352|Christmas pudding|Favorina|100g|d|a
-20844882|Kids handwash bubblegum||500ml|o|
 4056489307402|Breaded chicken goujons||700g|m|m
 4335619122000|Fishnuggets|||o|
 4335619274136|Beef stock|Deluxe||s|m
@@ -4489,7 +4484,6 @@
 20575182|Grated chedder|||d|
 4056489258643|Nixe tuna|Nixe||c|
 4056489625933|Take up milk chocolate|||n|
-20828509|Food and freezer bags|||o|
 4056489518174|Thai chilli king prawns|||f|
 4056489221975|Ruby racer|||k|
 00041461|Raie||128g|o|
@@ -4541,7 +4535,6 @@
 20369699|Mozartkugeln||200g|n|a
 20417215|2 cream slices|||d|
 4056489296676|4 breaded haddock fillets|||f|
-4056489000679|Max strength cold and flu capsules|||o|
 4056489519188|Harissa lamb kebab||320g|m|m
 4056489052685|Yogurt slice (strawberry)|Crownfield|185g|r|
 20926823|Crumbed Irish ham||230g|m|p
@@ -4707,7 +4700,6 @@
 20319632|Crispy aromatic half duck||570g|m|m
 20181178|Welsh medium Cheddar|Valley Spire|400g|d|
 4056489000549|Walnut||480g|n|
-20285166|Formil|||o|
 4056489354901|Curry flavour instant noodles|Newgate||w|
 4056489383017|Kefir|Milbona||d|
 20037505|Herbes de provence|Kania||s|
@@ -4873,7 +4865,6 @@
 4056489227267|Veggie feast pizza|||r|
 4056489382935|Vegan tomato, kale & basil puree pizza|||r|
 4056489383833|Vegan mushroom Bolognese|Vemondo||r|
-20996949|Cien men 5 blade shaving system|||o|
 4056489013204|Banoffee cheesecake||450g|d|
 4056489222200|Coffee cake|||b|
 4056489139379|Stone baked pizza|Trattoria Alfredo||r|
@@ -6525,7 +6516,6 @@
 4056489306870|12 jumbo pork sausages|||m|p
 4056489131700|Heart-shaped buns|||b|
 20548124|Strabena tomatoes|||v|
-20844554|Chewable Vitamin c|||o|
 20835439|Chicken kievs||500g|m|m
 4056489100980|Chiken arrabiata|Chef Select|400g|o|
 4056489174646|Red velvet cake|||b|
@@ -6540,7 +6530,6 @@
 20262815|Fish bake (bacon & cream sauce)|||r|p
 4056489277743|Creusois cake|||b|
 40898223|Butterscotch mousse||100g|d|p
-20574543|Non bio capsules|||o|
 4056489198796|Organic apole, sweet potsto, pumpkin and blueberries|||v|
 20461386|Fruit blast|||v|
 4056489022312|Peppery baby leaf salad|Oaklands|80g|v|

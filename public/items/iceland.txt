@@ -495,7 +495,6 @@
 5010482382322|Housing beef|Myprotein||m|m
 5010482378653|Chicken arrabiata with penne pasta|Myprotein||r|m
 5010482289867|Chicken tikka skewers|Slimming World||m|m
-11171831|Plastic bag||1ea|o|
 5010482283865|All butter croissants|||b|
 5010482169886|Stone baked double pepperoni pizza|||r|p
 5010482158828|Houmous with chilli jam|Luxury||s|
@@ -582,7 +581,6 @@
 5010482953829|Country mix|||c|
 5010482211790|Seasoned potato wedges|||z|
 5010482195335|Chorizo mac & nacho cheese|TGI Fridays||d|p
-5010482132125|Protein powder||22g|s|
 5010482952006|Buttermilk chicken strips|Luxury||m|m
 5010482185091|Crispy pancakes four cheese|||z|
 5010482175207|4 beef quarter pounders with bacon||454g|m|p

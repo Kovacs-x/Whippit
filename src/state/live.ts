@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { AGAIN, answer, askedFor, askFor, AT_ONCE, codeId, dealOf, distinct, lookAgain, mix, readFound, seenId, thing, TOO_OLD, trim, type DayList, type Deal, type Found, type LivePacks, type PriceNews, type Row } from '../lib/live.ts'
+import { notFood } from '../lib/food.ts'
 import { nearFor } from '../lib/match.ts'
 import type { Sighting } from '../lib/deals.ts'
 import { ingredientBy } from '../lib/data.ts'
@@ -36,10 +37,10 @@ export const livePacks = memo(() => [store.rev('live'), worked()], (): Lookup<Li
   return { get(key) { const n = key.indexOf(':'), id = key.slice(n + 1); return (by.has(id) ? by.get(id) : find(id))?.get(key.slice(0, n) as ShopId) } }
 })
 
-/** Every product with a checked price, whatever it's for: what's been looked up, searched for, and on the daily list this device read. */
+/** All food with a checked price, whatever it's for: what's been looked up, searched for, and on the daily list this device read. */
 const sighted = memo(() => [store.rev('live'), store.get('~:day'), isoDay(new Date())], (): Sighting[] => {
   const old = new Date(Date.now() - TOO_OLD * DAY).toISOString()
-  const looked = store.all<Row>('live').flatMap(([id, r]): Sighting[] => { const i = ingredientBy.get(plainId(id)); return r.found.map((f) => ({ ...f, aisle: i && nearFor(i)[0] })) })
+  const looked = store.all<Row>('live').filter(([id]) => !(id.startsWith('+') && notFood(id.slice(id.indexOf('.') + 1)))).flatMap(([id, r]): Sighting[] => { const i = ingredientBy.get(plainId(id)); return r.found.map((f) => ({ ...f, aisle: i && nearFor(i)[0] })) })
   return mix(store.get<DayList>('~:day')?.found ?? [], looked).filter((f) => f.at > old)
 })
 const sightings = memo(() => [sighted()], () => distinct(sighted()))

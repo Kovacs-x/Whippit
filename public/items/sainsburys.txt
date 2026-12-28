@@ -2753,7 +2753,6 @@
 5063334040000|Chocolate chip oaty|||n|
 00436366|Fizzy bubble gum bottles|||n|p
 5063334042530|Soya drink with added cocoa powder|||d|
-00293808|Dental floss wax coated mint flavour|||v|
 00363143|Strawberries||400g|v|
 5063334002152|Baba ganoush|||o|
 00123785|Chicken & ham hock pies||400g|r|p
@@ -3264,7 +3263,6 @@
 5063334015695|Orange marmalade hot cross buns|Taste the Difference|260g|b|
 01145052|Golden linseeds||100g|o|
 01794090|Tuna & sweetcorn|||r|
-01052688|Cold & flu max strength|||o|
 00471749|Hash brown bites||700g|z|
 5063334002855|White chocolate and raspberry milk|Taste the Difference|750ml|d|
 01224993|2 Belgian chocolate eclairs||110g|b|
@@ -3338,7 +3336,6 @@
 01147261|Fig & honey sourdough bloomer|||b|
 5063334008789|Winter warmer ale|||k|a
 5063334011031|Satay style chicken brest skewers|||m|m
-5063334000264|Vanilla protein powder|||s|
 5063334017163|Chicken & bacon roll|||r|p
 00192118|Tuna chunks in olive oil||580g|c|
 5063334008697|Crackling fireside log|||b|p
@@ -3415,7 +3412,6 @@
 5063334007966|Breaded wiltshire cured ham|Taste the Difference|120g|m|p
 00407373|Tempura chicken mini fillets|||m|m
 5063334008079|Chicken and mushroom soup||600g|c|a
-5063334007195|Protein powder|||s|
 5063334008710|Just cook smoked haddock en croute with creamy cheese and spinach sauce|||r|
 00516181|Peppermint and spearmint infusion||30g|k|
 01555066|Fabulously fruity rhubarb fool|||d|p
@@ -3987,7 +3983,6 @@
 01888423|Oaty crumble mix|||b|
 00458269|Inspired to cook|||o|
 00458511|Iced fruit cake|||b|
-00289580|Slow release Vitamin c|||o|
 00457996|Strawberry & vanilla jumbo Swiss roll|||b|
 00460194|Summer berry hooplas|||v|
 01723403|Cola|||k|
@@ -3997,7 +3992,6 @@
 00432733|Chunky chicken leek and bacon soup|||c|p
 00313384|Leeks||500g|v|
 00445016|Bombay style potatoes|||v|
-01152616|Max strength cold and flu relief|||o|
 01728521|Self raising sponge flour|||c|
 00257367|Kansas beef ribs|||m|m
 00353427|Espresso|||k|
@@ -4188,7 +4182,6 @@
 00416405|Garlic||4ea|s|
 01840506|2 raspberry cheescake|||b|
 01510935|Vivaldi white potatoes||2000g|v|
-00309202|Men advance impact anti perspirant roll on|||o|
 01825794|Oat and apple crumble|Taste the Difference||b|
 01802955|Peppercorn sauce|||s|a
 00162180|2 brioche burger buns||140g|b|
@@ -4237,7 +4230,6 @@
 00411448|Wholemeal soft rolls|||b|
 01196603|Apple walnut and raisin coleslaw|Taste the Difference||r|
 00289429|Starflower oil|||c|
-01228687|Socks|||o|
 01070255|Jolly rancher|||o|
 00425797|Cranberries||300g|c|
 00253611|Butternut squash slices||400g|k|
@@ -4337,7 +4329,6 @@
 5000328293479|Dippers Lightly Salted|Doritos|270g|n|
 7610900037322|Natural set biopot yogurt||500g|d|
 01880342|Cherry on the vine tomatoes|So Organic|180g|v|
-00215343|Nail Polish remoc|||o|
 00314015|Little ones - organic tomato and carrot puffs||12g|n|
 00398046|Bordeaux||750ml|k|a
 8710868028666|Mini Chicken Satay|Taste Original|120g|m|m
@@ -4391,7 +4382,6 @@
 00181969|Lemon swirl cheesecake||500g|b|
 00418638|Lightly dusted basa fillet|||f|
 01809718|Breaded chicken steaks|||m|m
-01008791|Extra wear household gloves|||o|
 01628098|Breaded British ham slices|||m|p
 01709810|Olive oil flavoured with basil|||c|
 00210270|All butter puff pastry ready rolled|Taste the Difference||v|
@@ -4406,7 +4396,6 @@
 01499889|Combo sour cream and onion|||v|
 01499513|Madeira cake|||b|
 01649093|Apple and blckcurrant squash|||v|
-01137194|Antibacterial multi-surface spray|||s|
 00311175|Deep pan pepperoni pizza|||r|p
 00332125|Thai style chicken|||m|m
 00512770|Chopped spinach|||z|
@@ -4455,7 +4444,6 @@
 00275262|Cool salsa|||w|
 00275910|Beer battered haddock goujons|||m|a
 5026489497891|Luxury bombay mix|Cofresh|200g|c|
-01773033|Anti-bacterial spray|||s|
 01292589|Marmalade|||c|
 00300759|Light sweet and sour|||o|
 00285988|Chunky Maris Piper chips|Taste the Difference||z|
@@ -4469,15 +4457,12 @@
 00366830|Intenso coffee pod|||k|
 00366854|Ginger tiffin bites|||v|
 5015096993100|Luxury Orkney Crab Terrine|Castle Maclellan|100g|f|
-00366007|Alstroemeria|||o|
 01085846|Organic cawliflower|||o|
 01261424|Olive oil composed of refined oliveoils & virgin olive oilsp|||c|
 01850963|Roast red pepper|||v|
 00224819|Garlic pepper|||v|
 00409797|8 no egg bites|||d|
-01755138|Gravy bones dog biscuits|||n|
 01378726|Baby potatoes|||v|
-01143218|Cold relief capsules|||o|
 00360661|Free from vegan mayo|||s|
 00395786|Red berry|||v|
 01784426|Toffee nut latte|||k|
@@ -4757,7 +4742,6 @@
 01720990|Dry red||1500ml|k|a
 00232302|Torla Rioja||750ml|k|a
 01781236|Pinot noir||750ml|k|a
-00232548|Brita kettle||750ml|k|a
 01721287|Chardonnay||750ml|k|a
 00675611|Brittany Camembert|Taste the Difference|250g|d|
 01819229|Country cake slice|||r|
@@ -5053,7 +5037,6 @@
 5063334049621|Diced mature Cheddar cheese|||d|
 5063334030544|Extra hot chilli paste|||s|
 5063334045357|Free from sweet & sour chicken with rice|||c|m
-01843393|Orthofix full ring 240mm|||o|
 5063334045142|Sweet chilli salmon chunks|||f|
 5063334049751|10% fat beef mince with added fibre|||m|m
 00522571|Piri piri spatchcock chicken|||m|m
@@ -5098,7 +5081,6 @@
 0250520010564|Organic free range chicken whole breast fillets|||m|m
 0221718005648|Honey smoked mackerel|||f|
 0017931530215|Halloumi|||d|
-5063334000240|Pro fit protein powder chocolate flavour|||n|
 5063334040017|6 mini sausage rolls|||r|p
 5063334028039|Frobscottle vanilla cupcake kit|||w|
 5063334038960|6 maple BBQ pork loin steaks|||m|p
@@ -5983,7 +5965,6 @@
 01291872|Rosemary||20g|s|
 01077679|Wychs brew|||k|a
 00452755|Swirly fish|||f|
-01483710|Sun protect|||o|a
 01895957|Triple chocolate cookie mix|||n|
 00399746|Pork ribs rack|||m|p
 01744689|Apple & cinnamon porridge|||c|
@@ -5997,7 +5978,6 @@
 00482332|Lightly salted pitta chips|||z|
 00411639|Dirty fries|||z|
 00489836|Pomodorino tomato&sweet pepper salad|||v|
-01850659|Vitamin b-complex|||o|
 01898590|Terra|||o|
 00458948|Mint ice tea|||k|
 00470155|Chinese style pork stir fry|||v|p
@@ -6018,7 +5998,6 @@
 0224558002105|Bacon bap|||m|p
 00466677|Beef barbacoa|||m|m
 00482806|Festive mulled fruil juice|||k|
-01068733|Isonitrate prowhey|||o|
 00448475|Tomato & chilli sauce|||s|
 00476591|Tortilla chips|||n|
 00356329|Farmhouse bread|||b|
@@ -6066,7 +6045,6 @@
 4088600387468|Rhubarb and ginger English cider|||k|a
 00455459|Slow cooked Mexican pork|||m|p
 01288674|Secret to fully cakes butter|||d|
-01845563|Chewable Vitamin c|||o|
 01364712|Sweet biscuit assortment|||n|
 00285414|Cold brew coffee concentrate|||k|
 00475402|Firecracker chicken|||m|m
@@ -6121,7 +6099,6 @@
 01230536|White rum|||k|a
 01202311|Madiera party cake|||b|
 00440134|Harvest grain crackers|||n|
-01820409|Impact anti-perspirant|||o|
 00458573|Mango coconut and chilli chicken breast sizzlers|||m|m
 00466929|Super soft double rolls||4ea|b|
 5000143208733|Ancient grain pave bread|Taste the Difference||b|
@@ -6138,7 +6115,6 @@
 00440509|Sparkling peach and rasberry presse|||v|
 00423496|Cajan chicken breat slices|||m|
 00454223|Raspberry trifle ice cream|||z|
-01219296|Poo bags|||o|
 00454186|8 cola lollies|||z|
 0010239989191|20 milk chocolate chip cookies|||n|
 01841435|Millonaire’s cheesecake|||d|
@@ -6167,7 +6143,6 @@
 00108782|Mango and yuzu yogurt|Taste the Difference||d|
 00456548|4 Victoria cakes topped with strawberry|||b|
 00457729|Prawn penang style Thai curry|||r|
-01177442|Rehydration treatment granules|||o|
 01144406|Soft baked chocolate caramel sea salt cookie|||n|
 00341165|Free from choc egg|||d|
 00453363|Sliced red onions and pepper||200g|v|
@@ -6177,7 +6152,6 @@
 00463409|Sweet and salty|||o|
 00458238|9 Easter cupcakes|||b|
 00212533|Strawberries in light syrup|||v|
-01009019|20 disposable vinyl gloves|||o|
 00226301|Butterscotch flavour whippy dessert|||d|
 00408868|Pilsner zero alcohol|||o|a
 01626445|Popchips||85g|o|
@@ -6214,7 +6188,6 @@
 00451741|Creamy honey and mustard chicken|||m|m
 00399388|Butterscotch bombe|||o|
 00313278|Gorgeous grains|||c|
-00391702|Let’s get fabulous face palette|||o|
 01455104|Oats|||c|
 8720261131870|Future Mince|Future Farm|250g|m|
 01733518|Fairy cake cases|||b|
@@ -6288,7 +6261,6 @@
 00425438|Wholegrain summer fruit wheats with a vibrant peach & rasp|||c|
 00423694|Scottish salmon flakes|||c|
 00296977|Greek style frozen yogurt|||z|
-5057740939027|Diffuser refill||300ml|o|
 00335409|Rainbow tortillas||20g|b|
 01964585|Sandwich|||r|p
 00398596|Rye sourdough crackers|Taste the Difference||n|
@@ -6332,7 +6304,6 @@
 00413190|Katsu kitchen curry|||r|
 01725407|Raimbow buttons|||n|
 00326827|Rmongarliv and herb chiken breats fillets|||m|
-5057006821042|Glue stick|||o|
 01893380|Triple chocolate gateau|||n|
 00399234|Free from nacho cheese flavour tortilla chips|||n|
 00375306|Blueberry&yogurt oat bars|||n|
@@ -6348,7 +6319,6 @@
 01730661|Mini honeycomb pieces|||o|
 0229175003924|Trout fillets|||f|
 00394581|Sweet chilli tortilla wraps|||b|
-01705720|Tie handle food & freezer bags|||o|
 00413176|Prawn linguine|||c|
 00224482|Fairtrade ground black pepper|||s|
 00296687|Caramel and vanilla ice cream|||z|
@@ -6360,12 +6330,10 @@
 01791150|Bunched flat parsley|||v|
 00389303|Cider & apple infused scotish smoked salmon|||f|a
 01854992|Save|||o|
-5057740434898|6 hour tealights||30ea|o|
 01763737|Wild valey fairtrade chenin blanc 2029|||k|
 00365130|Mini BBQ ribs|||m|
 01204292|Dsimsburys yree chocs|||n|
 80174560002500|Chilli prawn spaghetti|||c|
-5057006821059|Sticky notes|||o|
 33174488|Brazil nut|||n|
 00373043|Snowballs and star cereal|||c|
 00375610|Sweet & smokt BBQ jackfruit|Plant Pioneers||c|
