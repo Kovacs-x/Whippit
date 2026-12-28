@@ -15,10 +15,12 @@ It’s a web app with a very small server. Everything here runs on free plans.
 
 The app needs somewhere to live. These steps use [Cloudflare Workers](https://workers.cloudflare.com/), whose free plan covers a household many times over.
 
-1. Sign in to Cloudflare, open **Workers & Pages**, choose **Create**, then import this repository from GitHub.
+1. Sign in to Cloudflare, open **Workers & Pages**, choose **Create**, then import this repository from GitHub. If it isn’t listed, choose **Configure** next to Cloudflare’s app in [your GitHub settings](https://github.com/settings/installations) and add it there. Don’t have Cloudflare clone it from its web address: that makes a separate copy, which changes here don’t reach.
 2. Set the build command to `npm run build`. Leave the deploy command as `npx wrangler deploy`.
 3. Deploy. The app appears at `https://whippit.<your-account>.workers.dev`, and updates whenever `main` changes.
 4. Open it on each phone, choose **Add to Home Screen**, and use **You → Household** to share one plan.
+
+If it’s online but doesn’t update, it isn’t connected to this repository. Open the `whippit` Worker, then **Settings → Builds → Connect**, and choose this repository and `main`. The next change to `main` updates the app. Don’t delete the Worker, because your price key and shared plan are kept there.
 
 From a computer, `npm ci` and `npm run deploy` do the same thing.
 
