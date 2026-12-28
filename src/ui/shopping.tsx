@@ -1,5 +1,5 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
-import { Amphora, ArrowLeftRight, Beef, Carrot, Check, ChevronDown, ChevronLeft, ChevronRight, Cookie, Croissant, CupSoda, ExternalLink, Fish, Info, ListChecks, Milk, Pencil, Pizza, Plus, Printer, Repeat, Search, Share2, ShoppingBasket, Snowflake, Soup, Store, Trash2, Wheat, type LucideIcon } from 'lucide-react'
+import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { Amphora, ArrowLeftRight, Beef, Carrot, Check, ChevronDown, ChevronRight, Cookie, Croissant, CupSoda, ExternalLink, Fish, Info, ListChecks, Milk, Pencil, Pizza, Plus, Printer, Repeat, Search, Share2, ShoppingBasket, Snowflake, Soup, Store, Trash2, Wheat, type LucideIcon } from 'lucide-react'
 import type { Aisle, Ingredient, Pack } from '../lib/types.ts'
 import { amountOf, andList, facts, money, shelfName, titleCase, weight, whose } from '../lib/format.ts'
 import { CHECK } from '../lib/method.ts'
@@ -10,15 +10,15 @@ import { PER_KG, seenId, type Deal, type Multi } from '../lib/live.ts'
 import { sizeOf } from '../lib/size.ts'
 import { ANY_SIZE, canMiss, cardSaves, needsCard, packsAt, withCard, type PackChoice, type Product, type ShopPack } from '../lib/prices.ts'
 import { isMeat, sells, shopBy, SHOPS, type ShopId } from '../lib/shops.ts'
-import { addWeeks, DAYS, DAYS_SHORT, daysBetween, nearDate, weekName, weekRange, type WeekId } from '../lib/weeks.ts'
+import { DAYS, DAYS_SHORT, daysBetween, nearDate, weekName, weekRange, type WeekId } from '../lib/weeks.ts'
 import { book, bookFor, dishesOf, findIng, listOf, shopsOf, thisWeek, todayIso, toFreeze, tripOf, tripsOf, weekBudget, type Added, type Extra, type List, type ListItem } from '../state/house.ts'
 import { deals, seenAt } from '../state/live.ts'
 import { lastAsked } from '../state/today.ts'
 import { addExtra, alreadyGot, buyFrom, cupboard, editExtra, setPrice, setProduct, setStock, setTrip, tick, tickExtra } from '../state/actions.ts'
 import { prefs } from '../state/prefs.ts'
-import { Button, Card, Chip, copy, cx, Dot, Empty, IconButton, Meter, PageHead, Price, send, Sheet, ShopName, To, toast, Toggle, useKept } from './kit.tsx'
+import { Button, Card, Chip, copy, cx, Dot, Empty, HeadMore, IconButton, Meter, PageHead, Price, send, Sheet, ShopName, To, toast, Toggle, useKept, WeekArrows } from './kit.tsx'
 import { CardBadge, ShopPrice } from './badges.tsx'
-import { go } from './nav.ts'
+import { go, toTop } from './nav.ts'
 import { AskShop, LivePrices, PriceNote, Sources, usePrices } from './live.tsx'
 
 export const AISLES: [Aisle, string][] = [
@@ -58,11 +58,27 @@ function keepPlace(e: MouseEvent<HTMLElement>) {
   setTimeout(() => (next?.isConnected ? next : document.querySelector<HTMLElement>('.page-head h1'))?.focus(), 50)
 }
 
-function Row({ x, say, onOpen, onTick }: { x: ListItem; /** Say which shop it's for. */ say?: boolean; onOpen: () => void; onTick: () => void }) {
+/** Ticked things stay where they are until nobody's ticked anything for a moment, then fold away together. The list never moves under a finger. */
+function useHeld() {
+  const [held, setHeld] = useState<{ ids: ReadonlySet<string>; going?: boolean }>({ ids: new Set() })
+  const waits = useRef<ReturnType<typeof setTimeout>[]>([])
+  const stop = () => waits.current.splice(0).forEach(clearTimeout)
+  useEffect(() => stop, [])
+  // Folding something up needs to know how tall it was.
+  useLayoutEffect(() => { if (held.going) for (const e of document.querySelectorAll<HTMLElement>('.aisles .going')) e.style.setProperty('--h', `${e.offsetHeight}px`) }, [held])
+  const hold = (id: string) => {
+    stop()
+    setHeld((h) => ({ ids: new Set(h.going ? [id] : [...h.ids, id]) }))
+    waits.current = [setTimeout(() => setHeld((h) => ({ ...h, going: true })), 1100), setTimeout(() => setHeld({ ids: new Set() }), 1360)]
+  }
+  return { ...held, hold }
+}
+
+function Row({ x, say, going, onOpen, onTick }: { x: ListItem; /** Say which shop it's for. */ say?: boolean; going?: boolean; onOpen: () => void; onTick: () => void }) {
   const p = prefs()
   const days = [...new Set(x.uses.map((u) => Number(u.slot[0])))].sort()
   return (
-    <li className={cx('buy', x.tick && 'done')}>
+    <li className={cx('buy', x.tick && 'done', x.tick && going && 'going')}>
       <button type="button" className="tick-btn" role="checkbox" aria-checked={!!x.tick} aria-label={`${x.ing.many}: ${x.tick ? 'bought' : 'not bought yet'}`} onClick={(e) => { keepPlace(e); onTick() }}><span className="tick" aria-hidden>{x.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
       <button type="button" className="buy-body" onClick={onOpen}>
         <span className="grow"><b>{rowName(x, p.halal.on)}</b><span className="soft small-text block">{say && x.shop && <span className="at-shop"><Dot shop={x.shop} />{shopBy[x.shop].name} · </span>}{facts([x.short ? `${needText(x.ing, x.short)} more` : x.choice && buyText(x.choice, x.ing, say ? x.shop : null), days.length < 5 ? days.map((d) => DAYS_SHORT[d]).join(', ') : 'most nights', !x.tick && x.options.find((o) => o.shop === x.shop)?.unsure && 'may not have it'])}</span></span>
@@ -72,10 +88,10 @@ function Row({ x, say, onOpen, onTick }: { x: ListItem; /** Say which shop it's 
   )
 }
 
-function ExtraRow({ e, week, shop, say, onEdit }: { e: Added; week: WeekId; shop: ShopId; /** Say which shop it's for. */ say?: boolean; onEdit: () => void }) {
+function ExtraRow({ e, shop, say, going, onEdit, onTick }: { e: Added; shop: ShopId; /** Say which shop it's for. */ say?: boolean; going?: boolean; onEdit: () => void; onTick: () => void }) {
   return (
-    <li className={cx('buy', e.tick && 'done')}>
-      <button type="button" className="tick-btn" role="checkbox" aria-checked={!!e.tick} aria-label={`${e.name}: ${e.tick ? 'bought' : 'not bought yet'}`} onClick={(ev) => { keepPlace(ev); tickExtra(week, e, shop) }}><span className="tick" aria-hidden>{e.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
+    <li className={cx('buy', e.tick && 'done', e.tick && going && 'going')}>
+      <button type="button" className="tick-btn" role="checkbox" aria-checked={!!e.tick} aria-label={`${e.name}: ${e.tick ? 'bought' : 'not bought yet'}`} onClick={(ev) => { keepPlace(ev); onTick() }}><span className="tick" aria-hidden>{e.tick && <Check size={17} strokeWidth={3.2} />}</span></button>
       <button type="button" className="buy-body" onClick={onEdit}><span className="grow"><b>{e.name}</b><span className="soft small-text block">{say && <span className="at-shop"><Dot shop={shop} />{shopBy[shop].name} · </span>}{facts([e.note, e.kilo && 'price for a kilo', e.every ? 'every week' : 'you added this', e.checked && `checked ${nearDate(e.checked)}`])}</span></span>{e.price ? <ShopPrice n={e.price} shop={shop} card={e.card} /> : <span className="soft small-text">No price</span>}</button>
     </li>
   )
@@ -342,16 +358,22 @@ export function ShoppingPage({ week }: { week: WeekId }) {
   /** Anyone with more than one shop needs telling which each thing is for, even when it's all at the same one. */
   const say = shopsOf(p).length > 1
   const inTab = (s: ShopId | null | undefined) => shown === 'all' || s === shown
-  const todo = list.items.filter((x) => x.status === 'buy' && !x.tick && x.shop && inTab(x.shop))
-  const done = list.items.filter((x) => x.status === 'buy' && x.tick && inTab(x.shop))
-  const extras = list.extras.filter((e) => inTab(e.shop))
+  const { ids: held, going, hold } = useHeld()
+  const buying = list.items.filter((x) => x.status === 'buy' && x.shop && inTab(x.shop)), extras = list.extras.filter((e) => inTab(e.shop))
+  const staying = (id: string, ticked: unknown) => !ticked || held.has(id)
+  const todo = buying.filter((x) => staying(x.id, x.tick)), done = buying.filter((x) => !staying(x.id, x.tick))
+  const added = extras.filter((e) => staying(`+${e.id}`, e.tick)), got = extras.filter((e) => !staying(`+${e.id}`, e.tick))
+  const row = (y: ListItem) => <Row key={y.id} x={y} say={say} going={going} onOpen={() => setOpen(y.id)} onTick={() => { if (!y.tick) hold(y.id); tick(week, y) }} />
+  const extraRow = (e: Added) => <ExtraRow key={e.id} e={e} shop={e.shop ?? p.shops[0]} say={say} going={going} onEdit={() => setAdd(e.id)} onTick={() => { if (!e.tick) hold(`+${e.id}`); tickExtra(week, e, e.shop ?? p.shops[0]) }} />
+  const aisle = (key: string, name: string, rows: { tick?: unknown }[], list: ReactNode) => { const left = rows.filter((y) => !y.tick).length; return rows.length > 0 && <Card key={key} className={cx('aisle', going && !left && 'going')}><h2>{name}{left > 0 && <span>{left}</span>}</h2><ul>{list}</ul></Card> }
   const home = list.items.filter((x) => x.status !== 'buy')
   const missing = list.items.filter((x) => list.missing.includes(x.id) && !x.tick)
   const x = open ? list.items.find((y) => y.id === open) : undefined
   const edit = typeof add === 'string' ? list.extras.find((e) => e.id === add) : undefined
   const markets = list.shops.filter((s) => !shopBy[s.shop].meatOnly).length
-  const off = todo.reduce((n, y) => n + cardSaves(y.choice), 0)
-  const cards = [...new Set(todo.filter((y) => cardSaves(y.choice) > 0).map((y) => y.shop!))]
+  // Counted over what's been ticked off as well, or the note would go halfway round and everything under it would jump.
+  const off = buying.reduce((n, y) => n + cardSaves(y.choice), 0)
+  const cards = [...new Set(buying.filter((y) => cardSaves(y.choice) > 0).map((y) => y.shop!))]
   const freeze = toFreeze(week).filter((x) => daysBetween(x.bought, todayIso()) <= 1)
   const empty = !list.items.length && !list.extras.length
   usePrices(list)
@@ -365,15 +387,13 @@ export function ShoppingPage({ week }: { week: WeekId }) {
   }
   return (
     <div className="shopping">
-      <PageHead title="Shopping" sub={`${weekName(week)}${weekName(week).includes('–') ? '' : `, ${weekRange(week)}`}`} tools={<><IconButton icon={ChevronLeft} label="Week before" className="on-deep" size={26} onClick={() => go(`/shopping/${addWeeks(week, -1)}`, true)} /><IconButton icon={ChevronRight} label="Week after" className="on-deep" size={26} onClick={() => go(`/shopping/${addWeeks(week, 1)}`, true)} /></>}>
-        {!empty && <>
-          <div className="money"><div className="row"><span className="grow"><b className="total">{money(total)}</b>{list.extrasTotal > 0 ? ` with ${money(list.extrasTotal)} of extras` : ` of £${Math.round(weekBudget(week))}`}</span><span>{list.done} of {list.count} in the trolley</span></div><Meter value={list.done} max={list.count * 1.1} label={`${list.done} of ${list.count} bought`} /></div>
-          {list.shops.length > 1 && <div className="shop-tabs scroll" role="tablist" aria-label="Shops">
-            {[{ id: 'all' as const, name: 'All', n: list.count - list.done, t: 0 }, ...list.shops.map((s) => ({ id: s.shop, name: shopBy[s.shop].name, n: list.items.filter((y) => y.shop === s.shop && y.status === 'buy' && !y.tick).length + list.extras.filter((e) => e.shop === s.shop && !e.tick).length, t: s.total }))].map((t) => <button key={t.id} type="button" role="tab" aria-selected={shown === t.id} onClick={() => setTab(t.id)}>{t.id !== 'all' && <Dot shop={t.id} />}<span><b>{t.name}</b><small>{t.n ? `${t.n} left` : 'Done'}{t.id !== 'all' && `, ${money(t.t)}`}</small></span></button>)}
-          </div>}
-        </>}
+      <PageHead title="Shopping" sub={`${weekName(week)}${weekName(week).includes('–') ? '' : `, ${weekRange(week)}`}`} tools={<WeekArrows week={week} to="shopping" />}>
+        {!empty && list.shops.length > 1 && <div className="shop-tabs scroll" role="tablist" aria-label="Shops">
+          {[{ id: 'all' as const, name: 'All', n: list.count - list.done, t: 0 }, ...list.shops.map((s) => ({ id: s.shop, name: shopBy[s.shop].name, n: list.items.filter((y) => y.shop === s.shop && y.status === 'buy' && !y.tick).length + list.extras.filter((e) => e.shop === s.shop && !e.tick).length, t: s.total }))].map((t) => <button key={t.id} type="button" role="tab" aria-selected={shown === t.id} onClick={() => setTab(t.id)}>{t.id !== 'all' && <Dot shop={t.id} />}<span><b>{t.name}</b><small>{t.n ? `${t.n} left` : 'Done'}{t.id !== 'all' && `, ${money(t.t)}`}</small></span></button>)}
+        </div>}
       </PageHead>
       <main id="main" className="stack">
+        {!empty && <HeadMore><div className="money"><div className="row"><span className="grow"><b className="total">{money(total)}</b>{list.extrasTotal > 0 ? ` with ${money(list.extrasTotal)} of extras` : ` of £${Math.round(weekBudget(week))}`}</span><span>{list.done} of {list.count} in the trolley</span></div><Meter value={list.done} max={list.count * 1.1} label={`${list.done} of ${list.count} bought`} /></div></HeadMore>}
         {empty ? <Empty icon={ShoppingBasket} title="Nothing to Buy Yet"><p className="soft">Plan some dinners and the list writes itself.</p><Button onClick={() => go(`/plan/${week}`)}>Plan the Week</Button><Button look="quiet" icon={Plus} onClick={() => setAdd(true)}>Add Something</Button></Empty> : <>
           <div className="row tools"><Button look="deep" small icon={Plus} onClick={() => setAdd(true)}>Add</Button><Button look="quiet" small icon={ArrowLeftRight} onClick={() => setTrips(true)}>Compare Shops</Button><span className="grow" /><IconButton icon={Share2} label="Share or print the list" onClick={() => setSharing(true)} /></div>
           {markets > 1 && list.saving >= 0.5 && <p className="note">Shopping at {markets > 2 ? `all ${markets === 3 ? 'three' : markets}` : 'both'} saves you {money(list.saving)} this week.</p>}
@@ -381,10 +401,10 @@ export function ShoppingPage({ week }: { week: WeekId }) {
           {missing.length > 0 && <Card className="aisle"><h2>Not Usually at Your Shops</h2><ul>{missing.map((y) => <li key={y.id} className="buy"><button type="button" className="buy-body" onClick={() => setOpen(y.id)}><span className="grow"><b>{itemName(y.ing, p.halal.on)}</b><span className="soft small-text block">{isMeat(y.ing) ? 'Say where you buy halal meat' : `Try ${SHOPS.filter((s) => sells(s, y.ing, { on: false, shops: [] }) && !s.meatOnly && !p.shops.includes(s.id)).slice(0, 3).map((s) => s.name).join(', ')}`}</span></span><ChevronRight size={20} aria-hidden /></button></li>)}</ul></Card>}
           <Paper list={list} only={shown} />
           <div className="aisles">
-            {AISLES.map(([a, name]) => { const rows = todo.filter((y) => y.ing.aisle === a); return rows.length > 0 && <Card key={a} className="aisle"><h2>{name}<span>{rows.length}</span></h2><ul>{rows.map((y) => <Row key={y.id} x={y} say={say} onOpen={() => setOpen(y.id)} onTick={() => tick(week, y)} />)}</ul></Card> })}
-            {extras.some((e) => !e.tick) && <Card className="aisle"><h2>Added by You<span>{extras.filter((e) => !e.tick).length}</span></h2><ul>{extras.filter((e) => !e.tick).map((e) => <ExtraRow key={e.id} e={e} week={week} shop={e.shop ?? p.shops[0]} say={say} onEdit={() => setAdd(e.id)} />)}</ul></Card>}
+            {AISLES.map(([a, name]) => { const rows = todo.filter((y) => y.ing.aisle === a); return aisle(a, name, rows, rows.map(row)) })}
+            {aisle('added', 'Added by You', added, added.map(extraRow))}
           </div>
-          {done.length + extras.filter((e) => e.tick).length > 0 && <details className="card aisle folded" open={list.done === list.count}><summary><h2>In the Trolley<span>{done.length + extras.filter((e) => e.tick).length}</span></h2><ChevronDown aria-hidden /></summary><ul>{done.map((y) => <Row key={y.id} x={y} say={say} onOpen={() => setOpen(y.id)} onTick={() => tick(week, y)} />)}{extras.filter((e) => e.tick).map((e) => <ExtraRow key={e.id} e={e} week={week} shop={e.shop ?? p.shops[0]} say={say} onEdit={() => setAdd(e.id)} />)}</ul></details>}
+          {done.length + got.length > 0 && <details className="card aisle folded" open={list.done === list.count}><summary><h2>In the Trolley<span>{done.length + got.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{done.map(row)}{got.map(extraRow)}</ul></details>}
           {freeze.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Freeze when you get home: {andList(freeze.map((x) => `${shelfName(x.ing)} (for ${DAYS[x.night.day]})`))}.</p>}
           {home.length > 0 && <details className="card aisle folded"><summary><h2>Already at Home<span>{home.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{home.map((y) => <li key={y.id} className="buy"><span className="buy-body"><span className="grow"><b>{titleCase(y.ing.many)}</b><span className="soft small-text block">{y.status === 'cupboard' ? 'In the cupboard' : needText(y.ing, y.need) ? `You need ${needText(y.ing, y.need)}` : ''}</span></span><Button look="quiet" small onClick={() => { const undo = y.status === 'cupboard' ? cupboard(y.id, false) : both(alreadyGot(week, y.id, false), setStock(y.id, null, `${week < thisWeek() ? thisWeek() : week}`)); toast(`${titleCase(y.ing.many)} is on the list`, undo) }}>We’re Out</Button></span></li>)}</ul></details>}
           {list.spare.length > 0 && <details className="card aisle folded"><summary><h2>Bought but Not on the Menu<span>{list.spare.length}</span></h2><ChevronDown aria-hidden /></summary><ul>{list.spare.map((y) => <li key={y.ing.id} className="buy"><span className="buy-body"><span className="grow"><b>{titleCase(y.ing.many)}</b><span className="soft small-text block">{weightOrCount(y.ing, y.tick.q)}</span></span><To to={`/discover?with=${y.ing.id}`} className="btn quiet small">Use It Up</To></span></li>)}</ul></details>}
@@ -423,7 +443,7 @@ export function ShopPage({ shop }: { shop: ShopId }) {
   const browsing = !found.trim() && !aisle && !only && !priced
   const row = (i: ShopItem) => <li key={i.code}><div className="product"><ProductText i={i} shop={s.id} /><IconButton icon={Plus} label={`Add ${titleCase(i.name)} to the list`} onClick={() => { const undo = addExtra({ name: fullName(i), shop: s.id, week, ...(i.deal ? { seen: i.deal.id } : { code: i.code }) }); toast(`${titleCase(i.name)} added`, undo) }} /></div></li>
   const week = thisWeek()
-  const pick = (id: string) => { setAisle(id); setMost(60); scrollTo({ top: 0 }) }
+  const pick = (id: string) => { setAisle(id); setMost(60); toTop() }
   return (
     <div>
       <PageHead title={s.name} sub={items.length ? `${hits.length.toLocaleString('en-GB')} ${hits.length === 1 ? 'product' : 'products'}` : 'What they sell'} up="/shopping" />
@@ -435,7 +455,7 @@ export function ShopPage({ shop }: { shop: ShopId }) {
         {bad && <p className="warn">We couldn’t fetch the list. Check you’re online and try again.</p>}
         {browsing && items.length > 0 && <ul className="tiles-aisle">{Object.entries(ITEM_AISLES).filter(([id]) => counts[id]).map(([id, name]) => { const Icon = AISLE_ICONS[id]; return <li key={id}><button type="button" onClick={() => pick(id)}><Icon size={24} strokeWidth={1.9} aria-hidden /><b>{name}</b><span className="soft small-text">{counts[id].toLocaleString('en-GB')}</span></button></li> })}</ul>}
         {only && <p className="note">These carry a halal label or come from a halal brand. Not every {s.name} stocks them all, and labels change, so check the pack.</p>}
-        {browsing && checked.length > 0 && <section><h2 className="over">Checked Prices</h2><ul className="products card">{checked.slice(0, 6).map(row)}</ul>{checked.length > 6 && <Button look="quiet" wide onClick={() => { setPriced(true); setMost(60); scrollTo({ top: 0 }) }}>Show All {checked.length}</Button>}</section>}
+        {browsing && checked.length > 0 && <section><h2 className="over">Checked Prices</h2><ul className="products card">{checked.slice(0, 6).map(row)}</ul>{checked.length > 6 && <Button look="quiet" wide onClick={() => { setPriced(true); setMost(60); toTop() }}>Show All {checked.length}</Button>}</section>}
         {hits.length > 0 && <section>{browsing && <h2 className="over">Popular at {s.name}</h2>}<ul className="products card">{(browsing ? hits.filter((i) => !i.deal).slice(0, 20) : hits.slice(0, most)).map(row)}</ul></section>}
         {!browsing && hits.length > most && <Button look="quiet" wide onClick={() => setMost(most + 100)}>Show More</Button>}
         {!loading && !bad && !hits.length && <p className="soft center">Nothing matches that.</p>}

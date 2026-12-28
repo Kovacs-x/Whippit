@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeftRight, CalendarX2, ChefHat, ChevronLeft, ChevronRight, Clock, CookingPot, Ellipsis, Flame, Heart, Lock, LockOpen, Moon, Plus, RefreshCw, Save, Search, ShoppingBasket, Shuffle, Snowflake, Sparkles, ThumbsDown, Trash2, Utensils, Copy } from 'lucide-react'
+import { ArrowLeftRight, CalendarX2, ChefHat, Clock, CookingPot, Ellipsis, Flame, Heart, Lock, LockOpen, Moon, Plus, RefreshCw, Save, Search, ShoppingBasket, Shuffle, Snowflake, Sparkles, ThumbsDown, Trash2, Utensils, Copy } from 'lucide-react'
 import { GROUP_NAMES, GROUPS, groupOf } from '../lib/diet.ts'
 import { andList, money, timeText, titleCase } from '../lib/format.ts'
-import { addWeeks, DAYS, DAYS_SHORT, dayDate, weekName, weekRange, weekWords, type WeekId } from '../lib/weeks.ts'
+import { addWeeks, DAYS, DAYS_SHORT, dayDate, weekName, weekRange, weekSub, weekWords, type WeekId } from '../lib/weeks.ts'
 import type { MainGroup } from '../lib/types.ts'
 import type { Candidate } from '../lib/planner.ts'
 import { candidateOf, detailsOf, firstWeek, hasPlan, listOf, loved, nightsOf, planNotes, planWeek, reasons, swapsFor, thisWeek, toThaw, varietyTo, weekBudget, type Night } from '../state/house.ts'
 import { choose, clearWeek, cookDouble, cookOnce, hide, keep, love, move, nightOff, portions, remove, saveWeek, undoTo } from '../state/actions.ts'
 import { prefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
-import { Button, Card, Chip, cx, Dot, IconButton, Logo, Meter, Photo, Sheet, Stepper, To, toast } from './kit.tsx'
+import { Button, Card, Chip, cx, Dot, HeadMore, IconButton, Meter, PageHead, Photo, Sheet, Stepper, To, toast, WeekArrows } from './kit.tsx'
 import { go } from './nav.ts'
 import { shopBy } from '../lib/shops.ts'
 import { SyncBadge } from './share.tsx'
@@ -225,14 +225,9 @@ export function PlanPage({ week }: { week: WeekId }) {
   const open = more ? nights.find((n) => n.slot === more) : undefined
   return (
     <div className="plan">
-      <header className="page-head week-head">
-        <div className="page-head-in">
-          <div className="row brand"><Logo size={30} /><b>Whippit</b><span className="grow" /><SyncBadge /></div>
-          <div className="row">
-            <div className="grow"><h1 tabIndex={-1}>{weekName(week)}</h1><p>{weekRange(week)}</p></div>
-            <IconButton icon={ChevronLeft} label="Week before" className="on-deep" size={26} onClick={() => go(`/plan/${addWeeks(week, -1)}`, true)} />
-            <IconButton icon={ChevronRight} label="Week after" className="on-deep" size={26} onClick={() => go(`/plan/${addWeeks(week, 1)}`, true)} />
-          </div>
+      <PageHead mark title={weekName(week)} sub={weekSub(week)} tools={<><SyncBadge /><WeekArrows week={week} to="plan" /></>} />
+      <main id="main" className="stack">
+        <HeadMore>
           <Plates nights={nights} spin={spin} />
           {planned > 0 && (
             <div className="money">
@@ -247,10 +242,7 @@ export function PlanPage({ week }: { week: WeekId }) {
               <IconButton icon={Ellipsis} label="More for this week" className="on-deep" onClick={() => setTools(true)} />
             </>}
           </div>}
-        </div>
-      </header>
-
-      <main id="main" className="stack">
+        </HeadMore>
         {planNotes(week).map((t) => planned > 0 && <p key={t} className="note">{t}</p>)}
         {thaw.length > 0 && <p className="note"><Snowflake size={17} aria-hidden /> Take the {andList([...new Set(thaw.map((x) => x.what))])} out of the freezer tonight, ready for tomorrow’s {(thaw[0].night.recipe ?? thaw[0].night.from!.recipe)!.title}.</p>}
         {planned > 0 && over > budget * 0.02 && !past && <div className="note row"><span className="grow">{money(over)} over budget.</span>{dear && <Button look="quiet" small onClick={() => setSwap({ slot: dear.slot, first: 'cheap' })}>Find Something Cheaper</Button>}</div>}

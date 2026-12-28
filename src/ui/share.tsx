@@ -10,9 +10,10 @@ import { go } from './nav.ts'
 /** A small sign on the plan showing whether the household is up to date. */
 export function SyncBadge() {
   const { status, people } = useSync()
-  const text = status === 'off' ? 'Share' : status === 'live' ? (people > 1 ? `${people} here` : 'Shared') : status === 'joining' ? 'Joining' : status === 'full' ? 'Full' : 'Offline'
+  const many = status === 'live' && people > 1 ? `${people} ` : ''
+  const text = status === 'off' ? 'Share' : status === 'live' ? (many ? 'here' : 'Shared') : status === 'joining' ? 'Joining' : status === 'full' ? 'Full' : 'Offline'
   const Icon = status === 'off' ? Users : status === 'live' ? Check : status === 'joining' ? RefreshCw : CloudOff
-  return <To to="/you/share" className={cx('badge', status)} label={status === 'off' ? 'Share with your household' : `Household: ${text}`}><Icon size={15} strokeWidth={2.6} aria-hidden />{text}</To>
+  return <To to="/you/share" className={cx('badge', status)} label={status === 'off' ? 'Share with your household' : `Household: ${many}${text}`}><Icon size={17} strokeWidth={2.6} aria-hidden />{many && <span>{many}</span>}<span className="word">{text}</span></To>
 }
 
 function Qr({ text }: { text: string }) {

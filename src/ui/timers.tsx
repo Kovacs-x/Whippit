@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 import { BellRing, Timer as TimerIcon, X } from 'lucide-react'
 import { cx } from './kit.tsx'
 
@@ -51,6 +51,8 @@ export function Timers() {
     }, 500)
     return () => clearInterval(t)
   }, [list.length])
+  // Pages leave this much more room at the end, or the last thing on them would be stuck behind the timers.
+  useLayoutEffect(() => { document.documentElement.toggleAttribute('data-timers', !!list.length); document.documentElement.style.setProperty('--timers', `${list.length * 64}px`) }, [list.length])
   if (!list.length) return null
   return (
     <div className="timers" role="group" aria-label="Timers">

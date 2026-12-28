@@ -30,6 +30,11 @@ export function weekWords(w: WeekId, today = new Date()): string {
   const n = weeksBetween(mondayOf(today), w)
   return n === 0 ? 'this week' : n === 1 ? 'next week' : n === -1 ? 'last week' : weekRange(w)
 }
+/** What goes under a week's name: its dates, or how far off it is when the dates are its name already. */
+export function weekSub(w: WeekId, today = new Date()): string {
+  const n = weeksBetween(mondayOf(today), w)
+  return Math.abs(n) < 2 ? weekRange(w) : n > 0 ? `${n} weeks away` : `${-n} weeks ago`
+}
 /** The same as a heading: "This Week". */
 export const weekName = (w: WeekId, today = new Date()) => titleCase(weekWords(w, today))
 /** "today", "yesterday" or "27 December", with the year only when it's a long way off. */

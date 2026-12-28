@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react'
-import { Check, ChevronLeft, Minus, Plus, X, type LucideIcon } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Minus, Plus, X, type LucideIcon } from 'lucide-react'
 import type { Recipe } from '../lib/types.ts'
 import { shopBy, type ShopId } from '../lib/shops.ts'
 import { money } from '../lib/format.ts'
-import { back, go, here, href, openLayer, usePath } from './nav.ts'
+import { addWeeks, type WeekId } from '../lib/weeks.ts'
+import { back, go, here, href, openLayer, scroller, usePath } from './nav.ts'
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ')
 
@@ -17,8 +18,8 @@ export function IconButton({ icon: Icon, label, on, className, size = 21, ...res
 }
 
 /** A link inside the app that still opens properly in a new tab. */
-export function To({ to, className, children, label, replace, twin }: { to: string; className?: string; children: ReactNode; label?: string; replace?: boolean; /** The same link again, on a photo, so keyboards and screen readers can pass it by. */ twin?: boolean }) {
-  return <a href={href(to)} className={className} aria-label={label} tabIndex={twin ? -1 : undefined} aria-hidden={twin || undefined} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(to, replace) }}>{children}</a>
+export function To({ to, className, children, label, replace, tab, twin }: { to: string; className?: string; children: ReactNode; label?: string; replace?: boolean; /** One of the tabs, which open where they were left. */ tab?: boolean; /** The same link again, on a photo, so keyboards and screen readers can pass it by. */ twin?: boolean }) {
+  return <a href={href(to)} className={className} aria-label={label} tabIndex={twin ? -1 : undefined} aria-hidden={twin || undefined} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(to, replace, tab) }}>{children}</a>
 }
 
 export function Toggle({ on, onChange, label, about }: { on: boolean; onChange: (v: boolean) => void; label: string; about?: ReactNode }) {
@@ -80,12 +81,14 @@ export function Sheet({ title, onClose, children, foot, tall, head }: { title: R
   )
 }
 
-export function PageHead({ title, sub, children, up, tools }: { title: ReactNode; sub?: ReactNode; children?: ReactNode; up?: string; tools?: ReactNode }) {
+/** The top of a page. It holds still while the rest of the page moves underneath. */
+export function PageHead({ title, sub, children, up, tools, mark }: { title: ReactNode; sub?: ReactNode; children?: ReactNode; up?: string; tools?: ReactNode; /** With our logo. */ mark?: boolean }) {
   return (
     <header className="page-head">
       <div className="page-head-in">
         <div className="row">
           {up && <IconButton icon={ChevronLeft} label="Back" className="on-deep" size={26} onClick={() => back(up)} />}
+          {mark && <Logo size={36} />}
           <div className="grow"><h1 tabIndex={-1}>{title}</h1>{sub && <p>{sub}</p>}</div>
           {tools}
         </div>
@@ -95,12 +98,37 @@ export function PageHead({ title, sub, children, up, tools }: { title: ReactNode
   )
 }
 
+/** More of the header, which moves with the page, for when there's too much to hold still. It goes first in main. */
+export const HeadMore = ({ children }: { children: ReactNode }) => <div className="head-more"><div className="page-head-in">{children}</div></div>
+
+export const WeekArrows = ({ week, to }: { week: WeekId; to: 'plan' | 'shopping' }) => (
+  <span className="arrows">
+    <IconButton icon={ChevronLeft} label="Week before" className="on-deep" size={26} onClick={() => go(`/${to}/${addWeeks(week, -1)}`, true)} />
+    <IconButton icon={ChevronRight} label="Week after" className="on-deep" size={26} onClick={() => go(`/${to}/${addWeeks(week, 1)}`, true)} />
+  </span>
+)
+
+/**
+ * Fetches photos a screen or so before they're needed. Browsers wait until a photo shows when it's only the middle of
+ * the page that scrolls, so they'd pop in. A row that goes sideways is fetched whole.
+ */
+const watching = new WeakMap<Element, IntersectionObserver>()
+function soon(img: HTMLImageElement | null) {
+  const box = img?.closest('.sheet-body') ?? scroller()
+  if (!img || !box) return
+  const what = img.closest('.scroll') ?? img
+  let io = watching.get(box)
+  if (!io) watching.set(box, (io = new IntersectionObserver((all, me) => { for (const { isIntersecting, target } of all) if (isIntersecting) { for (const i of [target, ...target.querySelectorAll('img')]) if (i instanceof HTMLImageElement) i.loading = 'eager'; me.unobserve(target) } }, { root: box, rootMargin: '800px 0px' })))
+  io.observe(what)
+  return () => { if (what === img) io.unobserve(img) }
+}
+
 /** Photo of a dinner. The household's own dinners without one get a plate with its first letter. */
 export function Photo({ recipe, big, className, eager }: { recipe: Pick<Recipe, 'id' | 'title' | 'image' | 'own'>; big?: boolean; className?: string; eager?: boolean }) {
   const [bad, setBad] = useState(false)
   const src = recipe.image ?? (recipe.own ? null : `${import.meta.env.BASE_URL}photos/${big ? '' : 's/'}${recipe.id}.webp`)
   if (!src || bad) return <span className={cx('photo', 'blank', className)} aria-hidden><span>{recipe.title.trim().charAt(0).toUpperCase() || '?'}</span></span>
-  return <img className={cx('photo', className)} src={src} alt="" width={big ? 880 : 320} height={big ? 660 : 240} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} />
+  return <img ref={eager ? undefined : soon} className={cx('photo', className)} src={src} alt="" width={big ? 880 : 320} height={big ? 660 : 240} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setBad(true)} />
 }
 
 export function Dot({ shop }: { shop: ShopId }) { return <span className="dot" style={{ background: shopBy[shop].colour }} aria-hidden /> }

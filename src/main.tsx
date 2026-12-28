@@ -8,6 +8,7 @@ import { store } from './state/store.ts'
 import { startSync } from './state/sync.ts'
 import { checkDaily, checkService } from './state/live.ts'
 import { checkToday, moved, outShopping } from './state/today.ts'
+import { watchKeyboard } from './ui/keyboard.ts'
 import { startNav } from './ui/nav.ts'
 import { applyTheme } from './ui/you.tsx'
 import { toast } from './ui/kit.tsx'
@@ -17,6 +18,7 @@ startNav()
 await connect(store)
 applyTheme()
 createRoot(document.getElementById('root')!).render(<App />)
+watchKeyboard()
 startSync()
 const checkPrices = () => { if (!document.hidden && !outShopping()) { void checkService(); void checkDaily(); void checkToday() } }
 // The page comes first.

@@ -19,7 +19,7 @@ export function SavedPage() {
   const never = [...hidden()].flatMap((id) => recipeAsWritten(id) ?? [])
   return (
     <div>
-      <PageHead title="Saved" sub="Favourites, your own dinners and weeks worth repeating">
+      <PageHead title="Saved" sub="Favourites, your own dinners and weeks">
         <Segments label="Saved" value={tab} onChange={setTab} options={[{ id: 'loved', name: 'Favourites' }, { id: 'own', name: 'Our Own' }, { id: 'weeks', name: 'Weeks' }, ...(never.length ? [{ id: 'hidden' as const, name: 'Never' }] : [])]} />
       </PageHead>
       <main id="main" className="stack">

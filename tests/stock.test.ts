@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { stockAt, type StockEntry, type Use } from '../src/lib/stock.ts'
-import { addWeeks, mondayOf, weekName, weekRange, weekWords } from '../src/lib/weeks.ts'
+import { addWeeks, mondayOf, weekName, weekRange, weekSub, weekWords } from '../src/lib/weeks.ts'
 import { amountOf, gasMark, money, nice, timeText } from '../src/lib/format.ts'
 import { find } from './helpers.ts'
 
@@ -40,6 +40,8 @@ describe('weeks', () => {
     expect(weekName('2026-12-28', new Date(2026, 11, 27))).toBe('Next Week')
     expect(weekWords('2026-12-28', new Date(2026, 11, 27))).toBe('next week')
     expect([weekName, weekWords].map((f) => f('2026-12-28', new Date(2026, 10, 1)))).toEqual(['28 Dec – 3 Jan', '28 Dec – 3 Jan'])
+    // The dates go under the name, or how far off it is when they are the name.
+    expect([weekSub('2026-12-28', new Date(2026, 11, 27)), weekSub('2026-12-28', new Date(2026, 11, 8)), weekSub('2026-12-28', new Date(2027, 0, 12))]).toEqual(['28 Dec – 3 Jan', '3 weeks away', '2 weeks ago'])
   })
 })
 

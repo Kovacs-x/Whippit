@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, CalendarPlus, Check, ChefHat, ChevronLeft, Clock, Ellipsis, EyeOff, Flame, Heart, Pencil, Share2, Timer as TimerIcon, Trash2, Volume2, VolumeX, X } from 'lucide-react'
 import type { Recipe } from '../lib/types.ts'
 import { CREDITS } from '../lib/data.ts'
@@ -13,7 +13,7 @@ import { choose, deleteOwn, hide, love, note, portions } from '../state/actions.
 import { portionsFor, prefs, setPrefs } from '../state/prefs.ts'
 import { store } from '../state/store.ts'
 import { Button, Card, cx, Empty, IconButton, Photo, Price, Segments, send, Sheet, Stepper, To, toast, useKept } from './kit.tsx'
-import { back, go } from './nav.ts'
+import { back, go, scroller } from './nav.ts'
 import { startTimer } from './timers.tsx'
 import { currentWeek } from './plan.tsx'
 
@@ -68,11 +68,24 @@ function Macros({ d }: { d: NonNullable<ReturnType<typeof detailsOf>> }) {
   )
 }
 
+/** Whether something has gone up out of sight behind the bar at the top. */
+function usePast(): [(el: HTMLElement | null) => (() => void) | undefined, boolean] {
+  const [past, setPast] = useState(false)
+  const watch = useCallback((el: HTMLElement | null) => {
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting && e.boundingClientRect.bottom < (e.rootBounds?.bottom ?? 0) / 2), { root: scroller(), rootMargin: '-56px 0px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return [watch, past]
+}
+
 export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot?: string }) {
   const { d, written, n, setN, k, ways, way, setWay, night, p } = useDinner(id, week, slot)
   const [add, setAdd] = useState(false)
   const [more, setMore] = useState(false)
   const [got, setGot] = useKept<string[]>(`got:${id}`, [])
+  const [title, past] = usePast()
   const saved = store.get<string>(`note:${id}`) ?? ''
   const [text, setText] = useState(saved)
   useEffect(() => setText(saved), [saved])
@@ -93,13 +106,12 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
   const cook = `/cook/${id}${week && slot ? `/${week}/${slot}` : ''}`
   return (
     <div className="recipe">
-      <div className="hero"><Photo recipe={r} big eager />
-        <div className="hero-tools"><IconButton icon={ChevronLeft} label="Back" className="float" size={26} onClick={() => back('/plan')} /><span className="grow" /><IconButton icon={Heart} label={isLoved ? 'Remove from favourites' : 'Add to favourites'} on={isLoved} className="float heart" onClick={() => toast(isLoved ? 'Taken off your favourites' : 'Added to your favourites', love(id, !isLoved))} /><IconButton icon={Ellipsis} label="More" className="float" onClick={() => setMore(true)} /></div>
-      </div>
+      <div className={cx('hero-tools', past && 'past')}><IconButton icon={ChevronLeft} label="Back" className="float" size={26} onClick={() => back('/plan')} /><b className="grow ellipsis" aria-hidden>{r.title}</b><IconButton icon={Heart} label={isLoved ? 'Remove from favourites' : 'Add to favourites'} on={isLoved} className="float heart" onClick={() => toast(isLoved ? 'Taken off your favourites' : 'Added to your favourites', love(id, !isLoved))} /><IconButton icon={Ellipsis} label="More" className="float" onClick={() => setMore(true)} /></div>
       <main id="main" className="recipe-in">
+        <div className="hero"><Photo recipe={r} big eager /></div>
         <div className="recipe-top">
           <p className="kicker">{night ? `${night.today ? 'Tonight' : DAYS[night.day]}, ${r.cuisine}` : r.cuisine}</p>
-          <h1 tabIndex={-1}>{r.title}</h1>
+          <h1 tabIndex={-1} ref={title}>{r.title}</h1>
           {r.blurb && <p className="lede">{r.blurb}</p>}
           <ul className="stats">
             <li><Clock size={18} aria-hidden /><b>{timeText(r.mins)}</b><span>{r.active < r.mins ? `${timeText(r.active)} Hands-On` : 'Start to Finish'}</span></li>
@@ -114,14 +126,14 @@ export function RecipePage({ id, week, slot }: { id: string; week?: WeekId; slot
           {fit && 'recipe' in fit && (fit.swapped.length > 0 || fit.dropped.length > 0) && <p className="note">Changed to suit you: {[...fit.swapped.map((s) => `${findIng(s.to)?.many} instead of ${findIng(s.from)?.many}`), ...fit.dropped.map((x) => `no ${findIng(x)?.many}`)].join(', ')}.</p>}
         </div>
 
-        <section className="ings" aria-labelledby="ings-h">
+        <div className="ings-row"><section className="ings" aria-labelledby="ings-h">
           <div className="row"><h2 id="ings-h" className="grow">Ingredients</h2><Stepper label="portions" value={n} min={1} max={24} step={n % 1 ? 0.5 : 1} show={(x) => `${x} ${x === 1 ? 'Portion' : 'Portions'}`} onChange={setN} /></div>
           <ul>
             {r.lines.map((l) => { const a = say(l); const on = got.includes(l.id); return <li key={l.id}><button type="button" className={cx('ing', on && 'on')} aria-pressed={on} onClick={() => setGot(on ? got.filter((x) => x !== l.id) : [...got, l.id])}><span className="tick" aria-hidden>{on && <Check size={15} strokeWidth={3.2} />}</span><span><b>{a.amount}</b> {a.name}{l.note && <span className="soft">, {l.note}</span>}{l.from && <span className="soft"> (instead of {findIng(l.from)?.many})</span>}</span></button></li> })}
           </ul>
           <div className="row between"><p className="soft small-text">Plus salt, pepper and water.</p><Segments label="Measurements" value={p.units} onChange={(units) => setPrefs({ units })} options={[{ id: 'metric', name: 'g' }, { id: 'imperial', name: 'oz' }]} /></div>
           {checks.length > 0 && <details className="checks"><summary>{checks.length} {checks.length === 1 ? 'Label' : 'Labels'} to Check for Halal</summary><ul>{checks.map((x) => <li key={x}><b>{titleCase(findIng(x)?.many ?? x)}.</b> {CHECK[x]}</li>)}</ul></details>}
-        </section>
+        </section></div>
 
         <section className="method" aria-labelledby="method-h">
           <h2 id="method-h">Method</h2>
@@ -165,7 +177,7 @@ export function CookPage({ id, week, slot }: { id: string; week?: WeekId; slot?:
   const s = steps[Math.min(at, steps.length - 1)]
   const parts = s && written && d ? sayStep(s, way, d.recipe, written, k, p.units, findIng) : []
   const words = sayPlainly(parts)
-  useEffect(() => { h.current?.focus({ preventScroll: true }) }, [at])
+  useEffect(() => { if (h.current) { h.current.focus({ preventScroll: true }); h.current.parentElement!.scrollTop = 0 } }, [at])
   useEffect(() => {
     if (!('speechSynthesis' in window)) return
     speechSynthesis.cancel()

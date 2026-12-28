@@ -5,7 +5,7 @@ import { prefs } from './state/prefs.ts'
 import { listOf } from './state/house.ts'
 import type { ShopId } from './lib/shops.ts'
 import { cx, Logo, To, Toasts } from './ui/kit.tsx'
-import { takeScroll, usePath } from './ui/nav.ts'
+import { scroller, takeScroll, usePath } from './ui/nav.ts'
 import { Timers } from './ui/timers.tsx'
 import { currentWeek, PlanPage } from './ui/plan.tsx'
 import { CookPage, RecipePage } from './ui/recipe.tsx'
@@ -51,7 +51,13 @@ export function App() {
   const page = path.split(/[/?]/)[1] ?? ''
   const full = !prefs().ready || page === 'setup' || page === 'cook' || page === 'join'
   const tab = TAB_OF[page] ?? (TABS.some((t) => t.id === page) ? page : 'plan')
-  useLayoutEffect(() => { const y = takeScroll(); if (y !== null) scrollTo(0, y) }, [path])
+  useLayoutEffect(() => {
+    const y = takeScroll(), box = scroller()
+    if (y === null || !box) return
+    box.scrollTop = y
+    // Whatever was pressed has gone with the old page, and the arrow keys need something to scroll.
+    if (document.activeElement === document.body) { box.tabIndex = -1; box.focus({ preventScroll: true }) }
+  }, [path])
   const left = full ? 0 : (() => { const l = listOf(currentWeek()); return l.count - l.done })()
   return (
     <div className={cx('app', full && 'full')}>
@@ -59,11 +65,10 @@ export function App() {
       {!full && (
         <nav className="tabs" aria-label="Main">
           <span className="tabs-brand"><Logo size={34} /><b>Whippit</b></span>
-          {TABS.map((t) => <To key={t.id} to={`/${t.id}`} className={cx('tab', tab === t.id && 'on')}><span className="tab-icon"><t.icon size={23} strokeWidth={tab === t.id ? 2.5 : 2} aria-hidden /></span><span>{t.name}</span>{t.id === 'shopping' && left > 0 && <i>{left}<span className="sr"> to buy</span></i>}</To>)}
+          {TABS.map((t) => <To key={t.id} tab to={`/${t.id}`} className={cx('tab', tab === t.id && 'on')}><span className="tab-icon"><t.icon size={23} strokeWidth={tab === t.id ? 2.5 : 2} aria-hidden /></span><span>{t.name}</span>{t.id === 'shopping' && left > 0 && <i>{left}<span className="sr"> to buy</span></i>}</To>)}
         </nav>
       )}
-      <div className="page"><Page path={path} /></div>
-      <div className="float-stack"><Toasts /><Timers /></div>
+      <div className="middle"><div className="page"><Page path={path} /></div><div className="float-stack"><Toasts /><Timers /></div></div>
     </div>
   )
 }
