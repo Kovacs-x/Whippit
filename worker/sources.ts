@@ -1,3 +1,4 @@
+import { titleCase } from '../src/lib/format.ts'
 import { PER_KG, type Found, type Multi } from '../src/lib/live.ts'
 import { plain } from '../src/lib/items.ts'
 import { shopBy, type ShopId } from '../src/lib/shops.ts'
@@ -65,10 +66,16 @@ const GONE = new Set<unknown>(['not_seen_recently', 'out_of_stock', 'unavailable
 const CARD_OFFERS = new Set<ShopId>(['tesco', 'sainsburys', 'morrisons'])
 
 const NOBODY = /^(?:n\/?a|none|no brand|unbranded|generic|own (?:brand|label)|unknown|other)$/i
-/** Who makes it, unless the name already gives some of that away. */
-function maker(r: Row, name: string): { brand?: string } {
-  const brand = text(r.brand, 40), said = ` ${plain(name).trim()} `, words = plain(brand).trim().split(/\s+/)
-  return !brand || NOBODY.test(brand) || said.includes(` ${words.join(' ')} `) || words.some((w) => w.length > 3 && said.includes(` ${w} `)) ? {} : { brand }
+/** Asda and Aldi leave the maker out of their names, but not out of their web addresses: "pink-lady-apples-4pk". */
+function fromAddress(url: unknown, name: string): string {
+  const slug = text(url, 300).split(/[?#]/)[0].split('/').reverse().find((p) => /[a-z]{3}/i.test(p)) ?? '', w = slug.toLowerCase().split('-'), said = plain(name).trim().split(/\s+/).slice(0, 2)
+  const at = w.findIndex((_, k) => said.every((x, n) => w[k + n] === x))
+  return at > 0 && at < 5 ? titleCase(w.slice(0, at).join(' ').replace(/(\w) s(?= |$)/g, '$1’s')) : ''
+}
+/** Who makes it, unless the name already gives some of that away, or it's the shop's own. */
+function maker(r: Row, name: string, shop: ShopId): { brand?: string } {
+  const brand = text(r.brand, 40) || fromAddress(r.url, name), said = ` ${plain(name).trim()} `, words = plain(brand).trim().split(/\s+/)
+  return !brand || NOBODY.test(brand) || words.join(' ') === plain(shopBy[shop].name).trim() || said.includes(` ${words.join(' ')} `) || words.some((w) => w.length > 3 && said.includes(` ${w} `)) ? {} : { brand }
 }
 /** Asda's names arrive without the word Asda, which leaves a "by" with nobody after it. */
 const whole = (name: string) => name.replace(/\b(Just Essentials) by\b(?! asda)/i, '$1').replace(/\s+by$/i, '')
@@ -80,7 +87,7 @@ export function readListings(body: unknown): Found[] {
     const name = whole(text(r.name, 120)), price = money(r.price_gbp), offer = money(r.offer_price_gbp), at = when(r.observed_on), size = sizeText(r, name)
     if (!shop || !name || !price || !at || GONE.has(r.listing_status) || GONE.has(r.listing_availability)) return []
     const less = offer > 0 && offer < price, card = CARD_OFFERS.has(shop.id)
-    return [{ shop: shop.id, name, ...maker(r, name), price: less && !card ? offer : price, ...(less && card ? { offer } : {}), ...(size ? { size } : {}), ...link(r.source_url), at }]
+    return [{ shop: shop.id, name, ...maker(r, name, shop.id), price: less && !card ? offer : price, ...(less && card ? { offer } : {}), ...(size ? { size } : {}), ...link(r.source_url), at }]
   })
 }
 
@@ -130,7 +137,7 @@ export function readDaily(body: unknown): Found[] {
     const multi: Multi | null = on && many > 1 && many < 7 && together > 0 && together < many * price ? { n: many, price: together, ...(/clubcard|nectar|more card/i.test(text(r.promotionText, 200)) ? { card: true } : {}) } : null
     // Loose fruit and veg has no pack, only a price by weight.
     const per = r.unitPrice as Row | null | undefined, size = text(r.packSize, 40) || (per?.measure === 'kg' && per.value === price && !sizeOf(name) ? PER_KG : '')
-    return [{ shop: shop.id, name, price, ...(less ? { offer } : {}), ...(multi ? { multi } : {}), ...((less || multi) && until ? { until } : {}), ...(size ? { size } : {}), ...link(r.url), ...(/^\d{8,14}$/.test(code) ? { code } : {}), at, day: true }]
+    return [{ shop: shop.id, name, ...maker(r, name, shop.id), price, ...(less ? { offer } : {}), ...(multi ? { multi } : {}), ...((less || multi) && until ? { until } : {}), ...(size ? { size } : {}), ...link(r.url), ...(/^\d{8,14}$/.test(code) ? { code } : {}), at, day: true }]
   })
 }
 

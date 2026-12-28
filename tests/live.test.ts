@@ -68,7 +68,17 @@ describe('reading prices', () => {
     expect(packs('orange', [seen('waitrose', 'Lindt Lindor Orange', 5, '200g'), seen('tesco', 'Chocolate Orange', 1.2, '157g')])).toEqual({})
     expect(packs('leek', [seen('sainsburys', 'Taste the Difference Cheese & Leek Rolls', 2.5, '2 pack')])).toEqual({})
     expect([packs('carrot', [seen('tesco', 'Baby Carrots in Water', 0.4, '300g')]), packs('mango', [seen('ocado', 'Dried Mango', 1.6, '100g')]), packs('beetroot', [seen('tesco', 'Tesco Cooked Beetroot 250g', 0.8)])]).toEqual([{}, {}, { tesco: [[250, 0.8]] }])
-    expect(packs('apple', [seen('tesco', 'Rosedene Farms Gala Apples', 1.5, '6 pack'), seen('asda', 'Pink Lady Apples', 2.2, '6 pack'), seen('aldi', 'Toffee Apple', 0.5)])).toEqual({ tesco: [[6, 1.5]], asda: [[6, 2.2]] })
+    expect(packs('apple', [seen('tesco', 'Rosedene Farms Gala Apples', 1.5, '6 pack'), seen('asda', 'Braeburn Apples', 2.2, '6 pack'), seen('aldi', 'Toffee Apple', 0.5)])).toEqual({ tesco: [[6, 1.5]], asda: [[6, 2.2]] })
+  })
+  it('doesn’t take the dear ones for what it usually costs', () => {
+    // Asda and Aldi leave the maker out of the name, so it comes separately.
+    const pinkLady: Found = { ...seen('asda', '6 Apples', 2.97, '6PK'), brand: 'Pink Lady' }
+    expect([packs('apple', [pinkLady]), packs('apple', [pinkLady, seen('asda', '6 Royal Gala Apples Fruit', 1.75, '6PK')]), packs('apple', [seen('tesco', 'Tesco Pink Lady Apples 5 Pack', 2.95)])]).toEqual([{}, { asda: [[6, 1.75]] }, {}])
+    // Where there's nothing else, it's still a real price for the real thing.
+    expect(packs('bread', [{ ...seen('asda', 'Sourdough Bloomer 400g', 2.08), brand: 'Exceptional by Asda' }])).toEqual({ asda: [[8, 2.08]] })
+  })
+  it('knows long-life milk and Mini Cheddars when it sees them', () => {
+    expect([packs('milk', [seen('aldi', 'Skimmed UHT Milk', 0.65, '1L')]), packs('milk', [seen('aldi', 'Semi Skimmed Long Life Milk', 0.95, '1L')]), packs('cheddar', [seen('tesco', 'Jacobs Mini Cheddars Original 6 Pack 150g', 1.65)])]).toEqual([{}, {}, {}])
   })
   it('keeps meat and fish plain too', () => {
     const is = (id: string, name: string) => Object.keys(packs(id, [seen('tesco', name, 4.2, id === 'salmon' ? '240g' : '600g')], { on: false, shops: [] })).length
@@ -294,6 +304,13 @@ describe('the free daily list', () => {
   const row = { retailer: 'sainsburys', retailerProductId: '1', name: 'Sainsbury\'s Onions 1kg', packSize: '1kg', price: 0.95, loyaltyPrice: 0.8, promotionStartsAt: day(9).slice(0, 10), promotionEndsAt: day(-4).slice(0, 10), ean: ['00000012'], url: 'https://www.sainsburys.co.uk/gol-ui/product/onions-1kg', scrapedAt: day(0), inStock: true }
   it('reads products with their loyalty prices, and when those end', () => {
     expect(readDaily([row])).toEqual([{ shop: 'sainsburys', name: 'Sainsbury\'s Onions 1kg', price: 0.95, offer: 0.8, until: row.promotionEndsAt, size: '1kg', url: row.url, code: '00000012', at: row.scrapedAt, day: true }])
+  })
+  it('finds who makes it in the web address, where the name leaves it out', () => {
+    const made = (retailer: string, name: string, url: string) => readDaily([{ ...row, retailer, name, url }])[0].brand
+    const asda = (slug: string) => `https://www.asda.com/groceries/product/apples/${slug}/4256123`, aldi = (slug: string) => `https://www.aldi.co.uk/product/${slug}-000000000000271500`
+    expect([made('asda', 'Apples 4pk', asda('pink-lady-apples-4pk')), made('asda', 'British Potatoes 2kg', asda('exceptional-by-asda-british-potatoes-2kg')), made('aldi', 'Original Tea Bags 210 Pack', aldi('pg-tips-original-tea-bags-210-pack')), made('aldi', 'Pink Lady Apples', aldi('nature-s-pick-pink-lady-apples'))]).toEqual(['Pink Lady', 'Exceptional by Asda', 'PG Tips', 'Nature’s Pick'])
+    // The shop's own, one that's in the name already, and an address that doesn't say.
+    expect([made('asda', 'Spaghetti 500g', asda('asda-spaghetti-500g')), made('asda', 'Nescafe Original Instant Coffee 300g', asda('nescafe-nescafe-original-instant-coffee-300g')), made('tesco', 'Tesco Olive Oil 1L', 'https://www.tesco.com/shop/en-GB/products/254918424')]).toEqual([undefined, undefined, undefined])
   })
   it('keeps only the newest of each, in stock and recent', () => {
     expect(readDaily([row, { ...row, price: 1.2, scrapedAt: day(1) }, { ...row, retailerProductId: '2', inStock: false }, { ...row, retailerProductId: '3', scrapedAt: day(30) }, { ...row, retailerProductId: '4', retailer: 'boots' }]).map((f) => f.price)).toEqual([0.95])
